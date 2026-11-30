@@ -252,20 +252,7 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
 
     const forceSync = process.env.FORCE_SEED_SYNC === 'true';
 
-    if (
-      existingSections.length === 0 ||
-      (forceSync &&
-        (isUntouchedLegacyAboutSeed ||
-          isLegacyContactSeed ||
-          needsAboutSync ||
-          isLegacyServiceSeed ||
-          isLegacyService2Seed ||
-          isLegacyService3Seed ||
-          isLegacyService4Seed ||
-          isLegacyService5Seed ||
-          needsServiceCapabilitiesSync ||
-          needsHomepageSync))
-    ) {
+    if (existingSections.length === 0 || forceSync) {
       await pageDoc.update({
         documentId: existing.documentId,
         data: {
