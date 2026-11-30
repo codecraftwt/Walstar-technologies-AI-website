@@ -361,8 +361,10 @@ export interface ContactSectionBlock {
   subtitle?: string | null;
   showOfficeDetails?: boolean | null;
   callLabel?: string | null;
+  callIcon?: StrapiMedia | null;
   callPhones?: string | null;
   emailLabel?: string | null;
+  emailIcon?: StrapiMedia | null;
   emailAddresses?: string | null;
   formTitle?: string | null;
   formSubtitle?: string | null;
@@ -425,6 +427,7 @@ export interface TeamMemberItem {
   name?: string | null;
   role?: string | null;
   linkedinUrl?: string | null;
+  linkedinIcon?: StrapiMedia | null;
   photo?: StrapiMedia | null;
 }
 
@@ -530,6 +533,7 @@ export interface TeamShowcaseSection {
   executiveLabel?: string | null;
   executiveQuote?: string | null;
   executiveQuoteAuthor?: string | null;
+  quoteIcon?: StrapiMedia | null;
   executives?: TeamMemberItem[];
   advisoryTitle?: string | null;
   advisoryMembers?: TeamMemberItem[];

@@ -947,6 +947,7 @@ function formatMarkerSummaryLabel(locations: OfficeSubLocation[], countryName: s
 
 export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSection }) {
   const [activePointId, setActivePointId] = useState<string | null>(null);
+  const [pinnedPointId, setPinnedPointId] = useState<string | null>(null);
   const [activeSubIndices, setActiveSubIndices] = useState<Record<string, number>>({});
   const [selectedFilter, setSelectedFilter] = useState<'all' | CountryCode>('all');
   const [activeOfficeId, setActiveOfficeId] = useState<string | null>(null);
@@ -988,7 +989,7 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
   }, []);
 
   const handlePointEnter = (id: string) => {
-    if (isCompactViewport) return;
+    if (isCompactViewport || pinnedPointId) return;
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
       hoverTimeoutRef.current = null;
@@ -997,7 +998,7 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
   };
 
   const handlePointLeave = () => {
-    if (isCompactViewport) return;
+    if (isCompactViewport || pinnedPointId) return;
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
@@ -1008,11 +1009,17 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
   };
 
   const handleMarkerToggle = (marker: RealisticMapMarker) => {
-    if (activePointId === marker.id) {
+    if (hoverTimeoutRef.current) {
+      clearTimeout(hoverTimeoutRef.current);
+      hoverTimeoutRef.current = null;
+    }
+    if (pinnedPointId === marker.id) {
+      setPinnedPointId(null);
       setActivePointId(null);
       setActiveOfficeId(null);
       return;
     }
+    setPinnedPointId(marker.id);
     setActivePointId(marker.id);
     if (marker.locations.length === 1) {
       setActiveOfficeId(marker.locations[0].id);
@@ -1329,7 +1336,7 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
                   stroke="transparent"
                   className="realistic-hit-target"
                   onMouseEnter={() => {
-                    if (isCompactViewport) return;
+                    if (isCompactViewport || pinnedPointId) return;
                     handlePointEnter(marker.id);
                     if (marker.locations.length === 1) {
                       setActiveOfficeId(marker.locations[0].id);
@@ -1368,7 +1375,7 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
                   borderBottomColor: marker.themeColor,
                 }}
                 onMouseEnter={() => {
-                  if (isCompactViewport) return;
+                  if (isCompactViewport || pinnedPointId) return;
                   handlePointEnter(marker.id);
                   if (marker.locations.length === 1) {
                     setActiveOfficeId(marker.locations[0].id);
@@ -1641,7 +1648,7 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
 
       {/* Synchronized Office Location Cards Grid */}
       {offices.length > 0 ? (
-        <div className="oc walstar-sync-office-grid" style={{ marginTop: '36px' }}>
+        <div className="section-container-80 oc walstar-sync-office-grid" style={{ marginTop: '36px' }}>
           {offices.map((office, idx) => {
             const officeId = `office-${office.id ?? idx}`;
             const geo = resolveOfficeGeo(

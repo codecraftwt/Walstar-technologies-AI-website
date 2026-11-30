@@ -7,6 +7,7 @@ import {
   cleanPill,
   renderMultilineText,
 } from '@/components/common/SectionPrimitives';
+import { WalstarButton } from '@/components/common/WalstarButton';
 import type { VisionMissionSection } from '@/types/strapi';
 
 export function VisionMissionBlock({ section }: { section: VisionMissionSection }) {
@@ -20,9 +21,10 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
 
   const isVisionActive = hoveredCard === 'v';
   const isMissionActive = hoveredCard === 'm';
+  const isAnyHovered = hoveredCard !== null;
 
   return (
-    <section className="w-full bg-white py-12 md:py-16" id="vision-mission">
+    <section className="w-full py-10 md:py-14" id="vision-mission">
       <div className="section-container-80">
         <div className="mb-10 flex flex-col items-center text-center">
           <span className="section-pill">{pillText}</span>
@@ -39,22 +41,22 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="flex flex-col gap-6 md:flex-row">
           {/* Vision Card */}
           <div
-            className={`relative flex flex-col items-start gap-4 overflow-hidden rounded-2xl border p-7 transition-all duration-300 md:p-9 ${
+            className={`relative flex min-h-[340px] flex-col items-start gap-4 overflow-hidden rounded-[24px] p-7 transition-all duration-500 ease-out md:p-10 ${
               isVisionActive
-                ? 'border-[#364e9c] bg-[#f4f7ff] shadow-md'
-                : isMissionActive
-                ? 'border-gray-200 bg-[#f8f9fb] opacity-90'
-                : 'border-gray-200 bg-[#f8f9fb] hover:border-[#364e9c]/50'
+                ? 'w-full bg-[#001930] text-white shadow-lg md:w-[60%]'
+                : isAnyHovered
+                ? 'w-full border border-[#99CEFF] bg-[#DDEFFF] text-[#343434] md:w-[40%]'
+                : 'w-full border border-[#99CEFF] bg-[#DDEFFF] text-[#343434] md:w-1/2'
             }`}
             onMouseEnter={() => setHoveredCard('v')}
             onMouseLeave={() => setHoveredCard(null)}
           >
             <div
-              className={`pointer-events-none absolute -right-6 -top-6 transition-opacity duration-300 ${
-                isVisionActive ? 'opacity-100' : 'opacity-0'
+              className={`pointer-events-none absolute -bottom-4 -right-4 transition-opacity duration-300 ${
+                isVisionActive ? 'opacity-20' : 'opacity-0'
               }`}
               aria-hidden="true"
             >
@@ -68,7 +70,9 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
             </div>
 
             <div
-              className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm"
+              className={`relative flex h-12 w-12 items-center justify-center rounded-full shadow-sm ${
+                isVisionActive ? 'bg-[#0B2E52]' : 'bg-white'
+              }`}
               aria-hidden="true"
             >
               <Image
@@ -93,55 +97,48 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
               />
             </div>
 
-            <h3 className="text-xl font-bold text-[#20232a] md:text-2xl">
+            <h3
+              className={`text-xl font-semibold md:text-2xl ${
+                isVisionActive ? 'text-[#41A3FF]' : 'text-[#E96D01]'
+              }`}
+            >
               {section.visionTitle || 'Our Vision'}
             </h3>
             {section.visionDescription ? (
-              <p className="section-description">
+              <p
+                className={`text-sm leading-relaxed md:text-base ${
+                  isVisionActive ? 'text-white/85' : 'text-[#343434]'
+                }`}
+              >
                 {renderMultilineText(section.visionDescription)}
               </p>
             ) : null}
-            {section.visionCtaLabel ? (
-              <Link
-                className="mt-2 inline-flex items-center gap-2.5 rounded-full bg-[#364e9c] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2a3e7d]"
+            {isVisionActive && section.visionCtaLabel ? (
+              <WalstarButton
+                variant="blue"
+                className="mt-2"
                 href={section.visionCtaHref || '/contact'}
               >
-                <span>{section.visionCtaLabel.replace(/\s*[↗→?]\s*$/, '').trim()}</span>
-                <svg
-                  width="20.62"
-                  height="15"
-                  viewBox="0 0 21 15"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M1 7.5H19M19 7.5L12.5 1M19 7.5L12.5 14"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </Link>
+                {section.visionCtaLabel.replace(/\s*[↗→?]\s*$/, '').trim()}
+              </WalstarButton>
             ) : null}
           </div>
 
           {/* Mission Card */}
           <div
-            className={`relative flex flex-col items-start gap-4 overflow-hidden rounded-2xl border p-7 transition-all duration-300 md:p-9 ${
+            className={`relative flex min-h-[340px] flex-col items-start gap-4 overflow-hidden rounded-[24px] p-7 transition-all duration-500 ease-out md:p-10 ${
               isMissionActive
-                ? 'border-[#364e9c] bg-[#f4f7ff] shadow-md'
-                : isVisionActive
-                ? 'border-gray-200 bg-[#f8f9fb] opacity-90'
-                : 'border-gray-200 bg-[#f8f9fb] hover:border-[#364e9c]/50'
+                ? 'w-full bg-[#001930] text-white shadow-lg md:w-[60%]'
+                : isAnyHovered
+                ? 'w-full border border-[#99CEFF] bg-[#DDEFFF] text-[#343434] md:w-[40%]'
+                : 'w-full border border-[#99CEFF] bg-[#DDEFFF] text-[#343434] md:w-1/2'
             }`}
             onMouseEnter={() => setHoveredCard('m')}
             onMouseLeave={() => setHoveredCard(null)}
           >
             <div
-              className={`pointer-events-none absolute -right-6 -top-6 transition-opacity duration-300 ${
-                isMissionActive ? 'opacity-100' : 'opacity-0'
+              className={`pointer-events-none absolute -bottom-4 -right-4 transition-opacity duration-300 ${
+                isMissionActive ? 'opacity-20' : 'opacity-0'
               }`}
               aria-hidden="true"
             >
@@ -155,7 +152,9 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
             </div>
 
             <div
-              className="relative flex h-12 w-12 items-center justify-center rounded-xl bg-white shadow-sm"
+              className={`relative flex h-12 w-12 items-center justify-center rounded-full shadow-sm ${
+                isMissionActive ? 'bg-[#0B2E52]' : 'bg-white'
+              }`}
               aria-hidden="true"
             >
               <Image
@@ -180,11 +179,19 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
               />
             </div>
 
-            <h3 className="text-xl font-bold text-[#20232a] md:text-2xl">
+            <h3
+              className={`text-xl font-semibold md:text-2xl ${
+                isMissionActive ? 'text-[#41A3FF]' : 'text-[#F27D21]'
+              }`}
+            >
               {section.missionTitle || 'Our Mission'}
             </h3>
             {section.missionDescription ? (
-              <p className="section-description">
+              <p
+                className={`text-sm leading-relaxed md:text-base ${
+                  isMissionActive ? 'text-white/85' : 'text-[#343434]'
+                }`}
+              >
                 {renderMultilineText(section.missionDescription)}
               </p>
             ) : null}

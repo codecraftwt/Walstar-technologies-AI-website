@@ -95,30 +95,30 @@ const SHARED_TRUSTED_LOGOS = [
 const SHARED_PROCESS_STEPS = [
   {
     stepNumber: 1,
-    title: 'Discovery & AI Audit',
+    title: 'Strategy & Planning',
     description:
-      'Mapping your workflows, data and tools to find the AI use cases with the highest return.',
+      'Define business goals, understand audiences, and create a roadmap for measurable success.',
     isHighlighted: false,
   },
   {
     stepNumber: 2,
-    title: 'Solution Design & Prototyping',
+    title: 'Design & Architecture',
     description:
-      'Rapid prototypes and model selection, tailored to your data, stack and compliance needs.',
+      'Create user flows, scalable architecture, wireframes, and responsive brand-aligned interfaces.',
     isHighlighted: false,
   },
   {
     stepNumber: 3,
-    title: 'Build, Train & Integrate',
+    title: 'Development & Testing',
     description:
-      'Building agents, fine-tuning models and wiring them into the tools your team already uses.',
+      'Build with agile methods, clean code, continuous feedback, and comprehensive quality testing.',
     isHighlighted: true,
   },
   {
     stepNumber: 4,
-    title: 'Launch, Monitor & Improve',
+    title: 'Deploy & Scale',
     description:
-      'Continuous evaluation, monitoring and retraining to keep accuracy high and costs low.',
+      'Launch securely, optimize performance, and continuously improve for sustainable business growth.',
     isHighlighted: false,
   },
 ];
@@ -223,15 +223,6 @@ const SHARED_GLOBAL_OFFICES = {
       isHeadquarters: false,
     },
     {
-      regionLabel: 'USA',
-      title: 'Silicon Valley',
-      cityRegion: 'San Jose, California',
-      address: '100 Enterprise Way, Suite 400, San Jose CA 95110 USA',
-      latitude: 37.3382,
-      longitude: -121.8863,
-      isHeadquarters: false,
-    },
-    {
       regionLabel: 'Australia',
       title: 'Carindale',
       cityRegion: 'Queensland, Australia',
@@ -257,6 +248,16 @@ const SHARED_GLOBAL_OFFICES = {
         'Wallstreet 24, Above Mc-Donald, Mumbai-Banglore Highway. Warje, Pune 411058',
       latitude: 18.4800,
       longitude: 73.8000,
+      isHeadquarters: false,
+    },
+    {
+      regionLabel: 'India',
+      title: 'Goregaon West',
+      cityRegion: 'Mumbai, India',
+      address:
+        '7/210, Siddharth nagar, SV Road, Goregaon West, Maharashtra 400104',
+      latitude: 19.1663,
+      longitude: 72.8526,
       isHeadquarters: false,
     },
   ],
@@ -1151,16 +1152,6 @@ export const INITIAL_PAGES = [
             isHeadquarters: false,
           },
           {
-            regionLabel: 'USA',
-            title: 'Silicon Valley',
-            cityRegion: 'San Jose, California',
-            address:
-              '100 Enterprise Way, Suite 400, San Jose CA 95110 USA',
-            latitude: 37.3382,
-            longitude: -121.8863,
-            isHeadquarters: false,
-          },
-          {
             regionLabel: 'Australia',
             title: 'Carindale',
             cityRegion: 'Queensland, Australia',
@@ -1188,14 +1179,24 @@ export const INITIAL_PAGES = [
             longitude: 73.8000,
             isHeadquarters: false,
           },
+          {
+            regionLabel: 'India',
+            title: 'Goregaon West',
+            cityRegion: 'Mumbai, India',
+            address:
+              '7/210, Siddharth nagar, SV Road, Goregaon West, Maharashtra 400104',
+            latitude: 19.1663,
+            longitude: 72.8526,
+            isHeadquarters: false,
+          },
         ],
       },
       {
         ...SHARED_CTA_BAND,
         pill: '● CTA',
-        heading: 'Ready to make your next move?',
-        subheading: 'Walstar Technologies is ready to power your digital growth.',
-        buttonLabel: 'Connect With Us ↗',
+        heading: 'Still have a question?',
+        subheading: 'Our team is happy to help.',
+        buttonLabel: 'Talk to Our Team ↗',
         buttonHref: '/contact',
       },
     ],
@@ -1259,9 +1260,9 @@ export const INITIAL_PAGES = [
       {
         ...SHARED_CTA_BAND,
         pill: 'CTA',
-        heading: 'Ready to make your next move?',
-        subheading: 'Walstar Technologies is ready to power your digital growth.',
-        buttonLabel: 'Connect With Us ↗',
+        heading: 'Still have a question?',
+        subheading: 'Our team is happy to help.',
+        buttonLabel: 'Talk to Our Team ↗',
         buttonHref: '#contact-form',
       },
     ],

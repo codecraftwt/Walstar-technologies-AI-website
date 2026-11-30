@@ -118,65 +118,69 @@ export function WhyChooseBlock({ section }: { section: WhyChooseSection }) {
   const remainingSerifLines = serifLines.slice(1).join(' ');
 
   return (
-    <div className="w-full bg-[#f5f6f8]" id="why-choose">
-      <section className="section-container-80 py-12 md:py-16">
-        <div className="flex flex-col items-center text-center">
-          <span className="section-pill">{pillText}</span>
-          <h2 className="section-heading mt-2 text-center">
-            <span className="block">
-              <span>{whyPrefix} </span>
-              {firstSerifLine ? <span className="section-heading-serif">{firstSerifLine}</span> : null}
-            </span>
-            {remainingSerifLines || section.headingSuffix ? (
-              <span className="block">
-                {remainingSerifLines ? <span className="section-heading-serif">{remainingSerifLines}</span> : null}
-                {section.headingSuffix ? <span>{` ${section.headingSuffix}`}</span> : null}
-              </span>
+    <div className="w-full py-2" id="why-choose">
+      <div className="section-container-90">
+        <section className="rounded-[24px] bg-[#DDEFFF] py-12 md:py-16">
+          <div className="section-container-80">
+            <div className="flex flex-col items-center text-center">
+              <span className="section-pill">{pillText}</span>
+              <h2 className="section-heading mt-2 text-center">
+                <span className="block">
+                  <span>{whyPrefix} </span>
+                  {firstSerifLine ? <span className="section-heading-serif">{firstSerifLine}</span> : null}
+                </span>
+                {remainingSerifLines || section.headingSuffix ? (
+                  <span className="block">
+                    {remainingSerifLines ? <span className="section-heading-serif">{remainingSerifLines}</span> : null}
+                    {section.headingSuffix ? <span>{` ${section.headingSuffix}`}</span> : null}
+                  </span>
+                ) : null}
+              </h2>
+            </div>
+
+            {reasons.length > 0 ? (
+              <div className="mt-10 flex flex-col divide-y divide-[#c5dcf5] border-y border-[#c5dcf5]">
+                {reasons.map((reason, idx) => {
+                  const iconUrl = resolveWhyIcon(reason, idx);
+                  const isRowActive = activeRowIdx === idx;
+                  return (
+                    <div
+                      key={`${reason.title}-${reason.id ?? idx}`}
+                      className={`grid cursor-pointer grid-cols-1 items-center gap-4 px-4 py-6 transition-colors duration-200 md:grid-cols-[auto_1.2fr_1.8fr] md:gap-8 md:px-6 ${
+                        isRowActive ? 'bg-white/40' : 'bg-transparent hover:bg-white/30'
+                      }`}
+                      onMouseEnter={() => setActiveRowIdx(idx)}
+                      onMouseLeave={() => setActiveRowIdx(null)}
+                      onClick={() => setActiveRowIdx((prev) => (prev === idx ? null : idx))}
+                    >
+                      <div
+                        className="flex h-11 w-11 shrink-0 items-center justify-center"
+                        aria-hidden="true"
+                      >
+                        <Image
+                          src={iconUrl}
+                          alt={reason.title}
+                          width={42}
+                          height={42}
+                          className="h-9 w-9 object-contain"
+                        />
+                      </div>
+                      <h4 className="text-base font-semibold text-[#001930] md:text-lg">
+                        {reason.title}
+                      </h4>
+                      <p className="text-sm leading-relaxed text-[#343434]">
+                        {renderMultilineText(reason.description)}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
             ) : null}
-          </h2>
-        </div>
-
-        {reasons.length > 0 ? (
-          <div className="mt-8 flex flex-col divide-y divide-gray-200 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-            {reasons.map((reason, idx) => {
-              const iconUrl = resolveWhyIcon(reason, idx);
-              const isRowActive = activeRowIdx === idx;
-              return (
-                <div
-                  key={`${reason.title}-${reason.id ?? idx}`}
-                  className={`grid cursor-pointer grid-cols-1 items-center gap-4 px-6 py-5 transition-colors duration-200 md:grid-cols-[auto_1.2fr_1.8fr] md:gap-8 md:px-8 ${
-                    isRowActive ? 'bg-[#f4f7ff]' : 'bg-white hover:bg-[#f9fafc]'
-                  }`}
-                  onMouseEnter={() => setActiveRowIdx(idx)}
-                  onMouseLeave={() => setActiveRowIdx(null)}
-                  onClick={() => setActiveRowIdx((prev) => (prev === idx ? null : idx))}
-                >
-                  <div
-                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#f5f6f8] p-2"
-                    aria-hidden="true"
-                  >
-                    <Image
-                      src={iconUrl}
-                      alt={reason.title}
-                      width={46}
-                      height={46}
-                      className="h-9 w-9 object-contain"
-                    />
-                  </div>
-                  <h4 className="text-base font-bold text-[#20232a] md:text-lg">
-                    {reason.title}
-                  </h4>
-                  <p className="text-sm leading-relaxed text-[#5c6473]">
-                    {renderMultilineText(reason.description)}
-                  </p>
-                </div>
-              );
-            })}
           </div>
-        ) : null}
-      </section>
+        </section>
+      </div>
 
-      {tickerItems.length > 0 ? (
+      {/* {tickerItems.length > 0 ? (
         <div
           className="w-full overflow-hidden border-y border-gray-200 bg-white py-3.5"
           aria-label="Outcomes we drive"
@@ -221,7 +225,7 @@ export function WhyChooseBlock({ section }: { section: WhyChooseSection }) {
             })}
           </div>
         </div>
-      ) : null}
+      ) : null} */}
     </div>
   );
 }

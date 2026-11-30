@@ -13,7 +13,7 @@ export function WhoWeAreBlock({ section }: { section: WhoWeAreSection }) {
   const serif = section.headingSerif || 'what’s next';
 
   return (
-    <section className="w-full bg-white py-12 md:py-16" id="who-we-are">
+    <section className="w-full bg-[#F3F4F6] py-10 md:py-14" id="who-we-are">
       <div className="section-container-80 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div
           className="relative min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#f1f3f6] md:min-h-[380px]"
@@ -56,12 +56,17 @@ export function WhoWeAreBlock({ section }: { section: WhoWeAreSection }) {
           ) : null}
           {section.ctaLabel ? (
             <Link
-              className="mt-2 inline-flex items-center gap-2.5 rounded-full bg-[#364e9c] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#2a3e7d]"
+              className="group mt-3 inline-flex w-fit items-center gap-3 text-sm font-medium text-[#20232a] transition-colors hover:text-[#e8701a]"
               href={section.ctaHref || '/service-1'}
             >
-              <i aria-hidden="true" className="inline-flex items-center justify-center">
-                <WalstarButtonArrow />
-              </i>
+              <span
+                aria-hidden="true"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e8701a] text-white transition-transform duration-300 group-hover:scale-105"
+              >
+                <span className="inline-flex transition-transform duration-300 group-hover:rotate-45">
+                  <WalstarButtonArrow />
+                </span>
+              </span>
               <span>{section.ctaLabel.replace(/\s*[↗→]\s*$/, '')}</span>
             </Link>
           ) : null}

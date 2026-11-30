@@ -229,10 +229,11 @@ export function WalstarFooter({
     : null;
 
   return (
-    <div className="end" id="cta">
+    <div className="mt-6 md:mt-10" id="cta">
       {resolvedCtaBand ? <WalstarCtaBand section={resolvedCtaBand} /> : null}
 
-      <footer
+      <div className="end" style={{ marginTop: 0 }}>
+        <footer
         className={
           resolvedCtaBand
             ? 'walstar-footer'
@@ -519,6 +520,7 @@ export function WalstarFooter({
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

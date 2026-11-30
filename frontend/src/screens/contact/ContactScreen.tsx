@@ -4,6 +4,7 @@ import {
 } from '@/components/common/WalstarBranding';
 import { ContactInterestBlock } from '@/components/contact/ContactInterestBlock';
 import { ContactSectionView } from '@/components/contact/ContactSectionView';
+import { GlobalOfficesWorldMap } from '@/components/contact/GlobalOfficesWorldMap';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import type { LandingPayload, PageSection } from '@/types/strapi';
@@ -38,6 +39,8 @@ function renderContactSection(
       );
     case 'sections.contact-interest':
       return <ContactInterestBlock key={`contact-interest-${idx}`} section={section} />;
+    case 'sections.global-offices':
+      return <GlobalOfficesWorldMap key={`global-offices-${idx}`} section={section} />;
     default:
       return null;
   }

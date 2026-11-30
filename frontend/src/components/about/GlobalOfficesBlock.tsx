@@ -11,7 +11,7 @@ export function GlobalOfficesBlock({ section }: { section: GlobalOfficesSection 
   const officesSuffix = section.headingSuffix?.trim();
 
   return (
-    <section className="w-full bg-white py-12 md:py-16" id="offices">
+    <section className="w-full bg-[#F3F4F6] pt-10 pb-2 md:pt-14 md:-pb-14" id="offices">
       <div className="section-container-80">
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="section-pill">{pillText}</span>
@@ -23,11 +23,11 @@ export function GlobalOfficesBlock({ section }: { section: GlobalOfficesSection 
             </span>
           </h2>
         </div>
-
-        {section.showWorldMap !== false ? (
-          <GlobalOfficesWorldMap section={section} />
-        ) : null}
       </div>
+
+      {section.showWorldMap !== false ? (
+        <GlobalOfficesWorldMap section={section} />
+      ) : null}
     </section>
   );
 }

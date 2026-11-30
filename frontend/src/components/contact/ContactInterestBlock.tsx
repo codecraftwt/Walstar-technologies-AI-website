@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   cleanPill,
   renderMultilineText,
@@ -74,23 +74,23 @@ export function ContactInterestBlock({
     optionRows.push(options.slice(i, i + 3));
   }
 
-  const [selected, setSelected] = useState<string[]>(() => readStoredInterests());
+  const [selected, setSelected] = useState<string[]>([]);
+
+  useEffect(() => {
+    setSelected(readStoredInterests());
+  }, []);
 
   function toggleOption(label: string) {
-    setSelected((prev) => {
-      const next = prev.includes(label)
-        ? prev.filter((item) => item !== label)
-        : [...prev, label];
-      persistInterests(next);
-      return next;
-    });
+    const next = selected.includes(label) ? [] : [label];
+    setSelected(next);
+    persistInterests(next);
   }
 
   return (
-    <section className="w-full bg-white py-12 md:py-16" id="contact-interest">
-      <div className="section-container-80 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+    <section className="w-full py-12 md:py-16" id="contact-interest">
+      <div className="section-container-80 grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <div
-          className="relative min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#f1f3f6] md:min-h-[380px]"
+          className="relative mx-auto aspect-square w-full max-w-[450px] overflow-hidden rounded-2xl bg-[#f1f3f6] lg:mx-0"
           role={imageUrl ? undefined : 'img'}
           aria-label={imageUrl ? undefined : pillText || 'Contact interest'}
         >
@@ -103,7 +103,7 @@ export function ContactInterestBlock({
                 'Hands typing on a laptop keyboard'
               }
               fill
-              sizes="(max-width: 900px) 100vw, (max-width: 1920px) 655px, 655px"
+              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 450px, 40vw"
               priority
               className="object-cover"
             />
@@ -141,10 +141,10 @@ export function ContactInterestBlock({
                       <button
                         key={label}
                         type="button"
-                        className={`rounded-full border px-4 py-2 text-xs font-semibold transition-all duration-200 md:text-sm ${
+                        className={`rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 md:text-sm ${
                           isActive
-                            ? 'border-[#364e9c] bg-[#364e9c] text-white shadow-sm'
-                            : 'border-gray-200 bg-[#f8f9fb] text-[#20232a] hover:border-[#364e9c]/50 hover:bg-[#f4f7ff]'
+                            ? 'border-[#364e9c] bg-[#41A3FF]/80 text-white shadow-sm'
+                            : 'border-[#41A3FF] bg-[#f8f9fb] text-[#666666] hover:border-[#41A3FF]/50 '
                         }`}
                         aria-pressed={isActive}
                         onClick={() => toggleOption(label)}

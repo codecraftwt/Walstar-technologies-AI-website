@@ -160,9 +160,6 @@ function InteractiveSolutionsMarquee({
     startPosRef.current = posRef.current;
     movedRef.current = false;
     setIsGrabbing(true);
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -254,72 +251,67 @@ function InteractiveSolutionsMarquee({
     >
       <div
         ref={trackRef}
-        className="flex w-max items-stretch gap-5 will-change-transform"
+        className="flex w-max items-stretch gap-5 py-3 will-change-transform"
       >
         {marqueeItems.map((item, idx) => {
           const key = `sol-${item.number}-${idx}`;
           const numVal = parseInt(item.number.replace(/\D/g, ''), 10) || (idx + 1);
           const isOrange = numVal % 2 === 0;
-          const cardClass = `group flex w-[270px] shrink-0 flex-col justify-between rounded-2xl border p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-md md:w-[300px] ${
+          const cardClass = `group flex min-h-[240px] w-[270px] shrink-0 flex-col justify-start rounded-2xl border-t-2 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md md:w-[300px] ${
             isOrange
-              ? 'border-[#fed7aa] bg-[#fff7ed]/60 hover:border-[#fb923c]'
-              : 'border-[#dbe4ff] bg-[#f4f7ff]/70 hover:border-[#364e9c]'
+              ? 'border-t-[#F27D21]'
+              : 'border-t-[#2F8BFF]'
           }`;
 
           const cardBody = (
             <>
               <div className="flex items-center justify-between">
                 <span
-                  className={`text-sm font-bold tracking-wider ${
-                    isOrange ? 'text-[#ea580c]' : 'text-[#364e9c]'
+                  className={`font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] ${
+                    isOrange ? 'text-[#F27D21]' : 'text-[#2F8BFF]'
                   }`}
                 >
                   {item.number}
                 </span>
                 <i
                   aria-hidden="true"
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-sm transition-transform duration-200 group-hover:translate-x-0.5 ${
-                    isOrange ? 'text-[#ea580c]' : 'text-[#364e9c]'
-                  }`}
+                  className="inline-flex items-center justify-center text-[#5c6473] transition-transform duration-300 group-hover:rotate-45"
                 >
-                  <WalstarButtonArrow width={18} height={18} strokeWidth={1.5} />
+                  <WalstarButtonArrow width={20} height={20} strokeWidth={1.5} />
                 </i>
               </div>
-              <h4 className="mt-5 text-lg font-bold leading-snug text-[#20232a]">
+              <h4 className="mt-5 min-h-[68px] font-[Poppins,sans-serif] text-lg font-medium leading-[34px] tracking-[0] capitalize text-[#001930]">
                 {item.title}
               </h4>
-              <div
-                className={`my-4 h-px w-full ${
-                  isOrange ? 'bg-[#fed7aa]' : 'bg-[#dbe4ff]'
-                }`}
-                aria-hidden="true"
-              />
-              {item.category ? (
-                <small className="text-xs font-medium leading-relaxed text-[#5c6473]">
-                  {item.category}
-                </small>
-              ) : null}
+              <div className="mt-auto pt-4">
+                <div
+                  className="mb-4 h-px w-full bg-gray-200"
+                  aria-hidden="true"
+                />
+                {item.category ? (
+                  <small className="block font-[Poppins,sans-serif] text-[14px] font-normal leading-none tracking-[0] text-[#343434]">
+                    {item.category}
+                  </small>
+                ) : null}
+              </div>
             </>
           );
 
-          if (item.href) {
-            return (
-              <Link
-                key={key}
-                href={item.href}
-                className={cardClass}
-                onClick={handleCardClick}
-                draggable={false}
-              >
-                {cardBody}
-              </Link>
-            );
-          }
+          const targetHref =
+            item.href ||
+            FALLBACK_10_SOLUTIONS[idx % FALLBACK_10_SOLUTIONS.length]?.href ||
+            '/services';
 
           return (
-            <article key={key} className={cardClass}>
+            <Link
+              key={key}
+              href={targetHref}
+              className={cardClass}
+              onClick={handleCardClick}
+              draggable={false}
+            >
               {cardBody}
-            </article>
+            </Link>
           );
         })}
       </div>
@@ -374,8 +366,8 @@ export function SolutionsGridBlock({ section }: { section: SolutionsGridSection 
 
   return (
     <section
-      className={`w-full bg-white py-12 md:py-16 ${
-        section.hasTopOverlap !== false ? '-mt-4 pt-14 md:pt-20' : ''
+      className={`w-full py-10 md:py-14 ${
+        section.hasTopOverlap !== false ? '-mt-4 pt-12 md:pt-14' : ''
       }`}
       id="solutions-grid"
     >

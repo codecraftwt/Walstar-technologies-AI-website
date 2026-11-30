@@ -15,6 +15,11 @@
     "linkedinUrl": {
       "type": "string"
     },
+    "linkedinIcon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "photo": {
       "type": "media",
       "multiple": false,

@@ -109,7 +109,7 @@ const NumberBox = styled.input`
 
 const DEFAULT_MIN = 4;
 const DEFAULT_MAX = 180;
-const DEFAULT_VALUE = 24;
+const DEFAULT_VALUE = 90;
 
 function parseBound(raw: unknown, fallback: number): number {
   const num = Number(raw);

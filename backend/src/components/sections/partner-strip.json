@@ -13,7 +13,7 @@
     "animationDurationSeconds": {
       "type": "customField",
       "customField": "global::speed-slider",
-      "default": 24,
+      "default": 90,
       "min": 4,
       "max": 120
     },

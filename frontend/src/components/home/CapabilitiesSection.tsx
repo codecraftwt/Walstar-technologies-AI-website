@@ -797,14 +797,16 @@ export function CapabilitiesBlock({
                     className="group inline-flex items-center gap-3"
                   >
                     <span
-                      className="btn btn-or !inline-flex !h-11 !w-11 !min-w-0 shrink-0 !items-center !justify-center !rounded-full !p-0"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8701a] text-white transition-transform duration-300 group-hover:scale-105"
                       aria-hidden="true"
                     >
-                      <WalstarButtonArrow
-                        width={20}
-                        height={20}
-                        strokeWidth={1.8}
-                      />
+                      <span className="inline-flex transition-transform duration-300 group-hover:rotate-45">
+                        <WalstarButtonArrow
+                          width={20}
+                          height={20}
+                          strokeWidth={1.8}
+                        />
+                      </span>
                     </span>
                     <span className="text-md font-medium text-[#0B1D36]">
                       {processVideoLabel}

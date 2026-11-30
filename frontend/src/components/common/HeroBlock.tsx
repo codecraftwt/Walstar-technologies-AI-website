@@ -153,7 +153,7 @@ export function HeroBlock({
             {section.primaryCtaLabel ? (
               <WalstarButton
                 variant="blue"
-                className="hero-btn-primary"
+                className="hero-btn-primary min-w-[230px] justify-center"
                 href={section.primaryCtaHref || '#cap'}
               >
                 {section.primaryCtaLabel}
@@ -162,7 +162,7 @@ export function HeroBlock({
             {section.secondaryCtaLabel ? (
               <WalstarButton
                 variant="ghost"
-                className="hero-btn-secondary"
+                className="hero-btn-secondary min-w-[230px] justify-center"
                 href={section.secondaryCtaHref || '#case'}
               >
                 {section.secondaryCtaLabel}

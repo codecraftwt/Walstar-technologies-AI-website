@@ -57,14 +57,18 @@ export function ConsultationForm({
 
     const syncFromStorage = () => {
       const interests = readStoredInterests();
-      if (interests.length > 0) {
-        setService((current) => current || interests[0]);
-      }
+      setService((current) => current || interests[interests.length - 1] || '');
+    };
+
+    const handleInterestChange = (event: Event) => {
+      const detail = (event as CustomEvent<string[]>).detail;
+      const interests = Array.isArray(detail) ? detail : readStoredInterests();
+      setService(interests.length > 0 ? interests[interests.length - 1] : '');
     };
 
     syncFromStorage();
-    window.addEventListener(INTEREST_EVENT, syncFromStorage);
-    return () => window.removeEventListener(INTEREST_EVENT, syncFromStorage);
+    window.addEventListener(INTEREST_EVENT, handleInterestChange);
+    return () => window.removeEventListener(INTEREST_EVENT, handleInterestChange);
   }, [variant]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {

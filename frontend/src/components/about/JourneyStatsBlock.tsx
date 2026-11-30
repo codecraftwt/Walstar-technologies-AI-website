@@ -134,7 +134,7 @@ function AnimatedStatValue({
   return (
     <b
       className={`inline-block text-3xl font-bold tracking-tight tabular-nums transition-colors duration-300 md:text-4xl ${
-        hasStarted ? 'text-[#20232a]' : 'text-[#6c7587]'
+        hasStarted ? 'text-[#41A3FF]' : 'text-[#41A3FF]/60'
       }`}
     >
       {displayValue}
@@ -182,88 +182,92 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
       : null;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-12 md:py-16" id="journey-stats">
-      <div className="section-container-80 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-start lg:gap-14">
-        <div className="flex flex-col items-start gap-3">
-          <span className="section-pill">{pillText}</span>
-          <h2 className="section-heading">
-            <span className="block">
-              <span>{wayPrefix} </span>
-              <span className="section-heading-serif">{waySerif}</span>
-            </span>
-            {waySuffix ? (
-              <span className="block">
-                <span className="section-heading-serif">{waySuffix}</span>
-              </span>
-            ) : null}
-          </h2>
-          {section.description ? (
-            <p className="section-description mt-1">
-              {renderMultilineText(section.description)}
-            </p>
-          ) : null}
-        </div>
+    <section className="w-full py-2" id="journey-stats">
+      <div className="section-container-90">
+        <div className="rounded-[24px] bg-[#DDEFFF] pt-14 pb-24 md:pt-20 md:pb-32">
+          <div className="section-container-80 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14">
+            <div className="flex flex-col items-start gap-3">
+              <span className="section-pill">{pillText}</span>
+              <h2 className="section-heading">
+                <span className="block">
+                  <span>{wayPrefix} </span>
+                  <span className="section-heading-serif">{waySerif}</span>
+                </span>
+                {waySuffix ? (
+                  <span className="block">
+                    <span className="section-heading-serif">{waySuffix}</span>
+                  </span>
+                ) : null}
+              </h2>
+              {section.description ? (
+                <p className="section-description mt-1 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0]">
+                  {renderMultilineText(section.description)}
+                </p>
+              ) : null}
+            </div>
 
-        {milestones.length > 0 ? (
-          <div className="relative flex flex-col gap-6 pl-7 before:absolute before:bottom-2 before:left-[9px] before:top-2 before:w-px before:bg-[#d8dde6]">
-            {milestones.map((milestone, idx) => (
-              <div
-                key={`${milestone.era}-${milestone.id ?? idx}`}
-                className="relative flex flex-col gap-1.5 rounded-xl bg-white p-5 shadow-sm"
-              >
-                <span
-                  className="absolute -left-7 top-6 flex h-5 w-5 items-center justify-center"
-                  aria-hidden="true"
-                >
-                  <span
-                    className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                      milestone.isCurrent
-                        ? 'border-[#364e9c] bg-[#364e9c]/15'
-                        : 'border-[#cbd3e1] bg-white'
-                    }`}
+            {milestones.length > 0 ? (
+              <div className="relative flex flex-col gap-10 pl-8 before:absolute before:bottom-3 before:left-[9px] before:top-3 before:border-l before:border-dashed before:border-[#b8cce0]">
+                {milestones.map((milestone, idx) => (
+                  <div
+                    key={`${milestone.era}-${milestone.id ?? idx}`}
+                    className="relative flex flex-col gap-1"
                   >
                     <span
-                      className={`h-2 w-2 rounded-full ${
-                        milestone.isCurrent ? 'bg-[#364e9c]' : 'bg-[#9aa3b2]'
+                      className="absolute -left-8 top-0.5 flex h-5 w-5 items-center justify-center"
+                      aria-hidden="true"
+                    >
+                      {milestone.isCurrent ? (
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#E96D01]/35 bg-[#E96D01]/15">
+                          <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white shadow-xs">
+                            <span className="h-2 w-2 rounded-full bg-[#E96D01]" />
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="flex h-4 w-4 items-center justify-center rounded-full border border-[#2F8BFF]/40 bg-[#2F8BFF]/15">
+                          <span className="h-2 w-2 rounded-full bg-[#2F8BFF]" />
+                        </span>
+                      )}
+                    </span>
+                    <small
+                      className={`text-xs font-medium tracking-wide ${
+                        milestone.isCurrent ? 'text-[#F27D21]' : 'text-[#2F8BFF]'
                       }`}
-                    />
-                  </span>
+                    >
+                      {milestone.era}
+                    </small>
+                    <h4 className="text-base font-medium text-[#001930] md:text-lg">
+                      {milestone.title}
+                    </h4>
+                    <p className="text-md leading-relaxed text-[#4A5A70]">
+                      {renderMultilineText(milestone.description)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+
+        {stats.length > 0 ? (
+          <div
+            className="section-container-80 -mt-12 grid grid-cols-2 gap-6 rounded-2xl bg-[#001930] px-6 py-9 shadow-lg md:grid-cols-4 md:gap-8 md:px-10 md:py-11"
+            ref={statsRef}
+          >
+            {stats.map((stat, idx) => (
+              <div
+                key={`${stat.value}-${stat.id ?? idx}`}
+                className="flex flex-row items-center justify-center gap-3 text-left"
+              >
+                <AnimatedStatValue value={stat.value} trigger={hasAnimated} index={idx} />
+                <span className="whitespace-pre-line text-xs font-medium leading-snug text-white/90 md:text-sm">
+                  {renderMultilineText(stat.label)}
                 </span>
-                <small className="text-xs font-semibold uppercase tracking-wider text-[#364e9c]">
-                  {milestone.era}
-                </small>
-                <h4 className="text-base font-bold text-[#20232a] md:text-lg">
-                  {milestone.title}
-                </h4>
-                <p className="text-sm leading-relaxed text-[#5c6473]">
-                  {renderMultilineText(milestone.description)}
-                </p>
               </div>
             ))}
           </div>
         ) : null}
       </div>
-
-      {stats.length > 0 ? (
-        <div
-          className="section-container-80 mt-10 grid grid-cols-2 gap-4 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-4 md:gap-6 md:p-8"
-          ref={statsRef}
-        >
-          {stats.map((stat, idx) => (
-            <div
-              key={`${stat.value}-${stat.id ?? idx}`}
-              className={`flex flex-col items-center justify-center gap-1.5 text-center ${
-                idx !== 0 ? 'md:border-l md:border-gray-100' : ''
-              }`}
-            >
-              <AnimatedStatValue value={stat.value} trigger={hasAnimated} index={idx} />
-              <span className="whitespace-pre-line text-xs font-medium leading-snug text-[#5c6473] md:text-sm">
-                {renderMultilineText(stat.label)}
-              </span>
-            </div>
-          ))}
-        </div>
-      ) : null}
     </section>
   );
 }

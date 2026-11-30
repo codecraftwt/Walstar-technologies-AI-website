@@ -1118,9 +1118,9 @@ html.walstar-scroll-locked {
 .hero .cta .btn-bl,
 .hero .cta .hero-btn-primary,
 .hero .cta .btn:first-child {
-  width: clamp(210px, 14.63vw, 280.9px);
+  width: clamp(240px, 17vw, 330px);
   min-height: clamp(50px, 3.4375vw, 66px);
-  padding: clamp(12px, 0.9375vw, 18px) clamp(18px, 1.5625vw, 30px);
+  padding: clamp(12px, 0.9375vw, 18px) clamp(24px, 2vw, 38px);
   background: #41A3FF;
   border-color: transparent;
   color: #00101F;
@@ -1151,9 +1151,9 @@ html.walstar-scroll-locked {
 .hero .cta .btn-gh,
 .hero .cta .hero-btn-secondary,
 .hero .cta .btn:nth-child(2) {
-  width: clamp(210px, 15.41vw, 295.9px);
+  width: clamp(240px, 17vw, 330px);
   min-height: clamp(50px, 3.5416vw, 68px);
-  padding: clamp(12px, 0.9375vw, 18px) clamp(18px, 1.5625vw, 30px);
+  padding: clamp(12px, 0.9375vw, 18px) clamp(24px, 2vw, 38px);
   background: #41A3FF4F;
   border: 1px solid #55ADFF73;
   color: #FFFFFF;
@@ -3153,7 +3153,7 @@ html.walstar-scroll-locked {
 
 /* cta + footer */
 .end {
-  margin: clamp(48px, 5vw, 84px) var(--page-px) var(--page-px);
+  margin: clamp(24px, 2.5vw, 40px) var(--page-px) var(--page-px);
   position: relative;
 }
 
@@ -4250,6 +4250,24 @@ html.walstar-scroll-locked {
     justify-content: center;
     min-height: 48px;
   }
+  .hero-box {
+    min-height: clamp(460px, 72vh, 640px);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center !important;
+    text-align: center;
+    padding: 32px 16px;
+    margin: 0 auto;
+  }
+  .hero-box--compact {
+    min-height: clamp(320px, 48vh, 420px);
+  }
   .f2-links {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -4350,10 +4368,18 @@ html.walstar-scroll-locked {
     font-size: 13.5px;
   }
   .hero-box {
-    min-height: auto;
+    min-height: clamp(460px, 72vh, 640px);
+    display: flex;
+    flex-direction: column;
   }
   .hero {
-    padding: 42px 16px 56px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px 16px;
   }
   .hero .chip {
     padding: 6px 16px;
@@ -4513,7 +4539,7 @@ html.walstar-scroll-locked {
     height: auto;
   }
   .end {
-    margin: clamp(32px, 8vw, 48px) var(--page-px) 16px;
+    margin: clamp(20px, 5vw, 32px) var(--page-px) 16px;
   }
   .cta-band {
     width: 100%;
@@ -7466,6 +7492,26 @@ html.walstar-scroll-locked {
   box-sizing: border-box;
 }
 
+@media (max-width: 767px) {
+  .oc,
+  .walstar-sync-office-grid,
+  .walstar-page--contact .oc,
+  .sec.offices .oc {
+    grid-template-columns: 1fr !important;
+    justify-items: stretch !important;
+    gap: 16px;
+  }
+
+  .oc .of,
+  .walstar-sync-office-grid .of,
+  .walstar-page--contact .of,
+  .walstar-page--contact .of.hq,
+  .sec.offices .of {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
 .of {
   box-sizing: border-box;
   width: 100%;
@@ -9254,7 +9300,6 @@ html.walstar-scroll-locked {
 
 .realistic-callout-card:hover,
 .realistic-callout-card.is-focused {
-  transform: translateY(-3px) scale(1.03);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), 0 2px 6px rgba(0, 0, 0, 0.08);
   z-index: 25;
 }
@@ -9334,11 +9379,9 @@ html.walstar-scroll-locked {
 @keyframes tooltipFadeIn {
   from {
     opacity: 0;
-    transform: translate(-50%, 6px);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
   }
 }
 

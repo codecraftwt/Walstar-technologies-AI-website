@@ -29,12 +29,22 @@
       "type": "string",
       "default": "Call Us :"
     },
+    "callIcon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "callPhones": {
       "type": "text"
     },
     "emailLabel": {
       "type": "string",
       "default": "Email Us :"
+    },
+    "emailIcon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
     },
     "emailAddresses": {
       "type": "text"

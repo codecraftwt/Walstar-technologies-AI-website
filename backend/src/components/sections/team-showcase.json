@@ -32,6 +32,11 @@
       "type": "string",
       "default": "-Walstar Technologies"
     },
+    "quoteIcon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "executives": {
       "type": "component",
       "repeatable": true,

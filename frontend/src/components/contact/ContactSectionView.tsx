@@ -5,6 +5,7 @@ import {
   cleanPill,
   renderMultilineText,
 } from '@/components/common/SectionPrimitives';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { ContactSectionBlock, SiteSetting } from '@/types/strapi';
 
 const DEFAULT_INTEREST_OPTIONS = [
@@ -78,102 +79,112 @@ export function ContactSectionView({
     DEFAULT_INTEREST_OPTIONS;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-12 md:py-16" id="contact-form">
-      <div className="section-container-80 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
-        <div className="flex flex-col items-start gap-4">
-          {pillText ? <span className="section-pill">{pillText}</span> : null}
-          <h2 className="section-heading">
-            {prefix ? (
-              <span className="block">{renderMultilineText(prefix)}</span>
-            ) : null}
-            {serif ? (
-              <span className="block">
-                <span className="section-heading-serif">{serif}</span>
-              </span>
-            ) : null}
-          </h2>
-          {section.subtitle ? (
-            <div className="section-description mt-1 flex flex-col gap-3">
-              {splitLines(section.subtitle).map((para, idx) => (
-                <p key={idx}>{para}</p>
-              ))}
-            </div>
-          ) : null}
-
-          {section.showOfficeDetails !== false ? (
-            <div className="mt-4 grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
-              {phones.length > 0 ? (
-                <article className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4f7ff] text-[#364e9c]"
-                      aria-hidden="true"
-                    >
-                      <PhoneIcon />
-                    </div>
-                    <h3 className="text-sm font-bold text-[#20232a]">
-                      {section.callLabel || 'Call Us :'}
-                    </h3>
-                  </div>
-                  <ul className="flex list-none flex-col gap-1.5 p-0 text-sm text-[#5c6473]">
-                    {phones.map((phone) => (
-                      <li key={phone}>
-                        <a
-                          href={`tel:${phone.replace(/\s+/g, '')}`}
-                          className="transition-colors hover:text-[#364e9c]"
-                        >
-                          {phone}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+    <section className="w-full py-2" id="contact-form">
+      <div className="section-container-90">
+        <div className="rounded-[24px] bg-[#DDEFFF] py-12 md:py-16">
+          <div className="section-container-80 grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.9fr_1.35fr] lg:gap-8">
+            <div className="flex flex-col items-start gap-4">
+              {pillText ? <span className="section-pill">{pillText}</span> : null}
+              <h2 className="section-heading">
+                {prefix ? <span>{renderMultilineText(prefix)} </span> : null}
+                {serif ? <span className="section-heading-serif">{serif}</span> : null}
+              </h2>
+              {section.subtitle ? (
+                <p className="section-description mt-1">
+                  {section.subtitle.replace(/\s*\n\s*/g, ' ').trim()}
+                </p>
               ) : null}
 
-              {emails.length > 0 ? (
-                <article className="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#f4f7ff] text-[#364e9c]"
-                      aria-hidden="true"
-                    >
-                      <EmailIcon />
-                    </div>
-                    <h3 className="text-sm font-bold text-[#20232a]">
-                      {section.emailLabel || 'Email Us :'}
-                    </h3>
-                  </div>
-                  <ul className="flex list-none flex-col gap-1.5 p-0 text-sm text-[#5c6473]">
-                    {emails.map((email) => (
-                      <li key={email}>
-                        <a
-                          href={`mailto:${email}`}
-                          className="break-all transition-colors hover:text-[#364e9c]"
+              {section.showOfficeDetails !== false ? (
+                <div className="mt-4 flex w-full max-w-[350px] flex-col gap-4">
+                  {phones.length > 0 ? (
+                    <article className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6FF]"
+                          aria-hidden="true"
                         >
-                          {email}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </article>
+                          <img
+                            src={
+                              getStrapiMediaUrl(section.callIcon?.url) ||
+                              'https://strapicrm.walstartechnologies.com/uploads/call_933c700878.png'
+                            }
+                            alt=""
+                            className="h-5 w-5 object-contain"
+                          />
+                        </div>
+                        <h3 className="font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#41A3FF]">
+                          {section.callLabel || 'Call Us :'}
+                        </h3>
+                      </div>
+                      <ul className="flex list-none flex-col gap-2 p-0 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#666666]">
+                        {phones.map((phone) => (
+                          <li key={phone}>
+                            <a
+                              href={`tel:${phone.replace(/\s+/g, '')}`}
+                              className="transition-colors hover:text-[#2F8BFF]"
+                            >
+                              {phone}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ) : null}
+
+                  {emails.length > 0 ? (
+                    <article className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm">
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6FF]"
+                          aria-hidden="true"
+                        >
+                          <img
+                            src={
+                              getStrapiMediaUrl(section.emailIcon?.url) ||
+                              'https://strapicrm.walstartechnologies.com/uploads/mail_737ae9e6f4.png'
+                            }
+                            alt=""
+                            className="h-5 w-5 object-contain"
+                          />
+                        </div>
+                        <h3 className="font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#41A3FF]">
+                          {section.emailLabel || 'Email Us :'}
+                        </h3>
+                      </div>
+                      <ul className="flex list-none flex-col gap-2 p-0 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#666666]">
+                        {emails.map((email) => (
+                          <li key={email}>
+                            <a
+                              href={`mailto:${email}`}
+                              className="break-all transition-colors hover:text-[#2F8BFF]"
+                            >
+                              {email}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  ) : null}
+                </div>
               ) : null}
             </div>
-          ) : null}
+
+            <ConsultationForm
+              title={section.formTitle || "Let's Get Started"}
+              subtitle={
+                section.formSubtitle ||
+                'Receive a free consultation for your project to discuss ideas, solutions, and next steps.'
+              }
+              buttonLabel={section.formButtonLabel || 'Send Message ↗'}
+              variant="contact"
+              source={section.formSource || 'contact-page'}
+              anchorId="contact-page-consultation"
+              budgetOptions={budgetOptions}
+              serviceOptions={serviceOptions}
+            />
+          </div>
         </div>
-
-        <ConsultationForm
-          title={section.formTitle || "Let's Get Started"}
-          subtitle={
-            section.formSubtitle ||
-            'Receive a free consultation for your project to discuss ideas, solutions, and next steps.'
-          }
-          buttonLabel={section.formButtonLabel || 'Send Message ↗'}
-          variant="contact"
-          source={section.formSource || 'contact-page'}
-          anchorId="contact-page-consultation"
-          budgetOptions={budgetOptions}
-          serviceOptions={serviceOptions}
-        />
       </div>
     </section>
   );

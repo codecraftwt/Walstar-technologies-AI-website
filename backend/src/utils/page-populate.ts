@@ -126,7 +126,7 @@ export const PAGE_POPULATE = {
       'sections.cta-band': true,
       'sections.rich-content': true,
       'sections.contact-section': {
-        populate: ['budgetOptions', 'serviceOptions'],
+        populate: ['callIcon', 'emailIcon', 'budgetOptions', 'serviceOptions'],
       },
       'sections.contact-interest': {
         populate: ['image', 'options'],
@@ -153,9 +153,10 @@ export const PAGE_POPULATE = {
       'sections.vision-mission': true,
       'sections.team-showcase': {
         populate: {
-          executives: { populate: ['photo'] },
-          advisoryMembers: { populate: ['photo'] },
-          salesMembers: { populate: ['photo'] },
+          quoteIcon: true,
+          executives: { populate: ['photo', 'linkedinIcon'] },
+          advisoryMembers: { populate: ['photo', 'linkedinIcon'] },
+          salesMembers: { populate: ['photo', 'linkedinIcon'] },
         },
       },
       'sections.global-offices': {
