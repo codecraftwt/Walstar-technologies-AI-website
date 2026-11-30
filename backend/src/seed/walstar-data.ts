@@ -136,9 +136,9 @@ const SHARED_BEFORE_AFTER = {
 const SHARED_CTA_BAND = {
   __component: 'sections.cta-band' as const,
   pill: 'CTA',
-  heading: 'For Instant Support, Please Contact Us',
-  subheading: 'Have a project in mind?',
-  buttonLabel: 'Connect With Us ↗',
+  heading: 'Still have a question?',
+  subheading: 'Our team is happy to help.',
+  buttonLabel: 'Talk to Our Team ↗',
   buttonHref: '#footer-consultation',
 };
 
@@ -622,15 +622,15 @@ export const INITIAL_PAGES = [
     sections: [
       {
         __component: 'sections.hero' as const,
-        chip: 'AI-Powered Innovation • Digital Solutions • Business Growth',
-        headlinePrefix: 'Transform Your Business\nWith',
-        headlineSerif: 'The Power',
-        headlineSuffix: 'of AI.',
+        chip: 'BUILD SMARTER. AUTOMATE FASTER. GROW WITHOUT LIMITS.',
+        headlinePrefix: 'AI-Powered Software, Apps &\nWebsites That',
+        headlineSerif: 'Grow Your Business',
+        headlineSuffix: '',
         description:
-          'We combine artificial intelligence, intelligent automation, and modern software\nengineering to help businesses work smarter, innovate faster, and\nscale with confidence.',
-        primaryCtaLabel: 'Explore AI Solutions ↗',
+          'Your Technology Partner for AI-Powered Software Development & Digital Growth.\nWalstar Technologies helps startups, SMEs, and enterprises build intelligent AI\nsolutions, scalable software, high-performance websites, and digital experiences\nthat turn business ideas into measurable results.',
+        primaryCtaLabel: 'Get a Free Consultation ↗',
         primaryCtaHref: '#cap',
-        secondaryCtaLabel: 'Discover your Project ↗',
+        secondaryCtaLabel: 'View Our Work ↗',
         secondaryCtaHref: '#case',
       },
       {
@@ -692,7 +692,7 @@ export const INITIAL_PAGES = [
         ctaHref: '/services',
         showAllServices: true,
         showProcess: true,
-        processPill: 'What we do',
+        processPill: 'OUR PROCESS',
         processHeadingPrefix: 'From',
         processHeadingSerif: 'idea',
         processHeadingSuffix: 'to production',
@@ -730,8 +730,8 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.case-studies' as const,
         tag: 'Case studies',
-        headingPrefix: 'A closer look at',
-        headingSerif: 'our work',
+        headingPrefix: 'Real Projects. Measurable',
+        headingSerif: 'Business Results.',
         subtitle:
           'Selected technology projects built where clean engineering meets measurable business impact, reliability and data-led performance.',
         ctaLabel: 'View All Case Studies ↗',
@@ -768,8 +768,8 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.testimonials' as const,
         tag: 'Honest clients',
-        headingPrefix: 'Trusted by',
-        headingSerif: 'thousands',
+        headingPrefix: 'What Our Clients Say About',
+        headingSerif: 'Working With Walstar',
         description:
           'Real feedback from businesses across the USA, UK, Australia and India that trust us with their software, AI and digital growth.',
         showAllTestimonials: true,

@@ -83,6 +83,26 @@
       "type": "boolean",
       "default": false
     },
+    "ctaBandShow": {
+      "type": "boolean",
+      "default": true
+    },
+    "ctaBandHeading": {
+      "type": "string",
+      "default": "Still have a question?"
+    },
+    "ctaBandSubheading": {
+      "type": "string",
+      "default": "Our team is happy to help."
+    },
+    "ctaBandButtonLabel": {
+      "type": "string",
+      "default": "Talk to Our Team ↗"
+    },
+    "ctaBandButtonHref": {
+      "type": "string",
+      "default": "#footer-consultation"
+    },
     "linkColumns": {
       "type": "component",
       "repeatable": true,

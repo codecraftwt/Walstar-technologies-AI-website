@@ -581,7 +581,7 @@ export function CapabilitiesBlock({
   return (
     <>
       <section
-        className="section-container-90 relative z-[2] mt-[clamp(28px,3vw,48px)] pb-28 md:pb-32 bg-[#001930] rounded-4xl py-15"
+        className="section-container-90 relative z-[2] mt-4 md:mt-6 pb-28 md:pb-32 bg-[#001930] rounded-4xl py-10 md:py-14"
         id="cap"
         aria-labelledby="wwd-title"
       >

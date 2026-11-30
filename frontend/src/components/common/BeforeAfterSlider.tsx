@@ -224,7 +224,7 @@ export function BeforeAfterSlider({ section }: { section: BeforeAfterSection }) 
   const isAfterHidden = position > 90;
 
   return (
-    <section className="ba section-container-90 my-10" aria-label="Before and after comparison">
+    <section className="ba section-container-90 mt-4 mb-10 md:mt-6 md:mb-12" aria-label="Before and after comparison">
       <div
         ref={stageRef}
         className={isDragging ? 'ba-stage is-dragging' : 'ba-stage'}

@@ -50,7 +50,7 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
 
   return (
     <section
-      className="section-container-90 py-10 md:py-14"
+      className="section-container-90 py-2"
       id="faq"
       aria-labelledby="faq-title"
     >

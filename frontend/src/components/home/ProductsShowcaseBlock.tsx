@@ -28,7 +28,7 @@ export function ProductsShowcaseBlock({
   );
 
   return (
-    <section className="w-full bg-[#F3F4F6] py-14 md:py-20" id="prod">
+    <section className="w-full bg-[#F3F4F6] py-10 md:py-14" id="prod">
       <div className="section-container-90 mx-auto">
         <div className="mb-10 flex flex-col items-center text-center">
           {section.tag ? <span className="section-pill">{cleanPill(section.tag)}</span> : null}

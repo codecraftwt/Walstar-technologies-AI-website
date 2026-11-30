@@ -802,6 +802,11 @@ export interface NavbarData {
   ctaLabel?: string | null;
   ctaRoute?: string | null;
   ctaOpenInNewTab?: boolean;
+  ctaBandShow?: boolean;
+  ctaBandHeading?: string | null;
+  ctaBandSubheading?: string | null;
+  ctaBandButtonLabel?: string | null;
+  ctaBandButtonHref?: string | null;
 }
 
 export interface FooterLink {
@@ -838,6 +843,11 @@ export interface FooterData {
   ctaLabel?: string | null;
   ctaRoute?: string | null;
   ctaOpenInNewTab?: boolean;
+  ctaBandShow?: boolean;
+  ctaBandHeading?: string | null;
+  ctaBandSubheading?: string | null;
+  ctaBandButtonLabel?: string | null;
+  ctaBandButtonHref?: string | null;
   linkColumns?: FooterColumn[];
   officeAddress?: string | null;
   officePhones?: string | null;

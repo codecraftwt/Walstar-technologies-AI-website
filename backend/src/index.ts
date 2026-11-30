@@ -68,6 +68,92 @@ async function seedSingleTypes(strapi: Core.Strapi): Promise<void> {
   }
 }
 
+function extractMediaIds(value: unknown): number | number[] | undefined {
+  if (Array.isArray(value)) {
+    const ids = value
+      .map((v) => (v && typeof v === 'object' && typeof (v as { id?: unknown }).id === 'number' ? (v as { id: number }).id : null))
+      .filter((id): id is number => id !== null);
+    return ids.length > 0 ? ids : undefined;
+  }
+  if (value && typeof value === 'object' && 'id' in value && 'mime' in value) {
+    const id = (value as { id?: unknown }).id;
+    return typeof id === 'number' ? id : undefined;
+  }
+  return undefined;
+}
+
+function mergeMediaFields(
+  seedObj: Record<string, unknown>,
+  existingObj: Record<string, unknown>
+): Record<string, unknown> {
+  const result: Record<string, unknown> = { ...seedObj };
+  for (const [key, existingVal] of Object.entries(existingObj)) {
+    if (key === 'id' || key === 'documentId' || key === '__component') continue;
+    const mediaIds = extractMediaIds(existingVal);
+    if (mediaIds !== undefined) {
+      const seedVal = result[key];
+      const seedHasId =
+        seedVal &&
+        typeof seedVal === 'object' &&
+        'id' in seedVal &&
+        typeof (seedVal as { id?: unknown }).id === 'number';
+      if (!seedHasId) {
+        result[key] = mediaIds;
+      }
+      continue;
+    }
+    if (Array.isArray(existingVal) && Array.isArray(result[key])) {
+      const seedArr = result[key] as unknown[];
+      result[key] = seedArr.map((item, idx) => {
+        const existingItem = existingVal[idx];
+        if (item && typeof item === 'object' && existingItem && typeof existingItem === 'object') {
+          return mergeMediaFields(
+            item as Record<string, unknown>,
+            existingItem as Record<string, unknown>
+          );
+        }
+        return item;
+      });
+    }
+  }
+  return result;
+}
+
+function preserveSectionMedia(
+  seedSections: unknown[],
+  existingSections: unknown[]
+): unknown[] {
+  const usedIndices = new Set<number>();
+  return seedSections.map((seedSec, idx) => {
+    if (!seedSec || typeof seedSec !== 'object') return seedSec;
+    const seedRecord = seedSec as Record<string, unknown>;
+    const comp = seedRecord.__component;
+    let matchIdx = -1;
+    if (
+      existingSections[idx] &&
+      typeof existingSections[idx] === 'object' &&
+      (existingSections[idx] as Record<string, unknown>).__component === comp &&
+      !usedIndices.has(idx)
+    ) {
+      matchIdx = idx;
+    } else {
+      matchIdx = existingSections.findIndex(
+        (ex, i) =>
+          !usedIndices.has(i) &&
+          ex &&
+          typeof ex === 'object' &&
+          (ex as Record<string, unknown>).__component === comp
+      );
+    }
+    if (matchIdx === -1) return seedSec;
+    usedIndices.add(matchIdx);
+    return mergeMediaFields(
+      seedRecord,
+      existingSections[matchIdx] as Record<string, unknown>
+    );
+  });
+}
+
 async function seedPages(strapi: Core.Strapi): Promise<void> {
   const pageDoc = strapi.documents('api::page.page');
 
@@ -164,18 +250,21 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
         !existingSections.find((s: any) => s.__component === 'sections.capabilities')?.ctaBannerTitle ||
         !existingSections.find((s: any) => s.__component === 'sections.case-studies')?.ctaBannerTitle);
 
+    const forceSync = process.env.FORCE_SEED_SYNC === 'true';
+
     if (
       existingSections.length === 0 ||
-      isUntouchedLegacyAboutSeed ||
-      isLegacyContactSeed ||
-      needsAboutSync ||
-      isLegacyServiceSeed ||
-      isLegacyService2Seed ||
-      isLegacyService3Seed ||
-      isLegacyService4Seed ||
-      isLegacyService5Seed ||
-      needsServiceCapabilitiesSync ||
-      needsHomepageSync
+      (forceSync &&
+        (isUntouchedLegacyAboutSeed ||
+          isLegacyContactSeed ||
+          needsAboutSync ||
+          isLegacyServiceSeed ||
+          isLegacyService2Seed ||
+          isLegacyService3Seed ||
+          isLegacyService4Seed ||
+          isLegacyService5Seed ||
+          needsServiceCapabilitiesSync ||
+          needsHomepageSync))
     ) {
       await pageDoc.update({
         documentId: existing.documentId,
@@ -185,7 +274,7 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
           pageType: item.pageType,
           order: item.order,
           seo: item.seo,
-          sections: item.sections,
+          sections: preserveSectionMedia(item.sections ?? [], existingSections),
         } as never,
         status: 'published',
       });

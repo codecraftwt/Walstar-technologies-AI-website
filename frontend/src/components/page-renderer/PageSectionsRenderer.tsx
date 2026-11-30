@@ -454,7 +454,7 @@ export function ProductsShowcaseBlock({
   );
 
   return (
-    <section className="prod products-showcase-section" id="prod">
+    <section className="prod products-showcase-section py-10 md:py-14" id="prod">
       <div className="wrap section-container-90">
         <div className="head center products-showcase-head">
           {section.tag ? <span className="pill tag">{cleanPill(section.tag)}</span> : null}
@@ -725,9 +725,9 @@ export function CaseStudiesBlock({
   );
 
   return (
-    <div className="relative z-10 my-10">
+    <div className="relative z-10 my-6">
       <section
-        className="section-container-90 rounded-[28px] bg-[#e6f2ff] pt-14 pb-20 md:pt-20 md:pb-24"
+        className="section-container-90 rounded-[28px] bg-[#e6f2ff] pt-10 pb-16 md:pt-12 md:pb-20"
         id="case"
       >
       <div className="w-full px-6 md:px-10 flex flex-col items-center text-center">
@@ -884,7 +884,7 @@ export function CaseStudiesBlock({
     <div className="section-container-80 relative z-10 -mt-10 rounded-2xl bg-[#0077ed] text-white shadow-lg md:-mt-12">
       <div className="flex flex-col items-start justify-between gap-6 px-6 py-7 md:flex-row md:items-center md:px-10 md:py-8">
         <div className="max-w-2xl">
-          <h3 className="text-xl font-semibold leading-snug text-white md:text-2xl">
+          <h3 className="text-xl font-medium leading-snug text-white md:text-2xl">
             Let&apos;s Turn Your Idea Into Something Exceptional.
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-white/85 md:text-sm">

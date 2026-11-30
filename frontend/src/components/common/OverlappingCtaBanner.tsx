@@ -20,7 +20,7 @@ export function OverlappingCtaBanner({
     >
       <div className="flex flex-col items-start justify-between gap-6 px-6 py-7 md:flex-row md:items-center md:px-10 md:py-8">
         <div className="max-w-2xl">
-          <h3 className="text-xl font-semibold leading-snug text-white md:text-2xl">
+          <h3 className="text-xl font-medium leading-snug text-white md:text-2xl">
             {title}
           </h3>
           <p className="mt-2 text-xs leading-relaxed text-white/85 md:text-sm">

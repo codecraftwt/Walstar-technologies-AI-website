@@ -340,7 +340,7 @@ export function TestimonialsCarousel({
 
   if (count === 1) {
     return (
-      <section className="bg-transparent py-16 md:py-24 overflow-hidden">
+      <section className="bg-transparent py-10 md:py-14 overflow-hidden">
         <div className="flex flex-col items-center text-center mb-10">
           {tag ? <span className="section-pill">{cleanPill(tag)}</span> : null}
           <h2 className="section-heading mt-2">
@@ -361,7 +361,7 @@ export function TestimonialsCarousel({
   const activeVirtualIndex = cursor + stepDir;
 
   return (
-    <section className="bg-transparent py-16 md:py-24 overflow-hidden">
+    <section className="bg-transparent py-10 md:py-14 overflow-hidden">
       <div className="flex flex-col items-center text-center mb-10">
         {tag ? <span className="section-pill">{cleanPill(tag)}</span> : null}
         <h2 className="section-heading mt-2">

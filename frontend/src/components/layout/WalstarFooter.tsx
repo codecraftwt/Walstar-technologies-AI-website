@@ -28,24 +28,33 @@ export function WalstarCtaBand({
 }) {
   return (
     <section
-      className={inline ? 'cta-band cta-band--inline' : 'cta-band'}
+      className={`section-container-80 relative z-10 rounded-2xl bg-[#0077ed] text-white shadow-lg ${
+        inline ? 'my-8' : '-mb-10 md:-mb-12'
+      }`}
       aria-label={cleanPill(section.pill) || 'Call to action'}
     >
-      <div className="cta-band-copy">
-        {section.pill ? <span className="pill">{cleanPill(section.pill)}</span> : null}
-        <h3 className="cta-band-heading">{section.heading}</h3>
-        {section.subheading ? <p className="cta-band-subheading">{section.subheading}</p> : null}
-      </div>
-      {section.buttonLabel ? (
-        <div className="cta-band-action">
-          <WalstarButton
-            variant="orange"
-            href={section.buttonHref || '#footer-consultation'}
-          >
-            {section.buttonLabel}
-          </WalstarButton>
+      <div className="flex flex-col items-start justify-between gap-6 px-6 py-7 md:flex-row md:items-center md:px-10 md:py-8">
+        <div>
+          <h3 className="text-xl font-medium leading-snug text-white md:text-2xl">
+            {section.heading}
+          </h3>
+          {section.subheading ? (
+            <p className="mt-2 text-xs leading-relaxed text-white/85 md:text-sm">
+              {section.subheading}
+            </p>
+          ) : null}
         </div>
-      ) : null}
+        {section.buttonLabel ? (
+          <div className="shrink-0">
+            <WalstarButton
+              variant="orange"
+              href={section.buttonHref || '#footer-consultation'}
+            >
+              {section.buttonLabel}
+            </WalstarButton>
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }
@@ -195,13 +204,37 @@ export function WalstarFooter({
   const logoUrl = getStrapiMediaUrl(resolved.logoImage?.url);
   const aboutLogoUrl = resolveAboutLogoUrl(resolved.aboutLogo);
 
+  const showCtaBand = footer?.ctaBandShow ?? Boolean(trailingCta);
+  const resolvedCtaBand: CtaBandSection | null = showCtaBand
+    ? {
+        __component: 'sections.cta-band',
+        pill: trailingCta?.pill || 'CTA',
+        heading:
+          footer?.ctaBandHeading ||
+          trailingCta?.heading ||
+          'Still have a question?',
+        subheading:
+          footer?.ctaBandSubheading ||
+          trailingCta?.subheading ||
+          'Our team is happy to help.',
+        buttonLabel:
+          footer?.ctaBandButtonLabel ||
+          trailingCta?.buttonLabel ||
+          'Talk to Our Team ↗',
+        buttonHref:
+          footer?.ctaBandButtonHref ||
+          trailingCta?.buttonHref ||
+          '#footer-consultation',
+      }
+    : null;
+
   return (
     <div className="end" id="cta">
-      {trailingCta ? <WalstarCtaBand section={trailingCta} /> : null}
+      {resolvedCtaBand ? <WalstarCtaBand section={resolvedCtaBand} /> : null}
 
       <footer
         className={
-          trailingCta
+          resolvedCtaBand
             ? 'walstar-footer'
             : 'walstar-footer walstar-footer--standalone'
         }
@@ -407,9 +440,20 @@ export function WalstarFooter({
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
                 </svg>
               </span>
-              <span className="whitespace-pre-line">
-                {resolved.officePhones}
-              </span>
+              <div className="flex flex-col gap-0.5">
+                {resolved.officePhones
+                  .split(/\r?\n/)
+                  .map((line) => line.trim())
+                  .filter(Boolean)
+                  .map((phone) => (
+                    <a
+                      key={phone}
+                      href={`tel:${phone.replace(/[^\d+]/g, '')}`}
+                    >
+                      {phone}
+                    </a>
+                  ))}
+              </div>
             </div>
             <div>
               <span className="fc-icon" aria-hidden="true">
@@ -455,7 +499,7 @@ export function WalstarFooter({
 
                 return displaySocials.map((social) => {
                   const openNewTab =
-                    Boolean(social.openInNewTab && social.href?.startsWith('http'));
+                    Boolean((social.openInNewTab ?? true) && social.href?.startsWith('http'));
                   return (
                     <a
                       key={`footer-${social.platform}`}

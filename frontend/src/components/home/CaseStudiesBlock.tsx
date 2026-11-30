@@ -29,9 +29,9 @@ export function CaseStudiesBlock({
   );
 
   return (
-    <div className="relative z-10 my-10">
+    <div className="relative z-10 my-5">
       <section
-        className="section-container-90 rounded-[28px] bg-[#DDEFFF] pt-14 pb-28 md:pt-20 md:pb-32"
+        className="section-container-90 rounded-[28px] bg-[#DDEFFF] pt-10 pb-20 md:pt-12 md:pb-24"
         id="case"
       >
       <div className="w-full px-6 md:px-10 flex flex-col items-center text-center">
