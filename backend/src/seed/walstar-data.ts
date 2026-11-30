@@ -3,7 +3,7 @@ export const INITIAL_SITE_SETTING = {
   logoAccentText: 'TECHNOLOGIES',
   footerLogoAccentText: 'TECHNOLOGIES PVT. LTD.',
   topbarEmail: 'sales@walstartechnologies.com',
-  topbarPhone: '+919657764560',
+  topbarPhone: '+91 9665764568',
   socialLinks: [
     { platform: 'LinkedIn', href: '#cta' },
     { platform: 'X', href: '#cta' },
@@ -21,9 +21,9 @@ export const INITIAL_SITE_SETTING = {
   headerCtaLabel: 'Book a strategy call ↗',
   headerCtaHref: '/contact',
   tagline: 'AI-Powered Innovation • Digital Solutions • Business Growth',
-  heroTitle: 'Transform Your Business With The Power of AI.',
+  heroTitle: 'AI-Powered Software, Apps & Websites That Grow Your Business',
   heroSubtitle:
-    'We combine artificial intelligence, intelligent automation, and modern software engineering to help brands work smarter, innovate faster, and scale with confidence.',
+    'Walstar Technologies helps startups, SMEs, and enterprises build intelligent AI solutions, scalable software, high-performance websites, and digital experiences that turn business ideas into measurable results.',
   contactEmail: 'info@walstartechnologies.com',
   footerAbout:
     'Results-driven digital agency building secure, scalable solutions for global businesses.',
@@ -51,7 +51,7 @@ export const INITIAL_SITE_SETTING = {
     '2103/47 E, Rukmini Nagar, Front of Datta Mandir Kolhapur, Maharashtra 416005',
   officePhones: '+91 9665764568\n+44 787 791 0843\n+18178109184',
   copyrightText:
-    'Copyright © 2028 All Rights Reserved, Terms of Use and Privacy Policy',
+    'Copyright © 2026 All Rights Reserved, Terms of Use and Privacy Policy',
 };
 
 const SHARED_PARTNER_LOGOS = [
@@ -2682,5 +2682,5 @@ export const INITIAL_FOOTER = {
     { platform: 'Facebook', href: '#cta' },
   ],
   copyrightText:
-    'Copyright © 2028 All Rights Reserved, Terms of Use and Privacy Policy',
+    'Copyright © 2026 All Rights Reserved, Terms of Use and Privacy Policy',
 };
