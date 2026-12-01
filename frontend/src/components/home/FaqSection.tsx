@@ -1,7 +1,11 @@
 'use client';
 
 import { useState } from 'react';
-import { cleanPill, renderMultilineText } from '@/components/common/SectionPrimitives';
+import {
+  cleanPill,
+  renderHeadingParts,
+  resolveHeadingText,
+} from '@/components/common/SectionPrimitives';
 import type { FaqItemData, FaqSectionData } from '@/types/strapi';
 
 export const DEFAULT_FAQS: FaqItemData[] = [
@@ -45,8 +49,14 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
   );
 
   const badgeText = cleanPill(section?.badgeText) || 'FAQ';
-  const heading = section?.heading?.trim() || 'Common Questions About\nWorking';
-  const headingAccent = section?.headingAccent?.trim() || 'With Walstar';
+  const heading = resolveHeadingText(
+    section?.heading,
+    'Common Questions About\nWorking'
+  );
+  const headingAccent = resolveHeadingText(
+    section?.headingAccent,
+    'With Walstar'
+  );
 
   return (
     <section
@@ -66,12 +76,7 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
             id="faq-title"
             className="section-heading max-w-[480px]"
           >
-            {renderMultilineText(heading)}{' '}
-            {headingAccent ? (
-              <span className="section-heading-serif">
-                {headingAccent}
-              </span>
-            ) : null}
+            {renderHeadingParts(heading, headingAccent)}
           </h2>
         </div>
 

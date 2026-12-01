@@ -7,7 +7,10 @@ import {
   BrandWordmark,
   SocialIconContent,
 } from '@/components/common/WalstarBranding';
-import { cleanPill } from '@/components/common/SectionPrimitives';
+import {
+  cleanPill,
+  renderMultilineText,
+} from '@/components/common/SectionPrimitives';
 import { resolveCmsRoute } from '@/lib/cms-routes';
 import { DEFAULT_FOOTER, DEFAULT_SITE_SETTING } from '@/lib/default-landing';
 import { getStrapiMediaUrl } from '@/lib/strapi';
@@ -36,11 +39,11 @@ export function WalstarCtaBand({
       <div className="flex flex-col items-start justify-between gap-6 px-6 py-7 md:flex-row md:items-center md:px-10 md:py-8">
         <div>
           <h3 className="text-xl font-medium leading-snug text-white md:text-2xl">
-            {section.heading}
+            {renderMultilineText(section.heading)}
           </h3>
           {section.subheading ? (
             <p className="mt-2 text-xs leading-relaxed text-white/85 md:text-sm">
-              {section.subheading}
+              {renderMultilineText(section.subheading)}
             </p>
           ) : null}
         </div>

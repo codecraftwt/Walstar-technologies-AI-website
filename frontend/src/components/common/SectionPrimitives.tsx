@@ -5,11 +5,20 @@ export function cleanPill(text?: string | null): string {
   return text.replace(/^[●•·・\s\u25CF\u2022\u00B7\u30FB\?]+/, '').trim();
 }
 
+function normalizeNewlines(text?: string | null): string {
+  if (!text) return '';
+  return text.replace(/\r\n/g, '\n').replace(/\\n/g, '\n');
+}
+
+export function resolveHeadingText(value?: string | null, fallback = ''): string {
+  return value && value.trim().length > 0 ? value : fallback;
+}
+
 export function renderMultilineText(text?: string | null): ReactNode {
   if (!text) return null;
-  const normalized = text.replace(/\r\n/g, '\n').replace(/\\n/g, '\n');
+  const normalized = normalizeNewlines(text);
   const lines = normalized.split('\n');
-  if (lines.length === 1) return text;
+  if (lines.length === 1) return normalized;
 
   return lines.map((line, index) => (
     <span key={index} className="multiline-text-line">
@@ -21,9 +30,10 @@ export function renderMultilineText(text?: string | null): ReactNode {
 
 export function renderTextWithBreaks(text?: string | null): ReactNode {
   if (!text) return null;
+  const normalized = normalizeNewlines(text);
   const regex = /(<br\s*(?:class(?:Name)?=["'](?:d|desktop-line-break)["'])?\s*\/?>|\n)/gi;
-  const parts = text.split(regex);
-  if (parts.length === 1) return text;
+  const parts = normalized.split(regex);
+  if (parts.length === 1) return normalized;
 
   return parts.map((part, index) => {
     if (!part) return null;
@@ -70,26 +80,38 @@ export function renderHeadingParts(
   serif?: string | null,
   suffix?: string | null
 ): ReactNode {
+  const normPrefix = normalizeNewlines(prefix);
+  const normSerif = normalizeNewlines(serif);
+  const normSuffix = normalizeNewlines(suffix);
+
   const needsSpaceBeforeSerif = Boolean(
-    prefix && serif && !prefix.endsWith('\n') && !prefix.endsWith(' ')
+    normPrefix &&
+      normSerif &&
+      !normPrefix.endsWith('\n') &&
+      !normPrefix.endsWith(' ') &&
+      !normSerif.startsWith('\n')
   );
   const needsSpaceBeforeSuffix = Boolean(
-    suffix && !suffix.startsWith('\n') && !suffix.startsWith(' ') && (prefix || serif)
+    normSuffix &&
+      !normSuffix.startsWith('\n') &&
+      !normSuffix.startsWith(' ') &&
+      ((normSerif && !normSerif.endsWith('\n') && !normSerif.endsWith(' ')) ||
+        (!normSerif && normPrefix && !normPrefix.endsWith('\n') && !normPrefix.endsWith(' ')))
   );
 
   return (
     <>
-      {renderMultilineText(prefix)}
-      {serif ? (
+      {renderMultilineText(normPrefix)}
+      {normSerif ? (
         <>
           {needsSpaceBeforeSerif ? ' ' : null}
-          <span className="section-heading-serif">{renderMultilineText(serif)}</span>
+          <span className="section-heading-serif">{renderMultilineText(normSerif)}</span>
         </>
       ) : null}
-      {suffix ? (
+      {normSuffix ? (
         <>
           {needsSpaceBeforeSuffix ? ' ' : null}
-          {renderMultilineText(suffix)}
+          {renderMultilineText(normSuffix)}
         </>
       ) : null}
     </>

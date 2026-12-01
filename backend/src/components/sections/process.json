@@ -1,0 +1,46 @@
+{
+  "collectionName": "components_sections_processes",
+  "info": {
+    "displayName": "Process",
+    "icon": "arrowRight"
+  },
+  "options": {},
+  "attributes": {
+    "pill": {
+      "type": "string",
+      "default": "What we do"
+    },
+    "headingPrefix": {
+      "type": "string",
+      "default": "From"
+    },
+    "headingSerif": {
+      "type": "string",
+      "default": "idea"
+    },
+    "headingSuffix": {
+      "type": "string",
+      "default": "to production"
+    },
+    "note": {
+      "type": "text"
+    },
+    "videoLabel": {
+      "type": "string",
+      "default": "Video Presentation"
+    },
+    "videoUrl": {
+      "type": "string",
+      "default": "#cta"
+    },
+    "hasTopOverlap": {
+      "type": "boolean",
+      "default": true
+    },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "home.process-step"
+    }
+  }
+}

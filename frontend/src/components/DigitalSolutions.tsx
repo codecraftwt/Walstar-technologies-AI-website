@@ -1,4 +1,8 @@
 import React from 'react';
+import {
+  renderHeadingParts,
+  resolveHeadingText,
+} from '@/components/common/SectionPrimitives';
 import type { DigitalSolutionsSection } from '@/types/strapi';
 
 const DIGITAL_SOLUTIONS: Array<{
@@ -26,9 +30,11 @@ export default function DigitalSolutions({
   section?: DigitalSolutionsSection;
 }) {
   const tag = section?.tag?.trim() || 'Digital Solutions';
-  const headingPrefix =
-    section?.headingPrefix?.trim() || 'Digital Solutions For Different';
-  const headingSerif = section?.headingSerif?.trim() || 'Business Needs';
+  const headingPrefix = resolveHeadingText(
+    section?.headingPrefix,
+    'Digital Solutions For Different\n'
+  );
+  const headingSerif = resolveHeadingText(section?.headingSerif, 'Business Needs');
   const description =
     section?.description?.trim() ||
     'From healthcare and retail to logistics and SaaS, we build software, AI and digital growth solutions that fit how your industry actually works.';
@@ -42,11 +48,7 @@ export default function DigitalSolutions({
       <div className="section-container-80 flex flex-col items-center text-center">
         <span className="pill tag">{tag}</span>
         <h2 className="mt-4 text-3xl font-semibold leading-[1.12] tracking-tight text-white md:text-4xl lg:text-[42px]">
-          {headingPrefix}
-          <br />
-          <span className="section-heading-serif">
-            {headingSerif}
-          </span>
+          {renderHeadingParts(headingPrefix, headingSerif)}
         </h2>
         <p className="mt-3 max-w-xl text-xs leading-relaxed text-white/75 md:text-sm">
           {description}

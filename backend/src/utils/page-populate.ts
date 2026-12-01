@@ -65,6 +65,10 @@ export const PAGE_POPULATE = {
           primaryImage: true,
           secondaryImage: true,
           highlightIcon: true,
+          ratingPlatforms: {
+            populate: ['logo'],
+          },
+          stats: true,
         },
       },
       'sections.capabilities': {
@@ -73,8 +77,10 @@ export const PAGE_POPULATE = {
             populate: ['image', 'iconImage'],
             sort: { order: 'asc' },
           },
-          processSteps: true,
         },
+      },
+      'sections.process': {
+        populate: ['steps'],
       },
       'sections.products-showcase': {
         populate: {
@@ -169,16 +175,28 @@ export const PAGE_POPULATE = {
         populate: ['challengeItems'],
       },
       'sections.svc-capabilities': {
-        populate: ['capabilityItems'],
+        populate: {
+          capabilityItems: {
+            populate: ['iconImage'],
+          },
+        },
       },
       'sections.svc-benefits': {
-        populate: ['benefitItems'],
+        populate: {
+          benefitItems: {
+            populate: ['iconImage'],
+          },
+        },
       },
       'sections.svc-process': {
         populate: ['steps'],
       },
       'sections.svc-approach': {
-        populate: ['getBoxItems'],
+        populate: {
+          questionPoints: {
+            populate: ['iconImage'],
+          },
+        },
       },
       'sections.svc-cta': true,
       'sections.service-grid': {

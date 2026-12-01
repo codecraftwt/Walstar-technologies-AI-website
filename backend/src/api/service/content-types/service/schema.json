@@ -52,6 +52,10 @@
       "enum": ["a", "b", "c", "d"],
       "default": "a"
     },
+    "bgColor": {
+      "type": "enumeration",
+      "enum": ["lavender", "sky", "peach", "mint", "cream", "grey"]
+    },
     "image": {
       "type": "media",
       "multiple": false,

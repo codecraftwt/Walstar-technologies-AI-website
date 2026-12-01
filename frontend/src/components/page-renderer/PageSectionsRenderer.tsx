@@ -29,6 +29,7 @@ import {
 } from '@/components/services/ServiceSections';
 import { ServiceGrid } from '@/components/services/ServiceGrid';
 import { CapabilitiesBlock } from '@/components/home/CapabilitiesSection';
+import { ProcessBlock } from '@/components/home/ProcessSection';
 import { FaqSection } from '@/components/home/FaqSection';
 
 import { HeroBackgroundVideo } from '@/components/home/HeroBackgroundVideo';
@@ -993,6 +994,8 @@ function renderDynamicSection(
           fallbackServices={data.services}
         />
       );
+    case 'sections.process':
+      return <ProcessBlock key={key} section={section} />;
     case 'sections.products-showcase':
       return (
         <ProductsShowcaseBlock

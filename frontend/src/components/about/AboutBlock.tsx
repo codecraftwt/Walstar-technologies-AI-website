@@ -36,6 +36,36 @@ const DEFAULT_RATING_PLATFORMS = [
   { name: 'GoodFirms', logoUrl: '/images/partners/goodfirms.png' },
 ];
 
+const MAX_RATING_STARS = 5;
+
+function RatingStars({ rating }: { rating?: number | null }) {
+  const clamped = Math.max(0, Math.min(MAX_RATING_STARS, rating ?? MAX_RATING_STARS));
+
+  return (
+    <span
+      className="inline-flex items-center gap-0.5 text-base leading-none"
+      aria-label={`${clamped} out of ${MAX_RATING_STARS} stars`}
+    >
+      {Array.from({ length: MAX_RATING_STARS }, (_, index) => {
+        const fillPercent = Math.max(0, Math.min(1, clamped - index)) * 100;
+        return (
+          <span key={index} className="relative inline-block text-gray-300" aria-hidden="true">
+            ★
+            {fillPercent > 0 ? (
+              <span
+                className="absolute inset-y-0 left-0 overflow-hidden text-amber-400"
+                style={{ width: `${fillPercent}%` }}
+              >
+                ★
+              </span>
+            ) : null}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
+
 export function AboutBlock({ section }: { section: AboutSection }) {
   const primaryImgUrl = getStrapiMediaUrl(section.primaryImage?.url) || '/images/office-building.jpg';
   const secondaryImgUrl = getStrapiMediaUrl(section.secondaryImage?.url) || '/images/office-team.jpg';
@@ -87,15 +117,17 @@ export function AboutBlock({ section }: { section: AboutSection }) {
 
           {/* Heading */}
           <h2 className="section-heading text-left">
-            <span className="block whitespace-pre-line">
-              {section.headingPrefix || 'Technology Expertise.\nBusiness-First Thinking.'}
+            <span className="block">
+              {renderMultilineText(
+                section.headingPrefix || 'Technology Expertise.\nBusiness-First Thinking.'
+              )}
             </span>
             <span className="block">
               <span className="section-heading-serif">
-                {section.headingSerif || 'Reliable Delivery.'}
+                {renderMultilineText(section.headingSerif || 'Reliable Delivery.')}
               </span>
               {section.headingSuffix ? (
-                <span>{` ${section.headingSuffix}`}</span>
+                <span>{` `}{renderMultilineText(section.headingSuffix)}</span>
               ) : null}
             </span>
           </h2>
@@ -110,9 +142,7 @@ export function AboutBlock({ section }: { section: AboutSection }) {
           {/* Rating Strip */}
           <div className="flex w-full flex-wrap items-center justify-between gap-2 rounded-lg bg-[#eaf2ff] px-3.5 py-2.5 shadow-sm">
             <div className="flex items-center gap-2">
-              <span className="text-base tracking-wide text-amber-400">
-                {'★'.repeat(section.ratingStars || 5)}
-              </span>
+              <RatingStars rating={section.ratingStars} />
               <span className="text-[14px] font-medium text-[#20232a]">
                 {section.ratingLabel || 'Rated 4.7/5 on'}
               </span>
@@ -120,7 +150,7 @@ export function AboutBlock({ section }: { section: AboutSection }) {
 
             <div className="flex items-center gap-3">
               {ratingPlatforms.map((platform, idx) => (
-                <div key={platform.name} className="flex items-center gap-3">
+                <div key={`${platform.name}-${idx}`} className="flex items-center gap-3">
                   {idx !== 0 ? <span className="text-gray-300">|</span> : null}
                   <Image
                     src={platform.logoUrl}
@@ -138,7 +168,7 @@ export function AboutBlock({ section }: { section: AboutSection }) {
           <div className="grid w-full grid-cols-4 gap-2 rounded-lg bg-white p-3 shadow-sm md:p-4">
             {stats.map((stat, index) => (
               <div
-                key={stat.value}
+                key={`${stat.value}-${index}`}
                 className={`flex flex-col items-center text-center ${
                   index !== 0 ? 'border-l border-gray-100' : ''
                 }`}

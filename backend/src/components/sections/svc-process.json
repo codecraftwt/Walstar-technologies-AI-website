@@ -10,6 +10,7 @@
     "headingPrefix": { "type": "string", "default": "Our AI Development &" },
     "headingSerif": { "type": "string", "default": "Automation Process" },
     "headingSuffix": { "type": "string" },
+    "description": { "type": "text" },
     "steps": {
       "type": "component",
       "repeatable": true,

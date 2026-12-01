@@ -6,13 +6,40 @@
   },
   "options": {},
   "attributes": {
+    "tag": { "type": "string" },
     "icon": { "type": "string", "default": "⚙" },
+    "iconImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "title": { "type": "string", "required": true },
     "description": { "type": "text" },
-    "tag": { "type": "string" },
-    "more": { "type": "string" },
-    "isDark": { "type": "boolean", "default": false },
+    "isWide": { "type": "boolean", "default": false },
+    "contentAlignment": {
+      "type": "enumeration",
+      "enum": ["left", "center", "right"],
+      "default": "left"
+    },
+    "bgColor": {
+      "type": "enumeration",
+      "enum": ["sky", "lavender", "peach", "mint", "cream", "grey"],
+      "default": "sky"
+    },
+    "customBgColor": { "type": "string", "default": "#DFF1FF" },
+    "ctaStyle": {
+      "type": "enumeration",
+      "enum": ["none", "link", "button"],
+      "default": "button"
+    },
+    "ctaAlignment": {
+      "type": "enumeration",
+      "enum": ["left", "center", "right"],
+      "default": "left"
+    },
     "ctaLabel": { "type": "string" },
-    "ctaHref": { "type": "string" }
+    "ctaHref": { "type": "string" },
+    "more": { "type": "string" },
+    "isDark": { "type": "boolean", "default": false }
   }
 }

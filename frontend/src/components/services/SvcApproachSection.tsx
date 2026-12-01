@@ -40,7 +40,10 @@ function ChecklistColumn({
  * - Split copy + dark deliverables box (AI Solutions)
  */
 export function SvcApproachBlock({ section }: { section: SvcApproachSection }) {
-  const getItems = section.getBoxItems ?? [];
+  const getItems = section.questionPoints ?? section.getBoxItems ?? [];
+  const questionTitle = section.question ?? section.getBoxTitle;
+  const desc1 = section.description1 ?? section.bodyOne;
+  const desc2 = section.description2 ?? section.bodyTwo;
   const pillText = cleanPill(section.pill) || 'Our Approach';
   const variant = resolveApproachVariant(section);
 
@@ -240,20 +243,20 @@ export function SvcApproachBlock({ section }: { section: SvcApproachSection }) {
               section.headingSuffix
             )}
           </h2>
-          {section.bodyOne ? (
-            <p className="svc-lead-desc">{renderMultilineText(section.bodyOne)}</p>
+          {desc1 ? (
+            <p className="svc-lead-desc">{renderMultilineText(desc1)}</p>
           ) : null}
-          {section.bodyTwo ? (
+          {desc2 ? (
             <p className="svc-lead-desc svc-lead-desc--spaced">
-              {renderMultilineText(section.bodyTwo)}
+              {renderMultilineText(desc2)}
             </p>
           ) : null}
         </div>
 
-        {section.getBoxTitle || getItems.length > 0 ? (
+        {questionTitle || getItems.length > 0 ? (
           <div className="svc-get service-deliverables-box">
-            {section.getBoxTitle ? (
-              <h4 className="svc-get-title">{section.getBoxTitle}</h4>
+            {questionTitle ? (
+              <h4 className="svc-get-title">{questionTitle}</h4>
             ) : null}
             {getItems.map((item, idx) => (
               <div key={`${item.label}-${item.id ?? idx}`} className="svc-get-item service-deliverable-item">

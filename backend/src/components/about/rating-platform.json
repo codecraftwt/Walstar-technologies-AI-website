@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_about_rating_platforms",
+  "info": {
+    "displayName": "Rating Platform",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "href": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

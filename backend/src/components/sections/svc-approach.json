@@ -10,10 +10,10 @@
     "headingPrefix": { "type": "string" },
     "headingSerif": { "type": "string" },
     "headingSuffix": { "type": "string" },
-    "bodyOne": { "type": "text" },
-    "bodyTwo": { "type": "text" },
-    "getBoxTitle": { "type": "string", "default": "What you get?" },
-    "getBoxItems": {
+    "description1": { "type": "text" },
+    "description2": { "type": "text" },
+    "question": { "type": "string", "default": "What you get?" },
+    "questionPoints": {
       "type": "component",
       "repeatable": true,
       "component": "service.get-item"

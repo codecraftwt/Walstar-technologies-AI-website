@@ -1,7 +1,7 @@
 {
   "collectionName": "components_sections_svc_ctas",
   "info": {
-    "displayName": "Service CTA",
+    "displayName": "Service Let's Talk",
     "icon": "rocket"
   },
   "options": {},
@@ -10,9 +10,11 @@
     "headingPrefix": { "type": "string" },
     "headingSerif": { "type": "string" },
     "headingSuffix": { "type": "string" },
-    "bodyOne": { "type": "text" },
-    "bodyTwo": { "type": "text" },
-    "ctaLabel": { "type": "string", "default": "Discuss Your Project ↗" },
-    "ctaHref": { "type": "string", "default": "#contact-form" }
+    "description1": { "type": "text" },
+    "description2": { "type": "text" },
+    "btn1Label": { "type": "string", "default": "Discuss Your Project ↗" },
+    "btn1Href": { "type": "string", "default": "#contact-form" },
+    "btn2Label": { "type": "string" },
+    "btn2Href": { "type": "string" }
   }
 }

@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import { AboutBlock } from '@/components/about/AboutBlock';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { CapabilitiesBlock } from '@/components/home/CapabilitiesSection';
+import { ProcessBlock } from '@/components/home/ProcessSection';
 import { FaqSection } from '@/components/home/FaqSection';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { HeroBlock } from '@/components/common/HeroBlock';
@@ -43,6 +44,8 @@ function renderHomeSection(
           fallbackServices={data.services}
         />
       );
+    case 'sections.process':
+      return <ProcessBlock key={`process-${idx}`} section={section} />;
     case 'sections.products-showcase':
       return (
         <ProductsShowcaseBlock

@@ -5,6 +5,7 @@ import { DetailShell } from '@/components/common/DetailShell';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
+import { AiScreen } from '@/screens/ai/AiScreen';
 import {
   CANONICAL_SERVICE_PAGE_SLUGS,
   resolveCanonicalServiceSlug,
@@ -32,6 +33,19 @@ async function ServiceContent({
     pageData.page.sections.length > 0 &&
     (pageData.page.pageType === 'service' || CANONICAL_SERVICE_PAGE_SLUGS.has(decodedSlug))
   ) {
+    if (
+      decodedSlug === 'ai-solutions-business-automation' ||
+      pageData.page.slug === 'ai-solutions-business-automation'
+    ) {
+      return (
+        <AiScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
     return (
       <PageSectionsRenderer
         data={pageData}

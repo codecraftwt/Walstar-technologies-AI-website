@@ -179,6 +179,19 @@ export interface AboutOfficeLocation extends Struct.ComponentSchema {
   };
 }
 
+export interface AboutRatingPlatform extends Struct.ComponentSchema {
+  collectionName: 'components_about_rating_platforms';
+  info: {
+    displayName: 'Rating Platform';
+    icon: 'star';
+  };
+  attributes: {
+    href: Schema.Attribute.String;
+    logo: Schema.Attribute.Media<'images'>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface AboutSolutionItem extends Struct.ComponentSchema {
   collectionName: 'components_about_solution_items';
   info: {
@@ -212,6 +225,7 @@ export interface AboutTeamMember extends Struct.ComponentSchema {
     icon: 'user';
   };
   attributes: {
+    linkedinIcon: Schema.Attribute.Media<'images'>;
     linkedinUrl: Schema.Attribute.String;
     name: Schema.Attribute.String;
     photo: Schema.Attribute.Media<'images'>;
@@ -252,6 +266,7 @@ export interface ElementsDigitalSolutionItem extends Struct.ComponentSchema {
   };
   attributes: {
     color: Schema.Attribute.String & Schema.Attribute.DefaultTo<'bg-[#DFF1FF]'>;
+    icon: Schema.Attribute.Media<'images'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -353,10 +368,18 @@ export interface SectionsAbout extends Struct.ComponentSchema {
     primaryImage: Schema.Attribute.Media<'images'>;
     ratingLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Rated 4.7/5 on'>;
-    ratingPlatforms: Schema.Attribute.JSON;
-    ratingStars: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<5>;
+    ratingPlatforms: Schema.Attribute.Component<'about.rating-platform', true>;
+    ratingStars: Schema.Attribute.Float &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<5>;
     secondaryImage: Schema.Attribute.Media<'images'>;
-    stats: Schema.Attribute.JSON;
+    stats: Schema.Attribute.Component<'about.stat-item', true>;
     tag: Schema.Attribute.String & Schema.Attribute.DefaultTo<'About us'>;
   };
 }
@@ -386,55 +409,34 @@ export interface SectionsBeforeAfter extends Struct.ComponentSchema {
 export interface SectionsCapabilities extends Struct.ComponentSchema {
   collectionName: 'components_sections_capabilities';
   info: {
-    displayName: 'Capabilities & Process';
+    displayName: 'Capabilities';
     icon: 'cog';
   };
   attributes: {
-    animationDurationSeconds: Schema.Attribute.Integer &
-      Schema.Attribute.CustomField<'global::speed-slider'> &
-      Schema.Attribute.SetMinMax<
-        {
-          max: 120;
-          min: 6;
-        },
-        number
-      > &
-      Schema.Attribute.DefaultTo<36>;
-    ctaBannerDescription: Schema.Attribute.Text;
-    ctaBannerHref: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'/contact'>;
-    ctaBannerLabel: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Discuss Your Project \u2197'>;
-    ctaBannerTitle: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<"Have a Project in Mind? Let's Build It Together.">;
-    ctaHref: Schema.Attribute.String & Schema.Attribute.DefaultTo<'/service-1'>;
-    ctaLabel: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'View Services \u2197'>;
+    descriptionTwo: Schema.Attribute.Text;
+    gridColumns: Schema.Attribute.Enumeration<['cols_4', 'cols_3']> &
+      Schema.Attribute.DefaultTo<'cols_4'>;
     headingPrefix: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'What we'>;
     headingSerif: Schema.Attribute.String & Schema.Attribute.DefaultTo<'do'>;
+    headingSuffix: Schema.Attribute.String;
+    overlapBannerCtaHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/contact'>;
+    overlapBannerCtaLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Discuss Your Project \u2197'>;
+    overlapBannerDescription: Schema.Attribute.Text;
+    overlapBannerTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"Have a Project in Mind? Let's Build It Together.">;
     pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Capabilities'>;
-    processHeadingPrefix: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'From'>;
-    processHeadingSerif: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'idea'>;
-    processHeadingSuffix: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'to production'>;
-    processNote: Schema.Attribute.Text;
-    processPill: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'What we do'>;
-    processSteps: Schema.Attribute.Component<'home.process-step', true>;
-    processVideoLabel: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Video Presentation'>;
-    processVideoUrl: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'#cta'>;
-    scrollDirection: Schema.Attribute.Enumeration<['left', 'right']> &
-      Schema.Attribute.DefaultTo<'left'>;
     services: Schema.Attribute.Relation<'oneToMany', 'api::service.service'>;
     showAllServices: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<true>;
-    showProcess: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    showCardCta: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    showOverlapBanner: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<true>;
     subtitle: Schema.Attribute.Text;
+    useSection80Width: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
   };
 }
 
@@ -449,6 +451,13 @@ export interface SectionsCaseStudies extends Struct.ComponentSchema {
       'oneToMany',
       'api::case-study.case-study'
     >;
+    ctaBannerDescription: Schema.Attribute.Text;
+    ctaBannerHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'/contact'>;
+    ctaBannerLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Discuss Your Project'>;
+    ctaBannerTitle: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<"Let's Turn Your Idea Into Something Exceptional.">;
     ctaHref: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#cta'>;
     ctaLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Discover all Projects \u2197'>;
@@ -491,10 +500,12 @@ export interface SectionsContactSection extends Struct.ComponentSchema {
   };
   attributes: {
     budgetOptions: Schema.Attribute.Component<'shared.interest-option', true>;
+    callIcon: Schema.Attribute.Media<'images'>;
     callLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Call Us :'>;
     callPhones: Schema.Attribute.Text;
     emailAddresses: Schema.Attribute.Text;
+    emailIcon: Schema.Attribute.Media<'images'>;
     emailLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Email Us :'>;
     formButtonLabel: Schema.Attribute.String &
@@ -661,11 +672,32 @@ export interface SectionsPartnerStrip extends Struct.ComponentSchema {
         },
         number
       > &
-      Schema.Attribute.DefaultTo<24>;
+      Schema.Attribute.DefaultTo<90>;
     ariaLabel: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Partners'>;
     logos: Schema.Attribute.Component<'shared.partner-logo', true>;
     scrollDirection: Schema.Attribute.Enumeration<['left', 'right']> &
       Schema.Attribute.DefaultTo<'left'>;
+  };
+}
+
+export interface SectionsProcess extends Struct.ComponentSchema {
+  collectionName: 'components_sections_processes';
+  info: {
+    displayName: 'Process';
+    icon: 'arrowRight';
+  };
+  attributes: {
+    hasTopOverlap: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    headingPrefix: Schema.Attribute.String & Schema.Attribute.DefaultTo<'From'>;
+    headingSerif: Schema.Attribute.String & Schema.Attribute.DefaultTo<'idea'>;
+    headingSuffix: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'to production'>;
+    note: Schema.Attribute.Text;
+    pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'What we do'>;
+    steps: Schema.Attribute.Component<'home.process-step', true>;
+    videoLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Video Presentation'>;
+    videoUrl: Schema.Attribute.String & Schema.Attribute.DefaultTo<'#cta'>;
   };
 }
 
@@ -760,15 +792,15 @@ export interface SectionsSvcApproach extends Struct.ComponentSchema {
     icon: 'expand';
   };
   attributes: {
-    bodyOne: Schema.Attribute.Text;
-    bodyTwo: Schema.Attribute.Text;
-    getBoxItems: Schema.Attribute.Component<'service.get-item', true>;
-    getBoxTitle: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'What you get?'>;
+    description1: Schema.Attribute.Text;
+    description2: Schema.Attribute.Text;
     headingPrefix: Schema.Attribute.String;
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
     pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Our Approach'>;
+    question: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'What you get?'>;
+    questionPoints: Schema.Attribute.Component<'service.get-item', true>;
   };
 }
 
@@ -780,6 +812,7 @@ export interface SectionsSvcBenefits extends Struct.ComponentSchema {
   };
   attributes: {
     benefitItems: Schema.Attribute.Component<'service.benefit-item', true>;
+    description: Schema.Attribute.Text;
     headingPrefix: Schema.Attribute.String;
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
@@ -799,11 +832,17 @@ export interface SectionsSvcCapabilities extends Struct.ComponentSchema {
       true
     >;
     description: Schema.Attribute.Text;
+    descriptionTwo: Schema.Attribute.Text;
+    gridColumns: Schema.Attribute.Enumeration<['cols_4', 'cols_3']> &
+      Schema.Attribute.DefaultTo<'cols_4'>;
     headingPrefix: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'What we'>;
     headingSerif: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Build'>;
     headingSuffix: Schema.Attribute.String;
     pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Capabilities'>;
+    showCardCta: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    useSection80Width: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
   };
 }
 
@@ -814,9 +853,9 @@ export interface SectionsSvcChallenges extends Struct.ComponentSchema {
     icon: 'puzzle';
   };
   attributes: {
-    bodyOne: Schema.Attribute.Text;
-    bodyTwo: Schema.Attribute.Text;
     challengeItems: Schema.Attribute.Component<'service.challenge-item', true>;
+    description1: Schema.Attribute.Text;
+    description2: Schema.Attribute.Text;
     headingPrefix: Schema.Attribute.String;
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
@@ -827,16 +866,18 @@ export interface SectionsSvcChallenges extends Struct.ComponentSchema {
 export interface SectionsSvcCta extends Struct.ComponentSchema {
   collectionName: 'components_sections_svc_ctas';
   info: {
-    displayName: 'Service CTA';
+    displayName: "Service Let's Talk";
     icon: 'rocket';
   };
   attributes: {
-    bodyOne: Schema.Attribute.Text;
-    bodyTwo: Schema.Attribute.Text;
-    ctaHref: Schema.Attribute.String &
+    btn1Href: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'#contact-form'>;
-    ctaLabel: Schema.Attribute.String &
+    btn1Label: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Discuss Your Project \u2197'>;
+    btn2Href: Schema.Attribute.String;
+    btn2Label: Schema.Attribute.String;
+    description1: Schema.Attribute.Text;
+    description2: Schema.Attribute.Text;
     headingPrefix: Schema.Attribute.String;
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
@@ -871,6 +912,7 @@ export interface SectionsSvcProcess extends Struct.ComponentSchema {
     icon: 'bulletList';
   };
   attributes: {
+    description: Schema.Attribute.Text;
     headingPrefix: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Our AI Development &'>;
     headingSerif: Schema.Attribute.String &
@@ -903,6 +945,7 @@ export interface SectionsTeamShowcase extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'matters'>;
     headingSuffix: Schema.Attribute.String;
     pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Our Team'>;
+    quoteIcon: Schema.Attribute.Media<'images'>;
     salesMembers: Schema.Attribute.Component<'about.team-member', true>;
     salesTitle: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Global Sales Leadership'>;
@@ -1064,8 +1107,13 @@ export interface ServiceBenefitItem extends Struct.ComponentSchema {
     icon: 'star';
   };
   attributes: {
+    contentAlignment: Schema.Attribute.Enumeration<
+      ['left', 'center', 'right']
+    > &
+      Schema.Attribute.DefaultTo<'center'>;
     description: Schema.Attribute.Text;
     icon: Schema.Attribute.String & Schema.Attribute.DefaultTo<'\u25F7'>;
+    iconImage: Schema.Attribute.Media<'images'>;
     isDark: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -1078,11 +1126,27 @@ export interface ServiceCapabilityItem extends Struct.ComponentSchema {
     icon: 'cog';
   };
   attributes: {
+    bgColor: Schema.Attribute.Enumeration<
+      ['sky', 'lavender', 'peach', 'mint', 'cream', 'grey']
+    > &
+      Schema.Attribute.DefaultTo<'sky'>;
+    contentAlignment: Schema.Attribute.Enumeration<
+      ['left', 'center', 'right']
+    > &
+      Schema.Attribute.DefaultTo<'left'>;
+    ctaAlignment: Schema.Attribute.Enumeration<['left', 'center', 'right']> &
+      Schema.Attribute.DefaultTo<'left'>;
     ctaHref: Schema.Attribute.String;
     ctaLabel: Schema.Attribute.String;
+    ctaStyle: Schema.Attribute.Enumeration<['none', 'link', 'button']> &
+      Schema.Attribute.DefaultTo<'button'>;
+    customBgColor: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#DFF1FF'>;
     description: Schema.Attribute.Text;
     icon: Schema.Attribute.String & Schema.Attribute.DefaultTo<'\u2699'>;
+    iconImage: Schema.Attribute.Media<'images'>;
     isDark: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    isWide: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     more: Schema.Attribute.String;
     tag: Schema.Attribute.String;
     title: Schema.Attribute.String & Schema.Attribute.Required;
@@ -1105,11 +1169,11 @@ export interface ServiceChallengeItem extends Struct.ComponentSchema {
 export interface ServiceGetItem extends Struct.ComponentSchema {
   collectionName: 'components_service_get_items';
   info: {
-    displayName: 'Get Item';
+    displayName: 'Question Point';
     icon: 'check';
   };
   attributes: {
-    icon: Schema.Attribute.String;
+    iconImage: Schema.Attribute.Media<'images'>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -1121,6 +1185,10 @@ export interface ServiceProcessStep extends Struct.ComponentSchema {
     icon: 'bulletList';
   };
   attributes: {
+    contentAlignment: Schema.Attribute.Enumeration<
+      ['left', 'center', 'right']
+    > &
+      Schema.Attribute.DefaultTo<'center'>;
     description: Schema.Attribute.Text;
     number: Schema.Attribute.String &
       Schema.Attribute.Required &
@@ -1211,6 +1279,7 @@ declare module '@strapi/strapi' {
       'about.map-pin': AboutMapPin;
       'about.milestone': AboutMilestone;
       'about.office-location': AboutOfficeLocation;
+      'about.rating-platform': AboutRatingPlatform;
       'about.solution-item': AboutSolutionItem;
       'about.stat-item': AboutStatItem;
       'about.team-member': AboutTeamMember;
@@ -1235,6 +1304,7 @@ declare module '@strapi/strapi' {
       'sections.hero': SectionsHero;
       'sections.journey-stats': SectionsJourneyStats;
       'sections.partner-strip': SectionsPartnerStrip;
+      'sections.process': SectionsProcess;
       'sections.products-showcase': SectionsProductsShowcase;
       'sections.rich-content': SectionsRichContent;
       'sections.service-grid': SectionsServiceGrid;

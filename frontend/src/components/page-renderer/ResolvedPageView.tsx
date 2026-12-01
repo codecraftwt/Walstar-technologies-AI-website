@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { DetailShell } from '@/components/common/DetailShell';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
 import { AboutScreen } from '@/screens/about/AboutScreen';
+import { AiScreen } from '@/screens/ai/AiScreen';
 import { ContactScreen } from '@/screens/contact/ContactScreen';
 import { HomeScreen } from '@/screens/homepage/HomeScreen';
 import { ServicesScreen } from '@/screens/services/ServicesScreen';
@@ -56,6 +57,13 @@ export async function ResolvedPageView({
 
   if (data.page.pageType === 'contact' || data.page.slug === 'contact') {
     return <ContactScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'ai-solutions-business-automation' ||
+    data.page.slug === 'service-1'
+  ) {
+    return <AiScreen data={data} source={source} currentPath={currentPath} />;
   }
 
   if (data.page.pageType === 'service' || data.page.slug === 'services') {

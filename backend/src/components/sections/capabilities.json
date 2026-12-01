@@ -1,7 +1,7 @@
 {
   "collectionName": "components_sections_capabilities",
   "info": {
-    "displayName": "Capabilities & Process",
+    "displayName": "Capabilities",
     "icon": "cog"
   },
   "options": {},
@@ -18,16 +18,31 @@
       "type": "string",
       "default": "do"
     },
+    "headingSuffix": {
+      "type": "string"
+    },
     "subtitle": {
       "type": "text"
     },
-    "ctaLabel": {
-      "type": "string",
-      "default": "View Services ↗"
+    "descriptionTwo": {
+      "type": "text"
     },
-    "ctaHref": {
-      "type": "string",
-      "default": "/service-1"
+    "useSection80Width": {
+      "type": "boolean",
+      "default": false
+    },
+    "gridColumns": {
+      "type": "enumeration",
+      "enum": ["cols_4", "cols_3"],
+      "default": "cols_4"
+    },
+    "showCardCta": {
+      "type": "boolean",
+      "default": true
+    },
+    "showOverlapBanner": {
+      "type": "boolean",
+      "default": true
     },
     "showAllServices": {
       "type": "boolean",
@@ -38,66 +53,18 @@
       "relation": "oneToMany",
       "target": "api::service.service"
     },
-    "animationDurationSeconds": {
-      "type": "customField",
-      "customField": "global::speed-slider",
-      "default": 36,
-      "min": 6,
-      "max": 120
-    },
-    "scrollDirection": {
-      "type": "enumeration",
-      "enum": ["left", "right"],
-      "default": "left"
-    },
-    "showProcess": {
-      "type": "boolean",
-      "default": true
-    },
-    "processPill": {
-      "type": "string",
-      "default": "What we do"
-    },
-    "processHeadingPrefix": {
-      "type": "string",
-      "default": "From"
-    },
-    "processHeadingSerif": {
-      "type": "string",
-      "default": "idea"
-    },
-    "processHeadingSuffix": {
-      "type": "string",
-      "default": "to production"
-    },
-    "processNote": {
-      "type": "text"
-    },
-    "processVideoLabel": {
-      "type": "string",
-      "default": "Video Presentation"
-    },
-    "processVideoUrl": {
-      "type": "string",
-      "default": "#cta"
-    },
-    "processSteps": {
-      "type": "component",
-      "repeatable": true,
-      "component": "home.process-step"
-    },
-    "ctaBannerTitle": {
+    "overlapBannerTitle": {
       "type": "string",
       "default": "Have a Project in Mind? Let's Build It Together."
     },
-    "ctaBannerDescription": {
+    "overlapBannerDescription": {
       "type": "text"
     },
-    "ctaBannerLabel": {
+    "overlapBannerCtaLabel": {
       "type": "string",
       "default": "Discuss Your Project ↗"
     },
-    "ctaBannerHref": {
+    "overlapBannerCtaHref": {
       "type": "string",
       "default": "/contact"
     }

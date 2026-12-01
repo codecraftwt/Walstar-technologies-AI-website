@@ -3,7 +3,9 @@
 import Image from 'next/image';
 import {
   cleanPill,
+  renderHeadingParts,
   renderMultilineText,
+  resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 import type { TeamMemberItem, TeamShowcaseSection } from '@/types/strapi';
@@ -214,9 +216,12 @@ export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection })
   const rawPill = section.pill?.trim() || 'Our Leadership';
   const pillText = cleanPill(rawPill) || 'Our Leadership';
 
-  const teamPrefix = section.headingPrefix?.trim() || 'We do things that';
-  const teamSerif = section.headingSerif?.trim() || 'matter';
-  const teamSuffix = section.headingSuffix?.trim();
+  const teamPrefix = resolveHeadingText(
+    section.headingPrefix,
+    'We do things that\n'
+  );
+  const teamSerif = resolveHeadingText(section.headingSerif, 'matter');
+  const teamSuffix = resolveHeadingText(section.headingSuffix);
 
   return (
     <section className="w-full bg-[#DDEFFF] py-10 md:py-14" id="leadership">
@@ -224,11 +229,7 @@ export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection })
         <div className="mb-10 flex flex-col items-center text-center">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading mt-2 text-center">
-            <span className="block">{teamPrefix}</span>
-            <span className="block">
-              <span className="section-heading-serif">{teamSerif}</span>
-              {teamSuffix ? <span>{` ${teamSuffix}`}</span> : null}
-            </span>
+            {renderHeadingParts(teamPrefix, teamSerif, teamSuffix)}
           </h2>
         </div>
 

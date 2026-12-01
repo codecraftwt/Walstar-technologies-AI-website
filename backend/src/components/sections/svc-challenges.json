@@ -6,16 +6,28 @@
   },
   "options": {},
   "attributes": {
-    "pill": { "type": "string" },
-    "headingPrefix": { "type": "string" },
-    "headingSerif": { "type": "string" },
-    "headingSuffix": { "type": "string" },
-    "bodyOne": { "type": "text" },
-    "bodyTwo": { "type": "text" },
+    "pill": {
+      "type": "string"
+    },
+    "headingPrefix": {
+      "type": "string"
+    },
+    "headingSerif": {
+      "type": "string"
+    },
+    "headingSuffix": {
+      "type": "string"
+    },
+    "description1": {
+      "type": "text"
+    },
+    "description2": {
+      "type": "text"
+    },
     "challengeItems": {
       "type": "component",
-      "repeatable": true,
-      "component": "service.challenge-item"
+      "component": "service.challenge-item",
+      "repeatable": true
     }
   }
 }

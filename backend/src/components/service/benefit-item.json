@@ -7,8 +7,18 @@
   "options": {},
   "attributes": {
     "icon": { "type": "string", "default": "◷" },
+    "iconImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "title": { "type": "string", "required": true },
     "description": { "type": "text" },
+    "contentAlignment": {
+      "type": "enumeration",
+      "enum": ["left", "center", "right"],
+      "default": "center"
+    },
     "isDark": { "type": "boolean", "default": false }
   }
 }

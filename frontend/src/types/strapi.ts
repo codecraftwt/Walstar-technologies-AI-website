@@ -108,6 +108,7 @@ export interface ServiceItem {
   icon: string;
   iconImage?: StrapiMedia | null;
   themeVariant: 'a' | 'b' | 'c' | 'd';
+  bgColor?: 'lavender' | 'sky' | 'peach' | 'mint' | 'cream' | 'grey' | null;
   image?: StrapiMedia | null;
   order: number;
 }
@@ -219,26 +220,33 @@ export interface CapabilitiesSection {
   pill?: string | null;
   headingPrefix?: string | null;
   headingSerif?: string | null;
+  headingSuffix?: string | null;
   subtitle?: string | null;
-  ctaLabel?: string | null;
-  ctaHref?: string | null;
+  descriptionTwo?: string | null;
   showAllServices?: boolean | null;
+  showCardCta?: boolean | null;
+  showOverlapBanner?: boolean | null;
+  useSection80Width?: boolean | null;
+  gridColumns?: 'cols_4' | 'cols_3' | null;
   services?: ServiceItem[];
-  animationDurationSeconds?: number | null;
-  scrollDirection?: 'left' | 'right' | null;
-  showProcess?: boolean | null;
-  processPill?: string | null;
-  processHeadingPrefix?: string | null;
-  processHeadingSerif?: string | null;
-  processHeadingSuffix?: string | null;
-  processNote?: string | null;
-  processVideoLabel?: string | null;
-  processVideoUrl?: string | null;
-  processSteps?: ProcessStep[];
-  ctaBannerTitle?: string | null;
-  ctaBannerDescription?: string | null;
-  ctaBannerLabel?: string | null;
-  ctaBannerHref?: string | null;
+  overlapBannerTitle?: string | null;
+  overlapBannerDescription?: string | null;
+  overlapBannerCtaLabel?: string | null;
+  overlapBannerCtaHref?: string | null;
+}
+
+export interface ProcessSection {
+  __component: 'sections.process';
+  id?: number;
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  headingSuffix?: string | null;
+  note?: string | null;
+  videoLabel?: string | null;
+  videoUrl?: string | null;
+  hasTopOverlap?: boolean | null;
+  steps?: ProcessStep[];
 }
 
 export interface ProductsShowcaseSection {
@@ -566,10 +574,17 @@ export interface SvcChallengeItem {
 export interface SvcCapabilityItem {
   id?: number;
   icon?: string | null;
+  iconImage?: StrapiMedia | null;
   title: string;
   description?: string | null;
   tag?: string | null;
   more?: string | null;
+  isWide?: boolean | null;
+  bgColor?: 'lavender' | 'sky' | 'peach' | 'mint' | 'cream' | 'grey' | null;
+  customBgColor?: string | null;
+  contentAlignment?: 'left' | 'center' | 'right' | null;
+  ctaStyle?: 'none' | 'link' | 'button' | null;
+  ctaAlignment?: 'left' | 'center' | 'right' | null;
   isDark?: boolean | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
@@ -578,8 +593,10 @@ export interface SvcCapabilityItem {
 export interface SvcBenefitItem {
   id?: number;
   icon?: string | null;
+  iconImage?: StrapiMedia | null;
   title: string;
   description?: string | null;
+  contentAlignment?: 'left' | 'center' | 'right' | null;
   isDark?: boolean | null;
 }
 
@@ -588,12 +605,14 @@ export interface SvcProcessStepItem {
   number: string;
   title: string;
   description?: string | null;
+  contentAlignment?: 'left' | 'center' | 'right' | null;
 }
 
 export interface SvcGetItem {
   id?: number;
   label: string;
   icon?: string | null;
+  iconImage?: StrapiMedia | null;
 }
 
 /* ─── Service page sections ──────────────────────────────────────── */
@@ -625,6 +644,8 @@ export interface SvcChallengesSection {
   headingPrefix?: string | null;
   headingSerif?: string | null;
   headingSuffix?: string | null;
+  description1?: string | null;
+  description2?: string | null;
   bodyOne?: string | null;
   bodyTwo?: string | null;
   challengeItems?: SvcChallengeItem[];
@@ -639,6 +660,10 @@ export interface SvcCapabilitiesSection {
   headingSerif?: string | null;
   headingSuffix?: string | null;
   description?: string | null;
+  descriptionTwo?: string | null;
+  showCardCta?: boolean | null;
+  useSection80Width?: boolean | null;
+  gridColumns?: 'cols_4' | 'cols_3' | null;
   capabilityItems?: SvcCapabilityItem[];
 }
 
@@ -650,6 +675,7 @@ export interface SvcBenefitsSection {
   headingPrefix?: string | null;
   headingSerif?: string | null;
   headingSuffix?: string | null;
+  description?: string | null;
   benefitItems?: SvcBenefitItem[];
   benefitCards?: SvcBenefitItem[];
 }
@@ -662,6 +688,7 @@ export interface SvcProcessSection {
   headingPrefix?: string | null;
   headingSerif?: string | null;
   headingSuffix?: string | null;
+  description?: string | null;
   steps?: SvcProcessStepItem[];
   ctaCard?: {
     title?: string;
@@ -679,8 +706,12 @@ export interface SvcApproachSection {
   headingPrefix?: string | null;
   headingSerif?: string | null;
   headingSuffix?: string | null;
+  description1?: string | null;
+  description2?: string | null;
   bodyOne?: string | null;
   bodyTwo?: string | null;
+  question?: string | null;
+  questionPoints?: SvcGetItem[];
   getBoxTitle?: string | null;
   getBoxItems?: SvcGetItem[];
 }
@@ -693,8 +724,14 @@ export interface SvcCtaSection {
   headingPrefix?: string | null;
   headingSerif?: string | null;
   headingSuffix?: string | null;
+  description1?: string | null;
+  description2?: string | null;
   bodyOne?: string | null;
   bodyTwo?: string | null;
+  btn1Label?: string | null;
+  btn1Href?: string | null;
+  btn2Label?: string | null;
+  btn2Href?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
   secondaryCtaLabel?: string | null;
@@ -726,6 +763,9 @@ export interface ServiceGridSection {
   headingSuffix?: string | null;
   description?: string | null;
   showAllServices?: boolean | null;
+  showCardCta?: boolean | null;
+  showCtaBanner?: boolean | null;
+  useSection80Width?: boolean | null;
   services?: ServiceItem[];
 }
 
@@ -734,6 +774,7 @@ export type PageSection =
   | PartnerStripSection
   | AboutSection
   | CapabilitiesSection
+  | ProcessSection
   | ProductsShowcaseSection
   | TrustBannerSection
   | CaseStudiesSection

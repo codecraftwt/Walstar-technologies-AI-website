@@ -3,7 +3,9 @@
 import { useState, useEffect, useRef } from 'react';
 import {
   cleanPill,
+  renderHeadingParts,
   renderMultilineText,
+  resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import type { JourneyStatsSection } from '@/types/strapi';
 
@@ -171,13 +173,13 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
   const rawPill = section.pill || 'The Walstar Way';
   const pillText = cleanPill(rawPill) || 'The Walstar Way';
 
-  const wayPrefix = section.headingPrefix?.trim() || 'From first idea to';
-  const waySerif = section.headingSerif?.trim() || 'lasting';
-  const rawSuffix = section.headingSuffix?.trim();
+  const wayPrefix = resolveHeadingText(section.headingPrefix, 'From first idea to');
+  const waySerif = resolveHeadingText(section.headingSerif, 'lasting');
+  const rawSuffix = resolveHeadingText(section.headingSuffix);
   const waySuffix =
     rawSuffix &&
-    rawSuffix.toLowerCase() !== waySerif.toLowerCase() &&
-    !waySerif.toLowerCase().endsWith(rawSuffix.toLowerCase())
+    rawSuffix.trim().toLowerCase() !== waySerif.trim().toLowerCase() &&
+    !waySerif.trim().toLowerCase().endsWith(rawSuffix.trim().toLowerCase())
       ? rawSuffix
       : null;
 
@@ -189,15 +191,10 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
             <div className="flex flex-col items-start gap-3">
               <span className="section-pill">{pillText}</span>
               <h2 className="section-heading">
-                <span className="block">
-                  <span>{wayPrefix} </span>
-                  <span className="section-heading-serif">{waySerif}</span>
-                </span>
-                {waySuffix ? (
-                  <span className="block">
-                    <span className="section-heading-serif">{waySuffix}</span>
-                  </span>
-                ) : null}
+                {renderHeadingParts(
+                  wayPrefix,
+                  waySuffix ? `${waySerif}\n${waySuffix}` : waySerif
+                )}
               </h2>
               {section.description ? (
                 <p className="section-description mt-1 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0]">

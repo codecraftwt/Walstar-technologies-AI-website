@@ -35,21 +35,23 @@ export function SvcChallengesBlock({ section }: { section: SvcChallengesSection 
   const prefix = section.headingPrefix?.trim() || 'Turn everyday Business challenges';
   const serif = section.headingSerif?.trim() || 'Intelligent Solutions';
   const suffix = section.headingSuffix?.trim();
+  const description1 = section.description1 ?? section.bodyOne;
+  const description2 = section.description2 ?? section.bodyTwo;
 
   return (
     <section className="sec svc-chal service-challenges-section">
-      <div className="wrap svc-chal-grid service-challenges-grid">
+      <div className="wrap svc-chal-grid service-challenges-grid section-container-80">
         <div className="svc-chal-copy service-challenges-copy">
           <span className="pill">{pillText}</span>
           <h2 className="svc-heading">
             {renderHeadingParts(prefix, serif, suffix)}
           </h2>
-          {section.bodyOne ? (
-            <p className="svc-lead-desc">{renderMultilineText(section.bodyOne)}</p>
+          {description1 ? (
+            <p className="svc-lead-desc">{renderMultilineText(description1)}</p>
           ) : null}
-          {section.bodyTwo ? (
+          {description2 ? (
             <p className="svc-lead-desc svc-lead-desc--spaced">
-              {renderMultilineText(section.bodyTwo)}
+              {renderMultilineText(description2)}
             </p>
           ) : null}
         </div>

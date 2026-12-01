@@ -11,6 +11,14 @@
     "headingSerif": { "type": "string", "default": "Build" },
     "headingSuffix": { "type": "string" },
     "description": { "type": "text" },
+    "descriptionTwo": { "type": "text" },
+    "useSection80Width": { "type": "boolean", "default": false },
+    "gridColumns": {
+      "type": "enumeration",
+      "enum": ["cols_4", "cols_3"],
+      "default": "cols_4"
+    },
+    "showCardCta": { "type": "boolean", "default": false },
     "capabilityItems": {
       "type": "component",
       "repeatable": true,

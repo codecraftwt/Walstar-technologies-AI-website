@@ -689,24 +689,25 @@ export const INITIAL_PAGES = [
         headingSerif: 'Under One Roof',
         subtitle:
           'From AI-driven automation to custom enterprise software, we deliver digital solutions that solve real problems, streamline operations, and help businesses scale.',
-        ctaLabel: 'View Services ↗',
-        ctaHref: '/services',
         showAllServices: true,
-        showProcess: true,
-        processPill: 'OUR PROCESS',
-        processHeadingPrefix: 'From',
-        processHeadingSerif: 'idea',
-        processHeadingSuffix: 'to production',
-        processNote:
-          'Attaining the best, yet through a certain measure of time, it comes about with great labor and pain. Indeed, even to the slightest degree.',
-        processVideoLabel: 'Video Presentation',
-        processVideoUrl: '#cta',
-        processSteps: SHARED_PROCESS_STEPS,
-        ctaBannerTitle: "Have a Project in Mind? Let's Build It Together.",
-        ctaBannerDescription:
+        overlapBannerTitle: "Have a Project in Mind? Let's Build It Together.",
+        overlapBannerDescription:
           "Whether you're planning an AI solution, developing custom business software, modernizing an existing application, or improving your digital growth, Walstar Technologies can help you explore the right approach. Tell us what you want to achieve. We'll discuss your requirements and the next steps.",
-        ctaBannerLabel: 'Discuss Your Project ↗',
-        ctaBannerHref: '/contact',
+        overlapBannerCtaLabel: 'Discuss Your Project ↗',
+        overlapBannerCtaHref: '/contact',
+      },
+      {
+        __component: 'sections.process' as const,
+        pill: 'OUR PROCESS',
+        headingPrefix: 'From',
+        headingSerif: 'idea',
+        headingSuffix: 'to production',
+        note:
+          'Attaining the best, yet through a certain measure of time, it comes about with great labor and pain. Indeed, even to the slightest degree.',
+        videoLabel: 'Video Presentation',
+        videoUrl: '#cta',
+        hasTopOverlap: true,
+        steps: SHARED_PROCESS_STEPS,
       },
       {
         __component: 'sections.products-showcase' as const,
@@ -731,7 +732,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.case-studies' as const,
         tag: 'Case studies',
-        headingPrefix: 'Real Projects. Measurable',
+        headingPrefix: 'Real Projects. Measurable\n',
         headingSerif: 'Business Results.',
         subtitle:
           'Selected technology projects built where clean engineering meets measurable business impact, reliability and data-led performance.',
@@ -747,7 +748,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.digital-solutions' as const,
         tag: 'Digital Solutions',
-        headingPrefix: 'Digital Solutions For Different',
+        headingPrefix: 'Digital Solutions For Different\n',
         headingSerif: 'Business Needs',
         description:
           'From healthcare and retail to logistics and SaaS, we build software, AI and digital growth solutions that fit how your industry actually works.',
@@ -1340,9 +1341,9 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.svc-intro' as const,
         pill: '● AI Solutions & Business Automation',
-        headingPrefix: 'AI Agents and Automation that cut',
+        headingPrefix: 'AI Agents and Automation that cut\n',
         headingSerif: 'Manual Work',
-        headingSuffix: 'and bring in more Leads',
+        headingSuffix: 'and bring in\nmore Leads',
         description:
           'Walstar is an AI development company in India helping startups, SMEs and enterprises build AI chatbots, AI agents and workflow automation that respond faster, work around the clock and turn your data into decisions.',
         image: {
@@ -1357,9 +1358,9 @@ export const INITIAL_PAGES = [
         pill: '● AI Solutions & Business Automation',
         headingPrefix: 'Turn everyday Business challenges\ninto',
         headingSerif: 'Intelligent Solutions',
-        bodyOne:
+        description1:
           'Most businesses lose time and leads to the same problems: slow replies, repeated manual tasks, scattered data and processes that depend on one person. AI can fix much of this, but only when it is built around how your business actually runs.',
-        bodyTwo:
+        description2:
           "Walstar designs and builds AI solutions that connect to your website, CRM, WhatsApp and internal tools. We don't sell AI as a buzzword. We start with a business problem, such as missed leads or hours of manual data entry, and build the smallest solution that solves it. Because we also build and run our own AI products, we know what works in real businesses and what only works in a demo.",
         challengeItems: [
           {
@@ -1389,51 +1390,77 @@ export const INITIAL_PAGES = [
         pill: '● Capabilities',
         headingPrefix: 'What we',
         headingSerif: 'Build',
+        showCardCta: false,
+        useSection80Width: true,
         capabilityItems: [
           {
             icon: 'robot',
+            tag: 'SMART AI SUPPORT',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'AI Chatbots & Virtual Assistants',
             description:
               'Deliver faster, more consistent customer support with AI-powered assistants that answer common questions, guide users, qualify leads, and help customers find the information they need.',
           },
           {
             icon: 'clipboard',
+            tag: 'SMARTER OPERATIONS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Business Process Automation',
             description:
               'Reduce repetitive manual work by automating routine business tasks, approvals, notifications, data entry, and other workflows.',
           },
           {
             icon: 'flow',
+            tag: 'WORKFLOW AI',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'AI Workflow Automation & Integration',
             description:
               'Connect your business applications and automate processes across CRM systems, ERP platforms, websites, eCommerce stores, and third-party tools.',
           },
           {
             icon: 'brain',
+            tag: 'TAILORED AI',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Custom AI Development',
             description:
               'Build AI-powered applications, intelligent features, and tailored solutions designed around your business requirements, data, and operational challenges.',
           },
           {
             icon: 'chart',
+            tag: 'DATA INSIGHTS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'AI Data Processing & Intelligent Analytics',
             description:
               'Turn business data into useful insights with automated data processing, intelligent reporting, pattern analysis, and decision-support tools.',
           },
           {
             icon: 'chat',
+            tag: 'WHATSAPP AI',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'WhatsApp Business Automation',
             description:
               'Streamline customer communication through automated replies, lead qualification, inquiry management, notifications, and conversational workflows on WhatsApp.',
           },
           {
             icon: 'sparkles',
+            tag: 'SMART ASSISTANCE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Generative AI & Business Assistants',
             description:
               'Explore AI-powered assistants that help teams find information, summarize documents, generate content, and work with business knowledge more efficiently.',
           },
           {
             icon: 'plug',
+            tag: 'SMART UPGRADES',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'AI Integration for Existing Software',
             description:
               'Enhance your current websites, mobile apps, and business software with AI capabilities without necessarily rebuilding your entire technology platform.',
@@ -1487,7 +1514,7 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-process' as const,
         pill: '● How we work',
         headingPrefix: 'Our AI Development &',
-        headingSerif: 'Automation Process',
+        headingSerif: '\nAutomation Process',
         steps: [
           {
             number: '01',
@@ -1525,13 +1552,13 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-approach' as const,
         pill: '● Our Approach',
         headingPrefix: 'AI Solutions Built Around',
-        headingSerif: 'Your Business',
-        bodyOne:
+        headingSerif: '\nYour Business',
+        description1:
           'Every business has different processes, customers, and technology requirements. We take a practical approach to AI development, focusing on solutions that address real operational needs rather than adding AI simply for the sake of innovation.',
-        bodyTwo:
+        description2:
           'Our team can help you assess automation opportunities, integrate AI into your existing systems, and develop custom solutions that can evolve with your business.',
-        getBoxTitle: 'What you get?',
-        getBoxItems: [
+        question: 'What you get?',
+        questionPoints: [
           { label: 'Business-focused AI strategy and implementation' },
           { label: 'Integration with existing business applications' },
           { label: 'Solutions designed for scalability and maintainability' },
@@ -1544,19 +1571,19 @@ export const INITIAL_PAGES = [
         pill: "● Let's Talk",
         headingPrefix: 'Ready to Make Your',
         headingSerif: 'Business Smarter?',
-        bodyOne:
+        description1:
           'Discover how AI solutions and business automation can help simplify your operations, improve customer experiences, and unlock new opportunities for growth.',
-        bodyTwo:
+        description2:
           "Let's discuss your goals and find the right solution for your business.",
-        ctaLabel: 'Discuss Your AI Project ↗',
-        ctaHref: '#contact-form',
+        btn1Label: 'Discuss Your AI Project ↗',
+        btn1Href: '#contact-form',
       },
       {
         ...SHARED_CTA_BAND,
         pill: '● CTA',
-        heading: 'Have a Project? Please Contact Us',
-        subheading: "Let's talk about your next move.",
-        buttonLabel: 'Get in Touch ↗',
+        heading: 'For Instant Support, Please Contact Us',
+        subheading: 'Have a project in mind?',
+        buttonLabel: 'Connect With Us ↗',
         buttonHref: '/contact',
       },
     ],

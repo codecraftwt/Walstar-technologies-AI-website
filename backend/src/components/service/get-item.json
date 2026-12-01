@@ -1,12 +1,21 @@
 {
   "collectionName": "components_service_get_items",
   "info": {
-    "displayName": "Get Item",
+    "displayName": "Question Point",
     "icon": "check"
   },
   "options": {},
   "attributes": {
-    "label": { "type": "string", "required": true },
-    "icon": { "type": "string" }
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "iconImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
   }
 }

@@ -3,7 +3,8 @@
 import { ConsultationForm } from '@/components/contact/ConsultationForm';
 import {
   cleanPill,
-  renderMultilineText,
+  renderHeadingParts,
+  resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { ContactSectionBlock, SiteSetting } from '@/types/strapi';
@@ -52,8 +53,8 @@ export function ContactSectionView({
 }) {
   const rawPill = section.tag || 'Contact Walstar';
   const pillText = cleanPill(rawPill);
-  const prefix = section.headingPrefix?.trim();
-  const serif = section.headingSerif?.trim();
+  const prefix = resolveHeadingText(section.headingPrefix);
+  const serif = resolveHeadingText(section.headingSerif);
 
   const phones = splitLines(
     section.callPhones || siteSetting.officePhones
@@ -86,8 +87,7 @@ export function ContactSectionView({
             <div className="flex flex-col items-start gap-4">
               {pillText ? <span className="section-pill">{pillText}</span> : null}
               <h2 className="section-heading">
-                {prefix ? <span>{renderMultilineText(prefix)} </span> : null}
-                {serif ? <span className="section-heading-serif">{serif}</span> : null}
+                {renderHeadingParts(prefix, serif)}
               </h2>
               {section.subtitle ? (
                 <p className="section-description mt-1">

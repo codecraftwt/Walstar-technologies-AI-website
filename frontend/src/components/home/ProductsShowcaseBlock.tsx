@@ -1,5 +1,8 @@
 import Image from 'next/image';
-import { cleanPill } from '@/components/common/SectionPrimitives';
+import {
+  cleanPill,
+  renderMultilineText,
+} from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 import type { LandingPayload, ProductsShowcaseSection } from '@/types/strapi';
@@ -33,9 +36,11 @@ export function ProductsShowcaseBlock({
         <div className="mb-10 flex flex-col items-center text-center">
           {section.tag ? <span className="section-pill">{cleanPill(section.tag)}</span> : null}
           <h2 className="section-heading mt-3 text-center">
-            <span className="block">{section.headingPrefix}</span>
+            <span className="block">{renderMultilineText(section.headingPrefix)}</span>
             {section.headingSerif ? (
-              <span className="block section-heading-serif">{section.headingSerif}</span>
+              <span className="block section-heading-serif">
+                {renderMultilineText(section.headingSerif)}
+              </span>
             ) : null}
           </h2>
           {section.subtitle ? (

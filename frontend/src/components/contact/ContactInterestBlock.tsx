@@ -4,7 +4,8 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import {
   cleanPill,
-  renderMultilineText,
+  renderHeadingParts,
+  resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 import type { ContactInterestSection } from '@/types/strapi';
@@ -61,9 +62,9 @@ export function ContactInterestBlock({
     getStrapiMediaUrl(section.image?.url) || STRAPI_IMAGE_PLACEHOLDER;
   const rawPill = section.tag || 'Areas of Interest';
   const pillText = cleanPill(rawPill);
-  const prefix = section.headingPrefix?.trim();
-  const serif = section.headingSerif?.trim();
-  const suffix = section.headingSuffix?.trim();
+  const prefix = resolveHeadingText(section.headingPrefix);
+  const serif = resolveHeadingText(section.headingSerif);
+  const suffix = resolveHeadingText(section.headingSuffix);
 
   const options =
     section.options?.map((item) => item.label).filter(Boolean) ??
@@ -113,15 +114,7 @@ export function ContactInterestBlock({
         <div className="flex flex-col items-start gap-4">
           {pillText ? <span className="section-pill">{pillText}</span> : null}
           <h2 className="section-heading">
-            {prefix ? (
-              <span className="block">{renderMultilineText(prefix)}</span>
-            ) : null}
-            {serif || suffix ? (
-              <span className="block">
-                {serif ? <span className="section-heading-serif">{serif}</span> : null}
-                {suffix ? <span>{` ${suffix}`}</span> : null}
-              </span>
-            ) : null}
+            {renderHeadingParts(prefix, serif, suffix)}
           </h2>
           {section.subtitle ? (
             <div className="section-description mt-1 flex flex-col gap-3">

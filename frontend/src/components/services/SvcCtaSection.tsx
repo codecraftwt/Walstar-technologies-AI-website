@@ -76,14 +76,21 @@ export function SvcCtaBlock({ section }: { section: SvcCtaSection }) {
   const variant = resolveCtaVariant(section);
   const defaults = CTA_DEFAULTS[variant];
   const pillText = cleanPill(section.pill) || "Let's Talk";
-  const prefix = section.headingPrefix?.trim() || defaults.prefix;
-  const serif = section.headingSerif?.trim() || defaults.serif;
-  const suffix = section.headingSuffix?.trim() || '';
+  const prefix = section.headingPrefix?.trim()
+    ? section.headingPrefix
+    : defaults.prefix;
+  const serif = section.headingSerif?.trim()
+    ? section.headingSerif
+    : defaults.serif;
+  const suffix = section.headingSuffix?.trim() ? section.headingSuffix : '';
+  const description1 = section.description1 ?? section.bodyOne;
+  const description2 = section.description2 ?? section.bodyTwo;
+  const btn1Label = section.btn1Label ?? section.ctaLabel ?? defaults.ctaLabel;
+  const btn1Href = section.btn1Href ?? section.ctaHref ?? defaults.ctaHref;
+  const btn2Label = section.btn2Label ?? section.secondaryCtaLabel ?? defaults.secondaryCtaLabel;
+  const btn2Href = section.btn2Href ?? section.secondaryCtaHref ?? defaults.secondaryCtaHref;
 
   if (variant === 'mobile-app' || variant === 'web-saas' || variant === 'digital-marketing') {
-    const secondaryLabel = section.secondaryCtaLabel ?? defaults.secondaryCtaLabel;
-    const secondaryHref = section.secondaryCtaHref ?? defaults.secondaryCtaHref;
-
     return (
       <section
         className="final-call-to-action-section svc-rd rd"
@@ -95,28 +102,28 @@ export function SvcCtaBlock({ section }: { section: SvcCtaSection }) {
           {renderHeadingParts(prefix, serif, suffix)}
         </h2>
         <p className="final-call-to-action-section__text">
-          {renderTextWithBreaks(section.bodyOne || defaults.bodyOne)}
+          {renderTextWithBreaks(description1 || defaults.bodyOne)}
         </p>
-        {secondaryLabel ? (
+        {btn2Label ? (
           <div className="final-call-to-action-section__actions">
             <WalstarButton
               variant="orange"
-              href={section.ctaHref || defaults.ctaHref}
+              href={btn1Href}
               className="button button--primary"
             >
-              {section.ctaLabel || defaults.ctaLabel}
+              {btn1Label}
             </WalstarButton>
-            <a className="button button--outline-light" href={secondaryHref || '#contact'}>
-              {secondaryLabel}
+            <a className="button button--outline-light" href={btn2Href || '#contact'}>
+              {btn2Label}
             </a>
           </div>
         ) : (
           <WalstarButton
             variant="orange"
-            href={section.ctaHref || defaults.ctaHref}
+            href={btn1Href}
             className="button button--primary"
           >
-            {section.ctaLabel || defaults.ctaLabel}
+            {btn1Label}
           </WalstarButton>
         )}
       </section>
@@ -128,9 +135,9 @@ export function SvcCtaBlock({ section }: { section: SvcCtaSection }) {
       <section className="rd" id="cta">
         <span className="pill">{pillText}</span>
         <h2>{renderHeadingParts(prefix, serif, suffix)}</h2>
-        <p>{renderTextWithBreaks(section.bodyOne || defaults.bodyOne)}</p>
-        <WalstarButton variant="orange" href={section.ctaHref || defaults.ctaHref}>
-          {section.ctaLabel || defaults.ctaLabel}
+        <p>{renderTextWithBreaks(description1 || defaults.bodyOne)}</p>
+        <WalstarButton variant="orange" href={btn1Href}>
+          {btn1Label}
         </WalstarButton>
       </section>
     );
@@ -147,16 +154,16 @@ export function SvcCtaBlock({ section }: { section: SvcCtaSection }) {
             {suffix ? ` ${suffix}` : ''}
           </span>
         </h2>
-        {section.bodyOne ? (
-          <p className="svc-rd-desc">{renderMultilineText(section.bodyOne)}</p>
+        {description1 ? (
+          <p className="svc-rd-desc">{renderMultilineText(description1)}</p>
         ) : null}
-        {section.bodyTwo ? (
+        {description2 ? (
           <p className="svc-rd-desc svc-rd-desc--secondary">
-            {renderMultilineText(section.bodyTwo)}
+            {renderMultilineText(description2)}
           </p>
         ) : null}
-        <WalstarButton variant="orange" href={section.ctaHref || defaults.ctaHref}>
-          {section.ctaLabel || defaults.ctaLabel}
+        <WalstarButton variant="orange" href={btn1Href}>
+          {btn1Label}
         </WalstarButton>
       </div>
     </section>

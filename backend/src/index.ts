@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { clearResponseCache } from './utils/response-cache';
+import { PAGE_POPULATE } from './utils/page-populate';
 import {
   INITIAL_CASE_STUDIES,
   INITIAL_FOOTER,
@@ -158,10 +159,10 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
   const pageDoc = strapi.documents('api::page.page');
 
   for (const item of INITIAL_PAGES) {
-    const existing = await pageDoc.findFirst({
+    const existing = (await pageDoc.findFirst({
       filters: { slug: item.slug },
-      populate: ['sections'],
-    });
+      populate: { sections: PAGE_POPULATE.sections } as never,
+    })) as { documentId: string; sections?: Array<Record<string, unknown>> } | null;
 
     // Never modify or overwrite pages that already exist in Strapi.
     if (!existing) {
@@ -247,7 +248,7 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
       (!existingSections.some((s: any) => s.__component === 'sections.digital-solutions') ||
         !existingSections.some((s: any) => s.__component === 'sections.faq-section') ||
         !existingSections.find((s: any) => s.__component === 'sections.testimonials')?.description ||
-        !existingSections.find((s: any) => s.__component === 'sections.capabilities')?.ctaBannerTitle ||
+        !existingSections.find((s: any) => s.__component === 'sections.capabilities')?.overlapBannerTitle ||
         !existingSections.find((s: any) => s.__component === 'sections.case-studies')?.ctaBannerTitle);
 
     const forceSync = process.env.FORCE_SEED_SYNC === 'true';

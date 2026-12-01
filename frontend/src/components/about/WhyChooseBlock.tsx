@@ -4,7 +4,9 @@ import { useState } from 'react';
 import Image from 'next/image';
 import {
   cleanPill,
+  renderHeadingParts,
   renderMultilineText,
+  resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
@@ -111,11 +113,9 @@ export function WhyChooseBlock({ section }: { section: WhyChooseSection }) {
   const rawPill = section.pill || 'Why choose Walstar';
   const pillText = cleanPill(rawPill) || 'Why choose Walstar';
 
-  const whyPrefix = section.headingPrefix?.trim() || 'Built different.';
-  const whySerif = section.headingSerif?.trim() || 'Built\nfor impact.';
-  const serifLines = whySerif.split('\n');
-  const firstSerifLine = serifLines[0];
-  const remainingSerifLines = serifLines.slice(1).join(' ');
+  const whyPrefix = resolveHeadingText(section.headingPrefix, 'Built different.');
+  const whySerif = resolveHeadingText(section.headingSerif, 'Built\nfor impact.');
+  const whySuffix = resolveHeadingText(section.headingSuffix);
 
   return (
     <div className="w-full py-2" id="why-choose">
@@ -125,16 +125,7 @@ export function WhyChooseBlock({ section }: { section: WhyChooseSection }) {
             <div className="flex flex-col items-center text-center">
               <span className="section-pill">{pillText}</span>
               <h2 className="section-heading mt-2 text-center">
-                <span className="block">
-                  <span>{whyPrefix} </span>
-                  {firstSerifLine ? <span className="section-heading-serif">{firstSerifLine}</span> : null}
-                </span>
-                {remainingSerifLines || section.headingSuffix ? (
-                  <span className="block">
-                    {remainingSerifLines ? <span className="section-heading-serif">{remainingSerifLines}</span> : null}
-                    {section.headingSuffix ? <span>{` ${section.headingSuffix}`}</span> : null}
-                  </span>
-                ) : null}
+                {renderHeadingParts(whyPrefix, whySerif, whySuffix)}
               </h2>
             </div>
 

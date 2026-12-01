@@ -1,6 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { cleanPill } from '@/components/common/SectionPrimitives';
+import {
+  cleanPill,
+  renderHeadingParts,
+  resolveHeadingText,
+} from '@/components/common/SectionPrimitives';
 import { WalstarButtonArrow } from '@/components/common/WalstarButton';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 import type { WhoWeAreSection } from '@/types/strapi';
@@ -9,8 +13,11 @@ export function WhoWeAreBlock({ section }: { section: WhoWeAreSection }) {
   const imageUrl = getStrapiMediaUrl(section.image?.url) || STRAPI_IMAGE_PLACEHOLDER;
   const rawPill = section.pill || 'Who we are';
   const pillText = cleanPill(rawPill) || 'Who we are';
-  const prefix = section.headingPrefix?.trim() || 'A trusted partner for';
-  const serif = section.headingSerif || 'what’s next';
+  const prefix = resolveHeadingText(
+    section.headingPrefix,
+    'A trusted partner for\n'
+  );
+  const serif = resolveHeadingText(section.headingSerif, 'what’s next');
 
   return (
     <section className="w-full bg-[#F3F4F6] py-10 md:py-14" id="who-we-are">
@@ -35,13 +42,7 @@ export function WhoWeAreBlock({ section }: { section: WhoWeAreSection }) {
         <div className="flex flex-col items-start gap-4">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading">
-            <span className="block">{prefix}</span>
-            <span className="block">
-              <span className="section-heading-serif">{serif}</span>
-              {section.headingSuffix ? (
-                <span>{` ${section.headingSuffix}`}</span>
-              ) : null}
-            </span>
+            {renderHeadingParts(prefix, serif, section.headingSuffix)}
           </h2>
           {section.description ? (
             <div className="section-description mt-1 flex flex-col gap-3">

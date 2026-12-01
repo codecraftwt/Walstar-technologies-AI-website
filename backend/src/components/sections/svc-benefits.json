@@ -10,6 +10,7 @@
     "headingPrefix": { "type": "string" },
     "headingSerif": { "type": "string" },
     "headingSuffix": { "type": "string" },
+    "description": { "type": "text" },
     "benefitItems": {
       "type": "component",
       "repeatable": true,

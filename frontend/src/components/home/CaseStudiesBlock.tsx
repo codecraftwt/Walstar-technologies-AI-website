@@ -1,7 +1,11 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { OverlappingCtaBanner } from '@/components/common/OverlappingCtaBanner';
-import { cleanPill } from '@/components/common/SectionPrimitives';
+import {
+  cleanPill,
+  renderHeadingParts,
+  resolveHeadingText,
+} from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 import type { CaseStudiesSection, LandingPayload } from '@/types/strapi';
@@ -39,11 +43,10 @@ export function CaseStudiesBlock({
           <span className="section-pill">{cleanPill(section.tag)}</span>
         ) : null}
         <h2 className="section-heading mt-2">
-          {section.headingPrefix || 'Real Projects. Measurable'}
-          <br />
-          <span className="section-heading-serif">
-            {section.headingSerif || 'Business Results.'}
-          </span>
+          {renderHeadingParts(
+            resolveHeadingText(section.headingPrefix, 'Real Projects. Measurable\n'),
+            resolveHeadingText(section.headingSerif, 'Business Results.')
+          )}
         </h2>
         {section.subtitle ? (
           <p className="section-description mt-3 max-w-xl">

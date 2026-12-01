@@ -558,6 +558,15 @@ export interface ApiFooterFooter extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    ctaBandButtonHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#footer-consultation'>;
+    ctaBandButtonLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Talk to Our Team \u2197'>;
+    ctaBandHeading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Still have a question?'>;
+    ctaBandShow: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    ctaBandSubheading: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Our team is happy to help.'>;
     ctaLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Contact Now \u2197'>;
     ctaOpenInNewTab: Schema.Attribute.Boolean &
@@ -670,6 +679,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.partner-strip',
         'sections.about',
         'sections.capabilities',
+        'sections.process',
         'sections.products-showcase',
         'sections.trust-banner',
         'sections.case-studies',
@@ -759,6 +769,9 @@ export interface ApiServiceService extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    bgColor: Schema.Attribute.Enumeration<
+      ['lavender', 'sky', 'peach', 'mint', 'cream', 'grey']
+    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import {
   cleanPill,
   renderMultilineText,
+  resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButtonArrow } from '@/components/common/WalstarButton';
 import type { SolutionsGridSection } from '@/types/strapi';
@@ -356,8 +357,9 @@ export function SolutionsGridBlock({ section }: { section: SolutionsGridSection 
     line2Prefix = 'built to ';
   }
 
-  const rawSerif = section.headingSerif?.trim() || 'Scale';
-  const serifWord = rawSerif.charAt(0).toUpperCase() + rawSerif.slice(1);
+  const rawSerif = resolveHeadingText(section.headingSerif, 'Scale');
+  const serifWord =
+    rawSerif.charAt(0).toUpperCase() + rawSerif.slice(1);
 
   // Wrap subtitle text exactly to match reference spec
   const subtitleText = section.subtitle
@@ -375,12 +377,12 @@ export function SolutionsGridBlock({ section }: { section: SolutionsGridSection 
         <div className="mb-8 flex flex-col items-center text-center">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading mt-2 text-center">
-            <span className="block">{line1}</span>
+            <span className="block">{renderMultilineText(line1)}</span>
             <span className="block">
-              {line2Prefix ? <span>{line2Prefix}</span> : null}
-              <span className="section-heading-serif">{serifWord}</span>
+              {line2Prefix ? <span>{renderMultilineText(line2Prefix)}</span> : null}
+              <span className="section-heading-serif">{renderMultilineText(serifWord)}</span>
               {section.headingSuffix ? (
-                <span>{` ${section.headingSuffix}`}</span>
+                <span>{` `}{renderMultilineText(section.headingSuffix)}</span>
               ) : null}
             </span>
           </h2>

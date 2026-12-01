@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { renderMultilineText } from '@/components/common/SectionPrimitives';
 import {
   useCallback,
   useEffect,
@@ -344,8 +345,10 @@ export function TestimonialsCarousel({
         <div className="flex flex-col items-center text-center mb-10">
           {tag ? <span className="section-pill">{cleanPill(tag)}</span> : null}
           <h2 className="section-heading mt-2">
-            <span className="block">{headingPrefix}</span>
-            <span className="block section-heading-serif">{headingSerif}</span>
+            <span className="block">{renderMultilineText(headingPrefix)}</span>
+            <span className="block section-heading-serif">
+              {renderMultilineText(headingSerif)}
+            </span>
           </h2>
           {description ? (
             <p className="section-description mt-3 max-w-2xl">{description}</p>
@@ -365,8 +368,10 @@ export function TestimonialsCarousel({
       <div className="flex flex-col items-center text-center mb-10">
         {tag ? <span className="section-pill">{cleanPill(tag)}</span> : null}
         <h2 className="section-heading mt-2">
-          <span className="block">{headingPrefix}</span>
-          <span className="block section-heading-serif">{headingSerif}</span>
+          <span className="block">{renderMultilineText(headingPrefix)}</span>
+          <span className="block section-heading-serif">
+            {renderMultilineText(headingSerif)}
+          </span>
         </h2>
         {description ? (
           <p className="section-description mt-3 max-w-2xl">{description}</p>

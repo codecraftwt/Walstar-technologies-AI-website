@@ -82,10 +82,17 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
   }
 
   const isCustom = config.mode === 'custom';
+  const isAi = config.mode === 'ai';
 
   return (
     <section className={isCustom ? 'sec intro svc-intro--custom' : 'sec intro svc-intro service-intro-section'}>
-      <div className={isCustom ? 'wrap' : 'wrap svc-intro-grid intro-grid service-intro-grid'}>
+      <div
+        className={
+          isCustom
+            ? 'wrap'
+            : `wrap svc-intro-grid intro-grid service-intro-grid${isAi ? ' section-container-80' : ''}`
+        }
+      >
         <div
           className={isCustom ? 'ph' : 'svc-intro-ph ph service-intro-media'}
           role="img"

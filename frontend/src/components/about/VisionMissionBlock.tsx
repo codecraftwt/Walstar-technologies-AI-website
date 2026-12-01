@@ -5,7 +5,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   cleanPill,
+  renderHeadingParts,
   renderMultilineText,
+  resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import type { VisionMissionSection } from '@/types/strapi';
@@ -15,9 +17,9 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
   const rawPill = section.pill?.trim() || 'Our Purpose';
   const pillText = cleanPill(rawPill) || 'Our Purpose';
 
-  const vmPrefix = section.headingPrefix?.trim() || 'Shaping the';
-  const vmSerif = section.headingSerif?.trim() || 'future';
-  const vmSuffix = (section.headingSuffix || '\ntogether').trim();
+  const vmPrefix = resolveHeadingText(section.headingPrefix, 'Shaping the');
+  const vmSerif = resolveHeadingText(section.headingSerif, 'future');
+  const vmSuffix = resolveHeadingText(section.headingSuffix, '\ntogether');
 
   const isVisionActive = hoveredCard === 'v';
   const isMissionActive = hoveredCard === 'm';
@@ -29,15 +31,7 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
         <div className="mb-10 flex flex-col items-center text-center">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading mt-2 text-center">
-            <span className="block">
-              <span>{vmPrefix} </span>
-              {vmSerif ? <span className="section-heading-serif">{vmSerif}</span> : null}
-            </span>
-            {vmSuffix ? (
-              <span className="block">
-                <span>{vmSuffix}</span>
-              </span>
-            ) : null}
+            {renderHeadingParts(vmPrefix, vmSerif, vmSuffix)}
           </h2>
         </div>
 

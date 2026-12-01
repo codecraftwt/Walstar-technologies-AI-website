@@ -8,6 +8,11 @@
   "attributes": {
     "number": { "type": "string", "required": true, "default": "01" },
     "title": { "type": "string", "required": true },
-    "description": { "type": "text" }
+    "description": { "type": "text" },
+    "contentAlignment": {
+      "type": "enumeration",
+      "enum": ["left", "center", "right"],
+      "default": "center"
+    }
   }
 }
