@@ -19,10 +19,9 @@ jobs:
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USERNAME }}
+          username: deploy
           key: ${{ secrets.VPS_SSH_KEY }}
-          port: ${{ secrets.VPS_PORT || 22 }}
-          passphrase: ${{ secrets.VPS_PASSPHRASE }}
+          port: ${{ secrets.VPS_PORT || '22' }}
           script_stop: true # Stop execution immediately if any command fails
           script: |
             # 1. Load user environment & NVM (ensures node, npm, pm2 are in PATH)
@@ -33,27 +32,28 @@ jobs:
 
             echo "=== Deployment Started: $(date) ==="
 
-            # 2. Pull latest code from main branch
-            echo "--> Pulling latest changes from Git..."
             cd /var/www/walstar-technologies-ai-website
-            git fetch origin main
-            git reset --hard origin/main
+
+            # 2. Pull latest changes from Git
+            echo "--> Pulling latest changes from Git..."
+            git pull
 
             # 3. Build Backend (Strapi)
             echo "--> Building Backend (Strapi)..."
-            cd /var/www/walstar-technologies-ai-website/backend
-            npm ci
-            npm run build
+            cd backend && npm run build
 
             # 4. Build Frontend (Next.js)
             echo "--> Building Frontend (Next.js)..."
-            cd /var/www/walstar-technologies-ai-website/frontend
-            npm ci
-            npm run build
+            cd ../frontend && npm run build
 
-            # 5. Restart PM2 processes only if both builds succeeded
-            echo "--> Restarting PM2 processes..."
-            pm2 restart walstar-strapi --update-env
-            pm2 restart walstar-frontend --update-env
+            # 5. Return to project root
+            cd ..
+
+            # 6. Restart Strapi with seed sync enabled, then reset flag
+            echo "--> Restarting walstar-strapi with FORCE_SEED_SYNC=true..."
+            FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
+
+            echo "--> Resetting FORCE_SEED_SYNC=false on walstar-strapi..."
+            FORCE_SEED_SYNC=false pm2 restart walstar-strapi --update-env
 
             echo "=== Deployment Completed Successfully! ==="
