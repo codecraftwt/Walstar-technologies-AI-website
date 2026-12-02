@@ -2739,6 +2739,18 @@ export const DEFAULT_NAVBAR: NavbarData = {
           route: '/services/web-saas-product-development',
           openInNewTab: false,
         },
+        {
+          label: 'Mobile App Development',
+          description: 'Native iOS, Android & cross-platform mobile apps',
+          route: '/services/mobile-app-development',
+          openInNewTab: false,
+        },
+        {
+          label: 'ECommerce & Shopify Solutions',
+          description: 'High-converting online stores & B2B commerce portals',
+          route: '/services/ecommerce-shopify-solutions',
+          openInNewTab: false,
+        },
       ],
     },
     {
@@ -2844,6 +2856,13 @@ export const DEFAULT_FOOTER: FooterData = {
 };
 
 export function getDefaultPageBySlug(slug: string): PageItem | null {
+  if (slug === 'service-6' || slug === 'ecommerce-shopify-solutions' || slug === 'ecommerce-shopify') {
+    return (
+      DEFAULT_PAGES.find(
+        (page) => page.slug === 'service-6' || page.slug === 'ecommerce-shopify-solutions'
+      ) ?? null
+    );
+  }
   if (slug === 'service-5' || slug === 'mobile-app-development' || slug === 'mobile-app') {
     return (
       DEFAULT_PAGES.find(

@@ -6,6 +6,8 @@ import { AiScreen } from '@/screens/ai/AiScreen';
 import { ContactScreen } from '@/screens/contact/ContactScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
 import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
+import { EcommerceScreen } from '@/screens/ecommerce/EcommerceScreen';
+import { MobileScreen } from '@/screens/mobile/MobileScreen';
 import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
 import { HomeScreen } from '@/screens/homepage/HomeScreen';
 import { ServicesScreen } from '@/screens/services/ServicesScreen';
@@ -88,6 +90,20 @@ export async function ResolvedPageView({
     data.page.slug === 'service-4'
   ) {
     return <WebSaasScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'mobile-app-development' ||
+    data.page.slug === 'service-5'
+  ) {
+    return <MobileScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'ecommerce-shopify-solutions' ||
+    data.page.slug === 'service-6'
+  ) {
+    return <EcommerceScreen data={data} source={source} currentPath={currentPath} />;
   }
 
   if (data.page.pageType === 'service' || data.page.slug === 'services') {

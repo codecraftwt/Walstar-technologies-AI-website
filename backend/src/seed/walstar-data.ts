@@ -2451,11 +2451,16 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Mobile App Solutions Designed\n Around ',
         headingSerif: 'Your Business',
         headingSuffix: '',
+        useSection80Width: true,
+        gridColumns: 'cols_3' as const,
+        showCardCta: false,
         description:
           'Every mobile application serves a different purpose. Whether you want to reach more customers, improve\n internal operations, or launch a new digital product, we develop mobile solutions tailored to your business\n goals and user requirements.',
         capabilityItems: [
           {
             tag: 'Android Development',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'smartphone-tablet',
             title: 'Android App\n Development',
             description:
@@ -2463,6 +2468,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'IOS Development',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'apple',
             title: 'IOS App\n Development',
             description:
@@ -2470,6 +2477,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Multi-Platform Apps',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'settings-target',
             title: 'Cross-Platform App\n Development',
             description:
@@ -2477,6 +2486,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Mobile UI/UX',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'palette',
             title: 'UI/UX Design For\n Mobile Apps',
             description:
@@ -2484,6 +2495,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Briefcase-Business',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'users-group',
             title: 'Business & Enterprise\n Mobile Applications',
             description:
@@ -2491,6 +2504,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Mobile Commerce',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'shopping-cart',
             title: 'ECommerce & MCommerce\n App Development',
             description:
@@ -2498,6 +2513,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Progressive Web Apps',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'layout-grid',
             title: 'Progressive Web App\n (PWA) Development',
             description:
@@ -2505,6 +2522,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'App Integration',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'api-plug',
             title: 'App Integration &\n API Development',
             description:
@@ -2512,6 +2531,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'App Maintenance',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'tools',
             title: 'App Maintenance\n & Support',
             description:
@@ -2613,21 +2634,21 @@ export const INITIAL_PAGES = [
         ],
       },
       {
-        __component: 'sections.svc-approach',
+        __component: 'sections.svc-approach-grid' as const,
         pill: '● Our Approach',
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Usability & Scalability',
-        description1:
+        description:
           'A successful mobile application needs more than attractive screens. It should\n provide a reliable experience, work smoothly across supported devices, and\n adapt as your business grows.\n\nWe select the development technologies and architecture based on the\n application’s functionality, target platforms, and long-term requirements.',
-        questionPoints: [
-          { label: 'Intuitive and user-friendly interfaces', icon: 'layout-grid' },
-          { label: 'Responsive experiences across supported devices', icon: 'responsive-devices' },
-          { label: 'Performance-focused application development', icon: 'gauge' },
-          { label: 'Secure authentication and data handling', icon: 'shield-lock' },
-          { label: 'API and third-party service integrations', icon: 'api-plug' },
-          { label: 'Scalable application architecture', icon: 'layers' },
-          { label: 'Testing and quality assurance', icon: 'clipboard-check' },
-          { label: 'Ongoing maintenance and technical support', icon: 'wrench' },
+        cards: [
+          { icon: 'layout-grid', title: 'Intuitive and user-friendly interfaces' },
+          { icon: 'responsive-devices', title: 'Responsive experiences across supported devices' },
+          { icon: 'gauge', title: 'Performance-focused application development' },
+          { icon: 'shield-lock', title: 'Secure authentication and data handling' },
+          { icon: 'api-plug', title: 'API and third-party service integrations' },
+          { icon: 'layers', title: 'Scalable application architecture' },
+          { icon: 'clipboard-check', title: 'Testing and quality assurance' },
+          { icon: 'wrench', title: 'Ongoing maintenance and technical support' },
         ],
       },
       {
@@ -2638,6 +2659,273 @@ export const INITIAL_PAGES = [
         description1:
           "Let's turn your idea into a mobile experience that helps your business connect\n with customers, simplify operations, and create new opportunities for growth.",
         btn1Label: 'Discuss Your Project ↗',
+        btn1Href: '#contact',
+        btn2Label: 'Contact Our Team ↗',
+        btn2Href: '#contact',
+      },
+      {
+        ...SHARED_CTA_BAND,
+        buttonHref: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'ECommerce & Shopify Solutions',
+    slug: 'ecommerce-shopify-solutions',
+    isHomepage: false,
+    pageType: 'service' as const,
+    order: 9,
+    summary:
+      'Custom eCommerce stores, Shopify development, WooCommerce, and B2B commerce solutions from Walstar Technologies.',
+    seo: {
+      metaTitle: 'ECommerce & Shopify Solutions | Walstar Technologies',
+      metaDescription:
+        'Custom eCommerce stores, Shopify development, WooCommerce, and B2B commerce solutions from Walstar Technologies.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: '● Services',
+        headlinePrefix: 'ECommerce &\n',
+        headlineSerif: 'Shopify Solutions',
+        headlineSuffix: '',
+        description: null,
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: '● ECommerce Solutions',
+        headingPrefix: 'Build an Online Store\nReady for ',
+        headingSerif: "What's Next",
+        headingSuffix: '',
+        description:
+          'We build high-performing online stores, B2B commerce portals, and custom\neCommerce platforms designed for conversion, speed, and scalable growth.',
+        image: {
+          url: '/images/case-studies/jockey-australia.jpg',
+          alternativeText: 'Online store and eCommerce shopping experience',
+        },
+        ctaLabel: 'Discuss Your Store ↗',
+        ctaHref: '#contact',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        pill: '● Capabilities',
+        headingPrefix: 'E-Commerce Solutions Designed\nAround ',
+        headingSerif: 'Your Business',
+        headingSuffix: '',
+        useSection80Width: true,
+        showCardCta: false,
+        description:
+          'Whether you are launching your first online store, migrating to Shopify, or scaling an enterprise commerce\nplatform, we deliver end-to-end eCommerce solutions built for seamless shopping and reliable operations.',
+        capabilityItems: [
+          {
+            tag: 'CUSTOM STORES',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'shopping-cart',
+            title: 'Custom E-Commerce\nWebsite Development',
+            description:
+              'Build custom online stores tailored to your\nbrand, product catalog, checkout flow, and\nbusiness operations.',
+          },
+          {
+            tag: 'SHOPIFY EXPERTS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'store',
+            title: 'Shopify\nStore Development',
+            description:
+              'Launch fast, conversion-focused Shopify and\nShopify Plus storefronts with clean product\narchitecture and reliable apps.',
+          },
+          {
+            tag: 'BRAND DESIGN',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'palette',
+            title: 'Shopify\nTheme Customization',
+            description:
+              'Customize Shopify themes with responsive\nlayouts, brand-aligned UI, and intuitive\nnavigation that improves shopping conversion.',
+          },
+          {
+            tag: 'APP EXTENSIONS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'plug',
+            title: 'Shopify App\nIntegration & Customization',
+            description:
+              'Extend your store with third-party apps,\ncustom integrations, loyalty programs, and\nautomated store workflows.',
+          },
+          {
+            tag: 'WORDPRESS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'browser-window',
+            title: 'WooCommerce\nDevelopment',
+            description:
+              'Create flexible WooCommerce stores with\ncustom plugins, payment gateways, and\ncontent-driven commerce experiences.',
+          },
+          {
+            tag: 'SEAMLESS MOVE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'refresh',
+            title: 'ECommerce\nPlatform Migration',
+            description:
+              'Migrate products, customer records, orders,\nand SEO redirects safely to Shopify or modern\neCommerce platforms.',
+          },
+          {
+            tag: 'INTEGRATIONS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'sliders',
+            title: 'Payment Gateway\n& Shipping Integrations',
+            description:
+              'Connect payment providers, tax engines,\nshipping carriers, and real-time inventory\nsystems for smooth order fulfillment.',
+          },
+          {
+            tag: 'GROWTH & SPEED',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'bolt',
+            title: 'ECommerce\nMaintenance & Optimization',
+            description:
+              'Improve store speed, conversion rates,\nsecurity, and ongoing platform reliability\nwith proactive technical support.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-benefits',
+        pill: '● Solutions',
+        headingPrefix: 'eCommerce Solutions\n',
+        headingSerif: 'We Build',
+        benefitItems: [
+          {
+            icon: 'shopping-cart',
+            title: 'B2C Online\nStores',
+            description:
+              'Direct-to-consumer storefronts built for\nengaging product discovery and smooth\ncheckout experiences.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'users-group',
+            title: 'B2B ECommerce\nPlatforms',
+            description:
+              'Wholesale portals with tiered pricing,\nbulk ordering, account approvals, and ERP\nintegrations.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'store',
+            title: 'Multi-Category\nOnline Stores',
+            description:
+              'Organized catalogs with smart filtering,\nsearch, and structured navigation for large\nproduct inventories.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'globe',
+            title: 'Subscription-Based\nStores',
+            description:
+              'Recurring billing, subscription management,\nand customer self-service portals for\nrepeat orders.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'layers',
+            title: 'Single-Brand\nStores',
+            description:
+              'Focused brand storytelling and curated\nproduct pages designed to maximize\ncustomer trust and conversions.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'settings-target',
+            title: 'Custom ECommerce\nPlatforms',
+            description:
+              'Tailored commerce architectures built\naround unique business rules and\noperational workflows.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: '● Process',
+        headingPrefix: 'Our eCommerce\n',
+        headingSerif: 'Development Process',
+        steps: [
+          {
+            number: '01',
+            title: 'Business Understanding &\nRequirement Analysis',
+            description:
+              'We understand your products, target\ncustomers, sales channels, and operational\nworkflows to plan the right store.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '02',
+            title: 'Platform Selection &\nPlanning',
+            description:
+              'We recommend the best commerce stack,\nstructure product categories, and define\nrequired integrations and features.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '03',
+            title: 'UI/UX Design & Store\nStructuring',
+            description:
+              'We design intuitive storefronts, product\npages, and checkout flows focused on\nclarity and conversion.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '04',
+            title: 'Development &\nIntegration',
+            description:
+              'Our team builds the store, configures\npayments and shipping, and integrates\nwith ERP, CRM, or inventory tools.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '05',
+            title: 'Testing & Quality\nAssurance',
+            description:
+              'We test checkout flows, mobile\nresponsiveness, payment security, and\npage speed before going live.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '06',
+            title: 'Launch & Ongoing\nSupport',
+            description:
+              'We support store launch and provide\ncontinuous optimization, feature updates,\nand technical maintenance.',
+            contentAlignment: 'left' as const,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid' as const,
+        pill: '● Our Approach',
+        headingPrefix: 'Built for Seamless Shopping &\nReliable ',
+        headingSerif: 'Store Management',
+        description:
+          'Every online store needs fast performance, intuitive navigation, and dependable backend workflows to convert visitors into repeat customers.',
+        cards: [
+          { icon: 'layout-grid', title: 'Responsive storefront design' },
+          { icon: 'layers', title: 'Clear product and catalog management' },
+          { icon: 'shield-lock', title: 'Secure payment and checkout flows' },
+          { icon: 'users-group', title: 'Customer account management' },
+          { icon: 'analytics-bars', title: 'SEO-friendly store architecture' },
+          { icon: 'smartphone-tablet', title: 'Mobile-optimized shopping experience' },
+          { icon: 'sliders', title: 'Automated order & fulfillment workflows' },
+          { icon: 'api-plug', title: 'Shipping and inventory integrations' },
+          { icon: 'gauge', title: 'Speed and performance optimization' },
+          { icon: 'wrench', title: 'Scalable architecture for growing catalogs' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: '● Let’s talk',
+        headingPrefix: 'Ready to Take Your\n',
+        headingSerif: 'Business Online?',
+        description1:
+          "Whether you're launching a new Shopify store or upgrading an existing eCommerce platform,\nlet's discuss how we can build a seamless online shopping experience for your customers.",
+        btn1Label: 'Discuss Your Store ↗',
         btn1Href: '#contact',
         btn2Label: 'Contact Our Team ↗',
         btn2Href: '#contact',
@@ -2700,6 +2988,12 @@ export const INITIAL_NAVBAR = {
           label: 'Mobile App Development',
           description: 'Native iOS, Android & cross-platform mobile apps',
           route: '/services/mobile-app-development',
+          openInNewTab: false,
+        },
+        {
+          label: 'ECommerce & Shopify Solutions',
+          description: 'High-converting online stores & B2B commerce portals',
+          route: '/services/ecommerce-shopify-solutions',
           openInNewTab: false,
         },
       ],

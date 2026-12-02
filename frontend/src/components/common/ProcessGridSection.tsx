@@ -3,6 +3,7 @@ import {
   renderHeadingParts,
   renderTextWithBreaks,
 } from '@/components/common/SectionPrimitives';
+import { WalstarButton } from '@/components/common/WalstarButton';
 import type { SvcProcessSection } from '@/types/strapi';
 
 export interface ProcessGridDefaults {
@@ -12,6 +13,13 @@ export interface ProcessGridDefaults {
   headingSuffix?: string;
 }
 
+export interface ProcessGridCtaCard {
+  title: string;
+  description?: string;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
 const STEP_ALIGN_CLASS: Record<'left' | 'center' | 'right', string> = {
   left: 'items-start text-left',
   center: 'items-center text-center',
@@ -19,14 +27,18 @@ const STEP_ALIGN_CLASS: Record<'left' | 'center' | 'right', string> = {
 };
 
 /**
- * Reusable Tailwind-styled 3-column Process Grid section inside a rounded sky-blue panel.
+ * Reusable Tailwind-styled Process Grid section (3 or 4 columns) inside a rounded sky-blue panel.
  */
 export function ProcessGridSection({
   section,
   defaults,
+  columns = 3,
+  ctaCard,
 }: {
   section: SvcProcessSection;
   defaults?: ProcessGridDefaults;
+  columns?: 3 | 4;
+  ctaCard?: ProcessGridCtaCard;
 }) {
   const steps = section.steps ?? [];
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Process';
@@ -40,6 +52,11 @@ export function ProcessGridSection({
   const suffix = section.headingSuffix?.trim()
     ? section.headingSuffix
     : defaults?.headingSuffix;
+
+  const gridColsClass =
+    columns === 4
+      ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+      : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
 
   return (
     <section className="w-full bg-[#F3F4F6] py-5 md:py-9">
@@ -58,7 +75,7 @@ export function ProcessGridSection({
           </header>
 
           {steps.length > 0 ? (
-            <div className="mt-9 grid grid-cols-1 gap-[19px] sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-9 grid gap-[19px] ${gridColsClass}`}>
               {steps.map((step, idx) => {
                 const alignClass =
                   STEP_ALIGN_CLASS[step.contentAlignment || 'left'];
@@ -81,6 +98,28 @@ export function ProcessGridSection({
                   </article>
                 );
               })}
+
+              {ctaCard ? (
+                <article className="flex min-h-[241px] flex-col items-start justify-between rounded-[16px] bg-[#001930] px-6 py-7 text-white shadow-[0_10px_28px_rgba(0,25,48,0.16)] md:px-[30px] md:py-8">
+                  <div>
+                    <h3 className="mb-2.5 font-[var(--font-heading)] text-[20px] font-medium leading-[26px] text-white">
+                      {renderTextWithBreaks(ctaCard.title)}
+                    </h3>
+                    {ctaCard.description ? (
+                      <p className="m-0 font-[var(--font-body)] text-[13px] leading-[20px] text-[#cfd3f5]">
+                        {renderTextWithBreaks(ctaCard.description)}
+                      </p>
+                    ) : null}
+                  </div>
+                  <WalstarButton
+                    variant="orange"
+                    href={ctaCard.ctaHref}
+                    className="mt-5 !min-w-0 !px-5 !py-3 !text-[13px]"
+                  >
+                    {ctaCard.ctaLabel}
+                  </WalstarButton>
+                </article>
+              ) : null}
             </div>
           ) : null}
         </div>

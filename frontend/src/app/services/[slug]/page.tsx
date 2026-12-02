@@ -8,6 +8,8 @@ import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRen
 import { AiScreen } from '@/screens/ai/AiScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
 import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
+import { EcommerceScreen } from '@/screens/ecommerce/EcommerceScreen';
+import { MobileScreen } from '@/screens/mobile/MobileScreen';
 import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
 import {
   CANONICAL_SERVICE_PAGE_SLUGS,
@@ -81,6 +83,32 @@ async function ServiceContent({
     ) {
       return (
         <WebSaasScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'mobile-app-development' ||
+      pageData.page.slug === 'mobile-app-development'
+    ) {
+      return (
+        <MobileScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'ecommerce-shopify-solutions' ||
+      pageData.page.slug === 'ecommerce-shopify-solutions'
+    ) {
+      return (
+        <EcommerceScreen
           data={pageData}
           source={source}
           currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
