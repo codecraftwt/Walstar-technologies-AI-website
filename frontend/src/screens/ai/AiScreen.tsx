@@ -47,6 +47,7 @@ function renderAiSection(
           key={`ai-capabilities-${idx}`}
           section={section}
           fallbackServices={data.services}
+          forceSection80Width
         />
       );
     case 'sections.svc-benefits':

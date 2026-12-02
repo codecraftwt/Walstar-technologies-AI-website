@@ -1,11 +1,10 @@
-import type { CSSProperties, ReactNode } from 'react';
-import Link from 'next/link';
+import type { ReactNode } from 'react';
 import {
   cleanPill,
   renderHeadingParts,
   renderTextWithBreaks,
 } from '@/components/common/SectionPrimitives';
-import { WalstarButtonArrow } from '@/components/common/WalstarButton';
+import { WalstarButton } from '@/components/common/WalstarButton';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { ServiceGridSection, ServiceItem } from '@/types/strapi';
 
@@ -22,7 +21,7 @@ export interface ServiceGridCardItem {
 
 function IconAiChip() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="6" y="6" width="12" height="12" rx="2" />
       <path
         d="M9 3v3M12 3v3M15 3v3M9 18v3M12 18v3M15 18v3M3 9h3M3 12h3M3 15h3M18 9h3M18 12h3M18 15h3"
@@ -49,7 +48,7 @@ function IconAiChip() {
 
 function IconMegaphone() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 10v4.5h3.2L13 19V5.5L6.2 10z" />
       <path
         d="M15.5 9.5c1.3.8 1.3 4.2 0 5M17.5 7l2-1.2M17.7 12h2.6M17.5 17l2 1.2"
@@ -64,7 +63,7 @@ function IconMegaphone() {
 
 function IconCodeWindow() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="4" width="18" height="16" rx="2.5" />
       <path d="M3 8.5h18" className="icon-cutout" fill="none" strokeWidth="1.2" />
       <path
@@ -81,7 +80,7 @@ function IconCodeWindow() {
 
 function IconMonitorSettings() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="3.5" width="18" height="13.5" rx="2" />
       <path
         d="M9 21h6M12 17v4"
@@ -104,7 +103,7 @@ function IconMonitorSettings() {
 
 function IconPhone() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect
         x="7"
         y="2.5"
@@ -128,7 +127,7 @@ function IconPhone() {
 
 function IconShoppingBag() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4.5 8.5h15l.9 12.5H3.6z" />
       <path
         d="M8.5 11V7.5a3.5 3.5 0 017 0V11"
@@ -143,7 +142,7 @@ function IconShoppingBag() {
 
 function IconCloudShield() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 19a5 5 0 01-.6-9.9A6.2 6.2 0 0118.2 10 4.5 4.5 0 0117.5 19z" />
       <path
         d="M12 11.2l3.2 1.3v2.4c0 1.8-1.4 2.8-3.2 3.5-1.8-.7-3.2-1.7-3.2-3.5v-2.4z"
@@ -156,7 +155,7 @@ function IconCloudShield() {
 
 function IconShieldCheck() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 2l8 3v6.5c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5V5z" />
       <path
         d="M8.3 12l2.7 2.7 4.8-5"
@@ -172,7 +171,7 @@ function IconShieldCheck() {
 
 function IconUiDesign() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="3" width="18" height="14" rx="2" />
       <path
         d="M8.5 21h7M12 17v4"
@@ -194,7 +193,7 @@ function IconUiDesign() {
 
 function IconTeam() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="9" cy="8" r="3.4" />
       <path d="M2.5 19.5c0-3.6 2.8-5.6 6.5-5.6s6.5 2 6.5 5.6z" />
       <circle cx="17.2" cy="9" r="2.6" />
@@ -205,7 +204,7 @@ function IconTeam() {
 
 function IconStoreFront() {
   return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 9l1.5-5h13L20 9v1a2.5 2.5 0 01-4 1.5 2.5 2.5 0 01-4 0A2.5 2.5 0 018 11.5 2.5 2.5 0 014 10z" />
       <path
         d="M5.5 13v7.5h13V13"
@@ -455,62 +454,62 @@ export function ServiceGrid({
   const cards = [...canonicalCards, ...extraCards];
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-12 md:py-16" aria-labelledby="services-title">
+    <section
+      className="w-full bg-[#f3f4f6] py-[56px] pb-[72px] md:py-[72px] md:pb-[96px]"
+      aria-labelledby="services-title"
+    >
       <div className="section-container-80">
-        <div className="mb-10 flex flex-col items-center text-center">
-          <span className="section-pill">{pillText}</span>
+        <header className="flex flex-col items-center text-center">
+          <p className="section-pill">{pillText}</p>
           <h2 className="section-heading mt-2 text-center" id="services-title">
             {renderHeadingParts(headingPrefix, headingSerif, headingSuffix)}
           </h2>
-          <p className="section-description mx-auto mt-3 max-w-[660px] text-center">
+          <p className="section-description mx-auto mt-5 max-w-[960px] text-center">
             {renderTextWithBreaks(description)}
           </p>
-        </div>
+        </header>
 
-        <ul className="grid list-none grid-cols-1 gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card) => {
-            const cardStyle = card.backgroundImage
-              ? ({
-                  backgroundImage: `url('${card.backgroundImage}')`,
-                } as CSSProperties)
-              : undefined;
-
-            return (
-              <li
-                key={card.id}
-                id={card.id}
-                className="group relative flex flex-col items-start justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white bg-cover bg-center p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#364e9c]/40 hover:shadow-md md:p-7"
-                style={cardStyle}
+        <div className="mt-[46px] grid grid-cols-1 gap-x-[19px] gap-y-[22px] md:grid-cols-2">
+          {cards.map((card) => (
+            <article
+              key={card.id}
+              id={card.id}
+              className="group relative isolate flex flex-col justify-center overflow-hidden rounded-[22px] bg-white px-6 py-7 text-[#0b1d36] transition-[color,box-shadow] duration-400 focus-within:text-white focus-within:shadow-[0_18px_36px_rgba(0,26,51,0.25)] hover:text-white hover:shadow-[0_18px_36px_rgba(0,26,51,0.25)] motion-reduce:transition-none md:min-h-[285px] md:px-8 md:py-[30px]"
+            >
+              <div
+                className="pointer-events-none absolute inset-0 -z-10 scale-[1.06] bg-[#001a33] bg-cover bg-center opacity-0 transition-[opacity,transform] duration-[450ms] ease-out group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
+                style={{
+                  backgroundImage: card.backgroundImage
+                    ? `linear-gradient(180deg, rgba(0, 26, 51, 0.55), rgba(0, 26, 51, 0.88)), url('${card.backgroundImage}')`
+                    : 'linear-gradient(180deg, rgba(0, 26, 51, 0.55), rgba(0, 26, 51, 0.88)), radial-gradient(circle at 80% 28%, rgba(59, 158, 255, 0.38), transparent 46%), linear-gradient(135deg, #0b2b52, #001a33)',
+                }}
+                aria-hidden="true"
+              />
+              <div
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#001a33] text-white transition-colors duration-400 [--icon-cutout-color:#001a33] group-focus-within:bg-white group-focus-within:text-[#001a33] group-focus-within:[--icon-cutout-color:#ffffff] group-hover:bg-white group-hover:text-[#001a33] group-hover:[--icon-cutout-color:#ffffff] motion-reduce:transition-none [&>svg]:h-6 [&>svg]:w-6 [&>svg]:fill-current [&>svg]:stroke-none"
+                aria-hidden="true"
               >
-                <div
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-white/95 transition-opacity duration-300 group-hover:from-white/90 group-hover:via-white/85"
-                  aria-hidden="true"
-                />
-                <div className="relative z-10 flex flex-col items-start">
-                  <span
-                    className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#f4f7ff] text-[#364e9c] shadow-sm"
-                    aria-hidden="true"
-                  >
-                    {card.icon}
-                  </span>
-                  <h3 className="text-lg font-bold leading-snug text-[#20232a] md:text-xl">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#5c6473]">
-                    {renderTextWithBreaks(card.description)}
-                  </p>
-                </div>
-                <Link
-                  className="relative z-10 mt-6 inline-flex items-center gap-2 rounded-full bg-[#364e9c] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2a3e7d] md:text-sm"
-                  href={card.href}
-                >
-                  <span>{card.ctaLabel}</span>
-                  <WalstarButtonArrow width={16} height={16} strokeWidth={1.6} />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+                {card.icon}
+              </div>
+              <h3 className="mt-[22px] mb-[10px] font-[var(--font-body)] text-[19px] font-medium leading-[1.35] text-[#0b1d36] transition-colors duration-400 group-focus-within:text-white group-hover:text-white motion-reduce:transition-none sm:text-[21px]">
+                {card.title}
+              </h3>
+              <p className="m-0 font-[var(--font-body)] text-[13px] leading-[21px] text-[#5d6478] transition-colors duration-400 group-focus-within:text-white group-hover:text-white motion-reduce:transition-none">
+                {renderTextWithBreaks(card.description)}
+              </p>
+              <WalstarButton
+                variant="orange"
+                href={card.href}
+                arrowWidth={16}
+                arrowHeight={16}
+                arrowStrokeWidth={1.6}
+                className="!static mt-[18px] !min-h-0 !min-w-0 self-start !px-[18px] !py-3 !text-[13px] !font-medium !text-white after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] sm:!px-[22px] sm:!py-[14px] sm:!text-[14px] [&_.walstar-btn-label]:!text-[13px] [&_.walstar-btn-label]:!font-medium [&_.walstar-btn-label]:!text-white sm:[&_.walstar-btn-label]:!text-[14px] group-focus-within:[&_.walstar-btn-arrow]:![transform:rotate(0deg)_translateX(3px)] group-hover:[&_.walstar-btn-arrow]:![transform:rotate(0deg)_translateX(3px)] motion-reduce:[&_.walstar-btn-arrow]:!transition-none"
+              >
+                {card.ctaLabel}
+              </WalstarButton>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

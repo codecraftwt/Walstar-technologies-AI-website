@@ -198,6 +198,13 @@ export const PAGE_POPULATE = {
           },
         },
       },
+      'sections.svc-approach-grid': {
+        populate: {
+          cards: {
+            populate: ['iconImage'],
+          },
+        },
+      },
       'sections.svc-cta': true,
       'sections.service-grid': {
         populate: {

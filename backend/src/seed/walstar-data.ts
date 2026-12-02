@@ -1630,60 +1630,86 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-capabilities' as const,
-        pill: '● Services',
+        pill: '● Capabilities',
         headingPrefix: 'Custom Software Solutions for\nBetter',
         headingSerif: 'Business Management',
         headingSuffix: '',
+        useSection80Width: true,
+        showCardCta: true,
         description:
-          'Every business has its own processes, challenges, and operational requirements. Off-the-<br class="d">shelf software may not always provide the flexibility or functionality you need.<br class="d"> Our custom software development services help businesses build applications that fit their<br class="d"> workflows, connect their systems, and support their long-term goals.',
+          'Every business has its own processes, challenges, and operational requirements. Off-the-\nshelf software may not always provide the flexibility or functionality you need.\nOur custom software development services help businesses build applications that fit their\nworkflows, connect their systems, and support their long-term goals.',
         capabilityItems: [
           {
             icon: 'layers',
+            tag: 'ERP SOLUTIONS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Custom ERP Software Development',
             description:
               'Manage finance, sales, inventory, purchasing, and employees with customized ERP solutions that streamline business operations and reporting.',
           },
           {
             icon: 'users',
+            tag: 'SALES AUTOMATION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'CRM Software Development',
             description:
               'Build stronger customer relationships with custom CRM solutions for managing leads, sales, communication, follow-ups, and business opportunities.',
           },
           {
             icon: 'box',
+            tag: 'STOCK CONTROL',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Inventory & Stock Management Systems',
             description:
               'Gain inventory control with stock tracking, purchase orders, warehouse management, supplier coordination, and real-time reporting.',
           },
           {
             icon: 'flow',
+            tag: 'SMART WORKFLOWS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Business Process & Workflow Automation',
             description:
               'Automate approvals, notifications, data entry, and task assignments to reduce manual work and improve operational efficiency.',
           },
           {
             icon: 'grid',
+            tag: 'WEB DEVELOPMENT',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Custom Business Applications',
             description:
               'Build custom web applications tailored to business needs, streamlining internal management, operations, and specialized workflows.',
           },
           {
             icon: 'plug',
+            tag: 'API INTEGRATION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Enterprise Application Integration',
             description:
               'Connect software, databases, and business applications for seamless data sharing and smoother, more efficient workflows.',
           },
           {
             icon: 'chart',
+            tag: 'DATA ANALYTICS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Reporting & Business Intelligence Solutions',
             description:
               'Gain business insights through customized dashboards, reports, and data visualizations that support smarter decision-making.',
           },
           {
             icon: 'bolt',
-            title: 'Ready to Build Software Around Your Business?',
+            tag: 'SMARTER SOFTWARE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'button' as const,
+            title: 'Ready To Build Software Around Your Business?',
             description: '',
-            isDark: true,
+            isDark: false,
             ctaLabel: 'Discuss Your Project ↗',
             ctaHref: '#contact-form',
           },
@@ -1697,51 +1723,58 @@ export const INITIAL_PAGES = [
         benefitItems: [
           {
             icon: 'target',
-            title: 'Reach More Relevant<br class="d"> Customers',
+            title: 'Reach More Relevant\nCustomers',
             description:
               'Improve your visibility where potential customers search for products, services, and solutions like yours.',
+            contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'sliders',
-            title: 'Simplify Daily<br class="d"> Operations',
+            title: 'Simplify Daily\nOperations',
             description:
               'Bring important business processes into organized systems and reduce the complexity of managing multiple tools.',
+            contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'bolt',
-            title: 'Improve<br class="d"> Productivity',
+            title: 'Improve\nProductivity',
             description:
               'Automate repetitive activities and give your team more time to focus on important business tasks.',
+            contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'db',
-            title: 'Centralize Business<br class="d"> Information',
+            title: 'Centralize Business\nInformation',
             description:
               'Manage customer, inventory, sales, and operational information through connected systems.',
+            contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'bars',
-            title: 'Improve Business<br class="d"> Visibility',
+            title: 'Improve Business\nVisibility',
             description:
               'Use dashboards and reports to understand performance, identify issues, and make informed decisions.',
+            contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'sliders',
-            title: 'Adapt to Your<br class="d"> Business Needs',
+            title: 'Adapt to Your\nBusiness Needs',
             description:
               'Build software around your processes, with the flexibility to introduce new features as your business evolves.',
+            contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'net',
             title: 'Connect Your Existing Systems',
             description:
-              'Integrate business applications and reduce unnecessary manual data<br class="d"> transfers between platforms.',
+              'Integrate business applications and reduce unnecessary manual data\ntransfers between platforms.',
+            contentAlignment: 'left' as const,
             isDark: true,
           },
         ],
@@ -1754,57 +1787,63 @@ export const INITIAL_PAGES = [
         steps: [
           {
             number: '01',
-            title: 'Requirement Analysis<br class="d"> & Discovery',
+            title: 'Requirement Analysis\n& Discovery',
             description:
-              'We understand your operations, challenges,<br class="d"> objectives, users, and functional requirements<br class="d"> to define the right software solution.',
+              'We understand your operations, challenges,\nobjectives, users, and functional requirements\nto define the right software solution.',
+            contentAlignment: 'left' as const,
           },
           {
             number: '02',
-            title: 'Planning & Solution<br class="d"> Architecture',
+            title: 'Planning & Solution\nArchitecture',
             description:
-              'We identify the required features, application<br class="d"> structure, technology stack, integrations, and<br class="d"> development roadmap.',
+              'We identify the required features, application\nstructure, technology stack, integrations, and\ndevelopment roadmap.',
+            contentAlignment: 'left' as const,
           },
           {
             number: '03',
-            title: 'UI/UX Design &<br class="d"> Prototyping',
+            title: 'UI/UX Design &\nPrototyping',
             description:
-              'We design intuitive user interfaces and<br class="d"> application workflows that make your<br class="d"> software easier to use and manage.',
+              'We design intuitive user interfaces and\napplication workflows that make your\nsoftware easier to use and manage.',
+            contentAlignment: 'left' as const,
           },
           {
             number: '04',
-            title: 'Development &<br class="d"> Integration',
+            title: 'Development &\nIntegration',
             description:
-              'Our development team builds the application,<br class="d"> implements required functionality, and<br class="d"> connects it with relevant business systems.',
+              'Our development team builds the application,\nimplements required functionality, and\nconnects it with relevant business systems.',
+            contentAlignment: 'left' as const,
           },
           {
             number: '05',
-            title: 'Testing & Quality<br class="d"> Assurance',
+            title: 'Testing & Quality\nAssurance',
             description:
-              'We test application functionality,<br class="d"> performance, usability, and integrations to<br class="d"> identify and resolve issues before deployment.',
+              'We test application functionality,\nperformance, usability, and integrations to\nidentify and resolve issues before deployment.',
+            contentAlignment: 'left' as const,
           },
           {
             number: '06',
-            title: 'Deployment &<br class="d"> Ongoing Support',
+            title: 'Deployment &\nOngoing Support',
             description:
-              'We help launch your software and provide<br class="d"> maintenance, technical support, and<br class="d"> enhancements based on your requirements.',
+              'We help launch your software and provide\nmaintenance, technical support, and\nenhancements based on your requirements.',
+            contentAlignment: 'left' as const,
           },
         ],
       },
       {
-        __component: 'sections.svc-approach' as const,
+        __component: 'sections.svc-approach-grid' as const,
         pill: '● Our Approach',
         headingPrefix: 'Software Designed Around\n',
         headingSerif: 'Your Business Requirements',
-        bodyOne:
-          'We believe business software should solve real operational challenges rather<br class="d"> than force your team to change the way everything works.<br class="d"> Our approach focuses on understanding your requirements and building<br class="d"> solutions that are practical, reliable, and adaptable.',
-        getBoxItems: [
-          { label: 'Customized features and business workflows', icon: 'target' },
-          { label: 'User-friendly interfaces and application experiences', icon: 'monitor' },
-          { label: 'Scalable application architecture', icon: 'net' },
-          { label: 'Integration with existing business systems', icon: 'plug' },
-          { label: 'Role-based access and permission management', icon: 'shield' },
-          { label: 'Data management and reporting capabilities', icon: 'bars' },
-          { label: 'Ongoing maintenance and technical support', icon: 'head' },
+        description:
+          'We believe business software should solve real operational challenges rather\nthan force your team to change the way everything works.\nOur approach focuses on understanding your requirements and building\nsolutions that are practical, reliable, and adaptable.',
+        cards: [
+          { icon: 'target', title: 'Customized features and business workflows' },
+          { icon: 'monitor', title: 'User-friendly interfaces and application experiences' },
+          { icon: 'net', title: 'Scalable application architecture' },
+          { icon: 'plug', title: 'Integration with existing business systems' },
+          { icon: 'shield', title: 'Role-based access and permission management' },
+          { icon: 'bars', title: 'Data management and reporting capabilities' },
+          { icon: 'head', title: 'Ongoing maintenance and technical support' },
         ],
       },
       {
@@ -1812,10 +1851,10 @@ export const INITIAL_PAGES = [
         pill: "● Let's Talk",
         headingPrefix: 'Ready to Build Software\n',
         headingSerif: 'Around Your Business?',
-        bodyOne:
-          'Let\'s discuss your business challenges, understand your requirements, and explore<br class="d"> how custom software can simplify your operations and support your growth.',
-        ctaLabel: 'Discuss Your Software Project ↗',
-        ctaHref: '#cta',
+        description1:
+          'Let\'s discuss your business challenges, understand your requirements, and explore\nhow custom software can simplify your operations and support your growth.',
+        btn1Label: 'Discuss Your Software Project ↗',
+        btn1Href: '#cta',
       },
       {
         ...SHARED_CTA_BAND,

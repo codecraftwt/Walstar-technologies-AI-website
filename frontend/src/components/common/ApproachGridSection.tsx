@@ -1,0 +1,150 @@
+import Image from 'next/image';
+import {
+  cleanPill,
+  renderHeadingParts,
+  renderTextWithBreaks,
+} from '@/components/common/SectionPrimitives';
+import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
+import { getStrapiMediaUrl } from '@/lib/strapi';
+import type {
+  SvcApproachCardItem,
+  SvcApproachGridSection,
+  SvcApproachSection,
+} from '@/types/strapi';
+
+export interface ApproachGridDefaults {
+  pill?: string;
+  headingPrefix?: string;
+  headingSerif?: string;
+  headingSuffix?: string;
+  description?: string;
+  cards?: SvcApproachCardItem[];
+}
+
+function ApproachGridColumn({
+  items,
+  offset,
+}: {
+  items: SvcApproachCardItem[];
+  offset: number;
+}) {
+  return (
+    <div className="grid gap-[13px]">
+      {items.map((item, idx) => {
+        const uploadedIconUrl = getStrapiMediaUrl(item.iconImage?.url);
+        return (
+          <article
+            key={`${item.title}-${item.id ?? idx}`}
+            className="flex min-h-[58px] items-center gap-[14px] rounded-[10px] bg-white px-[18px] py-2.5 text-[14.5px] font-medium text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(0,25,48,0.06)]"
+          >
+            <div
+              className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[8px] bg-[#dcecff] text-[#0b1d36] [&>svg]:h-5 [&>svg]:w-5"
+              aria-hidden="true"
+            >
+              {uploadedIconUrl ? (
+                <Image
+                  src={uploadedIconUrl}
+                  alt=""
+                  width={20}
+                  height={20}
+                  className="h-5 w-5 object-contain"
+                />
+              ) : (
+                renderNamedSvgIcon(item.icon, offset + idx, item.title)
+              )}
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <h3 className="m-0 text-[14.5px] font-medium leading-snug text-[#0b1d36]">
+                {item.title}
+              </h3>
+              {item.description ? (
+                <p className="m-0 text-[13px] font-normal leading-snug text-[#5d6478]">
+                  {renderTextWithBreaks(item.description)}
+                </p>
+              ) : null}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * Reusable Tailwind-styled Approach Grid section (2-column header followed by
+ * a 2-column grid of white cards with soft-blue icon badges).
+ */
+export function ApproachGridSection({
+  section,
+  defaults,
+}: {
+  section: SvcApproachGridSection | SvcApproachSection;
+  defaults?: ApproachGridDefaults;
+}) {
+  const pillText = cleanPill(section.pill) || defaults?.pill || 'Our Approach';
+
+  const isGridSection = section.__component === 'sections.svc-approach-grid';
+  const description = isGridSection
+    ? section.description?.trim()
+      ? section.description
+      : defaults?.description
+    : section.description1?.trim()
+      ? section.description1
+      : section.bodyOne?.trim()
+        ? section.bodyOne
+        : defaults?.description;
+
+  const rawCards: SvcApproachCardItem[] = isGridSection
+    ? section.cards ?? []
+    : (section.questionPoints ?? section.getBoxItems ?? []).map((pt) => ({
+        id: pt.id,
+        icon: pt.icon,
+        iconImage: pt.iconImage,
+        title: pt.label,
+      }));
+
+  const cards = rawCards.length > 0 ? rawCards : defaults?.cards ?? [];
+  const midPoint = Math.ceil(cards.length / 2);
+  const col1 = cards.slice(0, midPoint);
+  const col2 = cards.slice(midPoint);
+
+  return (
+    <section className="w-full bg-[#F3F4F6] py-[60px] md:py-[80px] md:pb-[74px]">
+      <div className="section-container-80">
+        <div className="grid grid-cols-1 items-start gap-[21px] lg:grid-cols-2">
+          <div className="flex flex-col items-start">
+            <p className="section-pill">{pillText}</p>
+            <h2 className="section-heading mt-3 text-left">
+              {renderHeadingParts(
+                section.headingPrefix?.trim()
+                  ? section.headingPrefix
+                  : defaults?.headingPrefix || '',
+                section.headingSerif?.trim()
+                  ? section.headingSerif
+                  : defaults?.headingSerif || '',
+                section.headingSuffix?.trim()
+                  ? section.headingSuffix
+                  : defaults?.headingSuffix
+              )}
+            </h2>
+          </div>
+
+          {description ? (
+            <div className="flex flex-col gap-2 lg:pt-10">
+              <p className="section-description m-0">
+                {renderTextWithBreaks(description)}
+              </p>
+            </div>
+          ) : null}
+        </div>
+
+        {cards.length > 0 ? (
+          <div className="mt-[30px] grid grid-cols-1 items-start gap-[21px] lg:grid-cols-2">
+            <ApproachGridColumn items={col1} offset={0} />
+            <ApproachGridColumn items={col2} offset={midPoint} />
+          </div>
+        ) : null}
+      </div>
+    </section>
+  );
+}

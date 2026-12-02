@@ -6,6 +6,7 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
 import { AiScreen } from '@/screens/ai/AiScreen';
+import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
 import {
   CANONICAL_SERVICE_PAGE_SLUGS,
   resolveCanonicalServiceSlug,
@@ -39,6 +40,19 @@ async function ServiceContent({
     ) {
       return (
         <AiScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'custom-software-development' ||
+      pageData.page.slug === 'custom-software-development'
+    ) {
+      return (
+        <CustomSoftwareScreen
           data={pageData}
           source={source}
           currentPath={`/services/${encodeURIComponent(decodedSlug)}`}

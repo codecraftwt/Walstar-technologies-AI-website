@@ -716,6 +716,25 @@ export interface SvcApproachSection {
   getBoxItems?: SvcGetItem[];
 }
 
+export interface SvcApproachCardItem {
+  id?: number;
+  icon?: string | null;
+  iconImage?: StrapiMedia | null;
+  title: string;
+  description?: string | null;
+}
+
+export interface SvcApproachGridSection {
+  __component: 'sections.svc-approach-grid';
+  id?: number;
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  headingSuffix?: string | null;
+  description?: string | null;
+  cards?: SvcApproachCardItem[];
+}
+
 export interface SvcCtaSection {
   __component: 'sections.svc-cta';
   id?: number;
@@ -798,6 +817,7 @@ export type PageSection =
   | SvcBenefitsSection
   | SvcProcessSection
   | SvcApproachSection
+  | SvcApproachGridSection
   | SvcCtaSection
   | ServiceGridSection
   | FaqSectionData;

@@ -521,9 +521,11 @@ export function renderMultilineTitle(title?: string | null): React.ReactNode {
 export function CapabilitiesBlock({
   section,
   fallbackServices,
+  forceSection80Width = false,
 }: {
   section: CapabilitiesSection | SvcCapabilitiesSection;
   fallbackServices?: ServiceItem[];
+  forceSection80Width?: boolean;
 }) {
   const isSvcCapabilities = section.__component === 'sections.svc-capabilities';
   const showCardCta = isSvcCapabilities
@@ -532,9 +534,10 @@ export function CapabilitiesBlock({
   const showOverlapBanner = isSvcCapabilities
     ? false
     : section.showOverlapBanner !== false;
-  const cardsContainerWidthClass = section.useSection80Width
-    ? 'section-container-80'
-    : 'w-[94%]';
+  const cardsContainerWidthClass =
+    forceSection80Width || section.useSection80Width
+      ? 'section-container-80'
+      : 'w-[94%]';
 
   const pill = (section.pill || 'Capabilities').replace(/^[●•\s]+/, '');
   const isLegacyHeading =
