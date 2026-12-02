@@ -652,18 +652,9 @@ export const INITIAL_PAGES = [
         ratingStars: 5,
         ratingLabel: 'Rated 5/5 on',
         ratingPlatforms: [
-          {
-            name: 'Clutch',
-            logo: { url: '/images/about/rating-clutch.svg', alternativeText: 'Clutch' },
-          },
-          {
-            name: 'Google',
-            logo: { url: '/images/about/rating-google.svg', alternativeText: 'Google' },
-          },
-          {
-            name: 'GoodFirms',
-            logo: { url: '/images/about/rating-goodfirms.svg', alternativeText: 'GoodFirms' },
-          },
+          { name: 'Clutch' },
+          { name: 'Google' },
+          { name: 'GoodFirms' },
         ],
         stats: [
           { value: '08', label: 'Products\nDeveloped' },
@@ -1948,73 +1939,109 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Digital Strategies Designed to\n',
         headingSerif: 'Drive Business Growth',
         headingSuffix: '',
+        useSection80Width: true,
+        showCardCta: true,
         capabilityItems: [
           {
             icon: 'search',
+            tag: 'ORGANIC GROWTH',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Search Engine Optimization (SEO)',
             description:
               'Technical fixes, keyword research,\non-page optimization and link\nbuilding that lift your rankings for the\nsearches your buyers actually make.',
           },
           {
             icon: 'robot',
+            tag: 'AI SEARCH',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'AI-Search Optimization',
             description:
               'Clear, well-structured, expert\ncontent with schema markup, so\nChatGPT, Gemini and Google AI\nOverviews can find, understand and\ncite your business.',
           },
           {
             icon: 'location-pin',
+            tag: 'LOCAL VISIBILITY',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Local SEO and Listing Optimization',
             description:
               'Google Business Profile setup,\nconsistent listings and location-\nfocused content that put you in front\nof nearby customers.',
           },
           {
             icon: 'document-list',
+            tag: 'CONTENT STRATEGY',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Content Marketing and Strategy',
             description:
               'Articles, guides and pages built\naround real buyer questions,\ndesigned to earn trust, rank in search\nand support the sales process.',
           },
           {
             icon: 'megaphone',
+            tag: 'PAID GROWTH',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Paid Advertising and PPC',
             description:
               'Build custom web applications\ntailored to business needs,\nstreamlining internal management,\noperations, and specialized\nworkflows.',
           },
           {
             icon: 'share',
+            tag: 'SOCIAL GROWTH',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Social Media Marketing',
             description:
               'A consistent, platform-specific\ncontent plan that builds\nawareness and engages the right\naudience, with performance\ntracked.',
           },
           {
             icon: 'email',
+            tag: 'EMAIL AUTOMATION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Email Marketing and Automation',
             description:
               'Targeted email and follow-up\nsequences that nurture leads and\nturn subscribers into customers.',
           },
           {
             icon: 'funnel',
+            tag: 'CONVERSION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Lead Generation and Conversion Optimization',
             description:
               'Gain business insights through\ncustomized dashboards, reports,\nand data visualizations that support\nsmarter decision-making.',
           },
           {
             icon: 'shopping-cart',
+            tag: 'ECOMMERCE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'eCommerce Marketing',
             description:
               'Product page SEO, shopping and\nretargeting campaigns, and\nretention marketing to grow online\nstore sales.',
           },
           {
             icon: 'analytics-bars',
+            tag: 'ANALYTICS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             title: 'Analytics and Performance Tracking',
             description:
               'GA4, conversion tracking and CRM\nconnection, with reports that show\nwhich channels bring real leads\nand revenue.',
           },
           {
             icon: 'bolt',
+            tag: 'GET STARTED',
+            bgColor: 'sky' as const,
+            isWide: true,
+            ctaStyle: 'button' as const,
             title: 'Ready to Accelerate Your Digital Growth?',
             description:
               "Let's grow your online presence and generate more qualified leads.",
-            isDark: true,
+            isDark: false,
             ctaLabel: 'Get Started ↗',
             ctaHref: '#contact-form',
           },
@@ -2106,11 +2133,12 @@ export const INITIAL_PAGES = [
         pill: '● Your goals first',
         headingPrefix: 'Digital Growth Strategies\nTailored to ',
         headingSerif: 'Your Business',
-        bodyOne:
+        description1:
           'Every business has different audiences, competition, budgets, and growth\nobjectives. We develop digital marketing strategies around your specific\nneeds rather than applying the same approach to every business.',
-        bodyTwo:
+        description2:
           'Whether you want to improve organic search rankings, increase qualified\ninquiries, strengthen AI-search visibility, or get more value from paid\ncampaigns, we help identify practical opportunities and build a strategy\naligned with your goals.\n\nOur approach emphasizes useful content, sound technical foundations,\nrelevant audience targeting, transparent reporting, and continuous\nimprovement.',
-        getBoxItems: [
+        question: '',
+        questionPoints: [
           { label: 'Useful Content', icon: 'document-text' },
           { label: 'Sound Technical Foundations', icon: 'gear' },
           { label: 'Relevant Audience Targeting', icon: 'target-arrow' },
@@ -2123,10 +2151,10 @@ export const INITIAL_PAGES = [
         pill: '● Let’s talk',
         headingPrefix: 'Ready to Turn Your Digital\nPresence Into ',
         headingSerif: 'Business Growth?',
-        bodyOne:
+        description1:
           "Let's identify the right opportunities to improve your online visibility, reach your\ntarget audience, and generate more meaningful business inquiries.",
-        ctaLabel: 'Discuss Your Growth Strategy ↗',
-        ctaHref: '#contact',
+        btn1Label: 'Discuss Your Growth Strategy ↗',
+        btn1Href: '#contact',
       },
       {
         ...SHARED_CTA_BAND,
@@ -2178,11 +2206,15 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Web & SaaS Solutions\n Designed for ',
         headingSerif: 'Your Business',
         headingSuffix: '',
+        useSection80Width: true,
+        showCardCta: false,
         description:
           'Every digital product has a purpose. Your website needs to communicate your value, your web application\n needs to solve a problem, and your SaaS platform needs to deliver a consistent experience as it grows.\n Our web and SaaS development services focus on building reliable, user-friendly, and scalable digital\n solutions aligned with your business objectives.',
         capabilityItems: [
           {
             tag: 'Custom Websites',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'monitor',
             title: 'Custom Website\n Development',
             description:
@@ -2190,6 +2222,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Smarter Operations',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'monitor-settings',
             title: 'Web Application\n Development',
             description:
@@ -2197,6 +2231,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Workflow AI',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'cloud-gear',
             title: 'SaaS Product\n Development',
             description:
@@ -2204,6 +2240,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Tailored AI',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'network-nodes',
             title: 'SaaS MVP\n Development',
             description:
@@ -2211,6 +2249,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'UI/UX Design',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'ui-layout',
             title: 'UI/UX Design &\n Product Experience',
             description:
@@ -2218,6 +2258,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Admin Dashboards',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'api-plug',
             title: 'API Development\n & Third-Party\n Integrations',
             description:
@@ -2225,6 +2267,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'Smart Assistance',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'robot',
             title: 'Generative AI &\n Business Assistants',
             description:
@@ -2232,6 +2276,8 @@ export const INITIAL_PAGES = [
           },
           {
             tag: 'App Modernization',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
             icon: 'browser-window',
             title: 'SaaS Modernization &\n Product Enhancement',
             description:
@@ -2327,20 +2373,20 @@ export const INITIAL_PAGES = [
         ],
       },
       {
-        __component: 'sections.svc-approach',
+        __component: 'sections.svc-approach-grid' as const,
         pill: '● Our Approach',
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Flexibility & Growth',
-        bodyOne:
+        description:
           'A successful website or SaaS product needs more than attractive design. It\n requires a strong technical foundation, a smooth user experience, and the\n flexibility to adapt as business needs change.\n At Walstar Technologies, we focus on building digital products with:',
-        getBoxItems: [
-          { label: 'Responsive and user-friendly interfaces', icon: 'layout-grid' },
-          { label: 'Scalable and maintainable application architecture', icon: 'network-nodes' },
-          { label: 'Performance-focused development', icon: 'bolt' },
-          { label: 'Secure authentication and access management', icon: 'shield-lock' },
-          { label: 'API and third-party service integrations', icon: 'gear' },
-          { label: 'Flexible product features and functionality', icon: 'gear' },
-          { label: 'Ongoing technical maintenance and improvements', icon: 'wrench' },
+        cards: [
+          { icon: 'layout-grid', title: 'Responsive and user-friendly interfaces' },
+          { icon: 'network-nodes', title: 'Scalable and maintainable application architecture' },
+          { icon: 'bolt', title: 'Performance-focused development' },
+          { icon: 'shield-lock', title: 'Secure authentication and access management' },
+          { icon: 'gear', title: 'API and third-party service integrations' },
+          { icon: 'gear', title: 'Flexible product features and functionality' },
+          { icon: 'wrench', title: 'Ongoing technical maintenance and improvements' },
         ],
       },
       {
@@ -2348,10 +2394,12 @@ export const INITIAL_PAGES = [
         pill: '● Let’s talk',
         headingPrefix: 'Have an Idea for Your\n Next ',
         headingSerif: 'Digital Product?',
-        bodyOne:
+        description1:
           "Whether you're planning a new website, launching a SaaS startup, or improving an existing web application,\n Walstar Technologies can help turn your idea into a functional digital product.\n Let's discuss your vision, explore the possibilities, and plan the right development approach for your business.",
-        ctaLabel: 'Discuss Your Project ↗',
-        ctaHref: '#contact',
+        btn1Label: 'Discuss Your Project ↗',
+        btn1Href: '#contact',
+        btn2Label: 'Contact Our Team ↗',
+        btn2Href: '#contact',
       },
       {
         ...SHARED_CTA_BAND,
@@ -2563,22 +2611,15 @@ export const INITIAL_PAGES = [
               'After launch, we provide technical support,\n bug fixes, updates, and feature enhancements\n to help your application evolve over time.',
           },
         ],
-        ctaCard: {
-          title: 'Ready to Launch\n Your Mobile App?',
-          description:
-            'Turn your idea into a powerful\n mobile app built for your\n business goals.',
-          ctaLabel: 'Have an App Idea? ↗',
-          ctaHref: '#contact',
-        },
       },
       {
         __component: 'sections.svc-approach',
         pill: '● Our Approach',
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Usability & Scalability',
-        bodyOne:
+        description1:
           'A successful mobile application needs more than attractive screens. It should\n provide a reliable experience, work smoothly across supported devices, and\n adapt as your business grows.\n\nWe select the development technologies and architecture based on the\n application’s functionality, target platforms, and long-term requirements.',
-        getBoxItems: [
+        questionPoints: [
           { label: 'Intuitive and user-friendly interfaces', icon: 'layout-grid' },
           { label: 'Responsive experiences across supported devices', icon: 'responsive-devices' },
           { label: 'Performance-focused application development', icon: 'gauge' },
@@ -2594,12 +2635,12 @@ export const INITIAL_PAGES = [
         pill: '● Let’s talk',
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Mobile App?',
-        bodyOne:
+        description1:
           "Let's turn your idea into a mobile experience that helps your business connect\n with customers, simplify operations, and create new opportunities for growth.",
-        ctaLabel: 'Discuss Your Project ↗',
-        ctaHref: '#contact',
-        secondaryCtaLabel: 'Contact Our Team ↗',
-        secondaryCtaHref: '#contact',
+        btn1Label: 'Discuss Your Project ↗',
+        btn1Href: '#contact',
+        btn2Label: 'Contact Our Team ↗',
+        btn2Href: '#contact',
       },
       {
         ...SHARED_CTA_BAND,

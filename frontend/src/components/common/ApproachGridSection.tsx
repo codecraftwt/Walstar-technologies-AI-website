@@ -77,9 +77,11 @@ function ApproachGridColumn({
 export function ApproachGridSection({
   section,
   defaults,
+  layout = 'grid',
 }: {
   section: SvcApproachGridSection | SvcApproachSection;
   defaults?: ApproachGridDefaults;
+  layout?: 'grid' | 'split';
 }) {
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Our Approach';
 
@@ -94,6 +96,14 @@ export function ApproachGridSection({
         ? section.bodyOne
         : defaults?.description;
 
+  const description2 = isGridSection
+    ? undefined
+    : section.description2?.trim()
+      ? section.description2
+      : section.bodyTwo?.trim()
+        ? section.bodyTwo
+        : undefined;
+
   const rawCards: SvcApproachCardItem[] = isGridSection
     ? section.cards ?? []
     : (section.questionPoints ?? section.getBoxItems ?? []).map((pt) => ({
@@ -107,6 +117,45 @@ export function ApproachGridSection({
   const midPoint = Math.ceil(cards.length / 2);
   const col1 = cards.slice(0, midPoint);
   const col2 = cards.slice(midPoint);
+
+  if (layout === 'split') {
+    return (
+      <section className="w-full bg-[#F3F4F6] py-[60px] md:py-[80px] md:pb-[74px]">
+        <div className="section-container-80 grid grid-cols-1 items-start gap-9 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col items-start gap-4">
+            <p className="section-pill">{pillText}</p>
+            <h2 className="section-heading text-left">
+              {renderHeadingParts(
+                section.headingPrefix?.trim()
+                  ? section.headingPrefix
+                  : defaults?.headingPrefix || '',
+                section.headingSerif?.trim()
+                  ? section.headingSerif
+                  : defaults?.headingSerif || '',
+                section.headingSuffix?.trim()
+                  ? section.headingSuffix
+                  : defaults?.headingSuffix
+              )}
+            </h2>
+            {description ? (
+              <p className="section-description m-0">
+                {renderTextWithBreaks(description)}
+              </p>
+            ) : null}
+            {description2 ? (
+              <p className="section-description m-0">
+                {renderTextWithBreaks(description2)}
+              </p>
+            ) : null}
+          </div>
+
+          {cards.length > 0 ? (
+            <ApproachGridColumn items={cards} offset={0} />
+          ) : null}
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="w-full bg-[#F3F4F6] py-[60px] md:py-[80px] md:pb-[74px]">

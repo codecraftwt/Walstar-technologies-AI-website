@@ -5,6 +5,8 @@ import { AboutScreen } from '@/screens/about/AboutScreen';
 import { AiScreen } from '@/screens/ai/AiScreen';
 import { ContactScreen } from '@/screens/contact/ContactScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
+import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
+import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
 import { HomeScreen } from '@/screens/homepage/HomeScreen';
 import { ServicesScreen } from '@/screens/services/ServicesScreen';
 import { resolveCanonicalServiceSlug } from '@/lib/cms-routes';
@@ -72,6 +74,20 @@ export async function ResolvedPageView({
     data.page.slug === 'service-2'
   ) {
     return <CustomSoftwareScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'digital-marketing-performance-growth' ||
+    data.page.slug === 'service-3'
+  ) {
+    return <DigitalMarketingScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'web-saas-product-development' ||
+    data.page.slug === 'service-4'
+  ) {
+    return <WebSaasScreen data={data} source={source} currentPath={currentPath} />;
   }
 
   if (data.page.pageType === 'service' || data.page.slug === 'services') {

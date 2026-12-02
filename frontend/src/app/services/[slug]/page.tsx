@@ -7,6 +7,8 @@ import { WalstarButton } from '@/components/common/WalstarButton';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
 import { AiScreen } from '@/screens/ai/AiScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
+import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
+import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
 import {
   CANONICAL_SERVICE_PAGE_SLUGS,
   resolveCanonicalServiceSlug,
@@ -53,6 +55,32 @@ async function ServiceContent({
     ) {
       return (
         <CustomSoftwareScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'digital-marketing-performance-growth' ||
+      pageData.page.slug === 'digital-marketing-performance-growth'
+    ) {
+      return (
+        <DigitalMarketingScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'web-saas-product-development' ||
+      pageData.page.slug === 'web-saas-product-development'
+    ) {
+      return (
+        <WebSaasScreen
           data={pageData}
           source={source}
           currentPath={`/services/${encodeURIComponent(decodedSlug)}`}

@@ -735,7 +735,15 @@ export default {
         strapi.log.info('[SEED SYNC] Bootstrap seed completed.');
       }
     } catch (error) {
-      strapi.log.error('[SEED SYNC] Bootstrap seed failed:', error);
+      const details =
+        error && typeof error === 'object' && 'details' in error
+          ? (error as { details?: unknown }).details
+          : undefined;
+      strapi.log.error(
+        `[SEED SYNC] Bootstrap seed failed: ${
+          error instanceof Error ? error.message : String(error)
+        }${details ? ` | details: ${JSON.stringify(details)}` : ''}`
+      );
     }
 
     // Clear API response cache immediately whenever CMS content or media is modified/published
