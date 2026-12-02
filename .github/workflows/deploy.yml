@@ -6,6 +6,10 @@ on:
       - main
   workflow_dispatch: # Allows manual trigger from GitHub Actions tab
 
+concurrency:
+  group: vps-deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Deploy to VPS
@@ -24,6 +28,8 @@ jobs:
           port: ${{ secrets.VPS_PORT || '22' }}
           script_stop: true # Stop execution immediately if any command fails
           script: |
+            set -euo pipefail
+
             # 1. Load user environment & NVM (ensures node, npm, pm2 are in PATH)
             export NVM_DIR="$HOME/.nvm"
             [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
@@ -36,24 +42,29 @@ jobs:
 
             # 2. Pull latest changes from Git
             echo "--> Pulling latest changes from Git..."
-            git pull
+            git pull origin main
 
             # 3. Build Backend (Strapi)
             echo "--> Building Backend (Strapi)..."
-            cd backend && npm run build
+            (cd backend && npm run build)
 
             # 4. Build Frontend (Next.js)
             echo "--> Building Frontend (Next.js)..."
-            cd ../frontend && npm run build
+            (cd frontend && npm run build)
 
             # 5. Return to project root
-            cd ..
+            cd /var/www/walstar-technologies-ai-website
 
-            # 6. Restart Strapi with seed sync enabled, then reset flag
+            # 6. Restart Strapi with seed sync enabled, wait for boot, then reset flag
             echo "--> Restarting walstar-strapi with FORCE_SEED_SYNC=true..."
             FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
+            sleep 5
 
             echo "--> Resetting FORCE_SEED_SYNC=false on walstar-strapi..."
             FORCE_SEED_SYNC=false pm2 restart walstar-strapi --update-env
+
+            # 7. Restart Frontend PM2 process if managed by PM2
+            echo "--> Restarting walstar-frontend..."
+            pm2 restart walstar-frontend --update-env
 
             echo "=== Deployment Completed Successfully! ==="
