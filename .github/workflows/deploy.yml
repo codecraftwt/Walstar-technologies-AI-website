@@ -19,6 +19,67 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Validate VPS_SSH_KEY format
+        shell: bash
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_PORT: ${{ secrets.VPS_PORT || '22' }}
+        run: |
+          set -euo pipefail
+
+          echo "=== SSH Secret Pre-Check ==="
+          echo "VPS_HOST non-empty: $([ -n "${VPS_HOST}" ] && echo "yes" || echo "no")"
+          echo "VPS_PORT value: ${VPS_PORT}"
+
+          if [ -z "${VPS_SSH_KEY}" ]; then
+            echo "ERROR: VPS_SSH_KEY is empty or missing in GitHub Secrets."
+            exit 1
+          fi
+
+          # Normalize CRLF line endings if copied from Windows
+          NORMALIZED_KEY="$(printf '%s\n' "${VPS_SSH_KEY}" | tr -d '\r')"
+
+          LINE_COUNT="$(printf '%s\n' "${NORMALIZED_KEY}" | wc -l | tr -d ' ')"
+          FIRST_LINE="$(printf '%s\n' "${NORMALIZED_KEY}" | head -n 1)"
+          LAST_LINE="$(printf '%s\n' "${NORMALIZED_KEY}" | tail -n 1)"
+
+          echo "Key line count: ${LINE_COUNT}"
+          echo "Key header: ${FIRST_LINE}"
+          echo "Key footer: ${LAST_LINE}"
+
+          if [[ "${FIRST_LINE}" != "-----BEGIN OPENSSH PRIVATE KEY-----" && "${FIRST_LINE}" != "-----BEGIN RSA PRIVATE KEY-----" && "${FIRST_LINE}" != "-----BEGIN EC PRIVATE KEY-----" && "${FIRST_LINE}" != "-----BEGIN PRIVATE KEY-----" ]]; then
+            echo "ERROR: Invalid private key header. Expected a PEM/OpenSSH private key BEGIN line."
+            exit 1
+          fi
+
+          if [[ "${LAST_LINE}" != "-----END OPENSSH PRIVATE KEY-----" && "${LAST_LINE}" != "-----END RSA PRIVATE KEY-----" && "${LAST_LINE}" != "-----END EC PRIVATE KEY-----" && "${LAST_LINE}" != "-----END PRIVATE KEY-----" ]]; then
+            echo "ERROR: Invalid private key footer. Expected a matching END line (check for missing ending or trailing spaces)."
+            exit 1
+          fi
+
+          TMP_KEY="$(mktemp)"
+          trap 'rm -f "${TMP_KEY}"' EXIT
+          printf '%s\n' "${NORMALIZED_KEY}" > "${TMP_KEY}"
+          chmod 600 "${TMP_KEY}"
+
+          # Verify ssh-keygen can parse the key and check if a passphrase is required
+          if ssh-keygen -y -P "" -f "${TMP_KEY}" >/dev/null 2>&1; then
+            echo "Key parse check: VALID (unencrypted / no passphrase required)"
+          else
+            PUB_CHECK_EXIT=$?
+            if ssh-keygen -lf "${TMP_KEY}" >/dev/null 2>&1; then
+              echo "WARNING: Key header/footer parsed, but ssh-keygen could not derive public key without passphrase (exit ${PUB_CHECK_EXIT}). Key may be passphrase-protected or corrupted."
+              exit 1
+            else
+              echo "ERROR: ssh-keygen failed to parse VPS_SSH_KEY. Key is malformed or truncated."
+              exit 1
+            fi
+          fi
+
+          echo "Derived public key fingerprint: $(ssh-keygen -lf "${TMP_KEY}")"
+          echo "=== SSH Secret Pre-Check Passed ==="
+
       - name: Deploy via SSH
         uses: appleboy/ssh-action@v1.2.0
         with:
