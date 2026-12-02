@@ -72,7 +72,14 @@ async function seedSingleTypes(strapi: Core.Strapi): Promise<void> {
 function extractMediaIds(value: unknown): number | number[] | undefined {
   if (Array.isArray(value)) {
     const ids = value
-      .map((v) => (v && typeof v === 'object' && typeof (v as { id?: unknown }).id === 'number' ? (v as { id: number }).id : null))
+      .map((v) =>
+        v &&
+        typeof v === 'object' &&
+        'mime' in v &&
+        typeof (v as { id?: unknown }).id === 'number'
+          ? (v as { id: number }).id
+          : null
+      )
       .filter((id): id is number => id !== null);
     return ids.length > 0 ? ids : undefined;
   }
