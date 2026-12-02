@@ -116,13 +116,32 @@ jobs:
             # 5. Return to project root
             cd /var/www/walstar-technologies-ai-website
 
-            # 6. Restart Strapi with seed sync enabled, wait for boot, then reset flag
-            echo "--> Restarting walstar-strapi with FORCE_SEED_SYNC=true..."
+            # 6. Restart Strapi with seed sync enabled, wait until Strapi bootstrap/seeding finishes, then reset flag
+            STRAPI_PORT="$(grep -E '^PORT=' backend/.env 2>/dev/null | cut -d '=' -f2 | tr -d '\r' || true)"
+            STRAPI_PORT="${STRAPI_PORT:-1337}"
+
+            wait_for_strapi() {
+              echo "--> Waiting for Strapi on http://127.0.0.1:${STRAPI_PORT}/_health..."
+              for i in $(seq 1 60); do
+                if curl -fsS "http://127.0.0.1:${STRAPI_PORT}/_health" >/dev/null 2>&1; then
+                  echo "--> Strapi is healthy (attempt ${i})."
+                  return 0
+                fi
+                sleep 2
+              done
+              echo "ERROR: Strapi failed to become healthy within 120s."
+              return 1
+            }
+
+            pm2 stop walstar-strapi || true
+            echo "--> Starting walstar-strapi with FORCE_SEED_SYNC=true..."
             FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
-            sleep 5
+            wait_for_strapi
 
             echo "--> Resetting FORCE_SEED_SYNC=false on walstar-strapi..."
+            pm2 stop walstar-strapi || true
             FORCE_SEED_SYNC=false pm2 restart walstar-strapi --update-env
+            wait_for_strapi
 
             # 7. Restart Frontend PM2 process if managed by PM2
             echo "--> Restarting walstar-frontend..."
