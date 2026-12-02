@@ -117,7 +117,7 @@ jobs:
             cd /var/www/walstar-technologies-ai-website
 
             # 6. Restart Strapi with seed sync enabled, wait until Strapi bootstrap/seeding finishes, then reset flag
-            STRAPI_PORT="$(grep -E '^PORT=' backend/.env 2>/dev/null | cut -d '=' -f2 | tr -d '\r' || true)"
+            STRAPI_PORT="$(grep -E '^PORT=' backend/.env 2>/dev/null | head -n 1 | cut -d '=' -f2 | tr -d '\r"'\'' ' || true)"
             STRAPI_PORT="${STRAPI_PORT:-1337}"
 
             wait_for_strapi() {
