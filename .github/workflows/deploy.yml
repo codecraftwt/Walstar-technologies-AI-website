@@ -121,6 +121,20 @@ jobs:
             FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
             sleep 30
 
+            echo "--> Strapi logs after seed sync:"
+            STRAPI_LOGS="$(pm2 logs walstar-strapi --nostream --lines 100 2>&1 || true)"
+            echo "$STRAPI_LOGS"
+
+            if echo "$STRAPI_LOGS" | grep -q "\[SEED SYNC\] Bootstrap seed failed"; then
+              echo "--> ERROR: Strapi seed sync FAILED!"
+              FORCE_SEED_SYNC=false pm2 restart walstar-strapi --update-env
+              exit 1
+            elif echo "$STRAPI_LOGS" | grep -q "\[SEED SYNC\] Bootstrap seed completed"; then
+              echo "--> Strapi seed sync COMPLETED!"
+            else
+              echo "--> WARNING: Seed sync completion message not seen yet in recent logs."
+            fi
+
             echo "--> Resetting FORCE_SEED_SYNC=false on walstar-strapi..."
             FORCE_SEED_SYNC=false pm2 restart walstar-strapi --update-env
 

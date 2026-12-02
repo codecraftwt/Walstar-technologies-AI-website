@@ -266,6 +266,9 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
         } as never,
         status: 'published',
       });
+      if (forceSync) {
+        strapi.log.info(`[SEED SYNC] Synced page "${item.slug}"`);
+      }
     }
   }
 }
@@ -728,11 +731,11 @@ export default {
       await ensureTickerAndWhyChooseIcons(strapi);
       await ensureServiceMedia(strapi);
       await ensureContactMedia(strapi);
+      if (process.env.FORCE_SEED_SYNC === 'true') {
+        strapi.log.info('[SEED SYNC] Bootstrap seed completed.');
+      }
     } catch (error) {
-      strapi.log.error(
-        'Initial starter bootstrap skipped or encountered an error:',
-        error
-      );
+      strapi.log.error('[SEED SYNC] Bootstrap seed failed:', error);
     }
 
     // Clear API response cache immediately whenever CMS content or media is modified/published
