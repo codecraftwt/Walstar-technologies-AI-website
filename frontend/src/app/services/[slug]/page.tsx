@@ -9,9 +9,11 @@ import { AiScreen } from '@/screens/ai/AiScreen';
 import { AmazonEbcScreen } from '@/screens/amazon-ebc/AmazonEbcScreen';
 import { CloudDevopsScreen } from '@/screens/cloud-devops/CloudDevopsScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
+import { CybersecurityScreen } from '@/screens/cybersecurity/CybersecurityScreen';
 import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
 import { EcommerceScreen } from '@/screens/ecommerce/EcommerceScreen';
 import { MobileScreen } from '@/screens/mobile/MobileScreen';
+import { UIUXScreen } from '@/screens/ui-ux/UIUXScreen';
 import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
 import {
   CANONICAL_SERVICE_PAGE_SLUGS,
@@ -137,6 +139,32 @@ async function ServiceContent({
     ) {
       return (
         <CloudDevopsScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'cybersecurity-managed-it' ||
+      pageData.page.slug === 'cybersecurity-managed-it'
+    ) {
+      return (
+        <CybersecurityScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'ui-ux-product-design' ||
+      pageData.page.slug === 'ui-ux-product-design'
+    ) {
+      return (
+        <UIUXScreen
           data={pageData}
           source={source}
           currentPath={`/services/${encodeURIComponent(decodedSlug)}`}

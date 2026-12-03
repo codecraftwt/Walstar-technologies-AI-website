@@ -2763,6 +2763,18 @@ export const DEFAULT_NAVBAR: NavbarData = {
           route: '/services/cloud-devops-platform-engineering',
           openInNewTab: false,
         },
+        {
+          label: 'Cybersecurity & Managed IT',
+          description: 'IT security, remote support & data backup',
+          route: '/services/cybersecurity-managed-it',
+          openInNewTab: false,
+        },
+        {
+          label: 'UI/UX & Product Design',
+          description: 'Research-driven interfaces, prototypes & design systems',
+          route: '/services/ui-ux-product-design',
+          openInNewTab: false,
+        },
       ],
     },
     {
@@ -2868,6 +2880,30 @@ export const DEFAULT_FOOTER: FooterData = {
 };
 
 export function getDefaultPageBySlug(slug: string): PageItem | null {
+  if (
+    slug === 'service-10' ||
+    slug === 'ui-ux-product-design' ||
+    slug === 'ui-ux-design-branding' ||
+    slug === 'ui-ux'
+  ) {
+    return (
+      DEFAULT_PAGES.find(
+        (page) => page.slug === 'service-10' || page.slug === 'ui-ux-product-design'
+      ) ?? null
+    );
+  }
+  if (
+    slug === 'service-9' ||
+    slug === 'cybersecurity-managed-it' ||
+    slug === 'cybersecurity-data-protection' ||
+    slug === 'cybersecurity'
+  ) {
+    return (
+      DEFAULT_PAGES.find(
+        (page) => page.slug === 'service-9' || page.slug === 'cybersecurity-managed-it'
+      ) ?? null
+    );
+  }
   if (
     slug === 'service-8' ||
     slug === 'cloud-devops-platform-engineering' ||

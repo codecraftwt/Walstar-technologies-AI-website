@@ -19,7 +19,13 @@ const CARD_ALIGN_CLASS: Record<'left' | 'center' | 'right', string> = {
  * Reusable Tailwind-styled split Benefit Grid section (left heading, right 2-column
  * benefit cards with full-width dark highlight card for `isDark` items).
  */
-export function BenefitGridSection({ section }: { section: SvcBenefitsSection }) {
+export function BenefitGridSection({
+  section,
+  lastCardFullWidth = false,
+}: {
+  section: SvcBenefitsSection;
+  lastCardFullWidth?: boolean;
+}) {
   const items = section.benefitItems ?? section.benefitCards ?? [];
   const pillText = cleanPill(section.pill) || 'Benefits';
   const regularItems = items.filter((it) => !it.isDark);
@@ -56,13 +62,21 @@ export function BenefitGridSection({ section }: { section: SvcBenefitsSection })
               const uploadedIconUrl = getStrapiMediaUrl(item.iconImage?.url);
               const alignClass =
                 CARD_ALIGN_CLASS[item.contentAlignment || 'left'];
+              const isFullWidth =
+                lastCardFullWidth &&
+                idx === regularItems.length - 1 &&
+                regularItems.length % 2 === 1;
               return (
                 <article
                   key={`${item.title}-${item.id ?? idx}`}
-                  className={`flex min-h-[207px] flex-col rounded-[14px] border border-[#e3e8f2] bg-white px-[22px] pt-4 pb-5 shadow-[0_4px_14px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(0,25,48,0.07)] ${alignClass}`}
+                  className={
+                    isFullWidth
+                      ? 'flex flex-col items-start gap-[18px] rounded-[14px] border border-[#e3e8f2] bg-white px-[22px] py-6 shadow-[0_4px_14px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(0,25,48,0.07)] sm:col-span-2 sm:flex-row sm:items-center'
+                      : `flex min-h-[207px] flex-col rounded-[14px] border border-[#e3e8f2] bg-white px-[22px] pt-4 pb-5 shadow-[0_4px_14px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(0,25,48,0.07)] ${alignClass}`
+                  }
                 >
                   <div
-                    className="mb-5 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#cfe6ff] text-[#1e7be0] [&>svg]:h-6 [&>svg]:w-6"
+                    className={`${isFullWidth ? '' : 'mb-5 '}grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#cfe6ff] text-[#1e7be0] [&>svg]:h-6 [&>svg]:w-6`}
                     aria-hidden="true"
                   >
                     {uploadedIconUrl ? (
@@ -77,14 +91,18 @@ export function BenefitGridSection({ section }: { section: SvcBenefitsSection })
                       renderNamedSvgIcon(item.icon, idx, item.title)
                     )}
                   </div>
-                  <h3 className="mb-2.5 text-[16px] font-medium leading-[24px] text-[#0b1033]">
-                    {renderTextWithBreaks(item.title)}
-                  </h3>
-                  {item.description ? (
-                    <p className="m-0 text-[12px] leading-[19px] text-[#555d70]">
-                      {renderTextWithBreaks(item.description)}
-                    </p>
-                  ) : null}
+                  <div className={isFullWidth ? 'flex flex-col gap-1' : undefined}>
+                    <h3
+                      className={`${isFullWidth ? 'mb-1' : 'mb-2.5'} text-[16px] font-medium leading-[24px] text-[#0b1033]`}
+                    >
+                      {renderTextWithBreaks(item.title)}
+                    </h3>
+                    {item.description ? (
+                      <p className="m-0 text-[12px] leading-[19px] text-[#555d70]">
+                        {renderTextWithBreaks(item.description)}
+                      </p>
+                    ) : null}
+                  </div>
                 </article>
               );
             })}

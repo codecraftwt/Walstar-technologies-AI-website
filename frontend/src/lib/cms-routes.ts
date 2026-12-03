@@ -29,8 +29,14 @@ export const SERVICE_CANONICAL_SLUGS: Record<string, string> = {
   'cloud-devops': 'cloud-devops-platform-engineering',
   'cloud-devops-engineering': 'cloud-devops-platform-engineering',
   'cloud-devops-platform-engineering': 'cloud-devops-platform-engineering',
+  'service-9': 'cybersecurity-managed-it',
+  'cybersecurity': 'cybersecurity-managed-it',
   'cybersecurity-data-protection': 'cybersecurity-managed-it',
+  'cybersecurity-managed-it': 'cybersecurity-managed-it',
+  'service-10': 'ui-ux-product-design',
+  'ui-ux': 'ui-ux-product-design',
   'ui-ux-design-branding': 'ui-ux-product-design',
+  'ui-ux-product-design': 'ui-ux-product-design',
   'dedicated-teams': 'white-label-development-dedicated-teams',
 };
 

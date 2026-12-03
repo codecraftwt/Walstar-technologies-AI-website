@@ -7,12 +7,14 @@ import { AmazonEbcScreen } from '@/screens/amazon-ebc/AmazonEbcScreen';
 import { CloudDevopsScreen } from '@/screens/cloud-devops/CloudDevopsScreen';
 import { ContactScreen } from '@/screens/contact/ContactScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
+import { CybersecurityScreen } from '@/screens/cybersecurity/CybersecurityScreen';
 import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
 import { EcommerceScreen } from '@/screens/ecommerce/EcommerceScreen';
 import { MobileScreen } from '@/screens/mobile/MobileScreen';
 import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
 import { HomeScreen } from '@/screens/homepage/HomeScreen';
 import { ServicesScreen } from '@/screens/services/ServicesScreen';
+import { UIUXScreen } from '@/screens/ui-ux/UIUXScreen';
 import { resolveCanonicalServiceSlug } from '@/lib/cms-routes';
 import { getResolvedPageBySlug } from '@/lib/strapi';
 
@@ -120,6 +122,20 @@ export async function ResolvedPageView({
     data.page.slug === 'service-8'
   ) {
     return <CloudDevopsScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'cybersecurity-managed-it' ||
+    data.page.slug === 'service-9'
+  ) {
+    return <CybersecurityScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'ui-ux-product-design' ||
+    data.page.slug === 'service-10'
+  ) {
+    return <UIUXScreen data={data} source={source} currentPath={currentPath} />;
   }
 
   if (data.page.pageType === 'service' || data.page.slug === 'services') {

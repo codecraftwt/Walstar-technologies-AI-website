@@ -3494,6 +3494,492 @@ export const INITIAL_PAGES = [
       },
     ],
   },
+  {
+    title: 'Cybersecurity & Managed IT Services',
+    slug: 'cybersecurity-managed-it',
+    isHomepage: false,
+    pageType: 'service' as const,
+    order: 12,
+    summary:
+      'Cybersecurity, remote IT support, infrastructure maintenance, and data backup & recovery services from Walstar Technologies.',
+    seo: {
+      metaTitle: 'Cybersecurity & Managed IT Services | Walstar Technologies',
+      metaDescription:
+        'Cybersecurity, remote IT support, infrastructure maintenance, and data backup & recovery services from Walstar Technologies.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: '● Services',
+        headlinePrefix: 'Cybersecurity &\n',
+        headlineSerif: 'Managed IT Services',
+        headlineSuffix: '',
+        description: null,
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: '● Cybersecurity & Managed IT',
+        headingPrefix: 'Keep Your Business Technology\nSecure, ',
+        headingSerif: 'Supported & Running',
+        headingSuffix: '',
+        description:
+          'Protect digital systems, maintain application health, resolve technical issues,\nand keep your business applications secure and reliable.',
+        image: {
+          url: '/images/contact-hero-building.jpg',
+          alternativeText: 'Cybersecurity and managed IT operations',
+        },
+        ctaLabel: 'Discuss Your IT Needs ↗',
+        ctaHref: '#contact',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        pill: '● Capabilities',
+        headingPrefix: 'Our Cybersecurity &\n',
+        headingSerif: 'Managed IT Services',
+        headingSuffix: '',
+        useSection80Width: true,
+        gridColumns: 'cols_4' as const,
+        showCardCta: false,
+        capabilityItems: [
+          {
+            tag: 'IT CONSULTING',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'shield-lock',
+            title: 'IT Consulting &\nTechnical\nGuidance',
+            description:
+              'Get practical guidance on IT\ninfrastructure, security best\npractices, system upgrades, and\ntechnology planning aligned with\nyour business goals.',
+          },
+          {
+            tag: 'REMOTE SUPPORT',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'head',
+            title: 'Remote IT\nSupport &\nTroubleshooting',
+            description:
+              'Resolve technical issues quickly\nwith responsive remote support\nfor workstations, software,\naccess issues, and everyday IT\nchallenges.',
+          },
+          {
+            tag: 'INFRASTRUCTURE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'monitor-settings',
+            title: 'IT\nInfrastructure\nMaintenance',
+            description:
+              'Keep servers, networks, and\nbusiness systems updated,\nmonitored, and running reliably\nwith proactive routine\nmaintenance.',
+          },
+          {
+            tag: 'DATA RECOVERY',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'db',
+            title: 'Data Backup &\nRecovery\nManagement',
+            description:
+              'Protect critical business data\nwith automated backups,\nsecure storage, and tested\nrecovery procedures to minimize\ndowntime.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-benefits',
+        pill: '● Solutions',
+        headingPrefix: 'Cybersecurity & IT\nSolutions We Help\n',
+        headingSerif: 'Businesses Implement',
+        benefitItems: [
+          {
+            icon: 'shield',
+            title: 'Data Protection',
+            description:
+              'Safeguard sensitive business and\ncustomer data with access controls,\nencryption, and security policies.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'wrench',
+            title: 'IT Maintenance',
+            description:
+              'Routine patching, system updates,\nand proactive health checks to\nprevent unexpected downtime.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'head',
+            title: 'Technical Support',
+            description:
+              'Dependable support for day-to-day\ntechnical issues, user onboarding,\nand application troubleshooting.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'users',
+            title: 'IT Consulting',
+            description:
+              'Clear recommendations for system\nimprovements, security readiness,\nand technology investments.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: '● Process',
+        headingPrefix: 'Our IT Security &\n',
+        headingSerif: 'Support Process',
+        steps: [
+          {
+            number: '01',
+            title: 'IT Assessment &\nRequirement Understanding',
+            description:
+              'We review your current systems, security\nneeds, workflows, and support challenges.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '02',
+            title: 'Review &\nRecommendations',
+            description:
+              'We identify risks, gaps, and practical\nimprovements for security and uptime.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '03',
+            title: 'Solution Planning\n& Setup',
+            description:
+              'We configure security controls, backups,\nmonitoring, and support workflows.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '04',
+            title: 'Maintenance &\nTechnical Support',
+            description:
+              'We provide ongoing remote assistance,\ntroubleshooting, and system upkeep.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '05',
+            title: 'Backup & Routine\nSystem Reviews',
+            description:
+              'We verify backups, apply updates, and\nperform scheduled system health checks.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '06',
+            title: 'Ongoing Support &\nImprovement',
+            description:
+              'We adapt IT security and support as your\nteam and systems evolve.',
+            contentAlignment: 'left' as const,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid' as const,
+        pill: '● Technologies',
+        headingPrefix: 'Technologies &\n',
+        headingSerif: 'IT Solutions',
+        description:
+          'We work with reliable IT management tools, backup systems, security practices, and support workflows tailored to your business environment.',
+        columns: 'cols_2' as const,
+        cards: [
+          {
+            icon: 'shield-lock',
+            title: 'Security & Backup',
+            point1: 'Cloud backup solutions',
+            point2: 'Firewall & network security',
+            point3: 'Endpoint protection & access control',
+          },
+          {
+            icon: 'monitor-settings',
+            title: 'IT Management & Support',
+            point1: 'Server & system administration',
+            point2: 'Operating system updates & patching',
+            point3: 'Remote support & ticket resolution',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: '● Let’s talk',
+        headingPrefix: 'Give Your Business a More\n',
+        headingSerif: 'Secure IT Foundation',
+        description1:
+          "Whether you're looking to strengthen data protection, automate backups, or get dependable IT support,\nlet's discuss how we can keep your systems secure and running smoothly.",
+        btn1Label: 'Discuss IT Security ↗',
+        btn1Href: '#contact',
+        btn2Label: 'Schedule a Consultation ↗',
+        btn2Href: '#contact',
+      },
+      {
+        ...SHARED_CTA_BAND,
+        buttonHref: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'UI/UX & Product Design',
+    slug: 'ui-ux-product-design',
+    isHomepage: false,
+    pageType: 'service' as const,
+    order: 13,
+    summary:
+      'User interface design, user experience research, wireframing, prototyping, and design systems from Walstar Technologies.',
+    seo: {
+      metaTitle: 'UI/UX & Product Design | Walstar Technologies',
+      metaDescription:
+        'User interface design, user experience research, wireframing, prototyping, and design systems from Walstar Technologies.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: '● Services',
+        headlinePrefix: 'UI/UX &\n',
+        headlineSerif: 'Product Design',
+        headlineSuffix: '',
+        description: null,
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: '● UI/UX & Product Design',
+        headingPrefix: 'Great Products Begin\nwith ',
+        headingSerif: 'Great Experiences',
+        headingSuffix: '',
+        description:
+          'Design that makes people act. We turn research and testing into clear, on-\nbrand interfaces that increase sign-ups, sales and retention.',
+        image: {
+          url: '/images/case-studies/patient-financing.jpg',
+          alternativeText: 'UI/UX and digital product design',
+        },
+        ctaLabel: 'Discuss Your Design Project ↗',
+        ctaHref: '#contact',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        pill: '● Capabilities',
+        headingPrefix: 'Design Experiences That\n',
+        headingSerif: 'Make a Difference',
+        headingSuffix: '',
+        useSection80Width: true,
+        gridColumns: 'cols_3' as const,
+        showCardCta: false,
+        description:
+          'Great design is more than aesthetics. It shapes how users understand your product, complete tasks,\nand build trust with your brand.',
+        descriptionTwo:
+          'Our UI/UX and product design services focus on clarity, usability, and visual consistency across\nwebsites, mobile apps, and SaaS platforms.',
+        capabilityItems: [
+          {
+            tag: 'RESEARCH',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'search',
+            title: 'User Interface\nDesign',
+            description:
+              'Create clean, modern, and visually\nconsistent interfaces that align with your\nbrand and make digital products intuitive.',
+          },
+          {
+            tag: 'EXPERIENCE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'users-group',
+            title: 'User Experience\nDesign',
+            description:
+              'Design logical user journeys, clear\ninformation architecture, and frictionless\ninteractions based on real user needs.',
+          },
+          {
+            tag: 'RESPONSIVE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'monitor',
+            title: 'Website\nDesign',
+            description:
+              'Craft responsive marketing websites and\nlanding pages that communicate value\nclearly and guide visitors toward action.',
+          },
+          {
+            tag: 'MOBILE APPS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'smartphone-tablet',
+            title: 'Mobile App UI/UX\nDesign',
+            description:
+              'Design native iOS and Android app\ninterfaces focused on thumb-friendly\nnavigation and effortless mobile flows.',
+          },
+          {
+            tag: 'PLATFORMS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'cloud-gear',
+            title: 'SaaS & Web\nApplication Design',
+            description:
+              'Simplify complex SaaS workflows into\norganized, scalable web application\ninterfaces that users adopt quickly.',
+          },
+          {
+            tag: 'DASHBOARDS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'analytics-bars',
+            title: 'Dashboards & Admin\nPanel Design',
+            description:
+              'Turn dense operational data into clear\ndataviz, tables, and admin controls\ndesigned for daily decision-making.',
+          },
+          {
+            tag: 'PROTOTYPES',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'layout-grid',
+            title: 'Wireframing &\nPrototyping',
+            description:
+              'Validate layouts, user flows, and\ninteractions early with clickable\nwireframes and interactive prototypes.',
+          },
+          {
+            tag: 'CONSISTENCY',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'palette',
+            title: 'Design Systems & UI\nComponents',
+            description:
+              'Build reusable component libraries,\ntypography scales, and design tokens\nfor faster, consistent product delivery.',
+          },
+          {
+            tag: 'IMPROVEMENTS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'wrench',
+            title: 'Product Redesign &\nUX Improvement',
+            description:
+              'Audit existing products to fix usability\nbottlenecks, modernize outdated UI,\nand improve conversion rates.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-benefits',
+        pill: '● Solutions',
+        headingPrefix: 'Digital Experiences\n',
+        headingSerif: 'We Design',
+        benefitItems: [
+          {
+            icon: 'monitor',
+            title: 'Business & Corporate\nWebsites',
+            description:
+              'Clear brand storytelling and conversion-\nfocused web layouts.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'smartphone-tablet',
+            title: 'Mobile\nApplications',
+            description:
+              'Intuitive iOS and Android interfaces built\nfor everyday usability.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'cloud-gear',
+            title: 'SaaS\nProducts',
+            description:
+              'Scalable multi-screen product experiences\nfor growing SaaS teams.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'analytics-bars',
+            title: 'Analytics\nDashboards',
+            description:
+              'Clean reporting interfaces that make\ncomplex data easy to act on.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'users-group',
+            title: 'Customer\nPortals',
+            description:
+              'Self-service portals designed for clarity,\naccessibility, and trust.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'shopping-cart',
+            title: 'E-Commerce\nExperiences',
+            description:
+              'Streamlined browsing, product discovery,\nand checkout journeys.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'layers',
+            title: 'Enterprise\nApplications',
+            description:
+              'Streamline complex enterprise workflows with structured, user-friendly interfaces.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: '● Process',
+        headingPrefix: 'Our UI/UX &\n',
+        headingSerif: 'Product Design Process',
+        steps: [
+          {
+            number: '01',
+            title: 'Discovery & Requirement\nUnderstanding',
+            description:
+              'We understand your business goals,\ntarget users, product scope, and core\nfunctional requirements.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '02',
+            title: 'Research &\nExperience Planning',
+            description:
+              'We map user flows, information\narchitecture, and key touchpoints before\nmoving into visual design.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '03',
+            title: 'Wireframing &\nStructure',
+            description:
+              'We create low-fidelity wireframes to\nestablish layout hierarchy, navigation,\nand screen structure.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '04',
+            title: 'UI Design &\nPrototyping',
+            description:
+              'We craft high-fidelity interfaces and\ninteractive prototypes aligned with your\nbrand identity.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '05',
+            title: 'Review & Design\nRefinement',
+            description:
+              'We gather feedback, test usability,\nand refine visual details and edge-case\nstates.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '06',
+            title: 'Developer\nHandoff',
+            description:
+              'We deliver organized Figma specs,\ncomponents, and assets for smooth\nengineering implementation.',
+            contentAlignment: 'left' as const,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: '● Let’s talk',
+        headingPrefix: 'Have an Idea for a\n',
+        headingSerif: 'Digital Product?',
+        description1:
+          "Whether you're designing a new product from scratch or improving an existing interface,\nlet's discuss how thoughtful UI/UX design can elevate your user experience.",
+        btn1Label: 'Discuss Your Design Project ↗',
+        btn1Href: '#contact',
+        btn2Label: 'Contact Our Team ↗',
+        btn2Href: '#contact',
+      },
+      {
+        ...SHARED_CTA_BAND,
+        buttonHref: '/contact',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_NAVBAR = {
@@ -3564,6 +4050,18 @@ export const INITIAL_NAVBAR = {
           label: 'Cloud, DevOps & Platform',
           description: 'Cloud architecture, CI/CD pipelines & infrastructure',
           route: '/services/cloud-devops-platform-engineering',
+          openInNewTab: false,
+        },
+        {
+          label: 'Cybersecurity & Managed IT',
+          description: 'IT security, remote support & data backup',
+          route: '/services/cybersecurity-managed-it',
+          openInNewTab: false,
+        },
+        {
+          label: 'UI/UX & Product Design',
+          description: 'Research-driven interfaces, prototypes & design systems',
+          route: '/services/ui-ux-product-design',
           openInNewTab: false,
         },
       ],
