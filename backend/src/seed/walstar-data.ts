@@ -637,7 +637,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.partner-strip' as const,
         ariaLabel: 'Partners',
-        animationDurationSeconds: 24,
+        animationDurationSeconds: 110,
         scrollDirection: 'left' as const,
         logos: SHARED_PARTNER_LOGOS,
       },
@@ -1949,7 +1949,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Search Engine Optimization (SEO)',
             description:
-              'Technical fixes, keyword research,\non-page optimization and link\nbuilding that lift your rankings for the\nsearches your buyers actually make.',
+              'Technical fixes, keyword research, on-page optimization and link building that lift your rankings for the searches your buyers actually make.',
           },
           {
             icon: 'robot',
@@ -1958,7 +1958,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'AI-Search Optimization',
             description:
-              'Clear, well-structured, expert\ncontent with schema markup, so\nChatGPT, Gemini and Google AI\nOverviews can find, understand and\ncite your business.',
+              'Clear, well-structured, expert content with schema markup, so ChatGPT, Gemini and Google AI Overviews can find, understand and cite your business.',
           },
           {
             icon: 'location-pin',
@@ -1967,7 +1967,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Local SEO and Listing Optimization',
             description:
-              'Google Business Profile setup,\nconsistent listings and location-\nfocused content that put you in front\nof nearby customers.',
+              'Google Business Profile setup, consistent listings and location-focused content that put you in front of nearby customers.',
           },
           {
             icon: 'document-list',
@@ -1976,7 +1976,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Content Marketing and Strategy',
             description:
-              'Articles, guides and pages built\naround real buyer questions,\ndesigned to earn trust, rank in search\nand support the sales process.',
+              'Articles, guides and pages built around real buyer questions, designed to earn trust, rank in search and support the sales process.',
           },
           {
             icon: 'megaphone',
@@ -1985,7 +1985,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Paid Advertising and PPC',
             description:
-              'Build custom web applications\ntailored to business needs,\nstreamlining internal management,\noperations, and specialized\nworkflows.',
+              'Targeted search, social, and display campaigns engineered to capture high-intent demand and maximize return on ad spend.',
           },
           {
             icon: 'share',
@@ -1994,7 +1994,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Social Media Marketing',
             description:
-              'A consistent, platform-specific\ncontent plan that builds\nawareness and engages the right\naudience, with performance\ntracked.',
+              'A consistent, platform-specific content plan that builds awareness and engages the right audience, with performance tracked.',
           },
           {
             icon: 'email',
@@ -2003,7 +2003,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Email Marketing and Automation',
             description:
-              'Targeted email and follow-up\nsequences that nurture leads and\nturn subscribers into customers.',
+              'Targeted email and follow-up sequences that nurture leads and turn subscribers into customers.',
           },
           {
             icon: 'funnel',
@@ -2012,7 +2012,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Lead Generation and Conversion Optimization',
             description:
-              'Gain business insights through\ncustomized dashboards, reports,\nand data visualizations that support\nsmarter decision-making.',
+              'Landing page improvements, A/B testing, and conversion tracking designed to turn more website visitors into qualified leads.',
           },
           {
             icon: 'shopping-cart',
@@ -2021,7 +2021,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'eCommerce Marketing',
             description:
-              'Product page SEO, shopping and\nretargeting campaigns, and\nretention marketing to grow online\nstore sales.',
+              'Product page SEO, shopping and retargeting campaigns, and retention marketing to grow online store sales.',
           },
           {
             icon: 'analytics-bars',
@@ -2030,7 +2030,7 @@ export const INITIAL_PAGES = [
             ctaStyle: 'none' as const,
             title: 'Analytics and Performance Tracking',
             description:
-              'GA4, conversion tracking and CRM\nconnection, with reports that show\nwhich channels bring real leads\nand revenue.',
+              'GA4, conversion tracking and CRM connection, with reports that show which channels bring real leads and revenue.',
           },
           {
             icon: 'bolt',

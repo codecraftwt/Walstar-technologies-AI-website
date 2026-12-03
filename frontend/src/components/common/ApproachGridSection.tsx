@@ -83,7 +83,7 @@ function ApproachGridCard({
         )}
       </div>
       <div className="flex flex-col gap-1.5">
-        <h3 className="m-0 text-[14.5px] font-medium leading-snug text-[#0b1d36]">
+        <h3 className="m-0 text-base font-medium leading-snug text-[#0b1d36]">
           {item.title}
         </h3>
         {points.length > 0 ? (
@@ -189,7 +189,7 @@ export function ApproachGridSection({
 
   if (layout === 'split') {
     return (
-      <section className="w-full bg-[#F3F4F6] py-[60px] md:py-[80px] md:pb-[74px]">
+      <section className="w-full bg-[#F3F4F6] py-6 md:py-12 ">
         <div className="section-container-80 grid grid-cols-1 items-start gap-9 lg:grid-cols-2 lg:gap-16">
           <div className="flex flex-col items-start gap-4">
             <p className="section-pill">{pillText}</p>
@@ -231,7 +231,7 @@ export function ApproachGridSection({
   }
 
   return (
-    <section className="w-full bg-[#F3F4F6] py-[60px] md:py-[80px] md:pb-[74px]">
+    <section className="w-full bg-[#F3F4F6] py-6 sm:py-12">
       <div className="section-container-80">
         <div className="grid grid-cols-1 items-start gap-[21px] lg:grid-cols-2">
           <div className="flex flex-col items-start">

@@ -42,7 +42,7 @@ export function BenefitGridSection({
     : undefined;
 
   return (
-    <section className="w-full bg-[#F3F4F6] py-[60px] pb-[80px]">
+    <section className="w-full bg-[#F3F4F6] py-6 sm:py-12">
       <div className="section-container-80 grid grid-cols-1 items-start gap-[30px] lg:grid-cols-[46fr_54fr]">
         <div className="flex flex-col items-start lg:sticky lg:top-8 lg:self-start">
           <p className="section-pill">{pillText}</p>

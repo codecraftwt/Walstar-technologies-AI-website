@@ -19,7 +19,7 @@ export function ProcessSection({ section }: { section: SvcProcessSection }) {
   const pillText = cleanPill(section.pill) || 'How we work';
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-12 md:py-16">
+    <section className="w-full bg-[#f5f6f8] py-4">
       <div className="section-container-80">
         <div className="mb-10 flex flex-col items-center text-center md:mb-14">
           <span className="section-pill">{pillText}</span>

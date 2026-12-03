@@ -317,7 +317,15 @@ export function Navbar({
               </div>
 
               {hasDropdown && subItems.length > 0 && isOpen ? (
-                <div className="nav-dropdown" role="menu" aria-label={item.label}>
+                <div
+                  className={
+                    subItems.length > 5
+                      ? 'absolute left-1/2 top-[calc(100%+12px)] z-[999] grid w-[min(820px,88vw)] -translate-x-1/2 grid-cols-2 gap-2 rounded-2xl border border-white/15 bg-[#101238]/95 p-4 shadow-[0_24px_56px_rgba(6,8,34,0.55)] backdrop-blur-md lg:grid-cols-3'
+                      : 'nav-dropdown z-[999]'
+                  }
+                  role="menu"
+                  aria-label={item.label}
+                >
                   {subItems.map((sub, subIdx) => {
                     const subHref = resolveRoute(sub.route, sub.page);
                     const subActive = isRouteActive(pathname, subHref);
@@ -329,7 +337,7 @@ export function Navbar({
                         role="menuitem"
                         target={sub.openInNewTab ? '_blank' : undefined}
                         rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
-                        className={`nav-dropdown-item ${subActive ? 'is-active' : ''}`}
+                        className={`nav-dropdown-item !rounded-xl ${subActive ? 'is-active' : ''}`}
                         onClick={() => setOpenDropdownKey(null)}
                       >
                         <div className="nav-dropdown-head">

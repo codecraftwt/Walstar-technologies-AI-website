@@ -11,7 +11,13 @@ import type { SvcCtaSection } from '@/types/strapi';
 /**
  * Reusable Tailwind-styled Let's Talk CTA banner section for service and landing screens.
  */
-export function LetsTalkSection({ section }: { section: SvcCtaSection }) {
+export function LetsTalkSection({
+  section,
+  className = '',
+}: {
+  section: SvcCtaSection;
+  className?: string;
+}) {
   const pillText = cleanPill(section.pill) || "Let's Talk";
   const prefix = resolveHeadingText(section.headingPrefix, 'Ready to Make Your');
   const serif = resolveHeadingText(section.headingSerif, 'Business Smarter?');
@@ -24,7 +30,7 @@ export function LetsTalkSection({ section }: { section: SvcCtaSection }) {
   const btn2Href = section.btn2Href ?? section.secondaryCtaHref ?? '#contact';
 
   return (
-    <section className="my-6 w-full md:my-10" id="cta">
+    <section className={`my-2 w-full md:my-2 ${className}`.trim()} id="cta">
       <div className="section-container-90 rounded-[24px] bg-[#2B92F3] px-6 py-16 text-center text-white shadow-[0_12px_36px_rgba(43,146,243,0.22)] md:py-20">
         <div className="mx-auto flex max-w-[680px] flex-col items-center">
           <span className="section-pill !bg-white/80 !text-[#001930]">{pillText}</span>

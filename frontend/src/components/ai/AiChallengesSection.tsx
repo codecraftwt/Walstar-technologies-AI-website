@@ -23,8 +23,8 @@ export function AiChallengesSection({ section }: { section: SvcChallengesSection
   const description2 = section.description2 ?? section.bodyTwo;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-2">
-      <div className="section-container-80 grid grid-cols-1 items-start gap-9 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+    <section className="w-full py-1">
+      <div className="section-container-80 grid grid-cols-1 items-start gap-9 lg:grid-cols-[1.15fr_1fr] lg:gap-16 pb-8">
         <div className="flex flex-col items-start gap-4">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading text-left">
@@ -43,11 +43,11 @@ export function AiChallengesSection({ section }: { section: SvcChallengesSection
         </div>
 
         {items.length > 0 ? (
-          <div className="flex flex-col gap-4 rounded-[24px] bg-[#edf6ff] p-5 sm:p-7 lg:p-8">
+          <div className="flex flex-col gap-3 rounded-sm bg-[#DDEFFF] p-4 sm:p-5 lg:p-6">
             {items.map((item, idx) => (
               <div
                 key={`${item.title}-${item.id ?? idx}`}
-                className="flex min-h-[88px] items-center gap-4 rounded-xl bg-white p-4 shadow-[0_4px_16px_rgba(0,25,48,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,25,48,0.08)] sm:px-6 sm:py-5"
+                className="flex min-h-[72px] items-center gap-4 rounded-sm  bg-white p-3 shadow-[0_4px_16px_rgba(0,25,48,0.05)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(0,25,48,0.08)] sm:px-5 sm:py-4"
               >
                 <div
                   className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#D9EDFF] text-[#0073DE] sm:h-14 sm:w-14 [&>svg]:h-6 [&>svg]:w-6"

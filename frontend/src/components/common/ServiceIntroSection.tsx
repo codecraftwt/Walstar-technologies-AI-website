@@ -49,7 +49,7 @@ export function ServiceIntroSection({
     : defaults?.headingSuffix;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-12 md:py-16">
+    <section className="w-full bg-[#f5f6f8] py-6 sm:py-12">
       <div className="section-container-80 grid grid-cols-1 items-center gap-9 lg:grid-cols-[minmax(320px,490px)_1fr] lg:gap-16">
         <div
           className="relative h-[280px] w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.07)] sm:h-[340px] lg:h-[clamp(320px,28vw,420px)]"

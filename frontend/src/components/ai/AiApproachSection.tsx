@@ -18,7 +18,7 @@ export function AiApproachSection({ section }: { section: SvcApproachSection }) 
   const pillText = cleanPill(section.pill) || 'Our Approach';
 
   return (
-    <section className="w-full bg-[#F3F4F6] py-12 md:py-16">
+    <section className="w-full bg-[#F3F4F6] py-6 sm:py-12">
       <div className="section-container-80 grid grid-cols-1 items-start gap-9 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col items-start gap-4">
           <span className="section-pill">{pillText}</span>
@@ -61,16 +61,16 @@ export function AiApproachSection({ section }: { section: SvcApproachSection }) 
                     className="flex items-center gap-3.5 border-b border-[#12385E] py-3.5 text-[14px] leading-snug text-[#E8EEF8] last:border-b-0 last:pb-1"
                   >
                     <i
-                      className="grid h-[22px] w-[22px] shrink-0 place-items-center overflow-hidden rounded-full bg-[#0077ed] text-[12px] font-bold not-italic text-white"
+                      className="grid h-7 w-7 shrink-0 place-items-center overflow-hidden rounded-full bg-[#2B92F3] text-[13px] font-bold not-italic text-white"
                       aria-hidden="true"
                     >
                       {uploadedIconUrl ? (
                         <Image
                           src={uploadedIconUrl}
                           alt=""
-                          width={14}
-                          height={14}
-                          className="h-3.5 w-3.5 object-contain"
+                          width={18}
+                          height={18}
+                          className="h-[18px] w-[18px] object-contain"
                         />
                       ) : (
                         item.icon || '✓'

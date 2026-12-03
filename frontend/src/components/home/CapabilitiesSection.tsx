@@ -12,6 +12,7 @@ import type {
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
 import {
+  cleanPill,
   renderHeadingParts,
   renderMultilineText,
 } from '@/components/common/SectionPrimitives';
@@ -160,11 +161,11 @@ export function renderCardIcon(card: WwdCardItem): React.ReactNode {
       <Image
         src={card.iconImage}
         alt=""
-        width={33}
-        height={33}
+        width={18}
+        height={18}
+        className="h-4 w-4 object-contain sm:h-5 sm:w-5"
         unoptimized
         aria-hidden="true"
-        className="wwd-ic-img"
         style={{ objectFit: 'contain', display: 'block', margin: 'auto' }}
       />
     );
@@ -184,11 +185,11 @@ export function renderCardIcon(card: WwdCardItem): React.ReactNode {
       <Image
         src={card.iconImage}
         alt=""
-        width={33}
-        height={33}
+        width={18}
+        height={18}
+        className="h-4 w-4 object-contain sm:h-5 sm:w-5"
         unoptimized
         aria-hidden="true"
-        className="wwd-ic-img"
         style={{ objectFit: 'contain', display: 'block', margin: 'auto' }}
       />
     );
@@ -723,14 +724,14 @@ export function CapabilitiesBlock({
                 >
                   <div className="flex w-full items-center justify-between gap-3">
                     {card.tag ? (
-                      <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0A6FD8]">
-                        {card.tag}
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0A6FD8] before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-[#0077ed] before:content-['']">
+                        {cleanPill(card.tag)}
                       </span>
                     ) : (
                       <span />
                     )}
                     <span
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white text-[#0B1D36] shadow-sm sm:h-12 sm:w-12 [&_img]:h-6 [&_img]:w-6 [&_svg]:h-5 [&_svg]:w-5 sm:[&_svg]:h-6 sm:[&_svg]:w-6"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0B1D36] shadow-sm sm:h-10 sm:w-10 [&_img]:!h-4 [&_img]:!w-4 sm:[&_img]:!h-5 sm:[&_img]:!w-5 [&_svg]:h-4 [&_svg]:w-4 sm:[&_svg]:h-5 sm:[&_svg]:w-5"
                       aria-hidden="true"
                     >
                       {renderCardIcon(card)}
@@ -743,7 +744,7 @@ export function CapabilitiesBlock({
                   </h3>
                   <p className="mt-2 w-full font-[Poppins,system-ui,sans-serif] text-[14px] font-normal leading-[20px] text-[#4b5563] sm:text-[15px] sm:leading-[22px]">
                     {typeof card.description === 'string'
-                      ? renderMultilineText(card.description)
+                      ? card.description.replace(/\s+/g, ' ').trim()
                       : card.description}
                   </p>
                   {showCardCta && cardCtaLabel && card.ctaStyle !== 'none' ? (

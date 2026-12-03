@@ -95,6 +95,7 @@ function renderUiUxSection(
         <LetsTalkSection
           key={`uiux-cta-${idx}`}
           section={section}
+          className="pt-10"
         />
       );
     case 'sections.faq-section':

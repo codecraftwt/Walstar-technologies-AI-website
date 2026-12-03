@@ -31,7 +31,7 @@ export function ServiceApproachSection({
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Our Approach';
 
   return (
-    <section className="w-full bg-[#F3F4F6] py-12 md:py-16">
+    <section className="w-full bg-[#F3F4F6] py-6 sm:py-12">
       <div className="section-container-80 grid grid-cols-1 items-start gap-9 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col items-start gap-4">
           <p className="section-pill">{pillText}</p>
