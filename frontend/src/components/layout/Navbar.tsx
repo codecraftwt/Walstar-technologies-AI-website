@@ -282,7 +282,7 @@ export function Navbar({
           return (
             <li
               key={itemKey}
-              className="nav-item-wrap"
+              className={`nav-item-wrap ${subItems.length > 5 ? '!static' : ''}`}
               onMouseEnter={() => {
                 if (hasDropdown) setOpenDropdownKey(itemKey);
               }}
@@ -320,7 +320,7 @@ export function Navbar({
                 <div
                   className={
                     subItems.length > 5
-                      ? 'absolute left-1/2 top-[calc(100%+12px)] z-[999] grid w-[min(820px,88vw)] -translate-x-1/2 grid-cols-2 gap-2 rounded-2xl border border-white/15 bg-[#101238]/95 p-4 shadow-[0_24px_56px_rgba(6,8,34,0.55)] backdrop-blur-md lg:grid-cols-3'
+                      ? 'absolute left-1/2 top-full z-[999] grid max-h-[75vh] w-[min(920px,90vw)] -translate-x-1/2 grid-cols-1 gap-1.5 overflow-y-auto rounded-2xl border border-white/15 bg-[#101238]/95 p-3 shadow-[0_24px_56px_rgba(6,8,34,0.55)] backdrop-blur-md sm:grid-cols-2 lg:grid-cols-3'
                       : 'nav-dropdown z-[999]'
                   }
                   role="menu"
@@ -337,17 +337,17 @@ export function Navbar({
                         role="menuitem"
                         target={sub.openInNewTab ? '_blank' : undefined}
                         rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
-                        className={`nav-dropdown-item !rounded-xl ${subActive ? 'is-active' : ''}`}
+                        className={`nav-dropdown-item min-w-0 !rounded-xl !p-2.5 transition-colors hover:bg-white/10 ${subActive ? 'is-active' : ''}`}
                         onClick={() => setOpenDropdownKey(null)}
                       >
                         <div className="nav-dropdown-head">
-                          <span className="nav-dropdown-label">{sub.label}</span>
+                          <span className="nav-dropdown-label whitespace-normal break-words">{sub.label}</span>
                           {sub.badge ? (
-                            <span className="nav-dropdown-badge">{sub.badge}</span>
+                            <span className="nav-dropdown-badge shrink-0">{sub.badge}</span>
                           ) : null}
                         </div>
                         {sub.description ? (
-                          <span className="nav-dropdown-desc">{sub.description}</span>
+                          <span className="nav-dropdown-desc mt-1 block whitespace-normal break-words leading-snug">{sub.description}</span>
                         ) : null}
                       </Link>
                     );
