@@ -13,6 +13,11 @@
       "allowedTypes": ["images"]
     },
     "title": { "type": "string", "required": true },
-    "description": { "type": "text" }
+    "description": { "type": "text" },
+    "point1": { "type": "string" },
+    "point2": { "type": "string" },
+    "point3": { "type": "string" },
+    "point4": { "type": "string" },
+    "point5": { "type": "string" }
   }
 }

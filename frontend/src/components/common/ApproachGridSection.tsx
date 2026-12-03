@@ -21,51 +21,111 @@ export interface ApproachGridDefaults {
   cards?: SvcApproachCardItem[];
 }
 
+function renderBulletedLines(text: string) {
+  const lines = text
+    .replace(/\r\n/g, '\n')
+    .replace(/\\n/g, '\n')
+    .split('\n')
+    .map((line) => line.replace(/^[•\-\*]\s*/, '').trim())
+    .filter(Boolean);
+
+  if (lines.length === 0) return null;
+
+  return (
+    <ul className="m-0 list-disc space-y-1 pl-4 text-[13px] font-normal leading-relaxed text-[#5d6478]">
+      {lines.map((line, i) => (
+        <li key={i}>{line}</li>
+      ))}
+    </ul>
+  );
+}
+
+function ApproachGridCard({
+  item,
+  index,
+  bulletedDescription = false,
+}: {
+  item: SvcApproachCardItem;
+  index: number;
+  bulletedDescription?: boolean;
+}) {
+  const uploadedIconUrl = getStrapiMediaUrl(item.iconImage?.url);
+  const points = [
+    item.point1,
+    item.point2,
+    item.point3,
+    item.point4,
+    item.point5,
+  ]
+    .map((p) => p?.trim())
+    .filter((p): p is string => Boolean(p));
+  const hasBody = Boolean(item.description?.trim()) || points.length > 0;
+  return (
+    <article
+      className={`flex min-h-[58px] gap-[14px] rounded-[10px] bg-white px-[18px] text-[14.5px] font-medium text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(0,25,48,0.06)] ${
+        hasBody ? 'items-start py-5' : 'items-center py-2.5'
+      }`}
+    >
+      <div
+        className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[8px] bg-[#dcecff] text-[#0b1d36] [&>svg]:h-5 [&>svg]:w-5"
+        aria-hidden="true"
+      >
+        {uploadedIconUrl ? (
+          <Image
+            src={uploadedIconUrl}
+            alt=""
+            width={20}
+            height={20}
+            className="h-5 w-5 object-contain"
+          />
+        ) : (
+          renderNamedSvgIcon(item.icon, index, item.title)
+        )}
+      </div>
+      <div className="flex flex-col gap-1.5">
+        <h3 className="m-0 text-[14.5px] font-medium leading-snug text-[#0b1d36]">
+          {item.title}
+        </h3>
+        {points.length > 0 ? (
+          <ul className="m-0 list-disc space-y-1 pl-4 text-[13px] font-normal leading-relaxed text-[#5d6478]">
+            {points.map((pt, i) => (
+              <li key={i}>{pt}</li>
+            ))}
+          </ul>
+        ) : null}
+        {item.description ? (
+          bulletedDescription ? (
+            renderBulletedLines(item.description)
+          ) : (
+            <p className="m-0 text-[13px] font-normal leading-relaxed text-[#5d6478]">
+              {renderTextWithBreaks(item.description)}
+            </p>
+          )
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
 function ApproachGridColumn({
   items,
   offset,
+  bulletedDescription = false,
 }: {
   items: SvcApproachCardItem[];
   offset: number;
+  bulletedDescription?: boolean;
 }) {
   return (
     <div className="grid gap-[13px]">
-      {items.map((item, idx) => {
-        const uploadedIconUrl = getStrapiMediaUrl(item.iconImage?.url);
-        return (
-          <article
-            key={`${item.title}-${item.id ?? idx}`}
-            className="flex min-h-[58px] items-center gap-[14px] rounded-[10px] bg-white px-[18px] py-2.5 text-[14.5px] font-medium text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(0,25,48,0.06)]"
-          >
-            <div
-              className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[8px] bg-[#dcecff] text-[#0b1d36] [&>svg]:h-5 [&>svg]:w-5"
-              aria-hidden="true"
-            >
-              {uploadedIconUrl ? (
-                <Image
-                  src={uploadedIconUrl}
-                  alt=""
-                  width={20}
-                  height={20}
-                  className="h-5 w-5 object-contain"
-                />
-              ) : (
-                renderNamedSvgIcon(item.icon, offset + idx, item.title)
-              )}
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <h3 className="m-0 text-[14.5px] font-medium leading-snug text-[#0b1d36]">
-                {item.title}
-              </h3>
-              {item.description ? (
-                <p className="m-0 text-[13px] font-normal leading-snug text-[#5d6478]">
-                  {renderTextWithBreaks(item.description)}
-                </p>
-              ) : null}
-            </div>
-          </article>
-        );
-      })}
+      {items.map((item, idx) => (
+        <ApproachGridCard
+          key={`${item.title}-${item.id ?? idx}`}
+          item={item}
+          index={offset + idx}
+          bulletedDescription={bulletedDescription}
+        />
+      ))}
     </div>
   );
 }
@@ -78,10 +138,14 @@ export function ApproachGridSection({
   section,
   defaults,
   layout = 'grid',
+  columns,
+  bulletedDescription,
 }: {
   section: SvcApproachGridSection | SvcApproachSection;
   defaults?: ApproachGridDefaults;
   layout?: 'grid' | 'split';
+  columns?: 2 | 3;
+  bulletedDescription?: boolean;
 }) {
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Our Approach';
 
@@ -114,6 +178,11 @@ export function ApproachGridSection({
       }));
 
   const cards = rawCards.length > 0 ? rawCards : defaults?.cards ?? [];
+  const effectiveColumns =
+    columns ?? (isGridSection && section.columns === 'cols_3' ? 3 : 2);
+  const useBulletedDescription =
+    bulletedDescription ??
+    (isGridSection ? Boolean(section.bulletedDescription) : false);
   const midPoint = Math.ceil(cards.length / 2);
   const col1 = cards.slice(0, midPoint);
   const col2 = cards.slice(midPoint);
@@ -150,7 +219,11 @@ export function ApproachGridSection({
           </div>
 
           {cards.length > 0 ? (
-            <ApproachGridColumn items={cards} offset={0} />
+            <ApproachGridColumn
+              items={cards}
+              offset={0}
+              bulletedDescription={useBulletedDescription}
+            />
           ) : null}
         </div>
       </section>
@@ -188,10 +261,31 @@ export function ApproachGridSection({
         </div>
 
         {cards.length > 0 ? (
-          <div className="mt-[30px] grid grid-cols-1 items-start gap-[21px] lg:grid-cols-2">
-            <ApproachGridColumn items={col1} offset={0} />
-            <ApproachGridColumn items={col2} offset={midPoint} />
-          </div>
+          effectiveColumns === 3 ? (
+            <div className="mt-[30px] grid grid-cols-1 items-stretch gap-[21px] md:grid-cols-2 lg:grid-cols-3">
+              {cards.map((item, idx) => (
+                <ApproachGridCard
+                  key={`${item.title}-${item.id ?? idx}`}
+                  item={item}
+                  index={idx}
+                  bulletedDescription={useBulletedDescription}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-[30px] grid grid-cols-1 items-start gap-[21px] lg:grid-cols-2">
+              <ApproachGridColumn
+                items={col1}
+                offset={0}
+                bulletedDescription={useBulletedDescription}
+              />
+              <ApproachGridColumn
+                items={col2}
+                offset={midPoint}
+                bulletedDescription={useBulletedDescription}
+              />
+            </div>
+          )
         ) : null}
       </div>
     </section>

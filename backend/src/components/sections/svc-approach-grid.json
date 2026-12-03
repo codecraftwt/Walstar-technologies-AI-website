@@ -11,6 +11,15 @@
     "headingSerif": { "type": "string" },
     "headingSuffix": { "type": "string" },
     "description": { "type": "text" },
+    "columns": {
+      "type": "enumeration",
+      "enum": ["cols_2", "cols_3"],
+      "default": "cols_2"
+    },
+    "bulletedDescription": {
+      "type": "boolean",
+      "default": false
+    },
     "cards": {
       "type": "component",
       "repeatable": true,

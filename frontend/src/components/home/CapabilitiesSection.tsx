@@ -20,7 +20,7 @@ import {
 export function WwdArrowIcon() {
   return (
     <svg
-      className="wwd-arrow"
+      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
       width="16"
       height="16"
       viewBox="0 0 16 16"
@@ -676,15 +676,14 @@ export function CapabilitiesBlock({
         className={`section-container-90 relative z-[2] mt-4 md:mt-6 bg-[#001930] rounded-4xl py-10 md:py-14 ${
           showOverlapBanner ? 'pb-28 md:pb-32' : ''
         }`}
-        id="cap"
-        aria-labelledby="wwd-title"
+        aria-labelledby="capabilities-title"
       >
         <div className="mx-auto w-full">
-          <div className="text-center">
-            <span className="pill">{pill}</span>
+          <div className="flex w-full flex-col items-center text-center">
+            <span className="section-pill mx-auto">{pill}</span>
             <h2
-              id="wwd-title"
-              className="section-heading my-4 text-center !text-white"
+              id="capabilities-title"
+              className="mx-auto my-4 w-full text-center font-[Urbanist,Poppins,system-ui,sans-serif] text-[clamp(28px,2.7vw,44px)] font-semibold leading-[1.18] tracking-[-0.015em] text-white"
             >
               {renderHeadingParts(prefix, serif, suffix)}
             </h2>

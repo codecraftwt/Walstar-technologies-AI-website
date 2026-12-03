@@ -3,6 +3,8 @@ import { DetailShell } from '@/components/common/DetailShell';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
 import { AboutScreen } from '@/screens/about/AboutScreen';
 import { AiScreen } from '@/screens/ai/AiScreen';
+import { AmazonEbcScreen } from '@/screens/amazon-ebc/AmazonEbcScreen';
+import { CloudDevopsScreen } from '@/screens/cloud-devops/CloudDevopsScreen';
 import { ContactScreen } from '@/screens/contact/ContactScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
 import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
@@ -104,6 +106,20 @@ export async function ResolvedPageView({
     data.page.slug === 'service-6'
   ) {
     return <EcommerceScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'amazon-ebc-brand-content' ||
+    data.page.slug === 'service-7'
+  ) {
+    return <AmazonEbcScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'cloud-devops-platform-engineering' ||
+    data.page.slug === 'service-8'
+  ) {
+    return <CloudDevopsScreen data={data} source={source} currentPath={currentPath} />;
   }
 
   if (data.page.pageType === 'service' || data.page.slug === 'services') {

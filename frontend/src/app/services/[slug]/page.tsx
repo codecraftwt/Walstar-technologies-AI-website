@@ -6,6 +6,8 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
 import { AiScreen } from '@/screens/ai/AiScreen';
+import { AmazonEbcScreen } from '@/screens/amazon-ebc/AmazonEbcScreen';
+import { CloudDevopsScreen } from '@/screens/cloud-devops/CloudDevopsScreen';
 import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
 import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
 import { EcommerceScreen } from '@/screens/ecommerce/EcommerceScreen';
@@ -109,6 +111,32 @@ async function ServiceContent({
     ) {
       return (
         <EcommerceScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'amazon-ebc-brand-content' ||
+      pageData.page.slug === 'amazon-ebc-brand-content'
+    ) {
+      return (
+        <AmazonEbcScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'cloud-devops-platform-engineering' ||
+      pageData.page.slug === 'cloud-devops-platform-engineering'
+    ) {
+      return (
+        <CloudDevopsScreen
           data={pageData}
           source={source}
           currentPath={`/services/${encodeURIComponent(decodedSlug)}`}

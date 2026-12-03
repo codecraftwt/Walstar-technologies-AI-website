@@ -2936,6 +2936,564 @@ export const INITIAL_PAGES = [
       },
     ],
   },
+  {
+    title: 'Amazon EBC & Brand Content',
+    slug: 'amazon-ebc-brand-content',
+    isHomepage: false,
+    pageType: 'service' as const,
+    order: 10,
+    summary:
+      'Amazon A+ Content, Enhanced Brand Content (EBC), Brand Stories, and Amazon Brand Store design from Walstar Technologies.',
+    seo: {
+      metaTitle: 'Amazon EBC & Brand Content | Walstar Technologies',
+      metaDescription:
+        'Amazon A+ Content, Enhanced Brand Content (EBC), Brand Stories, and Amazon Brand Store design from Walstar Technologies.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: '● Services',
+        headlinePrefix: 'Amazon EBC &\n',
+        headlineSerif: 'Brand Content',
+        headlineSuffix: '',
+        description: null,
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: '● Amazon Brand & Marketplace',
+        headingPrefix: 'Helping Brands Build a\n',
+        headingSerif: 'Stronger Presence',
+        headingSuffix: ' on Amazon',
+        description:
+          'Enhance your Amazon product listings with compelling A+ Content, engaging\nBrand Stories, and professional Brand Stores that build trust, showcase your\nbrand, and drive more conversions.',
+        image: {
+          url: '/images/case-studies/jockey-australia.jpg',
+          alternativeText: 'Amazon EBC and Brand Store creative design',
+        },
+        ctaLabel: 'Discuss Your Project ↗',
+        ctaHref: '#contact',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        pill: '● Capabilities',
+        headingPrefix: 'Amazon Marketplace Solutions\nDesigned ',
+        headingSerif: 'Around Your Brand',
+        headingSuffix: '',
+        useSection80Width: true,
+        showCardCta: false,
+        description:
+          'Whether you are launching new products or scaling an established brand on Amazon, our creative\nand marketplace specialists help you stand out with high-converting A+ Content and Brand Stores.',
+        capabilityItems: [
+          {
+            tag: 'CATALOGING',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'layers',
+            title: 'Amazon\nCataloging\nServices',
+            description:
+              'Structure product titles, bullet points,\nbackend attributes, and variations for\nclearer discoverability.',
+          },
+          {
+            tag: 'A+ CONTENT',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'document-list',
+            title: 'Amazon A+\nBrand\nContent',
+            description:
+              'Create rich visual modules that explain\nproduct benefits, build buyer trust,\nand improve conversion rates.',
+          },
+          {
+            tag: 'LAYOUTS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'layout-grid',
+            title: 'Custom\nModule Layout\nPlanning',
+            description:
+              'Plan module hierarchies and visual\nstorytelling tailored to your product\ncategory and buyer journey.',
+          },
+          {
+            tag: 'VISUALS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'palette',
+            title: 'Feature\nImage\nHighlights',
+            description:
+              'Design crisp feature callouts and\nbenefit-led graphics that make key\nselling points easy to scan.',
+          },
+          {
+            tag: 'COMPARISONS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'bars',
+            title: 'Comparison\nCharts',
+            description:
+              'Showcase product variations and\ncross-sell complementary SKUs with\nclear comparison tables.',
+          },
+          {
+            tag: 'LIFESTYLE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'users-group',
+            title: 'Lifestyle\nCreative\nSections',
+            description:
+              'Connect with shoppers through real-\nworld product imagery and relatable\nuse-case storytelling.',
+          },
+          {
+            tag: 'BRANDING',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'megaphone',
+            title: 'Brand\nMessaging\nAlignment',
+            description:
+              'Maintain consistent tone, typography,\nand brand guidelines across all\nAmazon product detail pages.',
+          },
+          {
+            tag: 'OPTIMIZATION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'settings-target',
+            title: 'Custom\nModule Design\nSupport',
+            description:
+              'Support ongoing content updates,\nseasonal refreshes, and A+ module\noptimizations as your catalog grows.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-benefits',
+        pill: '● Solutions',
+        headingPrefix: 'Amazon Brand Store\nSolutions ',
+        headingSerif: 'We Build',
+        benefitItems: [
+          {
+            icon: 'layout-grid',
+            title: 'Store Structure\nPlanning',
+            description:
+              'Organize your Brand Store hierarchy\nand page flow for effortless browsing.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'palette',
+            title: 'Homepage\nDesign',
+            description:
+              'Create a welcoming storefront landing\npage that highlights flagship products.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'layers',
+            title: 'Category &\nCollection Pages',
+            description:
+              'Group products logically so shoppers\ncan explore collections with ease.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'sliders',
+            title: 'Product Navigation\nSetup',
+            description:
+              'Build clear menus and visual tiles\nfor quick discovery across categories.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'store',
+            title: 'Brand-Focused\nContent Layouts',
+            description:
+              'Showcase your brand story, values,\nand differentiators inside Amazon.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'wrench',
+            title: 'Store Updates &\nEnhancements',
+            description:
+              'Keep your Brand Store updated with\nnew launches and seasonal campaigns.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: '● Process',
+        headingPrefix: 'Our Amazon Marketplace\n',
+        headingSerif: 'Development Process',
+        steps: [
+          {
+            number: '01',
+            title: 'Discovery & Brand Audit',
+            description:
+              'We review your existing listings, catalog\nstructure, brand guidelines, and\ncompetitor positioning.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '02',
+            title: 'Content Strategy',
+            description:
+              'We plan A+ Content modules, Brand Story\nmessaging, and Brand Store page hierarchy.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '03',
+            title: 'Design & Module Layout',
+            description:
+              'We design custom graphics, comparison\ncharts, and responsive layouts aligned\nwith Amazon standards.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '04',
+            title: 'Development & Setup',
+            description:
+              'We assemble and configure A+ modules\nand Brand Store pages ready for review.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '05',
+            title: 'Review & Optimization',
+            description:
+              'We validate compliance, mobile\nreadability, and visual clarity before\npublishing.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '06',
+            title: 'Ongoing Support',
+            description:
+              'We assist with new SKU rollouts, seasonal\nupdates, and storefront enhancements.',
+            contentAlignment: 'left' as const,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid' as const,
+        pill: '● Our Approach',
+        headingPrefix: 'Built for Seamless Shopping &\nReliable ',
+        headingSerif: 'Store Management',
+        description:
+          'Every Amazon brand needs clear product storytelling, compliant A+ modules, and an intuitive Brand Store that turns marketplace traffic into loyal customers.',
+        cards: [
+          { icon: 'layout-grid', title: 'Catalog & listing alignment' },
+          { icon: 'document-list', title: 'Conversion-focused A+ module copy' },
+          { icon: 'palette', title: 'Consistent brand visual identity' },
+          { icon: 'bars', title: 'Structured product comparison tables' },
+          { icon: 'smartphone-tablet', title: 'Mobile-friendly module layouts' },
+          { icon: 'store', title: 'Multi-page Brand Store navigation' },
+          { icon: 'shield-lock', title: 'Amazon guideline compliance' },
+          { icon: 'users-group', title: 'Customer-centric product storytelling' },
+          { icon: 'gauge', title: 'High-resolution visual optimization' },
+          { icon: 'wrench', title: 'Ongoing storefront updates & support' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: '● Let’s talk',
+        headingPrefix: 'Ready to Strengthen Your\n',
+        headingSerif: 'Amazon Brand Presence?',
+        description1:
+          "Whether you're launching new A+ Content, building an Amazon Brand Store, or refreshing your\nproduct catalog, let's discuss how we can elevate your brand on Amazon.",
+        btn1Label: 'Discuss Your Project ↗',
+        btn1Href: '#contact',
+        btn2Label: 'Contact Our Team ↗',
+        btn2Href: '#contact',
+      },
+      {
+        ...SHARED_CTA_BAND,
+        buttonHref: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'Cloud, DevOps & Platform Engineering',
+    slug: 'cloud-devops-platform-engineering',
+    isHomepage: false,
+    pageType: 'service' as const,
+    order: 11,
+    summary:
+      'Cloud architecture, CI/CD automation, containerization, server management, and DevOps engineering from Walstar Technologies.',
+    seo: {
+      metaTitle: 'Cloud, DevOps & Platform Engineering | Walstar Technologies',
+      metaDescription:
+        'Cloud architecture, CI/CD automation, containerization, server management, and DevOps engineering from Walstar Technologies.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: '● Services',
+        headlinePrefix: 'Cloud, DevOps &\n',
+        headlineSerif: 'Platform Engineering',
+        headlineSuffix: '',
+        description: null,
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: '● Cloud & DevOps Engineering',
+        headingPrefix: 'Powering Your Applications with\nReliable ',
+        headingSerif: 'Cloud Infrastructure',
+        headingSuffix: '',
+        description:
+          'Scale with confidence through secure cloud architecture and automated\ndeployment, keeping platforms fast, stable and cost-efficient.',
+        image: {
+          url: '/images/contact-keyboard.jpg',
+          alternativeText: 'Cloud infrastructure and DevOps engineering',
+        },
+        ctaLabel: 'Discuss Your Cloud Project ↗',
+        ctaHref: '#contact',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        pill: '● Capabilities',
+        headingPrefix: 'Reliable Cloud Infrastructure for\n',
+        headingSerif: 'Growing Businesses',
+        headingSuffix: '',
+        useSection80Width: true,
+        gridColumns: 'cols_3' as const,
+        showCardCta: false,
+        description:
+          'Whether you are migrating legacy workloads, automating CI/CD pipelines, or scaling production\napplications, our cloud and DevOps engineers build reliable, secure foundations.',
+        descriptionTwo:
+          'We design cloud architectures that balance performance, uptime, security, and cost control\nas your business grows.',
+        capabilityItems: [
+          {
+            tag: 'ARCHITECTURE',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'cloud-gear',
+            title: 'Cloud\nInfrastructure Setup',
+            description:
+              'Design and provision scalable cloud\nenvironments with networking, storage,\nand access controls tailored to your\napplication workloads.',
+          },
+          {
+            tag: 'MIGRATION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'cloud-upload',
+            title: 'Cloud Migration &\nDeployment',
+            description:
+              'Migrate applications, databases, and\nservices to the cloud with structured\nplanning and minimal downtime.',
+          },
+          {
+            tag: 'AUTOMATION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'flow',
+            title: 'CI/CD Pipeline\nImplementation',
+            description:
+              'Automate code builds, testing, and\ndeployments to deliver updates faster\nand reduce manual release errors.',
+          },
+          {
+            tag: 'SERVERS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'db',
+            title: 'Server Configuration\n& Management',
+            description:
+              'Configure, harden, and maintain Linux\nand cloud servers for consistent uptime\nand dependable performance.',
+          },
+          {
+            tag: 'DEVOPS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'gear',
+            title: 'DevOps\nAutomation',
+            description:
+              'Streamline infrastructure provisioning,\nenvironment parity, and operational\nworkflows with repeatable automation.',
+          },
+          {
+            tag: 'CONTAINERS',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'layers',
+            title: 'Containerization &\nApplication Deployment',
+            description:
+              'Package and orchestrate applications\nusing containers for portable, scalable,\nand consistent deployments.',
+          },
+          {
+            tag: 'MONITORING',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'analytics-bars',
+            title: 'Cloud Monitoring &\nPerformance Management',
+            description:
+              'Track server health, resource usage,\nlogs, and alerts to detect issues early\nand maintain application reliability.',
+          },
+          {
+            tag: 'RELIABILITY',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'shield-lock',
+            title: 'Backup & Recovery\nIntegration',
+            description:
+              'Implement automated backups,\nsnapshots, and disaster recovery plans\nto protect critical business data.',
+          },
+          {
+            tag: 'OPTIMIZATION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'wrench',
+            title: 'Cloud Maintenance\n& Technical Support',
+            description:
+              'Provide ongoing patching, cost\noptimization, troubleshooting, and\ninfrastructure support as traffic grows.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-benefits',
+        pill: '● Solutions',
+        headingPrefix: 'Cloud & DevOps\nSolutions We Help\n',
+        headingSerif: 'Businesses Implement',
+        benefitItems: [
+          {
+            icon: 'cloud-upload',
+            title: 'Cloud Hosting\nEnvironments',
+            description:
+              'Reliable production hosting tailored to\nyour application performance and uptime\nrequirements.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'layers',
+            title: 'Application Deployment\nWorkflows',
+            description:
+              'Consistent, repeatable release workflows\nfor web, mobile, and SaaS applications.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'monitor-settings',
+            title: 'Development &\nStaging Environments',
+            description:
+              'Isolated staging and testing setups so\nteams can validate changes safely before\nproduction.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'flow',
+            title: 'Automated Build &\nDeployment Pipelines',
+            description:
+              'End-to-end CI/CD pipelines that speed up\ndelivery and reduce manual deployment\nrisks.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'gauge',
+            title: 'Application\nMonitoring Setup',
+            description:
+              'Centralized metrics, uptime alerts, and\nperformance dashboards for proactive\noperations.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'shield-lock',
+            title: 'Backup & Recovery\nSolutions',
+            description:
+              'Scheduled backups and recovery drills\nto safeguard databases, files, and\nconfigurations.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: '● Process',
+        headingPrefix: 'Our Cloud & DevOps\n',
+        headingSerif: 'Implementation Process',
+        steps: [
+          {
+            number: '01',
+            title: 'Infrastructure Analysis\n& Assessment',
+            description:
+              'We review your current hosting, workloads,\ntraffic patterns, security posture, and\noperational bottlenecks.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '02',
+            title: 'Architecture\nPlanning',
+            description:
+              'We design a scalable cloud topology,\nselect appropriate services, and plan\ndeployment and security controls.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '03',
+            title: 'Cloud Setup &\nConfiguration',
+            description:
+              'We provision networks, servers, databases,\nstorage, and environment configurations\nwith security best practices.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '04',
+            title: 'Automation &\nPipeline Setup',
+            description:
+              'We configure CI/CD pipelines, container\nworkflows, and automated deployment\nscripts for reliable releases.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '05',
+            title: 'Testing & Security\nVerification',
+            description:
+              'We validate failover, backups, access\npermissions, and load handling before\ngoing live.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '06',
+            title: 'Ongoing Maintenance &\nOptimization',
+            description:
+              'We monitor uptime, apply updates,\noptimize cloud costs, and support your\ngrowing infrastructure.',
+            contentAlignment: 'left' as const,
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid' as const,
+        pill: '● Technologies',
+        headingPrefix: 'Technologies & Platforms\n',
+        headingSerif: 'We Work With',
+        description:
+          'We support modern cloud platforms, automation tools, and deployment stacks tailored to your infrastructure needs.',
+        columns: 'cols_3' as const,
+        cards: [
+          {
+            icon: 'cloud-gear',
+            title: 'Cloud Platforms',
+            point1: 'Amazon Web Services (AWS)',
+            point2: 'Microsoft Azure',
+            point3: 'Google Cloud Platform (GCP)',
+          },
+          {
+            icon: 'flow',
+            title: 'DevOps & Automation',
+            point1: 'GitHub Actions',
+            point2: 'GitLab CI/CD',
+            point3: 'Jenkins',
+          },
+          {
+            icon: 'layers',
+            title: 'Containerization & Monitoring',
+            point1: 'Docker',
+            point2: 'Kubernetes',
+            point3: 'Prometheus & Grafana',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: '● Let’s talk',
+        headingPrefix: 'Ready to Improve Your\n',
+        headingSerif: 'Cloud Infrastructure?',
+        description1:
+          "Whether you're migrating to the cloud, automating deployments, or improving platform reliability,\nlet's discuss how we can build a scalable cloud foundation for your business.",
+        btn1Label: 'Discuss Your Project ↗',
+        btn1Href: '#contact',
+        btn2Label: 'Contact Our Team ↗',
+        btn2Href: '#contact',
+      },
+      {
+        ...SHARED_CTA_BAND,
+        buttonHref: '/contact',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_NAVBAR = {
@@ -2994,6 +3552,18 @@ export const INITIAL_NAVBAR = {
           label: 'ECommerce & Shopify Solutions',
           description: 'High-converting online stores & B2B commerce portals',
           route: '/services/ecommerce-shopify-solutions',
+          openInNewTab: false,
+        },
+        {
+          label: 'Amazon EBC & Brand Content',
+          description: 'Amazon A+ Content, Brand Stories & Brand Stores',
+          route: '/services/amazon-ebc-brand-content',
+          openInNewTab: false,
+        },
+        {
+          label: 'Cloud, DevOps & Platform',
+          description: 'Cloud architecture, CI/CD pipelines & infrastructure',
+          route: '/services/cloud-devops-platform-engineering',
           openInNewTab: false,
         },
       ],

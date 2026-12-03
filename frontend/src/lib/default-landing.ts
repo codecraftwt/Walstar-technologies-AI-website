@@ -2751,6 +2751,18 @@ export const DEFAULT_NAVBAR: NavbarData = {
           route: '/services/ecommerce-shopify-solutions',
           openInNewTab: false,
         },
+        {
+          label: 'Amazon EBC & Brand Content',
+          description: 'Amazon A+ Content, Brand Stories & Brand Stores',
+          route: '/services/amazon-ebc-brand-content',
+          openInNewTab: false,
+        },
+        {
+          label: 'Cloud, DevOps & Platform',
+          description: 'Cloud architecture, CI/CD pipelines & infrastructure',
+          route: '/services/cloud-devops-platform-engineering',
+          openInNewTab: false,
+        },
       ],
     },
     {
@@ -2856,6 +2868,25 @@ export const DEFAULT_FOOTER: FooterData = {
 };
 
 export function getDefaultPageBySlug(slug: string): PageItem | null {
+  if (
+    slug === 'service-8' ||
+    slug === 'cloud-devops-platform-engineering' ||
+    slug === 'cloud-devops-engineering' ||
+    slug === 'cloud-devops'
+  ) {
+    return (
+      DEFAULT_PAGES.find(
+        (page) => page.slug === 'service-8' || page.slug === 'cloud-devops-platform-engineering'
+      ) ?? null
+    );
+  }
+  if (slug === 'service-7' || slug === 'amazon-ebc-brand-content' || slug === 'amazon-ebc') {
+    return (
+      DEFAULT_PAGES.find(
+        (page) => page.slug === 'service-7' || page.slug === 'amazon-ebc-brand-content'
+      ) ?? null
+    );
+  }
   if (slug === 'service-6' || slug === 'ecommerce-shopify-solutions' || slug === 'ecommerce-shopify') {
     return (
       DEFAULT_PAGES.find(

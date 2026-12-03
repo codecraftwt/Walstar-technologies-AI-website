@@ -722,6 +722,11 @@ export interface SvcApproachCardItem {
   iconImage?: StrapiMedia | null;
   title: string;
   description?: string | null;
+  point1?: string | null;
+  point2?: string | null;
+  point3?: string | null;
+  point4?: string | null;
+  point5?: string | null;
 }
 
 export interface SvcApproachGridSection {
@@ -732,6 +737,8 @@ export interface SvcApproachGridSection {
   headingSerif?: string | null;
   headingSuffix?: string | null;
   description?: string | null;
+  columns?: 'cols_2' | 'cols_3' | null;
+  bulletedDescription?: boolean | null;
   cards?: SvcApproachCardItem[];
 }
 
