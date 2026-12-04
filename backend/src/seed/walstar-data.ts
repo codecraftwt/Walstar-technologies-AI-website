@@ -3980,6 +3980,171 @@ export const INITIAL_PAGES = [
       },
     ],
   },
+  {
+    title: 'White-Label Development & Dedicated Teams',
+    slug: 'white-label-development-dedicated-teams',
+    isHomepage: false,
+    pageType: 'service',
+    order: 15,
+    seo: {
+      metaTitle: 'White-Label Development & Dedicated Teams | Walstar Technologies',
+      metaDescription:
+        'Extend your agency or business capabilities with dedicated white-label engineering teams, flexible engagement models, and reliable delivery.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        eyebrowPill: 'SERVICES',
+        headline: 'White-Label Development\n& Dedicated Teams',
+        subheadline: '',
+        primaryButtonLabel: '',
+        primaryButtonHref: '',
+        secondaryButtonLabel: '',
+        secondaryButtonHref: '',
+      },
+      {
+        __component: 'sections.service-intro',
+        pill: 'Dedicated Engineering Partner',
+        heading: 'Your Technology Partner Behind\nevery Successful Project',
+        description:
+          'Scale your delivery capacity without overhead. Our white-label engineering teams work seamlessly under your brand, processes, and quality standards.',
+        buttonLabel: 'Explore Partnership Models',
+        buttonHref: '#flexibility',
+      },
+      {
+        __component: 'sections.capabilities',
+        pill: 'OUR CAPABILITIES',
+        heading: 'Extend Your Development Capabilities\nwith the Right Technology Partner',
+        subheading:
+          'From full-stack web & SaaS platforms to mobile apps, cloud infrastructure, and ongoing maintenance, our teams integrate directly into your workflow.',
+        cards: [
+          {
+            pill: 'WEB & SAAS',
+            title: 'Full-Stack Web\nDevelopment',
+            description:
+              'Scalable React, Next.js, Node.js, and modern web applications built to your exact specifications.',
+          },
+          {
+            pill: 'MOBILE',
+            title: 'iOS, Android &\nCross-Platform',
+            description:
+              'Native and React Native / Flutter mobile apps engineered for performance and reliability.',
+          },
+          {
+            pill: 'ECOMMERCE',
+            title: 'Custom Storefronts\n& Integrations',
+            description:
+              'High-converting Shopify, headless commerce, and custom B2B portal implementations.',
+          },
+          {
+            pill: 'DEVOPS',
+            title: 'Cloud, CI/CD &\nInfrastructure',
+            description:
+              'Automated deployments, cloud architecture, monitoring, and security hardening.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.flexibility-section',
+        pill: 'ENGAGEMENT MODELS',
+        heading: 'Flexible Engagement\nModels for Your Business',
+        subheading:
+          'Choose the collaboration structure that fits your pipeline, timeline, and budget.',
+        cards: [
+          {
+            title: 'Dedicated Development Team',
+            description:
+              'Full-time engineers embedded into your workflow, tools, and daily standups.',
+            points: [
+              '100% dedicated to your projects',
+              'Direct communication with developers',
+              'Flexible monthly scaling',
+            ],
+          },
+          {
+            title: 'White-Label Agency Partner',
+            description:
+              'End-to-end project delivery under your brand name with strict NDA protection.',
+            points: [
+              'Zero client-facing Walstar branding',
+              'Fixed-scope or milestone-based delivery',
+              'Complete IP & source code ownership',
+            ],
+          },
+        ],
+      },
+      {
+        __component: 'sections.benefit-grid',
+        pill: 'WHO WE HELP',
+        heading: 'Who Can Benefit from\nOur Development\nPartnerships?',
+        items: [
+          {
+            title: 'Digital & Creative Agencies',
+            description:
+              'Expand technical capacity and take on complex builds without hiring full-time.',
+          },
+          {
+            title: 'Growing Startups',
+            description:
+              'Accelerate product roadmaps with vetted senior engineers ready to ship.',
+          },
+          {
+            title: 'Enterprise IT Teams',
+            description:
+              'Augment internal teams for specialized cloud, AI, or modernization initiatives.',
+          },
+          {
+            title: 'Product Companies',
+            description:
+              'Maintain velocity across parallel feature streams and long-term support.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.process-grid',
+        pill: 'HOW WE WORK',
+        heading: 'Our Partnership &\nDevelopment Process',
+        items: [
+          {
+            title: '1. Discovery & Alignment',
+            description:
+              'We align on your tech stack, workflows, NDA requirements, and delivery goals.',
+          },
+          {
+            title: '2. Team Onboarding',
+            description:
+              'Hand-picked engineers join your Slack, Jira, GitHub, and sprint ceremonies.',
+          },
+          {
+            title: '3. Agile Delivery & QA',
+            description:
+              'Transparent sprint demos, automated testing, and consistent code quality.',
+          },
+          {
+            title: '4. Scale & Ongoing Support',
+            description:
+              'Scale team size up or down effortlessly as your project pipeline evolves.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.cta-band',
+        pill: 'CTA',
+        heading: 'Looking for a Reliable\nDevelopment Partner?',
+        subheading:
+          'Let us help you deliver high-quality digital products on time and under your brand.',
+        buttonLabel: 'Book a Strategy Call',
+        buttonHref: '/contact',
+      },
+      {
+        __component: 'sections.lets-talk',
+        pill: "LET'S TALK",
+        heading: 'Have a Project or Partnership in Mind?',
+        buttonLabel: 'Contact Us',
+        buttonHref: '/contact',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_NAVBAR = {

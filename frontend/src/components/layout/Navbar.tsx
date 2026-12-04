@@ -118,22 +118,24 @@ function SubItemIcon({
     : 'border-[#0A76E8]/30';
   const bgClass = active ? 'bg-[#F4691F]/20' : 'bg-[#0A76E8]/15';
   const tile = cx(
-    'grid h-10 w-10 flex-none place-items-center rounded-xl border',
+    'grid h-11 w-11 flex-none place-items-center rounded-full border p-2',
     colorClass,
     borderClass,
     bgClass,
-    'transition-colors duration-200',
+    'transition-colors duration-200 [&_svg]:h-full [&_svg]:w-full',
   );
 
   if (iconUrl) {
     return (
-      <Image
-        src={iconUrl}
-        alt={sub.label}
-        width={24}
-        height={24}
-        className={cx('h-8 w-8 object-contain', tile)}
-      />
+      <span className={tile}>
+        <Image
+          src={iconUrl}
+          alt={sub.label}
+          width={28}
+          height={28}
+          className="h-full w-full object-contain"
+        />
+      </span>
     );
   }
 
@@ -372,7 +374,7 @@ function MegaPanel({
                 rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
                 onClick={onNavigate}
                 className={cx(
-                  'group/card flex items-start gap-3.5 rounded-2xl border p-3.5 no-underline outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
+                  'group/card flex items-start gap-3.5 rounded-2xl border p-4 no-underline outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
                   subActive
                     ? 'border-[#F4691F]/40 bg-[#F4691F]/[0.08]'
                     : 'border-white/[0.07] bg-white/[0.03] hover:border-[#0A76E8]/45 hover:bg-white/[0.07]'
