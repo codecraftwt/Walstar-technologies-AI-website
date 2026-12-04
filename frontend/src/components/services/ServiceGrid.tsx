@@ -19,7 +19,7 @@ export interface ServiceGridCardItem {
   icon: ReactNode;
 }
 
-function IconAiChip() {
+export function IconAiChip() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="6" y="6" width="12" height="12" rx="2" />
@@ -46,7 +46,7 @@ function IconAiChip() {
   );
 }
 
-function IconMegaphone() {
+export function IconMegaphone() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M3 10v4.5h3.2L13 19V5.5L6.2 10z" />
@@ -61,7 +61,7 @@ function IconMegaphone() {
   );
 }
 
-function IconCodeWindow() {
+export function IconCodeWindow() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="4" width="18" height="16" rx="2.5" />
@@ -78,7 +78,7 @@ function IconCodeWindow() {
   );
 }
 
-function IconMonitorSettings() {
+export function IconMonitorSettings() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="3.5" width="18" height="13.5" rx="2" />
@@ -101,7 +101,7 @@ function IconMonitorSettings() {
   );
 }
 
-function IconPhone() {
+export function IconPhone() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect
@@ -125,7 +125,7 @@ function IconPhone() {
   );
 }
 
-function IconShoppingBag() {
+export function IconShoppingBag() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4.5 8.5h15l.9 12.5H3.6z" />
@@ -140,7 +140,7 @@ function IconShoppingBag() {
   );
 }
 
-function IconCloudShield() {
+export function IconCloudShield() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 19a5 5 0 01-.6-9.9A6.2 6.2 0 0118.2 10 4.5 4.5 0 0117.5 19z" />
@@ -153,7 +153,7 @@ function IconCloudShield() {
   );
 }
 
-function IconShieldCheck() {
+export function IconShieldCheck() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 2l8 3v6.5c0 5-3.4 8.7-8 10.5-4.6-1.8-8-5.5-8-10.5V5z" />
@@ -169,7 +169,7 @@ function IconShieldCheck() {
   );
 }
 
-function IconUiDesign() {
+export function IconUiDesign() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <rect x="3" y="3" width="18" height="14" rx="2" />
@@ -191,7 +191,7 @@ function IconUiDesign() {
   );
 }
 
-function IconTeam() {
+export function IconTeam() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="9" cy="8" r="3.4" />
@@ -202,7 +202,7 @@ function IconTeam() {
   );
 }
 
-function IconStoreFront() {
+export function IconStoreFront() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M4 9l1.5-5h13L20 9v1a2.5 2.5 0 01-4 1.5 2.5 2.5 0 01-4 0A2.5 2.5 0 018 11.5 2.5 2.5 0 014 10z" />
@@ -352,7 +352,7 @@ function isMeaningfulMediaUrl(url?: string | null): url is string {
   return !trimmed.includes('placeholder');
 }
 
-function resolveServiceIconBySlug(slug: string): ReactNode {
+export function resolveServiceIconBySlug(slug: string): ReactNode {
   const key = slug.toLowerCase();
   if (key.includes('ai')) return <IconAiChip />;
   if (key.includes('marketing') || key.includes('growth')) return <IconMegaphone />;

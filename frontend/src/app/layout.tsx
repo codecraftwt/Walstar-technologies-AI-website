@@ -1,12 +1,31 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { getSiteSetting, getStrapiMediaUrl } from "@/lib/strapi";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Walstar Technologies | AI, Automation & Software",
-  description:
-    "We combine artificial intelligence, intelligent automation, and modern software engineering to help brands work smarter, innovate faster, and scale with confidence.",
-};
+const DEFAULT_FAVICON =
+  "https://strapicrm.walstartechnologies.com/uploads/favicon_f31ff945db.png";
+
+async function getCachedFaviconUrl(): Promise<string> {
+  "use cache";
+  const { data: siteSetting } = await getSiteSetting();
+  return getStrapiMediaUrl(siteSetting?.favicon?.url) || DEFAULT_FAVICON;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const faviconUrl = await getCachedFaviconUrl();
+
+  return {
+    title: "Walstar Technologies | AI, Automation & Software",
+    description:
+      "We combine artificial intelligence, intelligent automation, and modern software engineering to help brands work smarter, innovate faster, and scale with confidence.",
+    icons: {
+      icon: faviconUrl,
+      shortcut: faviconUrl,
+      apple: faviconUrl,
+    },
+  };
+}
 
 export default function RootLayout({
   children,

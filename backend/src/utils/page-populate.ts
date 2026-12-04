@@ -13,6 +13,7 @@ export const NAVBAR_POPULATE = {
           page: {
             fields: ['title', 'slug', 'isHomepage'],
           },
+          icon: true,
         },
       },
     },

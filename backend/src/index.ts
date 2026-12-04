@@ -66,6 +66,12 @@ async function seedSingleTypes(strapi: Core.Strapi): Promise<void> {
       data: INITIAL_SITE_SETTING,
       status: 'published',
     });
+  } else {
+    await siteSettingService.update({
+      documentId: existingSiteSetting.documentId,
+      data: INITIAL_SITE_SETTING,
+      status: 'published',
+    });
   }
 }
 

@@ -24,6 +24,12 @@
     "badge": {
       "type": "string"
     },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
     "openInNewTab": {
       "type": "boolean",
       "default": false

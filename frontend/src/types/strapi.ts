@@ -63,6 +63,7 @@ export interface SiteSetting {
   documentId?: string;
   siteName: string;
   siteLogo?: StrapiMedia | null;
+  favicon?: StrapiMedia | null;
   logoAccentText: string;
   footerLogoAccentText: string;
   topbarEmail: string;
@@ -860,6 +861,7 @@ export interface SubNavItem {
   page?: NavPageRef | null;
   badge?: string | null;
   openInNewTab?: boolean;
+  icon?: StrapiMedia | null;
 }
 
 export interface NavItem {
