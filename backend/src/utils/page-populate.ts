@@ -205,6 +205,13 @@ export const PAGE_POPULATE = {
           },
         },
       },
+      'sections.svc-flexibility': {
+        populate: {
+          cards: {
+            populate: ['iconImage'],
+          },
+        },
+      },
       'sections.svc-cta': true,
       'sections.service-grid': {
         populate: {

@@ -4,6 +4,7 @@ export * from './BenefitGridSection';
 export * from './BenefitsSection';
 export * from './CmsStatusPanel';
 export * from './DetailShell';
+export * from './FlexibilitySection';
 export * from './LetsTalkSection';
 export * from './PageLoadingSkeleton';
 export * from './ProcessGridSection';

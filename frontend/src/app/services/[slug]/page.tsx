@@ -15,6 +15,7 @@ import { EcommerceScreen } from '@/screens/ecommerce/EcommerceScreen';
 import { MobileScreen } from '@/screens/mobile/MobileScreen';
 import { UIUXScreen } from '@/screens/ui-ux/UIUXScreen';
 import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
+import { WhiteLabelScreen } from '@/screens/white-label/WhiteLabelScreen';
 import {
   CANONICAL_SERVICE_PAGE_SLUGS,
   resolveCanonicalServiceSlug,
@@ -165,6 +166,19 @@ async function ServiceContent({
     ) {
       return (
         <UIUXScreen
+          data={pageData}
+          source={source}
+          currentPath={`/services/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
+
+    if (
+      decodedSlug === 'white-label-development-dedicated-teams' ||
+      pageData.page.slug === 'white-label-development-dedicated-teams'
+    ) {
+      return (
+        <WhiteLabelScreen
           data={pageData}
           source={source}
           currentPath={`/services/${encodeURIComponent(decodedSlug)}`}

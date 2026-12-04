@@ -2775,6 +2775,12 @@ export const DEFAULT_NAVBAR: NavbarData = {
           route: '/services/ui-ux-product-design',
           openInNewTab: false,
         },
+        {
+          label: 'White-Label & Dedicated Teams',
+          description: 'Confidential agency delivery & dedicated developers',
+          route: '/services/white-label-development-dedicated-teams',
+          openInNewTab: false,
+        },
       ],
     },
     {
@@ -2880,6 +2886,20 @@ export const DEFAULT_FOOTER: FooterData = {
 };
 
 export function getDefaultPageBySlug(slug: string): PageItem | null {
+  if (
+    slug === 'service-11' ||
+    slug === 'white-label-development-dedicated-teams' ||
+    slug === 'dedicated-teams' ||
+    slug === 'white-label'
+  ) {
+    return (
+      DEFAULT_PAGES.find(
+        (page) =>
+          page.slug === 'service-11' ||
+          page.slug === 'white-label-development-dedicated-teams'
+      ) ?? null
+    );
+  }
   if (
     slug === 'service-10' ||
     slug === 'ui-ux-product-design' ||

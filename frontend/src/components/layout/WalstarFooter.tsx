@@ -476,49 +476,29 @@ export function WalstarFooter({
         <div className="copy">
           <span className="copy-text">{resolved.copyrightText}</span>
           <div className="copy-right">
-            <span className="soc2" aria-label="Social links">
-              {(() => {
-                const getSocialPriority = (platform: string): number => {
-                  const p = platform.trim().toLowerCase();
-                  if (p === 'twitter' || p === 'x' || p.includes('twitter')) return 1;
-                  if (p === 'insta' || p.includes('instagram') || p === 'ig') return 2;
-                  if (p === 'facebook' || p.includes('facebook') || p === 'fb') return 3;
-                  return 99;
-                };
-
-                const matched = (resolved.socialLinks || [])
-                  .filter((s) => getSocialPriority(s.platform) <= 3)
-                  .sort(
-                    (a, b) => getSocialPriority(a.platform) - getSocialPriority(b.platform)
-                  );
-
-                const displaySocials =
-                  matched.length > 0
-                    ? matched
-                    : [
-                        { platform: 'Twitter', href: '#cta' },
-                        { platform: 'Instagram', href: '#cta' },
-                        { platform: 'Facebook', href: '#cta' },
-                      ];
-
-                return displaySocials.map((social) => {
-                  const openNewTab =
-                    Boolean((social.openInNewTab ?? true) && social.href?.startsWith('http'));
-                  return (
-                    <a
-                      key={`footer-${social.platform}`}
-                      href={social.href || '#cta'}
-                      aria-label={social.platform}
-                      title={social.platform}
-                      className={social.icon?.url ? 'has-custom-icon' : undefined}
-                      target={openNewTab ? '_blank' : undefined}
-                      rel={openNewTab ? 'noopener noreferrer' : undefined}
-                    >
-                      <SocialIconContent social={social} />
-                    </a>
-                  );
-                });
-              })()}
+            <span className="flex items-center gap-2" aria-label="Social links">
+              {resolved.socialLinks.map((social) => {
+                const hasCustomIcon = Boolean(social.icon?.url);
+                const openNewTab =
+                  social.openInNewTab && social.href.startsWith('http');
+                return (
+                  <a
+                    key={`${social.platform}-${social.href}`}
+                    href={social.href}
+                    aria-label={social.platform}
+                    title={social.platform}
+                    className={
+                      hasCustomIcon
+                        ? 'grid h-[26px] w-[26px] place-items-center overflow-hidden rounded-[5px]'
+                        : 'grid h-[26px] w-[26px] place-items-center rounded-[5px] bg-[#E96D01] text-white transition-colors hover:bg-[#d46201] [&_svg]:h-[13px] [&_svg]:w-[13px]'
+                    }
+                    target={openNewTab ? '_blank' : undefined}
+                    rel={openNewTab ? 'noopener noreferrer' : undefined}
+                  >
+                    <SocialIconContent social={social} />
+                  </a>
+                );
+              })}
             </span>
           </div>
         </div>

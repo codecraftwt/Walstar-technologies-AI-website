@@ -15,6 +15,7 @@ import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
 import { HomeScreen } from '@/screens/homepage/HomeScreen';
 import { ServicesScreen } from '@/screens/services/ServicesScreen';
 import { UIUXScreen } from '@/screens/ui-ux/UIUXScreen';
+import { WhiteLabelScreen } from '@/screens/white-label/WhiteLabelScreen';
 import { resolveCanonicalServiceSlug } from '@/lib/cms-routes';
 import { getResolvedPageBySlug } from '@/lib/strapi';
 
@@ -136,6 +137,13 @@ export async function ResolvedPageView({
     data.page.slug === 'service-10'
   ) {
     return <UIUXScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (
+    data.page.slug === 'white-label-development-dedicated-teams' ||
+    data.page.slug === 'service-11'
+  ) {
+    return <WhiteLabelScreen data={data} source={source} currentPath={currentPath} />;
   }
 
   if (data.page.pageType === 'service' || data.page.slug === 'services') {

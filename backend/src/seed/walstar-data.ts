@@ -5,10 +5,10 @@ export const INITIAL_SITE_SETTING = {
   topbarEmail: 'sales@walstartechnologies.com',
   topbarPhone: '+91 9665764568',
   socialLinks: [
-    { platform: 'LinkedIn', href: '#cta' },
-    { platform: 'X', href: '#cta' },
-    { platform: 'Facebook', href: '#cta' },
-    { platform: 'Instagram', href: '#cta' },
+    { platform: 'LinkedIn', href: '#' },
+    { platform: 'X', href: '#' },
+    { platform: 'Facebook', href: '#' },
+    { platform: 'Instagram', href: '#' },
   ],
   navLinks: [
     { label: 'Home', href: '/', hasDropdown: false },
@@ -139,7 +139,7 @@ const SHARED_CTA_BAND = {
   heading: 'Still have a question?',
   subheading: 'Our team is happy to help.',
   buttonLabel: 'Talk to Our Team ↗',
-  buttonHref: '#footer-consultation',
+  buttonHref: '#',
 };
 
 const CONTACT_INTEREST_OPTIONS = [
@@ -630,9 +630,9 @@ export const INITIAL_PAGES = [
         description:
           'Your Technology Partner for AI-Powered Software Development & Digital Growth.\nWalstar Technologies helps startups, SMEs, and enterprises build intelligent AI\nsolutions, scalable software, high-performance websites, and digital experiences\nthat turn business ideas into measurable results.',
         primaryCtaLabel: 'Get a Free Consultation ↗',
-        primaryCtaHref: '#cap',
+        primaryCtaHref: '#',
         secondaryCtaLabel: 'View Our Work ↗',
-        secondaryCtaHref: '#case',
+        secondaryCtaHref: '#',
       },
       {
         __component: 'sections.partner-strip' as const,
@@ -728,7 +728,7 @@ export const INITIAL_PAGES = [
         subtitle:
           'Selected technology projects built where clean engineering meets measurable business impact, reliability and data-led performance.',
         ctaLabel: 'View All Case Studies ↗',
-        ctaHref: '#case',
+        ctaHref: '#',
         showAllCaseStudies: true,
         ctaBannerTitle: "Let's Turn Your Idea Into Something Exceptional.",
         ctaBannerDescription:
@@ -1255,7 +1255,7 @@ export const INITIAL_PAGES = [
         heading: 'Still have a question?',
         subheading: 'Our team is happy to help.',
         buttonLabel: 'Talk to Our Team ↗',
-        buttonHref: '#contact-form',
+        buttonHref: '#',
       },
     ],
   },
@@ -1342,7 +1342,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'AI Solutions & Business Automation',
         },
         ctaLabel: 'Get a Free AI Consultation ↗',
-        ctaHref: '#contact-form',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-challenges' as const,
@@ -1567,7 +1567,7 @@ export const INITIAL_PAGES = [
         description2:
           "Let's discuss your goals and find the right solution for your business.",
         btn1Label: 'Discuss Your AI Project ↗',
-        btn1Href: '#contact-form',
+        btn1Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -1617,7 +1617,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Custom Software Built for Your Business',
         },
         ctaLabel: 'Discuss Your Software Project ↗',
-        ctaHref: '#cta',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities' as const,
@@ -1702,7 +1702,7 @@ export const INITIAL_PAGES = [
             description: '',
             isDark: false,
             ctaLabel: 'Discuss Your Project ↗',
-            ctaHref: '#contact-form',
+            ctaHref: '#',
           },
         ],
       },
@@ -1845,7 +1845,7 @@ export const INITIAL_PAGES = [
         description1:
           'Let\'s discuss your business challenges, understand your requirements, and explore\nhow custom software can simplify your operations and support your growth.',
         btn1Label: 'Discuss Your Software Project ↗',
-        btn1Href: '#cta',
+        btn1Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -1853,7 +1853,7 @@ export const INITIAL_PAGES = [
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
-        buttonHref: '#cta',
+        buttonHref: '#',
       },
     ],
   },
@@ -1931,7 +1931,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Marketing team reviewing performance dashboards',
         },
         ctaLabel: 'Free AI & SEO Audit ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -2043,7 +2043,7 @@ export const INITIAL_PAGES = [
               "Let's grow your online presence and generate more qualified leads.",
             isDark: false,
             ctaLabel: 'Get Started ↗',
-            ctaHref: '#contact-form',
+            ctaHref: '#',
           },
         ],
       },
@@ -2154,7 +2154,7 @@ export const INITIAL_PAGES = [
         description1:
           "Let's identify the right opportunities to improve your online visibility, reach your\ntarget audience, and generate more meaningful business inquiries.",
         btn1Label: 'Discuss Your Growth Strategy ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -2198,7 +2198,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Team working with web application dashboards',
         },
         ctaLabel: 'Discuss Your Web Project ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -2397,9 +2397,9 @@ export const INITIAL_PAGES = [
         description1:
           "Whether you're planning a new website, launching a SaaS startup, or improving an existing web application,\n Walstar Technologies can help turn your idea into a functional digital product.\n Let's discuss your vision, explore the possibilities, and plan the right development approach for your business.",
         btn1Label: 'Discuss Your Project ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
         btn2Label: 'Contact Our Team ↗',
-        btn2Href: '#contact',
+        btn2Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -2443,7 +2443,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Person holding a smartphone showing app analytics',
         },
         ctaLabel: 'Discuss Your App Project ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -2659,9 +2659,9 @@ export const INITIAL_PAGES = [
         description1:
           "Let's turn your idea into a mobile experience that helps your business connect\n with customers, simplify operations, and create new opportunities for growth.",
         btn1Label: 'Discuss Your Project ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
         btn2Label: 'Contact Our Team ↗',
-        btn2Href: '#contact',
+        btn2Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -2705,7 +2705,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Online store and eCommerce shopping experience',
         },
         ctaLabel: 'Discuss Your Store ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -2926,9 +2926,9 @@ export const INITIAL_PAGES = [
         description1:
           "Whether you're launching a new Shopify store or upgrading an existing eCommerce platform,\nlet's discuss how we can build a seamless online shopping experience for your customers.",
         btn1Label: 'Discuss Your Store ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
         btn2Label: 'Contact Our Team ↗',
-        btn2Href: '#contact',
+        btn2Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -2972,7 +2972,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Amazon EBC and Brand Store creative design',
         },
         ctaLabel: 'Discuss Your Project ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -3193,9 +3193,9 @@ export const INITIAL_PAGES = [
         description1:
           "Whether you're launching new A+ Content, building an Amazon Brand Store, or refreshing your\nproduct catalog, let's discuss how we can elevate your brand on Amazon.",
         btn1Label: 'Discuss Your Project ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
         btn2Label: 'Contact Our Team ↗',
-        btn2Href: '#contact',
+        btn2Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -3239,7 +3239,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Cloud infrastructure and DevOps engineering',
         },
         ctaLabel: 'Discuss Your Cloud Project ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -3484,9 +3484,9 @@ export const INITIAL_PAGES = [
         description1:
           "Whether you're migrating to the cloud, automating deployments, or improving platform reliability,\nlet's discuss how we can build a scalable cloud foundation for your business.",
         btn1Label: 'Discuss Your Project ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
         btn2Label: 'Contact Our Team ↗',
-        btn2Href: '#contact',
+        btn2Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -3530,7 +3530,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'Cybersecurity and managed IT operations',
         },
         ctaLabel: 'Discuss Your IT Needs ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -3703,9 +3703,9 @@ export const INITIAL_PAGES = [
         description1:
           "Whether you're looking to strengthen data protection, automate backups, or get dependable IT support,\nlet's discuss how we can keep your systems secure and running smoothly.",
         btn1Label: 'Discuss IT Security ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
         btn2Label: 'Schedule a Consultation ↗',
-        btn2Href: '#contact',
+        btn2Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -3749,7 +3749,7 @@ export const INITIAL_PAGES = [
           alternativeText: 'UI/UX and digital product design',
         },
         ctaLabel: 'Discuss Your Design Project ↗',
-        ctaHref: '#contact',
+        ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -3970,9 +3970,9 @@ export const INITIAL_PAGES = [
         description1:
           "Whether you're designing a new product from scratch or improving an existing interface,\nlet's discuss how thoughtful UI/UX design can elevate your user experience.",
         btn1Label: 'Discuss Your Design Project ↗',
-        btn1Href: '#contact',
+        btn1Href: '#',
         btn2Label: 'Contact Our Team ↗',
-        btn2Href: '#contact',
+        btn2Href: '#',
       },
       {
         ...SHARED_CTA_BAND,
@@ -4147,9 +4147,9 @@ export const INITIAL_FOOTER = {
   officePhones: '+91 9665784568\n+44 787 791 0843\n+16178109184',
   contactEmail: 'sales@walstartechnologies.com',
   socialLinks: [
-    { platform: 'X', href: '#cta' },
-    { platform: 'Instagram', href: '#cta' },
-    { platform: 'Facebook', href: '#cta' },
+    { platform: 'X', href: '#' },
+    { platform: 'Instagram', href: '#' },
+    { platform: 'Facebook', href: '#' },
   ],
   copyrightText:
     'Copyright © 2026 All Rights Reserved, Terms of Use and Privacy Policy',

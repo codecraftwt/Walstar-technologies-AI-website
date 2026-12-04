@@ -37,7 +37,10 @@ export const SERVICE_CANONICAL_SLUGS: Record<string, string> = {
   'ui-ux': 'ui-ux-product-design',
   'ui-ux-design-branding': 'ui-ux-product-design',
   'ui-ux-product-design': 'ui-ux-product-design',
+  'service-11': 'white-label-development-dedicated-teams',
+  'white-label': 'white-label-development-dedicated-teams',
   'dedicated-teams': 'white-label-development-dedicated-teams',
+  'white-label-development-dedicated-teams': 'white-label-development-dedicated-teams',
 };
 
 export const CANONICAL_SERVICE_PAGE_SLUGS = new Set(Object.values(SERVICE_CANONICAL_SLUGS));

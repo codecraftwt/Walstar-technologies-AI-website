@@ -742,6 +742,17 @@ export interface SvcApproachGridSection {
   cards?: SvcApproachCardItem[];
 }
 
+export interface SvcFlexibilitySection {
+  __component: 'sections.svc-flexibility';
+  id?: number;
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  headingSuffix?: string | null;
+  description?: string | null;
+  cards?: SvcApproachCardItem[];
+}
+
 export interface SvcCtaSection {
   __component: 'sections.svc-cta';
   id?: number;
@@ -825,6 +836,7 @@ export type PageSection =
   | SvcProcessSection
   | SvcApproachSection
   | SvcApproachGridSection
+  | SvcFlexibilitySection
   | SvcCtaSection
   | ServiceGridSection
   | FaqSectionData;
