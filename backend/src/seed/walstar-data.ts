@@ -381,6 +381,7 @@ export const INITIAL_SERVICES = [
     slug: 'white-label-development-dedicated-teams',
     tag: 'Build together',
     more: 'Explore team partnerships',
+    moreHref: '/services/white-label-development-dedicated-teams',
     isWide: false,
     description:
       'Extend your team without the hiring burden. Work with us as a confidential delivery partner, or add dedicated developers to your own workflow.',
@@ -4233,6 +4234,12 @@ export const INITIAL_NAVBAR = {
           label: 'UI/UX & Product Design',
           description: 'Research-driven interfaces, prototypes & design systems',
           route: '/services/ui-ux-product-design',
+          openInNewTab: false,
+        },
+        {
+          label: 'White-Label & Dedicated Teams',
+          description: 'Extend your agency with dedicated white-label engineering teams',
+          route: '/services/white-label-development-dedicated-teams',
           openInNewTab: false,
         },
       ],

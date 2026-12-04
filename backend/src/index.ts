@@ -296,17 +296,30 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
       await serviceDoc.create({ data: item as never, status: 'published' });
     } else {
       const existingRecord = existing as Record<string, unknown>;
-      if (!existingRecord.tag || !existingRecord.more) {
-        await serviceDoc.update({
-          documentId: existing.documentId,
-          data: {
-            tag: existingRecord.tag || item.tag,
-            more: existingRecord.more || item.more,
-            isWide: typeof existingRecord.isWide === 'boolean' ? existingRecord.isWide : item.isWide,
-          } as never,
-          status: 'published',
-        });
-      }
+    if (!existingRecord.tag || !existingRecord.more) {
+      await serviceDoc.update({
+        documentId: existing.documentId,
+        data: {
+          tag: existingRecord.tag || item.tag,
+          more: existingRecord.more || item.more,
+          isWide: typeof existingRecord.isWide === 'boolean' ? existingRecord.isWide : item.isWide,
+        } as never,
+        status: 'published',
+      });
+    }
+
+    if (
+      existingRecord.moreHref !== item.moreHref &&
+      item.moreHref
+    ) {
+      await serviceDoc.update({
+        documentId: existing.documentId,
+        data: {
+          moreHref: item.moreHref,
+        } as never,
+        status: 'published',
+      });
+    }
     }
   }
 
@@ -366,11 +379,75 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
     const hasServicesOverviewRoute =
       servicesItem?.route === '/services';
 
-    if (!hasMobileApp || !hasWebSaas || !hasServicesOverviewRoute) {
+    const seedServicesItem = Array.isArray(INITIAL_NAVBAR.items)
+      ? (INITIAL_NAVBAR.items as Array<Record<string, unknown>>).find(
+          (it) => it.label === 'Services'
+        )
+      : undefined;
+    const seedSubItems =
+      seedServicesItem && Array.isArray(seedServicesItem.subItems)
+        ? (seedServicesItem.subItems as Array<Record<string, unknown>>)
+        : [];
+    const allSeedSubItemsPresent = seedSubItems.every((seedSub) =>
+      subItems.some(
+        (dbSub) =>
+          dbSub.route === seedSub.route ||
+          dbSub.label === seedSub.label
+      )
+    );
+
+    if (
+      !hasMobileApp ||
+      !hasWebSaas ||
+      !hasServicesOverviewRoute ||
+      !allSeedSubItemsPresent
+    ) {
+      const existingIconByKey = new Map<string, unknown>();
+      subItems.forEach((dbSub) => {
+        if (dbSub.icon) {
+          existingIconByKey.set(
+            `${dbSub.route}|${dbSub.label}`,
+            dbSub.icon,
+          );
+        }
+      });
+
+      const mergeSubItemIcons = (
+        seedSubs: Array<Record<string, unknown>>
+      ): Array<Record<string, unknown>> =>
+        seedSubs.map((seedSub) => {
+          const key = `${seedSub.route}|${seedSub.label}`;
+          const merged = { ...seedSub };
+          if (
+            existingIconByKey.has(key) &&
+            (!merged.icon || merged.icon === seedSub.icon)
+          ) {
+            merged.icon = existingIconByKey.get(key);
+          }
+          return merged;
+        });
+
+      const mergedItems = Array.isArray(INITIAL_NAVBAR.items)
+        ? (INITIAL_NAVBAR.items as Array<Record<string, unknown>>).map(
+            (item) => {
+              const mergedItem = { ...item };
+              if (
+                item.label === 'Services' &&
+                Array.isArray(item.subItems)
+              ) {
+                mergedItem.subItems = mergeSubItemIcons(
+                  item.subItems as Array<Record<string, unknown>>
+                );
+              }
+              return mergedItem;
+            }
+          )
+        : INITIAL_NAVBAR.items;
+
       await navbarDoc.update({
         documentId: existingNavbar.documentId,
         data: {
-          items: INITIAL_NAVBAR.items,
+          items: mergedItems,
         } as never,
         status: 'published',
       });
