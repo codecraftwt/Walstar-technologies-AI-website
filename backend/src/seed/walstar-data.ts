@@ -3984,8 +3984,10 @@ export const INITIAL_PAGES = [
     title: 'White-Label Development & Dedicated Teams',
     slug: 'white-label-development-dedicated-teams',
     isHomepage: false,
-    pageType: 'service',
+    pageType: 'service' as const,
     order: 15,
+    summary:
+      'Extend your agency or business capabilities with dedicated white-label engineering teams, flexible engagement models, and reliable delivery.',
     seo: {
       metaTitle: 'White-Label Development & Dedicated Teams | Walstar Technologies',
       metaDescription:
@@ -3994,61 +3996,66 @@ export const INITIAL_PAGES = [
     sections: [
       {
         __component: 'sections.hero',
-        eyebrowPill: 'SERVICES',
-        headline: 'White-Label Development\n& Dedicated Teams',
-        subheadline: '',
-        primaryButtonLabel: '',
-        primaryButtonHref: '',
-        secondaryButtonLabel: '',
-        secondaryButtonHref: '',
+        variant: 'compact',
+        chip: '● Services',
+        headlinePrefix: 'White-Label Development\n& ',
+        headlineSerif: 'Dedicated Teams',
+        headlineSuffix: '',
+        description: null,
       },
       {
-        __component: 'sections.service-intro',
-        pill: 'Dedicated Engineering Partner',
-        heading: 'Your Technology Partner Behind\nevery Successful Project',
+        __component: 'sections.svc-intro',
+        pill: '● Dedicated Engineering Partner',
+        headingPrefix: 'Your Technology Partner Behind\nevery ',
+        headingSerif: 'Successful Project',
+        headingSuffix: '',
         description:
           'Scale your delivery capacity without overhead. Our white-label engineering teams work seamlessly under your brand, processes, and quality standards.',
-        buttonLabel: 'Explore Partnership Models',
-        buttonHref: '#flexibility',
+        ctaLabel: 'Explore Partnership Models ↗',
+        ctaHref: '#flexibility',
       },
       {
-        __component: 'sections.capabilities',
-        pill: 'OUR CAPABILITIES',
-        heading: 'Extend Your Development Capabilities\nwith the Right Technology Partner',
-        subheading:
+        __component: 'sections.svc-capabilities',
+        pill: '● Our Capabilities',
+        headingPrefix: 'Extend Your Development Capabilities\nwith the ',
+        headingSerif: 'Right Technology Partner',
+        headingSuffix: '',
+        description:
           'From full-stack web & SaaS platforms to mobile apps, cloud infrastructure, and ongoing maintenance, our teams integrate directly into your workflow.',
-        cards: [
+        items: [
           {
             pill: 'WEB & SAAS',
-            title: 'Full-Stack Web\nDevelopment',
+            title: 'Full-Stack Web Development',
             description:
               'Scalable React, Next.js, Node.js, and modern web applications built to your exact specifications.',
           },
           {
             pill: 'MOBILE',
-            title: 'iOS, Android &\nCross-Platform',
+            title: 'iOS, Android & Cross-Platform',
             description:
               'Native and React Native / Flutter mobile apps engineered for performance and reliability.',
           },
           {
             pill: 'ECOMMERCE',
-            title: 'Custom Storefronts\n& Integrations',
+            title: 'Custom Storefronts & Integrations',
             description:
               'High-converting Shopify, headless commerce, and custom B2B portal implementations.',
           },
           {
             pill: 'DEVOPS',
-            title: 'Cloud, CI/CD &\nInfrastructure',
+            title: 'Cloud, CI/CD & Infrastructure',
             description:
               'Automated deployments, cloud architecture, monitoring, and security hardening.',
           },
         ],
       },
       {
-        __component: 'sections.flexibility-section',
-        pill: 'ENGAGEMENT MODELS',
-        heading: 'Flexible Engagement\nModels for Your Business',
-        subheading:
+        __component: 'sections.svc-flexibility',
+        pill: '● Engagement Models',
+        headingPrefix: 'Flexible Engagement\nModels for ',
+        headingSerif: 'Your Business',
+        headingSuffix: '',
+        description:
           'Choose the collaboration structure that fits your pipeline, timeline, and budget.',
         cards: [
           {
@@ -4074,9 +4081,11 @@ export const INITIAL_PAGES = [
         ],
       },
       {
-        __component: 'sections.benefit-grid',
-        pill: 'WHO WE HELP',
-        heading: 'Who Can Benefit from\nOur Development\nPartnerships?',
+        __component: 'sections.svc-benefits',
+        pill: '● Who We Help',
+        headingPrefix: 'Who Can Benefit from\nOur ',
+        headingSerif: 'Development Partnerships?',
+        headingSuffix: '',
         items: [
           {
             title: 'Digital & Creative Agencies',
@@ -4101,9 +4110,11 @@ export const INITIAL_PAGES = [
         ],
       },
       {
-        __component: 'sections.process-grid',
-        pill: 'HOW WE WORK',
-        heading: 'Our Partnership &\nDevelopment Process',
+        __component: 'sections.svc-process',
+        pill: '● How We Work',
+        headingPrefix: 'Our Partnership &\n',
+        headingSerif: 'Development Process',
+        headingSuffix: '',
         items: [
           {
             title: '1. Discovery & Alignment',
@@ -4128,20 +4139,15 @@ export const INITIAL_PAGES = [
         ],
       },
       {
-        __component: 'sections.cta-band',
-        pill: 'CTA',
-        heading: 'Looking for a Reliable\nDevelopment Partner?',
-        subheading:
+        __component: 'sections.svc-cta',
+        pill: '● CTA',
+        headingPrefix: 'Looking for a Reliable\n',
+        headingSerif: 'Development Partner?',
+        headingSuffix: '',
+        description:
           'Let us help you deliver high-quality digital products on time and under your brand.',
-        buttonLabel: 'Book a Strategy Call',
-        buttonHref: '/contact',
-      },
-      {
-        __component: 'sections.lets-talk',
-        pill: "LET'S TALK",
-        heading: 'Have a Project or Partnership in Mind?',
-        buttonLabel: 'Contact Us',
-        buttonHref: '/contact',
+        primaryCtaLabel: 'Book a Strategy Call ↗',
+        primaryCtaHref: '/contact',
       },
     ],
   },
