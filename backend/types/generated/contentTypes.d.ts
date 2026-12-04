@@ -703,6 +703,8 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.svc-benefits',
         'sections.svc-process',
         'sections.svc-approach',
+        'sections.svc-approach-grid',
+        'sections.svc-flexibility',
         'sections.svc-cta',
         'sections.service-grid',
         'sections.faq-section',
@@ -820,6 +822,7 @@ export interface ApiSiteSettingSiteSetting extends Struct.SingleTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    favicon: Schema.Attribute.Media<'images'>;
     footerAbout: Schema.Attribute.Text;
     footerAboutLogo: Schema.Attribute.Media<'images' | 'files'>;
     footerBigPrefix: Schema.Attribute.String &

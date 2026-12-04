@@ -143,7 +143,7 @@ export function SocialIconContent({ social }: { social: SocialLink }) {
 
   if (key.includes('youtube') || key === 'yt') {
     return (
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M21.6 7.2C21.3 6.1 20.5 5.3 19.4 5C17.5 4.5 12 4.5 12 4.5C12 4.5 6.5 4.5 4.6 5C3.5 5.3 2.7 6.1 2.4 7.2C2 9.1 2 12 2 12C2 12 2 14.9 2.4 16.8C2.7 17.9 3.5 18.7 4.6 19C6.5 19.5 12 19.5 12 19.5C12 19.5 17.5 19.5 19.4 19C20.5 18.7 21.3 17.9 21.6 16.8C22 14.9 22 12 22 12C22 12 22 9.1 21.6 7.2ZM10 15.2V8.8L15.6 12L10 15.2Z" />
       </svg>
     );

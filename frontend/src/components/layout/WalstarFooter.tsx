@@ -478,7 +478,6 @@ export function WalstarFooter({
           <div className="copy-right">
             <span className="flex items-center gap-2" aria-label="Social links">
               {resolved.socialLinks.map((social) => {
-                const hasCustomIcon = Boolean(social.icon?.url);
                 const openNewTab =
                   social.openInNewTab && social.href.startsWith('http');
                 return (
@@ -488,9 +487,7 @@ export function WalstarFooter({
                     aria-label={social.platform}
                     title={social.platform}
                     className={
-                      hasCustomIcon
-                        ? 'grid h-[26px] w-[26px] place-items-center overflow-hidden rounded-[5px]'
-                        : 'grid h-[26px] w-[26px] place-items-center rounded-[5px] bg-[#E96D01] text-white transition-colors hover:bg-[#d46201] [&_svg]:h-[13px] [&_svg]:w-[13px]'
+                      'grid h-[26px] w-[26px] place-items-center rounded-[5px] bg-transparent transition-colors overflow-hidden [&_svg]:text-current [&_svg]:fill-current'
                     }
                     target={openNewTab ? '_blank' : undefined}
                     rel={openNewTab ? 'noopener noreferrer' : undefined}

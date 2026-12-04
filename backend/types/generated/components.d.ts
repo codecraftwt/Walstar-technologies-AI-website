@@ -337,6 +337,7 @@ export interface NavigationSubNavItem extends Struct.ComponentSchema {
   attributes: {
     badge: Schema.Attribute.String;
     description: Schema.Attribute.String;
+    icon: Schema.Attribute.Media<'images'>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
     openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     page: Schema.Attribute.Relation<'oneToOne', 'api::page.page'>;
@@ -804,6 +805,26 @@ export interface SectionsSvcApproach extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsSvcApproachGrid extends Struct.ComponentSchema {
+  collectionName: 'components_sections_svc_approach_grids';
+  info: {
+    displayName: 'Service Approach Grid';
+    icon: 'grid';
+  };
+  attributes: {
+    bulletedDescription: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    cards: Schema.Attribute.Component<'service.approach-card', true>;
+    columns: Schema.Attribute.Enumeration<['cols_2', 'cols_3']> &
+      Schema.Attribute.DefaultTo<'cols_2'>;
+    description: Schema.Attribute.Text;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    headingSuffix: Schema.Attribute.String;
+    pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Our Approach'>;
+  };
+}
+
 export interface SectionsSvcBenefits extends Struct.ComponentSchema {
   collectionName: 'components_sections_svc_benefits';
   info: {
@@ -882,6 +903,22 @@ export interface SectionsSvcCta extends Struct.ComponentSchema {
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
     pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<"Let's Talk">;
+  };
+}
+
+export interface SectionsSvcFlexibility extends Struct.ComponentSchema {
+  collectionName: 'components_sections_svc_flexibilities';
+  info: {
+    displayName: 'Service Flexibility';
+    icon: 'grid';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'service.approach-card', true>;
+    description: Schema.Attribute.Text;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    headingSuffix: Schema.Attribute.String;
+    pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Flexibility'>;
   };
 }
 
@@ -1100,6 +1137,25 @@ export interface SectionsWhyChoose extends Struct.ComponentSchema {
   };
 }
 
+export interface ServiceApproachCard extends Struct.ComponentSchema {
+  collectionName: 'components_service_approach_cards';
+  info: {
+    displayName: 'Approach Card';
+    icon: 'check';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    icon: Schema.Attribute.String;
+    iconImage: Schema.Attribute.Media<'images'>;
+    point1: Schema.Attribute.String;
+    point2: Schema.Attribute.String;
+    point3: Schema.Attribute.String;
+    point4: Schema.Attribute.String;
+    point5: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ServiceBenefitItem extends Struct.ComponentSchema {
   collectionName: 'components_service_benefit_items';
   info: {
@@ -1310,10 +1366,12 @@ declare module '@strapi/strapi' {
       'sections.service-grid': SectionsServiceGrid;
       'sections.solutions-grid': SectionsSolutionsGrid;
       'sections.svc-approach': SectionsSvcApproach;
+      'sections.svc-approach-grid': SectionsSvcApproachGrid;
       'sections.svc-benefits': SectionsSvcBenefits;
       'sections.svc-capabilities': SectionsSvcCapabilities;
       'sections.svc-challenges': SectionsSvcChallenges;
       'sections.svc-cta': SectionsSvcCta;
+      'sections.svc-flexibility': SectionsSvcFlexibility;
       'sections.svc-intro': SectionsSvcIntro;
       'sections.svc-process': SectionsSvcProcess;
       'sections.team-showcase': SectionsTeamShowcase;
@@ -1322,6 +1380,7 @@ declare module '@strapi/strapi' {
       'sections.vision-mission': SectionsVisionMission;
       'sections.who-we-are': SectionsWhoWeAre;
       'sections.why-choose': SectionsWhyChoose;
+      'service.approach-card': ServiceApproachCard;
       'service.benefit-item': ServiceBenefitItem;
       'service.capability-item': ServiceCapabilityItem;
       'service.challenge-item': ServiceChallengeItem;

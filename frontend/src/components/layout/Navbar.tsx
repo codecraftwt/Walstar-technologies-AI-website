@@ -325,9 +325,9 @@ function MegaPanel({
       onBlur={onBlurOut}
       onKeyDown={(e) => onKeyDown(e, triggerId)}
       className={cx(
-        'fixed inset-x-4 z-[999] mx-auto max-w-[1280px] overflow-hidden rounded-2xl border border-white/12 text-[#f3f5ff]',
-        'bg-[#090d28]/95 backdrop-blur-2xl backdrop-saturate-[1.6]',
-        'shadow-[0_24px_60px_-15px_rgba(2,4,20,0.85),inset_0_1px_0_rgba(255,255,255,0.08)]',
+        'fixed inset-x-4 z-[999] mx-auto max-w-[1280px] overflow-hidden rounded-2xl border border-white/10 text-[#f3f5ff]',
+        'bg-[#080a26]/75 backdrop-blur-3xl backdrop-saturate-[2]',
+        'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9)]',
         `transition-[opacity,transform,visibility] duration-200 ${EASE} motion-reduce:transition-none`,
         'max-[1024px]:hidden',
         isOpen
@@ -335,31 +335,16 @@ function MegaPanel({
           : 'pointer-events-none invisible -translate-y-2 opacity-0'
       )}
     >
-      <div
-        className="w-full overflow-y-auto px-6 py-6 lg:px-8 lg:py-7 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]"
-        style={{ maxHeight: `calc(100vh - ${top + 24}px)` }}
-      >
-        {/* ---------- Clean top header row ---------- */}
-        <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-          <h3 className="text-lg font-semibold tracking-tight text-white">
-            {label}
-          </h3>
+        <div
+          className="w-full overflow-y-auto px-4 py-4 lg:px-6 lg:py-6 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]"
+          style={{ maxHeight: `calc(100vh - ${top + 20}px)` }}
+        >
+          {/* ---------- Clean top header row (no label text) ---------- */}
+          <div className="mb-2 flex items-start justify-between gap-4 border-b border-white/10 pb-2">
+          </div>
 
-          <Link
-            href={href}
-            tabIndex={isOpen ? 0 : -1}
-            onClick={onNavigate}
-            className="group/all inline-flex items-center gap-1.5 text-sm font-medium text-[#60a5fa] no-underline transition-colors hover:text-white"
-          >
-            <span>View {label.toLowerCase()}</span>
-            <span className="transition-transform duration-200 group-hover/all:translate-x-0.5">
-              <ArrowRightIcon size={14} />
-            </span>
-          </Link>
-        </div>
-
-        {/* ---------- Clean card grid ---------- */}
-        <div className={cx('grid content-start gap-3', cols)}>
+          {/* ---------- Compact card grid ---------- */}
+          <div className={cx('grid content-start gap-2', cols)}>
           {subItems.map((sub, i) => {
             const subHref = resolveRoute(sub.route, sub.page);
             const subActive = isRouteActive(pathname, subHref);
@@ -374,10 +359,10 @@ function MegaPanel({
                 rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
                 onClick={onNavigate}
                 className={cx(
-                  'group/card flex items-start gap-3.5 rounded-2xl border p-4 no-underline outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
+                  'group/card flex items-start gap-3 rounded-2xl border p-3 no-underline outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
                   subActive
                     ? 'border-[#F4691F]/40 bg-[#F4691F]/[0.08]'
-                    : 'border-white/[0.07] bg-white/[0.03] hover:border-[#0A76E8]/45 hover:bg-white/[0.07]'
+                    : 'border-white/[0.05] bg-[#0f1333]/60 hover:border-[#0A76E8]/45 hover:bg-[#0f1333]/80'
                 )}
               >
                 <SubItemIcon sub={sub} active={subActive} />
@@ -612,7 +597,7 @@ export function Navbar({
       className={cx(
         `w-full transition-all duration-300 ${EASE}`,
         scrolled
-          ? 'fixed inset-x-0 top-0 z-[9999] border-b border-white/15 bg-[#080a26]/85 shadow-[0_16px_48px_-12px_rgba(2,3,20,0.85)] backdrop-blur-2xl backdrop-saturate-[1.8]'
+          ? 'fixed inset-x-0 top-0 z-[9999] border-b border-white/15 bg-[#080a26]/75 shadow-[0_20px_64px_-16px_rgba(2,3,20,0.9)] backdrop-blur-3xl backdrop-saturate-[2]'
           : 'relative z-[980]'
       )}
     >
@@ -809,7 +794,12 @@ export function Navbar({
         {showCta ? (
           <WalstarButton
             variant="orange"
-            className="hidden sm:inline-flex"
+            className={cx(
+              'hidden sm:inline-flex',
+              scrolled
+                ? '!px-3 !py-1.5 !text-xs !min-h-auto !min-w-[100px]'
+                : '',
+            )}
             href={ctaHref}
             target={data.ctaOpenInNewTab ? '_blank' : undefined}
             rel={data.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}

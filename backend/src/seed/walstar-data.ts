@@ -267,7 +267,6 @@ export const INITIAL_SERVICES = [
   {
     title: 'AI Solutions & Business Automation',
     slug: 'ai-solutions-business-automation',
-    tag: 'Work smarter',
     more: 'Explore AI solutions',
     isWide: true,
     description:
@@ -4306,17 +4305,17 @@ export const INITIAL_FOOTER = {
       links: [
         { label: 'Home', route: '/', openInNewTab: false },
         { label: 'About', route: '/about-us', openInNewTab: false },
-        { label: 'Blog', route: '/welcome', openInNewTab: false },
-        { label: 'Portfolio', route: '/#case', openInNewTab: false },
+        { label: 'Blog', route: '/#', openInNewTab: false },
+        { label: 'Portfolio', route: '/#', openInNewTab: false },
       ],
     },
     {
       title: 'Explore',
       links: [
         { label: 'Services', route: '/services', openInNewTab: false },
-        { label: 'Career', route: '/about-us', openInNewTab: false },
+        { label: 'Career', route: '/#', openInNewTab: false },
         { label: 'Contact', route: '/contact', openInNewTab: false },
-        { label: 'Events & Programs', route: '/#prod', openInNewTab: false },
+        { label: 'Events & Programs', route: '/#', openInNewTab: false },
       ],
     },
   ],
