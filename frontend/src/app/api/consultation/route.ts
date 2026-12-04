@@ -17,6 +17,7 @@ function optionalString(value: unknown): string | undefined {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_PATTERN = /^[+]?[\d\s\-().]{7,20}$/;
 
 export async function POST(request: Request) {
   let body: ConsultationRequestBody;
@@ -34,16 +35,57 @@ export async function POST(request: Request) {
     );
   }
 
+  const name = optionalString(body.name);
+  const company = optionalString(body.company);
+  const phone = optionalString(body.phone);
+  const projectBudget = optionalString(body.projectBudget);
+  const serviceInterest = optionalString(body.serviceInterest);
+  const message = optionalString(body.message);
+  const source = optionalString(body.source) || 'footer-consultation';
+
+  if (source.includes('contact')) {
+    if (!name || name.length < 2) {
+      return NextResponse.json(
+        { error: 'Please enter your full name (at least 2 characters).' },
+        { status: 400 }
+      );
+    }
+    if (phone && !PHONE_PATTERN.test(phone)) {
+      return NextResponse.json(
+        { error: 'Please enter a valid phone number.' },
+        { status: 400 }
+      );
+    }
+    if (!projectBudget) {
+      return NextResponse.json(
+        { error: 'Please select a project budget.' },
+        { status: 400 }
+      );
+    }
+    if (!serviceInterest) {
+      return NextResponse.json(
+        { error: 'Please select a service.' },
+        { status: 400 }
+      );
+    }
+    if (!message || message.length < 10) {
+      return NextResponse.json(
+        { error: 'Please enter a brief project message (at least 10 characters).' },
+        { status: 400 }
+      );
+    }
+  }
+
   const payload = {
     data: {
       email,
-      name: optionalString(body.name),
-      company: optionalString(body.company),
-      message: optionalString(body.message),
-      phone: optionalString(body.phone),
-      projectBudget: optionalString(body.projectBudget),
-      serviceInterest: optionalString(body.serviceInterest),
-      source: optionalString(body.source) || 'footer-consultation',
+      name,
+      company,
+      message,
+      phone,
+      projectBudget,
+      serviceInterest,
+      source,
     },
   };
 

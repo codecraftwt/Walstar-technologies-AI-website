@@ -32,6 +32,97 @@ function readStoredInterests(): string[] {
   }
 }
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^[+]?[\d\s\-().]{7,20}$/;
+
+function validateField(
+  field: string,
+  value: string,
+  variant: 'footer' | 'card' | 'contact',
+): string | undefined {
+  const trimmed = String(value).trim();
+
+  switch (field) {
+    case 'name':
+      if (variant === 'contact' || variant === 'card') {
+        if (trimmed.length < 2) {
+          return 'Please enter your full name (at least 2 characters).';
+        }
+      }
+      break;
+    case 'company':
+      if (variant === 'contact' || variant === 'card') {
+        if (!trimmed) {
+          return 'Please enter your company or organization name.';
+        }
+      }
+      break;
+    case 'email':
+      if (!trimmed || !EMAIL_REGEX.test(trimmed)) {
+        return variant === 'contact'
+          ? 'Please enter a valid work email address.'
+          : 'Please enter a valid email address.';
+      }
+      break;
+    case 'phone':
+      if (variant === 'contact') {
+        if (!trimmed || !PHONE_REGEX.test(trimmed)) {
+          return 'Please enter a valid phone number (7–20 digits).';
+        }
+      }
+      break;
+    case 'budget':
+      if (variant === 'contact') {
+        if (!trimmed) {
+          return 'Please select an estimated project budget.';
+        }
+      }
+      break;
+    case 'service':
+      if (variant === 'contact') {
+        if (!trimmed) {
+          return 'Please select the service you are interested in.';
+        }
+      }
+      break;
+    case 'message':
+      if (variant === 'contact' || variant === 'card') {
+        if (trimmed.length < 10) {
+          return 'Please share a brief project description (at least 10 characters).';
+        }
+      }
+      break;
+  }
+  return undefined;
+}
+
+function validateAll(
+  name: string,
+  company: string,
+  email: string,
+  phone: string,
+  budget: string,
+  service: string,
+  message: string,
+  variant: 'footer' | 'card' | 'contact',
+): Record<string, string> {
+  const errors: Record<string, string> = {};
+  const checks: Array<[string, string]> = [
+    ['name', name],
+    ['company', company],
+    ['email', email],
+    ['phone', phone],
+    ['budget', budget],
+    ['service', service],
+    ['message', message],
+  ];
+  for (const [field, value] of checks) {
+    const error = validateField(field, value, variant);
+    if (error) errors[field] = error;
+  }
+  return errors;
+}
+
 export function ConsultationForm({
   title,
   subtitle,
@@ -51,6 +142,16 @@ export function ConsultationForm({
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  const setSingleFieldError = (field: string, error: string | undefined) => {
+    setFieldErrors((prev) => {
+      if (error) return { ...prev, [field]: error };
+      const next = { ...prev };
+      delete next[field];
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (variant !== 'contact') return;
@@ -73,25 +174,25 @@ export function ConsultationForm({
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail) {
+    const errors = validateAll(
+      name,
+      company,
+      email,
+      phone,
+      budget,
+      service,
+      message,
+      variant,
+    );
+
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
       setStatus('error');
-      setFeedback('Please enter your email address.');
+      setFeedback('Please fix the highlighted fields below.');
       return;
     }
 
-    if (variant === 'contact') {
-      if (!budget.trim()) {
-        setStatus('error');
-        setFeedback('Please select a project budget.');
-        return;
-      }
-      if (!service.trim()) {
-        setStatus('error');
-        setFeedback('Please select a service.');
-        return;
-      }
-    }
+    setFieldErrors({});
 
     setStatus('submitting');
     setFeedback('');
@@ -108,7 +209,7 @@ export function ConsultationForm({
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          email: trimmedEmail,
+          email: email.trim(),
           name:
             variant === 'card' || variant === 'contact'
               ? name.trim() || undefined
@@ -166,81 +267,184 @@ export function ConsultationForm({
       <div id={anchorId} className="contact-card-form contact-card-form--figma">
         <h3 className="contact-card-title">{title}</h3>
         <p className="contact-card-sub">{subtitle}</p>
-        <form onSubmit={handleSubmit} className="contact-form-grid contact-form-grid--figma">
+        <form noValidate onSubmit={handleSubmit} className="contact-form-grid contact-form-grid--figma">
           <div className="contact-form-row">
-            <label className="contact-field contact-field--pill">
-              <span className="sr-only">Full Name</span>
-              <input
-                type="text"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder="FULL NAME *"
-                aria-label="Full Name"
-                required
-              />
-            </label>
-            <label className="contact-field contact-field--pill">
-              <span className="sr-only">Email</span>
-              <input
-                type="email"
-                value={email}
-                onChange={(event) => setEmail(event.target.value)}
-                placeholder="EMAIL *"
-                aria-label="Email"
-                required
-              />
-            </label>
+            <div className="flex flex-col">
+              <label className="contact-field contact-field--pill">
+                <span className="sr-only">Full Name</span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(event) => {
+                    setName(event.target.value);
+                    if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
+                  }}
+                  onBlur={() => {
+                    const error = validateField('name', name, variant);
+                    setSingleFieldError('name', error);
+                  }}
+                  placeholder="FULL NAME *"
+                  aria-label="Full Name"
+                  aria-invalid={Boolean(fieldErrors.name)}
+                  required
+                />
+              </label>
+              {fieldErrors.name ? (
+                <span className="mt-1 px-2 text-[11px] text-red-600 font-medium">
+                  {fieldErrors.name}
+                </span>
+              ) : null}
+            </div>
+            <div className="flex flex-col">
+              <label className="contact-field contact-field--pill">
+                <span className="sr-only">Email</span>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(event) => {
+                    setEmail(event.target.value);
+                    if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: '' }));
+                  }}
+                  onBlur={() => {
+                    const error = validateField('email', email, variant);
+                    setSingleFieldError('email', error);
+                  }}
+                  placeholder="EMAIL *"
+                  aria-label="Email"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                  required
+                />
+              </label>
+              {fieldErrors.email ? (
+                <span className="mt-1 px-2 text-[11px] text-red-600 font-medium">
+                  {fieldErrors.email}
+                </span>
+              ) : null}
+            </div>
           </div>
           <div className="contact-form-row">
-            <label className="contact-field contact-field--pill">
-              <span className="sr-only">Company</span>
-              <input
-                type="text"
-                value={company}
-                onChange={(event) => setCompany(event.target.value)}
-                placeholder="COMPANY *"
-                aria-label="Company"
-                required
-              />
-            </label>
-            <label className="contact-field contact-field--pill">
-              <span className="sr-only">Phone</span>
-              <input
-                type="tel"
-                value={phone}
-                onChange={(event) => setPhone(event.target.value)}
-                placeholder="PHONE *"
-                aria-label="Phone"
-                required
-              />
-            </label>
+            <div className="flex flex-col">
+              <label className="contact-field contact-field--pill">
+                <span className="sr-only">Company</span>
+                <input
+                  type="text"
+                  value={company}
+                  onChange={(event) => {
+                    setCompany(event.target.value);
+                    if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: '' }));
+                  }}
+                  onBlur={() => {
+                    const error = validateField('company', company, variant);
+                    setSingleFieldError('company', error);
+                  }}
+                  placeholder="COMPANY *"
+                  aria-label="Company"
+                  aria-invalid={Boolean(fieldErrors.company)}
+                  required
+                />
+              </label>
+              {fieldErrors.company ? (
+                <span className="mt-1 px-2 text-[11px] text-red-600 font-medium">
+                  {fieldErrors.company}
+                </span>
+              ) : null}
+            </div>
+            <div className="flex flex-col">
+              <label className="contact-field contact-field--pill">
+                <span className="sr-only">Phone</span>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(event) => {
+                    setPhone(event.target.value);
+                    if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
+                  }}
+                  onBlur={() => {
+                    const error = validateField('phone', phone, variant);
+                    setSingleFieldError('phone', error);
+                  }}
+                  placeholder="PHONE *"
+                  aria-label="Phone"
+                  aria-invalid={Boolean(fieldErrors.phone)}
+                  required
+                />
+              </label>
+              {fieldErrors.phone ? (
+                <span className="mt-1 px-2 text-[11px] text-red-600 font-medium">
+                  {fieldErrors.phone}
+                </span>
+              ) : null}
+            </div>
           </div>
-          <ContactSelect
-            label="Project Budget*"
-            value={budget}
-            options={budgetOptions}
-            placeholder="Select Your Range"
-            required
-            onChange={setBudget}
-          />
-          <ContactSelect
-            label="Select service*"
-            value={service}
-            options={serviceOptions}
-            placeholder="Select a service"
-            required
-            onChange={setService}
-          />
-          <label className="contact-field contact-field--area">
-            <span className="contact-field-label">Project details*</span>
-            <textarea
-              rows={5}
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              placeholder="How Can We Help To Move Forward ?"
+          <div className="flex flex-col">
+            <ContactSelect
+              label="Project Budget*"
+              value={budget}
+              options={budgetOptions}
+              placeholder="Select Your Range"
               required
+              onChange={(val) => {
+                setBudget(val);
+                if (fieldErrors.budget) setFieldErrors((prev) => ({ ...prev, budget: '' }));
+              }}
+              onBlur={() => {
+                const error = validateField('budget', budget, variant);
+                setSingleFieldError('budget', error);
+              }}
             />
-          </label>
+            {fieldErrors.budget ? (
+              <span className="mt-1 px-1 text-[11px] text-red-600 font-medium">
+                {fieldErrors.budget}
+              </span>
+            ) : null}
+          </div>
+          <div className="flex flex-col">
+            <ContactSelect
+              label="Select service*"
+              value={service}
+              options={serviceOptions}
+              placeholder="Select a service"
+              required
+              onChange={(val) => {
+                setService(val);
+                if (fieldErrors.service) setFieldErrors((prev) => ({ ...prev, service: '' }));
+              }}
+              onBlur={() => {
+                const error = validateField('service', service, variant);
+                setSingleFieldError('service', error);
+              }}
+            />
+            {fieldErrors.service ? (
+              <span className="mt-1 px-1 text-[11px] text-red-600 font-medium">
+                {fieldErrors.service}
+              </span>
+            ) : null}
+          </div>
+          <div className="flex flex-col">
+            <label className="contact-field contact-field--area">
+              <span className="contact-field-label">Project details*</span>
+                <textarea
+                  rows={5}
+                  value={message}
+                  onChange={(event) => {
+                    setMessage(event.target.value);
+                    if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: '' }));
+                  }}
+                  onBlur={() => {
+                    const error = validateField('message', message, variant);
+                    setSingleFieldError('message', error);
+                  }}
+                  placeholder="How Can We Help To Move Forward ?"
+                  aria-invalid={Boolean(fieldErrors.message)}
+                  required
+                />
+            </label>
+            {fieldErrors.message ? (
+              <span className="mt-1 px-1 text-[11px] text-red-600 font-medium">
+                {fieldErrors.message}
+              </span>
+            ) : null}
+          </div>
           <div className="contact-form-actions">
             <WalstarButton
               type="submit"
@@ -271,46 +475,98 @@ export function ConsultationForm({
       <div id={anchorId} className="contact-card-form">
         <h3 className="contact-card-title">{title}</h3>
         <p className="contact-card-sub">{subtitle}</p>
-        <form onSubmit={handleSubmit} className="contact-form-grid">
+        <form noValidate onSubmit={handleSubmit} className="contact-form-grid">
           <div className="contact-form-row">
-            <label className="contact-field">
-              <span className="contact-field-label">Your Name</span>
-              <input
-                type="text"
-                value={name}
-                onChange={(event) => setName(event.target.value)}
-                placeholder="Jane Doe"
-              />
-            </label>
-            <label className="contact-field">
-              <span className="contact-field-label">Company</span>
-              <input
-                type="text"
-                value={company}
-                onChange={(event) => setCompany(event.target.value)}
-                placeholder="Acme Corp"
-              />
-            </label>
+            <div className="flex flex-col">
+              <label className="contact-field">
+                <span className="contact-field-label">Your Name</span>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(event) => {
+                    setName(event.target.value);
+                    if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
+                  }}
+                  onBlur={() => {
+                    const error = validateField('name', name, variant);
+                    setSingleFieldError('name', error);
+                  }}
+                  placeholder="Jane Doe"
+                />
+              </label>
+              {fieldErrors.name ? (
+                <span className="mt-1 px-1 text-[11px] text-red-600 font-medium">
+                  {fieldErrors.name}
+                </span>
+              ) : null}
+            </div>
+            <div className="flex flex-col">
+              <label className="contact-field">
+                <span className="contact-field-label">Company</span>
+                <input
+                  type="text"
+                  value={company}
+                  onChange={(event) => {
+                    setCompany(event.target.value);
+                    if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: '' }));
+                  }}
+                  onBlur={() => {
+                    const error = validateField('company', company, variant);
+                    setSingleFieldError('company', error);
+                  }}
+                  placeholder="Acme Corp"
+                />
+              </label>
+              {fieldErrors.company ? (
+                <span className="mt-1 px-1 text-[11px] text-red-600 font-medium">
+                  {fieldErrors.company}
+                </span>
+              ) : null}
+            </div>
           </div>
           <label className="contact-field">
             <span className="contact-field-label">Work Email *</span>
             <input
               type="email"
               value={email}
-              onChange={(event) => setEmail(event.target.value)}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: '' }));
+              }}
+              onBlur={() => {
+                const error = validateField('email', email, variant);
+                setSingleFieldError('email', error);
+              }}
               placeholder="you@company.com"
               required
             />
           </label>
+          {fieldErrors.email ? (
+            <span className="mt-1 px-1 text-[11px] text-red-600 font-medium">
+              {fieldErrors.email}
+            </span>
+          ) : null}
           <label className="contact-field">
             <span className="contact-field-label">Project Details</span>
             <textarea
               rows={4}
               value={message}
-              onChange={(event) => setMessage(event.target.value)}
+              onChange={(event) => {
+                setMessage(event.target.value);
+                if (fieldErrors.message) setFieldErrors((prev) => ({ ...prev, message: '' }));
+              }}
+              onBlur={() => {
+                const error = validateField('message', message, variant);
+                setSingleFieldError('message', error);
+              }}
               placeholder="Tell us about your AI workflow, product scope, or timeline..."
             />
           </label>
+          {fieldErrors.message ? (
+            <span className="mt-1 px-1 text-[11px] text-red-600 font-medium">
+              {fieldErrors.message}
+            </span>
+          ) : null}
           <div className="contact-form-actions">
             <WalstarButton
               type="submit"

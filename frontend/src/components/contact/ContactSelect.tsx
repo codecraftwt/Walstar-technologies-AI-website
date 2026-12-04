@@ -9,6 +9,7 @@ interface ContactSelectProps {
   placeholder: string;
   required?: boolean;
   onChange: (value: string) => void;
+  onBlur?: () => void;
 }
 
 export function ContactSelect({
@@ -18,6 +19,7 @@ export function ContactSelect({
   placeholder,
   required = false,
   onChange,
+  onBlur,
 }: ContactSelectProps) {
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -63,6 +65,7 @@ export function ContactSelect({
         aria-controls={listId}
         aria-labelledby={labelId}
         onClick={() => setOpen((current) => !current)}
+        onBlur={onBlur}
       >
         <span className={value ? 'contact-select-value' : 'contact-select-placeholder'}>
           {value || placeholder}
