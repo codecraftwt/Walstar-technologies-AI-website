@@ -223,7 +223,7 @@ export const PAGE_POPULATE = {
         },
       },
       'sections.faq-section': {
-        populate: ['items'],
+        populate: ['items', 'image'],
       },
     },
   },
