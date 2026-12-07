@@ -152,11 +152,11 @@ export function HeroBlock({
           <p className="hero-description">{renderMultilineText(formatHeroDescription(section.description))}</p>
         ) : null}
         {!isCompact && !isContactLikePage && (section.primaryCtaLabel || section.secondaryCtaLabel) ? (
-          <div className="cta flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
+          <div className="cta flex !w-full !max-w-none flex-col items-center justify-center gap-3 sm:!w-auto sm:flex-row">
             {section.primaryCtaLabel ? (
               <WalstarButton
                 variant="blue"
-                className="hero-btn-primary w-full sm:w-auto sm:min-w-[230px] justify-center"
+                className="hero-btn-primary !w-full !max-w-none justify-center sm:!w-auto sm:min-w-[230px]"
                 href={section.primaryCtaHref || '#cap'}
               >
                 {section.primaryCtaLabel}
@@ -165,7 +165,7 @@ export function HeroBlock({
             {section.secondaryCtaLabel ? (
               <WalstarButton
                 variant="ghost"
-                className="hero-btn-secondary w-full sm:w-auto sm:min-w-[230px] justify-center"
+                className="hero-btn-secondary !w-full !max-w-none justify-center sm:!w-auto sm:min-w-[230px]"
                 href={section.secondaryCtaHref || '#case'}
               >
                 {section.secondaryCtaLabel}

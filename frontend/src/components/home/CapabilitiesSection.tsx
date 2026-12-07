@@ -675,7 +675,7 @@ export function CapabilitiesBlock({
     <>
       <section
         className={`section-container-90 relative z-[2] mt-4 md:mt-6 bg-[#001930] rounded-4xl py-10 md:py-14 ${
-          showOverlapBanner ? 'pb-36 sm:pb-32 md:pb-32' : ''
+          showOverlapBanner ? 'pb-68 sm:pb-32 md:pb-32' : ''
         }`}
         aria-labelledby="capabilities-title"
       >

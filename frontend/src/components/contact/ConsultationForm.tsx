@@ -33,12 +33,10 @@ function readStoredInterests(): string[] {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_REGEX = /^[+]?[\d\s\-().]{10,20}$/;
+const NAME_REGEX = /^[A-Za-z\s.'-]{2,80}$/;
 
 function isValidPhone(value: string): boolean {
-  if (!PHONE_REGEX.test(value)) return false;
-  const digits = value.replace(/\D/g, '');
-  return digits.length >= 10 && digits.length <= 15;
+  return /^\d{10}$/.test(value.trim());
 }
 
 function validateField(
@@ -282,7 +280,7 @@ export function ConsultationForm({
                   type="text"
                   value={name}
                   onChange={(event) => {
-                    setName(event.target.value);
+                    setName(event.target.value.replace(/[^A-Za-z\s.'-]/g, ''));
                     if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
                   }}
                   onBlur={() => {
@@ -362,13 +360,15 @@ export function ConsultationForm({
                   type="tel"
                   value={phone}
                   onChange={(event) => {
-                    setPhone(event.target.value);
+                    setPhone(event.target.value.replace(/\D/g, '').slice(0, 10));
                     if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
                   }}
                   onBlur={() => {
                     const error = validateField('phone', phone, variant);
                     setSingleFieldError('phone', error);
                   }}
+                  inputMode="numeric"
+                  maxLength={10}
                   placeholder="PHONE *"
                   aria-label="Phone"
                   aria-invalid={Boolean(fieldErrors.phone)}
@@ -490,7 +490,7 @@ export function ConsultationForm({
                   type="text"
                   value={name}
                   onChange={(event) => {
-                    setName(event.target.value);
+                    setName(event.target.value.replace(/[^A-Za-z\s.'-]/g, ''));
                     if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
                   }}
                   onBlur={() => {

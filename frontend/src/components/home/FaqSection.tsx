@@ -67,7 +67,7 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
       id="faq"
       aria-labelledby="faq-title"
     >
-      <div className="grid section-container-80 grid-cols-1 gap-8 rounded-md lg:min-h-[520px] lg:items-center lg:grid-cols-2 lg:gap-12">
+      <div className="grid section-container-80 grid-cols-1 gap-8 rounded-md py-6 md:py-0 lg:min-h-[520px] lg:items-center lg:grid-cols-2 lg:gap-12">
         {/* Left Content */}
         <div className="flex flex-col justify-start">
           <span className="mb-4 flex w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-gray-600">

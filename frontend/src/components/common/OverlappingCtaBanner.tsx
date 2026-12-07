@@ -15,7 +15,7 @@ export function OverlappingCtaBanner({
 }) {
   return (
     <div
-      className="section-container-80 relative z-10 -mt-16 rounded-3xl bg-[#0077ed] text-white shadow-lg md:-mt-20"
+      className="section-container-80 relative z-10 -mt-56 rounded-3xl bg-[#0077ed] text-white shadow-lg md:-mt-20"
       aria-label={ariaLabel}
     >
       <div className="flex flex-col items-start justify-between gap-6 px-6 py-7 md:flex-row md:items-center md:px-10 md:py-8">

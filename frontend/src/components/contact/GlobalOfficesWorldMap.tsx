@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
+import { createPortal } from 'react-dom';
 import type { GlobalOfficesSection } from '@/types/strapi';
 import { renderMultilineText } from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
@@ -945,6 +946,171 @@ function formatMarkerSummaryLabel(locations: OfficeSubLocation[], countryName: s
   }
 }
 
+/* -------------------------------------------------------------------------- */
+/*  Smart floating popup: never cut off, flips top / bottom / right / left    */
+/* -------------------------------------------------------------------------- */
+
+const POPUP_GAP = 12; // space between pin/label and popup
+const POPUP_EDGE = 12; // min distance from viewport edges
+const HEADER_OFFSET = 90; // sticky navbar height (~75px) + breathing room, adjust if needed
+
+type PopupPlacement = 'top' | 'bottom' | 'left' | 'right';
+
+function FloatingOfficePopup({
+  dot,
+  columns,
+  themeBg = '#ffffff',
+  onMouseEnter,
+  onMouseLeave,
+  children,
+}: {
+  dot: { x: number; y: number }; // marker dot in 1024x465 map units
+  columns: number; // number of office columns, controls width
+  themeBg?: string;
+  onMouseEnter: () => void;
+  onMouseLeave: () => void;
+  children: React.ReactNode;
+}) {
+  const markerRef = useRef<HTMLSpanElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const [pos, setPos] = useState<{
+    top: number;
+    left: number;
+    placement: PopupPlacement;
+    arrow: number;
+  } | null>(null);
+
+  const width =
+    columns >= 3
+      ? 'min(950px, calc(100vw - 24px))'
+      : columns === 2
+      ? 'min(660px, calc(100vw - 24px))'
+      : 'min(380px, calc(100vw - 24px))';
+
+  // Runs once on mount (popup only mounts when open). Measures before paint, so no flicker.
+  useLayoutEffect(() => {
+    const marker = markerRef.current;
+    const popup = popupRef.current;
+    if (!marker || !popup) return;
+
+    const card = marker.closest('.realistic-callout-card') as HTMLElement | null;
+    const canvas = marker.closest('.realistic-map-canvas-box') as HTMLElement | null;
+    if (!card) return;
+
+    const c = card.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const w = popup.offsetWidth;
+    const h = popup.offsetHeight;
+
+    // Screen position of the pin dot (so "below" really means below the pin, not just the label)
+    let dotX = c.left + c.width / 2;
+    let dotY = c.bottom;
+    if (canvas) {
+      const r = canvas.getBoundingClientRect();
+      dotX = r.left + (dot.x / 1024) * r.width;
+      dotY = r.top + (dot.y / 465) * r.height;
+    }
+    const DOT_R = 16;
+
+    const belowEdge = c.bottom;
+    const rightEdge = Math.max(c.right, dotX + DOT_R);
+    const leftEdge = Math.min(c.left, dotX - DOT_R);
+
+    const space = {
+      top: c.top - HEADER_OFFSET - POPUP_GAP,
+      bottom: vh - belowEdge - POPUP_GAP - POPUP_EDGE,
+      right: vw - rightEdge - POPUP_GAP - POPUP_EDGE,
+      left: leftEdge - POPUP_GAP - POPUP_EDGE,
+    };
+    const need = { top: h, bottom: h, right: w, left: w };
+
+    const order: PopupPlacement[] = ['top', 'bottom', 'right', 'left'];
+    const placement =
+      order.find((p) => space[p] >= need[p]) ??
+      (space.top >= space.bottom ? 'top' : 'bottom'); // fallback: roomier vertical side
+
+    let top = 0;
+    let left = 0;
+    const anchorX = c.left + c.width / 2;
+    const anchorY = c.top + c.height / 2;
+
+    if (placement === 'top') {
+      top = c.top - POPUP_GAP - h;
+      left = anchorX - w / 2;
+    } else if (placement === 'bottom') {
+      top = belowEdge + POPUP_GAP;
+      left = anchorX - w / 2;
+    } else if (placement === 'right') {
+      left = rightEdge + POPUP_GAP;
+      top = anchorY - h / 2;
+    } else {
+      left = leftEdge - POPUP_GAP - w;
+      top = anchorY - h / 2;
+    }
+
+    // Clamp inside viewport and below navbar
+    left = Math.min(Math.max(POPUP_EDGE, left), vw - w - POPUP_EDGE);
+    top = Math.min(Math.max(HEADER_OFFSET, top), vh - h - POPUP_EDGE);
+
+    // Arrow keeps pointing at the pin/label even after clamping
+    const arrow =
+      placement === 'top' || placement === 'bottom'
+        ? Math.min(Math.max(20, anchorX - left), w - 20)
+        : Math.min(Math.max(20, anchorY - top), h - 20);
+
+    setPos({ top, left, placement, arrow });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const arrowStyle: React.CSSProperties = {
+    position: 'absolute',
+    width: 14,
+    height: 14,
+    background: themeBg,
+    transform: 'rotate(45deg)',
+    boxShadow: '0 0 0 1px rgba(0,0,0,0.04)',
+  };
+  if (pos) {
+    if (pos.placement === 'top') Object.assign(arrowStyle, { bottom: -7, left: pos.arrow - 7 });
+    if (pos.placement === 'bottom') Object.assign(arrowStyle, { top: -7, left: pos.arrow - 7 });
+    if (pos.placement === 'left') Object.assign(arrowStyle, { right: -7, top: pos.arrow - 7 });
+    if (pos.placement === 'right') Object.assign(arrowStyle, { left: -7, top: pos.arrow - 7 });
+  }
+
+  return (
+    <>
+      <span ref={markerRef} style={{ display: 'none' }} aria-hidden="true" />
+      {createPortal(
+        <div
+          ref={popupRef}
+          data-office-popup=""
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
+          onClick={(e) => e.stopPropagation()}
+          style={{
+            position: 'fixed',
+            top: pos?.top ?? 0,
+            left: pos?.left ?? 0,
+            width,
+            zIndex: 60,
+            visibility: pos ? 'visible' : 'hidden',
+            opacity: pos ? 1 : 0,
+            transform: pos ? 'translateY(0) scale(1)' : 'translateY(6px) scale(0.98)',
+            transition:
+              'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+        >
+          {/* arrow sits behind the content, outside any overflow:auto container */}
+          <span style={arrowStyle} />
+          <div style={{ position: 'relative' }}>{children}</div>
+        </div>,
+        document.body
+      )}
+    </>
+  );
+}
+
 export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSection }) {
   const [activePointId, setActivePointId] = useState<string | null>(null);
   const [pinnedPointId, setPinnedPointId] = useState<string | null>(null);
@@ -987,6 +1153,32 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
       }
     };
   }, []);
+
+  // Close the desktop popup when the page scrolls or the window resizes
+  useEffect(() => {
+    if (!activePointId || isCompactViewport) return;
+
+    const closeAll = (e: Event) => {
+      // ignore scrolling of the popup's own horizontal scroller
+      const t = e.target;
+      if (t instanceof Element && t.closest('[data-office-popup]')) return;
+
+      if (hoverTimeoutRef.current) {
+        clearTimeout(hoverTimeoutRef.current);
+        hoverTimeoutRef.current = null;
+      }
+      setPinnedPointId(null);
+      setActivePointId(null);
+      setActiveOfficeId(null);
+    };
+
+    window.addEventListener('scroll', closeAll, { passive: true, capture: true });
+    window.addEventListener('resize', closeAll);
+    return () => {
+      window.removeEventListener('scroll', closeAll, true);
+      window.removeEventListener('resize', closeAll);
+    };
+  }, [activePointId, isCompactViewport]);
 
   const handlePointEnter = (id: string) => {
     if (isCompactViewport || pinnedPointId) return;
@@ -1358,12 +1550,6 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
             const isActive = activePointId === marker.id;
             const leftPct = (marker.cardX / 1024) * 100;
             const topPct = (marker.cardY / 465) * 100;
-            const tooltipAlignClass =
-              leftPct < 30
-                ? 'tooltip-align-left'
-                : leftPct > 65
-                ? 'tooltip-align-right'
-                : 'tooltip-align-center';
 
             return (
               <div
@@ -1398,101 +1584,105 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
                   ) : null}
                 </div>
 
-                {/* Desktop broader all-at-once view with divider lines */}
+                {/* Desktop broader all-at-once view, auto-positioned so it never gets cut off */}
                 {isActive && !isCompactViewport ? (
-                  <div
-                    className={`realistic-detail-tooltip-broader ${tooltipAlignClass}`}
-                    onClick={(e) => e.stopPropagation()}
+                  <FloatingOfficePopup
+                    dot={{ x: marker.dotX, y: marker.dotY }}
+                    columns={marker.locations.length}
+                    onMouseEnter={() => handlePointEnter(marker.id)}
+                    onMouseLeave={handlePointLeave}
                   >
-                    {/* Header Row */}
-                    <div className="broader-header-row">
-                      <div className="broader-country-title">
-                        <span className="broader-country-name">{marker.countryName}</span>
-                        {marker.locations.length > 1 ? (
-                          <span className="broader-count-pill">
-                            {marker.locations.length} Locations
-                          </span>
+                    <div className="realistic-detail-tooltip-broader is-floating">
+                      {/* Header Row */}
+                      <div className="broader-header-row">
+                        <div className="broader-country-title">
+                          <span className="broader-country-name">{marker.countryName}</span>
+                          {marker.locations.length > 1 ? (
+                            <span className="broader-count-pill">
+                              {marker.locations.length} Locations
+                            </span>
+                          ) : null}
+                        </div>
+                        {marker.isHeadquarters ? (
+                          <span className="tooltip-hq-tag">HQ</span>
                         ) : null}
                       </div>
-                      {marker.isHeadquarters ? (
-                        <span className="tooltip-hq-tag">HQ</span>
-                      ) : null}
-                    </div>
 
-                    {/* All Addresses Displayed Horizontally Side-by-Side with Vertical Divider Lines */}
-                    <div className="broader-offices-row">
-                      {marker.locations.map((loc, idx) => {
-                        const mapLink =
-                          loc.mapUrl ||
-                          `https://maps.google.com/?q=${encodeURIComponent(
-                            loc.address || `${loc.title}, ${loc.city}`
-                          )}`;
+                      {/* All Addresses Displayed Horizontally Side-by-Side with Vertical Divider Lines */}
+                      <div className="broader-offices-row">
+                        {marker.locations.map((loc, idx) => {
+                          const mapLink =
+                            loc.mapUrl ||
+                            `https://maps.google.com/?q=${encodeURIComponent(
+                              loc.address || `${loc.title}, ${loc.city}`
+                            )}`;
 
-                        return (
-                          <React.Fragment key={`broader-loc-${loc.id || idx}`}>
-                            <div
-                              className="broader-office-col"
-                              onMouseEnter={() => {
-                                if (hoverTimeoutRef.current) {
-                                  clearTimeout(hoverTimeoutRef.current);
-                                  hoverTimeoutRef.current = null;
-                                }
-                                setActiveOfficeId(loc.id);
-                              }}
-                              onMouseLeave={() => {
-                                if (marker.locations.length > 1) {
-                                  setActiveOfficeId(null);
-                                }
-                              }}
-                            >
-                              <div className="broader-office-top">
-                                <div className="broader-office-title-wrap">
-                                  <h5 className="broader-office-name">{loc.title}</h5>
-                                  {loc.city ? (
-                                    <span className="broader-office-region">
-                                      {loc.city}
-                                      {loc.state ? `, ${loc.state}` : ''}
-                                    </span>
+                          return (
+                            <React.Fragment key={`broader-loc-${loc.id || idx}`}>
+                              <div
+                                className="broader-office-col"
+                                onMouseEnter={() => {
+                                  if (hoverTimeoutRef.current) {
+                                    clearTimeout(hoverTimeoutRef.current);
+                                    hoverTimeoutRef.current = null;
+                                  }
+                                  setActiveOfficeId(loc.id);
+                                }}
+                                onMouseLeave={() => {
+                                  if (marker.locations.length > 1) {
+                                    setActiveOfficeId(null);
+                                  }
+                                }}
+                              >
+                                <div className="broader-office-top">
+                                  <div className="broader-office-title-wrap">
+                                    <h5 className="broader-office-name">{loc.title}</h5>
+                                    {loc.city ? (
+                                      <span className="broader-office-region">
+                                        {loc.city}
+                                        {loc.state ? `, ${loc.state}` : ''}
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                  {loc.isHeadquarters ? (
+                                    <span className="subloc-hq-badge">HQ</span>
                                   ) : null}
                                 </div>
-                                {loc.isHeadquarters ? (
-                                  <span className="subloc-hq-badge">HQ</span>
+
+                                <div className="broader-coords-row">
+                                  <span className="broader-gps-tag">
+                                    📍 {Math.abs(loc.latitude).toFixed(4)}°{' '}
+                                    {loc.latitude >= 0 ? 'N' : 'S'},{' '}
+                                    {Math.abs(loc.longitude).toFixed(4)}°{' '}
+                                    {loc.longitude >= 0 ? 'E' : 'W'}
+                                  </span>
+                                </div>
+
+                                {loc.address ? (
+                                  <p className="broader-address-text">{loc.address}</p>
                                 ) : null}
-                              </div>
 
-                              <div className="broader-coords-row">
-                                <span className="broader-gps-tag">
-                                  📍 {Math.abs(loc.latitude).toFixed(4)}°{' '}
-                                  {loc.latitude >= 0 ? 'N' : 'S'},{' '}
-                                  {Math.abs(loc.longitude).toFixed(4)}°{' '}
-                                  {loc.longitude >= 0 ? 'E' : 'W'}
-                                </span>
+                                <div className="broader-actions-row">
+                                  <a
+                                    href={mapLink}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="broader-map-btn"
+                                  >
+                                    View On Google Maps ↗
+                                  </a>
+                                </div>
                               </div>
-
-                              {loc.address ? (
-                                <p className="broader-address-text">{loc.address}</p>
+                              {/* Vertical divider line between office columns */}
+                              {idx < marker.locations.length - 1 ? (
+                                <div className="broader-vertical-divider" />
                               ) : null}
-
-                              <div className="broader-actions-row">
-                                <a
-                                  href={mapLink}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="broader-map-btn"
-                                >
-                                  View On Google Maps ↗
-                                </a>
-                              </div>
-                            </div>
-                            {/* Vertical divider line between office columns */}
-                            {idx < marker.locations.length - 1 ? (
-                              <div className="broader-vertical-divider" />
-                            ) : null}
-                          </React.Fragment>
-                        );
-                      })}
+                            </React.Fragment>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
+                  </FloatingOfficePopup>
                 ) : null}
               </div>
             );
@@ -1556,7 +1746,7 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
       {/* Tablet & Mobile Docked Full-Width Office Detail Panel (<= 1024px) */}
       {activeMarker ? (
         <div
-          className="realistic-docked-detail-panel"
+          className="realistic-docked-detail-panel !mx-[12px]"
           style={{ borderTopColor: activeMarker.themeColor }}
           role="region"
           aria-label={`${activeMarker.countryName} office details`}
@@ -1643,8 +1833,6 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
           </div>
         </div>
       ) : null}
-
-    
 
       {/* Synchronized Office Location Cards Grid */}
       {offices.length > 0 ? (

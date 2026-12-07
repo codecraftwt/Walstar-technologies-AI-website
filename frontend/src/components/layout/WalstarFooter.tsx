@@ -237,11 +237,11 @@ export function WalstarFooter({
 
       <div className="end" style={{ marginTop: 0 }}>
         <footer
-        className={
+        className={`${
           resolvedCtaBand
             ? 'walstar-footer'
             : 'walstar-footer walstar-footer--standalone'
-        }
+        } max-md:!-mt-[96px] max-md:!px-[clamp(16px,4.5vw,20px)] max-md:!pt-[110px] max-md:!pb-[24px]`}
       >
         <div className="f1">
           <div className="f1-top">

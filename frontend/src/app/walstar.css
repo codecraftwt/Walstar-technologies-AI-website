@@ -11991,3 +11991,16 @@ html.walstar-scroll-locked {
     grid-column: span 1 !important;
   }
 }
+
+.realistic-detail-tooltip-broader.is-floating {
+  position: static !important;
+  inset: auto !important;
+  transform: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.realistic-detail-tooltip-broader.is-floating::before,
+.realistic-detail-tooltip-broader.is-floating::after {
+  display: none !important;
+}

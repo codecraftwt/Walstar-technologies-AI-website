@@ -17,12 +17,10 @@ function optionalString(value: unknown): string | undefined {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^[+]?[\d\s\-().]{10,20}$/;
+const NAME_PATTERN = /^[A-Za-z\s.'-]{2,80}$/;
 
 function isValidPhone(value: string): boolean {
-  if (!PHONE_PATTERN.test(value)) return false;
-  const digits = value.replace(/\D/g, '');
-  return digits.length >= 10 && digits.length <= 15;
+  return /^\d{10}$/.test(value.trim());
 }
 
 export async function POST(request: Request) {
@@ -50,9 +48,9 @@ export async function POST(request: Request) {
   const source = optionalString(body.source) || 'footer-consultation';
 
   if (source.includes('contact')) {
-    if (!name || name.length < 2) {
+    if (!name || !NAME_PATTERN.test(name)) {
       return NextResponse.json(
-        { error: 'Please enter your full name (at least 2 characters).' },
+        { error: 'Please enter a valid full name (letters only, min 2 characters).' },
         { status: 400 }
       );
     }

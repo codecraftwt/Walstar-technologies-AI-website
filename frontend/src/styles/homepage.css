@@ -9,6 +9,12 @@
   padding-right: 0 !important;
 }
 
+@media (max-width: 767px) {
+  .section-container-80 {
+    width: 90% !important;
+  }
+}
+
 .section-container-90 {
   width: calc(100% - (2 * var(--page-px))) !important;
   max-width: none !important;
