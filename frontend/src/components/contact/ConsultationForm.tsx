@@ -33,7 +33,13 @@ function readStoredInterests(): string[] {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_REGEX = /^[+]?[\d\s\-().]{7,20}$/;
+const PHONE_REGEX = /^[+]?[\d\s\-().]{10,20}$/;
+
+function isValidPhone(value: string): boolean {
+  if (!PHONE_REGEX.test(value)) return false;
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
+}
 
 function validateField(
   field: string,
@@ -66,7 +72,7 @@ function validateField(
       break;
     case 'phone':
       if (variant === 'contact') {
-        if (!trimmed || !PHONE_REGEX.test(trimmed)) {
+        if (!trimmed || !isValidPhone(trimmed)) {
           return 'Please enter a valid phone number (7–20 digits).';
         }
       }

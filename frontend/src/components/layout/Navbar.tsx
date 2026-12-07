@@ -1032,8 +1032,10 @@ export function Navbar({
 
                 <aside
                   className={cx(
-                    `fixed inset-y-0 right-0 z-[1050] flex w-full max-w-[380px] flex-col overflow-hidden border-l border-white/15 bg-[#080a26]/90 text-[#f3f5ff] shadow-[-24px_0_64px_rgba(2,3,20,0.85)] backdrop-blur-2xl backdrop-saturate-[1.8] transition-transform duration-300 ${EASE} min-[1025px]:hidden`,
-                    mobileOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'
+                    `fixed inset-y-0 right-0 z-[1050] flex w-full max-w-[380px] flex-col overflow-hidden border-l border-white/15 bg-[#080a26]/90 text-[#f3f5ff] backdrop-blur-2xl backdrop-saturate-[1.8] transition-[transform,visibility] duration-300 ${EASE} min-[1025px]:hidden`,
+                    mobileOpen
+                      ? 'visible translate-x-0 shadow-[-24px_0_64px_rgba(2,3,20,0.85)]'
+                      : 'pointer-events-none invisible translate-x-full shadow-none'
                   )}
                   role="dialog"
                   aria-modal="true"

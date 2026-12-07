@@ -25,6 +25,13 @@ export default {
       process.env.CONTACT_RECIPIENT_EMAIL?.trim() || 'sales@walstartechnologies.com';
     const from = process.env.SMTP_FROM?.trim() || user;
 
+    const rawMessage = String(lead.message || '').trim();
+    const interestMatch = rawMessage.match(/(?:^|\n+)Interests:\s*(.+)$/i);
+    const cleanMessage = interestMatch
+      ? rawMessage.slice(0, interestMatch.index).trim()
+      : rawMessage;
+    const selectedInterests = interestMatch?.[1]?.trim();
+
     const rows: Array<[string, string]> = [
       ['Name', String(lead.name || '-')],
       ['Company', String(lead.company || '-')],
@@ -32,22 +39,40 @@ export default {
       ['Phone', String(lead.phone || '-')],
       ['Project Budget', String(lead.projectBudget || '-')],
       ['Service Interest', String(lead.serviceInterest || '-')],
+      ...(selectedInterests ? [['Selected Interests', selectedInterests] as [string, string]] : []),
       ['Source', String(lead.source || '-')],
-      ['Message', String(lead.message || '-')],
+      ['Project Details', cleanMessage || '-'],
     ];
 
-    const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
-    const html = `
-      <h2>New Contact / Consultation Inquiry</h2>
-      <table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px;">
+    const text = [
+      'New Consultation Inquiry',
+      '------------------------',
+      ...rows.map(([k, v]) => `${k}: ${v}`),
+    ].join('\n');
+
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8" /></head>
+<body style="margin:0;padding:24px;background:#f4f7fb;font-family:Arial,Helvetica,sans-serif;color:#1b2432;">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;overflow:hidden;">
+    <div style="background:#001930;color:#ffffff;padding:18px 24px;">
+      <h2 style="margin:0;font-size:18px;font-weight:600;">New Consultation Inquiry</h2>
+      <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">Submitted via Walstar Technologies website (${escapeHtml(String(lead.source || 'contact-page'))})</p>
+    </div>
+    <div style="padding:20px 24px;">
+      <p style="margin:0 0 14px;font-size:14px;color:#334155;">You have received a new consultation request. Here are the submitted details:</p>
+      <table cellpadding="10" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;font-size:14px;">
         ${rows
           .map(
             ([k, v]) =>
-              `<tr><th align="left" style="background:#f3f6fb;">${escapeHtml(k)}</th><td>${escapeHtml(v).replaceAll('\n', '<br/>')}</td></tr>`
+              `<tr><th align="left" style="width:150px;background:#f8fafc;border-bottom:1px solid #e2e8f0;color:#475569;font-weight:600;">${escapeHtml(k)}</th><td style="border-bottom:1px solid #e2e8f0;color:#0f172a;">${escapeHtml(v).replaceAll('\n', '<br/>')}</td></tr>`
           )
           .join('')}
       </table>
-    `;
+    </div>
+  </div>
+</body>
+</html>`;
 
     try {
       const transporter = nodemailer.createTransport({
@@ -57,11 +82,15 @@ export default {
         auth: { user, pass },
       });
 
+      const senderName = `Walstar Technologies <${from}>`;
+      const leadName = String(lead.name || lead.email);
+      const service = String(lead.serviceInterest || 'General Consultation');
+
       await transporter.sendMail({
-        from,
+        from: senderName,
         to,
         replyTo: lead.email,
-        subject: `New Inquiry from ${String(lead.name || lead.email)} (${String(lead.serviceInterest || 'General')})`,
+        subject: `Consultation Inquiry: ${leadName} (${service})`,
         text,
         html,
       });

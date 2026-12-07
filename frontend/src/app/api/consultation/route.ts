@@ -17,7 +17,13 @@ function optionalString(value: unknown): string | undefined {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_PATTERN = /^[+]?[\d\s\-().]{7,20}$/;
+const PHONE_PATTERN = /^[+]?[\d\s\-().]{10,20}$/;
+
+function isValidPhone(value: string): boolean {
+  if (!PHONE_PATTERN.test(value)) return false;
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
+}
 
 export async function POST(request: Request) {
   let body: ConsultationRequestBody;
@@ -50,9 +56,9 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
-    if (phone && !PHONE_PATTERN.test(phone)) {
+    if (!phone || !isValidPhone(phone)) {
       return NextResponse.json(
-        { error: 'Please enter a valid phone number.' },
+        { error: 'Please enter a valid mobile number (10–15 digits).' },
         { status: 400 }
       );
     }
@@ -98,12 +104,25 @@ export async function POST(request: Request) {
       headers.Authorization = `Bearer ${process.env.STRAPI_API_TOKEN}`;
     }
 
-    const res = await fetch(`${getStrapiBaseUrl()}/api/consultation-leads`, {
+    let res = await fetch(`${getStrapiBaseUrl()}/api/consultation-leads`, {
       method: 'POST',
       headers,
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(15000),
     });
+
+    if (res.status === 401 && headers.Authorization) {
+      const publicHeaders = {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      };
+      res = await fetch(`${getStrapiBaseUrl()}/api/consultation-leads`, {
+        method: 'POST',
+        headers: publicHeaders,
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(15000),
+      });
+    }
 
     if (!res.ok) {
       const text = await res.text().catch(() => '');

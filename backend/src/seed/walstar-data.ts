@@ -674,7 +674,7 @@ export const INITIAL_PAGES = [
         ],
         stats: [
           { value: '08', label: 'Products\nDeveloped' },
-          { value: '10', label: 'Core Service\nCategories' },
+          { value: '11', label: 'Core Service\nCategories' },
           { value: '02', label: 'ISO Quality\nCertifications' },
           { value: '12', label: 'Industries\nServed' },
         ],

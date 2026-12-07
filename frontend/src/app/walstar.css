@@ -18,6 +18,8 @@
   font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
   color: var(--ink);
   background: #F3F4F6;
+  background-image: none;
+  box-shadow: none;
   line-height: 1.55;
   font-size: 15px;
 }
