@@ -324,9 +324,18 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
   }
 
   const productDoc = strapi.documents('api::product.product');
-  if ((await productDoc.count({})) === 0) {
-    for (const item of INITIAL_PRODUCTS) {
+  const existingProducts = await productDoc.findMany({ limit: 100 });
+  const existingProductBySlug = new Map(existingProducts.map((p: any) => [p.slug, p]));
+  for (const item of INITIAL_PRODUCTS) {
+    const existing = existingProductBySlug.get(item.slug) as any;
+    if (!existing) {
       await productDoc.create({ data: item, status: 'published' });
+    } else if (existing.ctaUrl !== item.ctaUrl || existing.ctaLabel !== item.ctaLabel) {
+      await productDoc.update({
+        documentId: existing.documentId,
+        data: { ctaUrl: item.ctaUrl, ctaLabel: item.ctaLabel },
+        status: 'published',
+      });
     }
   }
 

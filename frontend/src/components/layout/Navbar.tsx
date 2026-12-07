@@ -134,15 +134,16 @@ function resolveNavbarIcon(label: string, route?: string | null) {
  * Convert ServiceItem[] from Strapi to SubNavItem[] for navbar mega menu.
  * Uses service's icon, description, moreHref (or slug), and badge/tag.
  */
-function servicesToSubNavItems(services: ServiceItem[]): SubNavItem[] {
+function servicesToSubNavItems(services: ServiceItem[]): (SubNavItem & WithFeatured)[] {
   return services.map((svc) => ({
     label: svc.title,
     description: svc.description?.split('\n')[0]?.slice(0, 120) || '',
     route: svc.moreHref?.trim() || `/services/${encodeURIComponent(svc.slug)}`,
     page: null,
-    badge: svc.tag || null,
+    badge: null,
     openInNewTab: false,
     icon: svc.iconImage ?? null,
+    featuredImage: svc.image ?? null,
   }));
 }
 
@@ -385,12 +386,12 @@ function MegaPanel({
       onBlur={onBlurOut}
       onKeyDown={(e) => onKeyDown(e, triggerId)}
       className={cx(
-        'fixed inset-x-4 z-[999] mx-auto max-w-[1100px] overflow-hidden rounded-[22px] border border-white/15 text-[#f3f5ff]',
+        'fixed inset-x-4 z-[9998] mx-auto max-w-[1100px] overflow-visible rounded-[22px] border border-white/15 text-[#f3f5ff]',
         'bg-[#0b0f33]/85 backdrop-blur-3xl backdrop-saturate-[1.8]',
         'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9),inset_0_1px_0_rgba(255,255,255,0.1)]',
         `transition-[opacity,transform,visibility] duration-200 ${EASE} motion-reduce:transition-none`,
         // invisible hover bridge so the menu doesn't close when crossing the gap
-        "before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']",
+        "before:absolute before:inset-x-0 before:-top-4 before:h-4 before:content-['']",
         'max-[1024px]:hidden',
         isOpen
           ? 'visible translate-y-0 opacity-100'
@@ -545,6 +546,7 @@ export function Navbar({
   );
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedAtRef = useRef<number>(0);
   const [navBottom, setNavBottom] = useState(72);
 
   const measureNav = useCallback(() => {
@@ -563,6 +565,7 @@ export function Navbar({
     (key: string) => {
       cancelClose();
       measureNav();
+      openedAtRef.current = Date.now();
       setOpenDropdownKey(key);
     },
     [cancelClose, measureNav]
@@ -829,8 +832,14 @@ export function Navbar({
                       aria-controls={hasPanel ? panelId : undefined}
                       aria-label={`Toggle ${item.label} submenu`}
                       onClick={() => {
+                        cancelClose();
                         measureNav();
-                        setOpenDropdownKey((prev) => (prev === itemKey ? null : itemKey));
+                        setOpenDropdownKey((prev) => {
+                          if (prev === itemKey && Date.now() - openedAtRef.current > 350) {
+                            return null;
+                          }
+                          return itemKey;
+                        });
                       }}
                       onKeyDown={(e) => {
                         if (!hasPanel) return;

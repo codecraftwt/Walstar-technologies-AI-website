@@ -27,6 +27,7 @@ function renderHomeSection(
           key={`hero-${idx}`}
           section={section}
           navbar={data.navbar ?? data.page.navbar}
+          services={data.services}
           siteSetting={data.siteSetting}
           currentPath="/"
           includeNavbar={isFirstHero}

@@ -28,6 +28,7 @@ function renderCustomSoftwareSection(
           key={`hero-${idx}`}
           section={section}
           navbar={data.navbar ?? data.page.navbar}
+          services={data.services}
           siteSetting={data.siteSetting}
           currentPath={currentPath}
           includeNavbar={isFirstHero}
@@ -151,6 +152,7 @@ export function CustomSoftwareScreen({
       {!hasHeroFirst ? (
         <WalstarCompactHeader
           navbar={data.navbar ?? data.page.navbar}
+          services={data.services}
           siteSetting={data.siteSetting}
           title={data.page.title}
           summary={data.page.summary}
