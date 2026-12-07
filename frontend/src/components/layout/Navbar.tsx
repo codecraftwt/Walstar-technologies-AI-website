@@ -15,7 +15,7 @@ import { createPortal } from 'react-dom';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { resolveCmsRoute } from '@/lib/cms-routes';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import type { NavItem, NavbarData, SubNavItem } from '@/types/strapi';
+import type { NavItem, NavbarData, SubNavItem, ServiceItem } from '@/types/strapi';
 import {
   IconAiChip,
   IconMegaphone,
@@ -35,13 +35,37 @@ const resolveRoute = resolveCmsRoute;
 export const DEFAULT_NAVBAR_LOGO =
   'https://res.cloudinary.com/dwwykeft2/image/upload/v1794482840/Logo_38ef472bf8.png';
 
-/** Menus with more than this many sub-items render as a full-width mega menu. */
+export const DEFAULT_MEGA_MENU_IMAGE =
+  'https://strapicrm.walstartechnologies.com/uploads/Ai_solutions_ece8a40772.jpg';
+
+/** Menus with more than this many sub-items render as a mega menu. */
 const MEGA_THRESHOLD = 5;
 /** Small grace period so the menu doesn't flicker when the cursor crosses gaps. */
 const CLOSE_DELAY_MS = 160;
 const EASE = 'ease-[cubic-bezier(0.16,1,0.3,1)]';
 
 type SubItem = NonNullable<NavItem['subItems']>[number];
+
+/** Optional Strapi fields used by the featured card (all have fallbacks). */
+type MediaLike =
+  | { url?: string | null; alternativeText?: string | null }
+  | null
+  | undefined;
+type WithFeatured = { featuredImage?: MediaLike };
+type NavItemFeatured = {
+  featuredImage?: MediaLike;
+  featuredTitle?: string | null;
+  featuredDescription?: string | null;
+  featuredHref?: string | null;
+};
+
+type MegaFeatured = {
+  image?: string | null;
+  imageAlt?: string;
+  title: string;
+  description?: string | null;
+  href: string;
+};
 
 const cx = (...parts: Array<string | false | null | undefined>) =>
   parts.filter(Boolean).join(' ');
@@ -59,7 +83,7 @@ const COMPACT_ITEM =
   'group/item relative flex min-w-0 items-start gap-3.5 rounded-2xl px-3.5 py-3 no-underline outline-none ' +
   'transition-colors duration-150 hover:bg-white/[0.08] focus-visible:bg-white/[0.08] focus-visible:ring-2 focus-visible:ring-[#0A76E8]';
 
-/* ---------- Sub item icon (uploaded media or ServiceGrid-style SVG) ---------- */
+/* ---------- Helpers ---------- */
 
 function isRouteActive(pathname: string, href: string): boolean {
   if (!href || href === '#') return false;
@@ -78,6 +102,8 @@ function isNavItemActive(pathname: string, item: NavItem): boolean {
     isRouteActive(pathname, resolveRoute(sub.route, sub.page))
   );
 }
+
+/* ---------- Sub item icon (uploaded media or ServiceGrid-style SVG) ---------- */
 
 function resolveNavbarIcon(label: string, route?: string | null) {
   const key = (label + ' ' + (route || '')).toLowerCase();
@@ -102,6 +128,22 @@ function resolveNavbarIcon(label: string, route?: string | null) {
   if (key.includes('amazon') || key.includes('ebc'))
     return <IconStoreFront />;
   return <IconAiChip />;
+}
+
+/**
+ * Convert ServiceItem[] from Strapi to SubNavItem[] for navbar mega menu.
+ * Uses service's icon, description, moreHref (or slug), and badge/tag.
+ */
+function servicesToSubNavItems(services: ServiceItem[]): SubNavItem[] {
+  return services.map((svc) => ({
+    label: svc.title,
+    description: svc.description?.split('\n')[0]?.slice(0, 120) || '',
+    route: svc.moreHref?.trim() || `/services/${encodeURIComponent(svc.slug)}`,
+    page: null,
+    badge: svc.tag || null,
+    openInNewTab: false,
+    icon: svc.iconImage ?? null,
+  }));
 }
 
 function SubItemIcon({
@@ -275,17 +317,18 @@ function PathnameTracker({ onChange }: { onChange: (value: string) => void }) {
   return null;
 }
 
+/* =====================================================================
+ * MEGA PANEL — left: heading + link list, right: featured image card
+ * ===================================================================== */
 function MegaPanel({
   id,
   triggerId,
   label,
-  href,
   subItems,
   pathname,
   isOpen,
   top,
-  ctaLabel,
-  ctaHref,
+  featured,
   onEnter,
   onLeave,
   onBlurOut,
@@ -295,23 +338,40 @@ function MegaPanel({
   id: string;
   triggerId: string;
   label: string;
-  href: string;
   subItems: SubItem[];
   pathname: string;
   isOpen: boolean;
   top: number;
-  ctaLabel?: string;
-  ctaHref: string;
+  featured: MegaFeatured;
   onEnter: () => void;
   onLeave: () => void;
   onBlurOut: (e: React.FocusEvent<HTMLDivElement>) => void;
   onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>, triggerId: string) => void;
   onNavigate: () => void;
 }) {
-  const cols =
-    subItems.length > 9
-      ? 'grid-cols-4 max-[1360px]:grid-cols-3 max-[1180px]:grid-cols-2'
-      : 'grid-cols-3 max-[1180px]:grid-cols-2';
+  const [hovered, setHovered] = useState<number | null>(null);
+
+  // Reset the preview whenever the panel closes
+  useEffect(() => {
+    if (!isOpen) setHovered(null);
+  }, [isOpen]);
+
+  const hoveredSub = hovered !== null ? subItems[hovered] : null;
+  const hoveredImage = hoveredSub
+    ? getStrapiMediaUrl((hoveredSub as WithFeatured).featuredImage?.url)
+    : null;
+
+  const card = {
+    image: hoveredImage || featured.image || null,
+    imageAlt: hoveredSub?.label || featured.imageAlt || featured.title,
+    title: hoveredSub?.label || featured.title,
+    description: hoveredSub?.description || featured.description,
+    href: hoveredSub
+      ? resolveRoute(hoveredSub.route, hoveredSub.page)
+      : featured.href,
+  };
+
+  const twoCols = subItems.length > 6;
 
   return (
     <div
@@ -319,86 +379,159 @@ function MegaPanel({
       role="menu"
       aria-label={label}
       aria-hidden={!isOpen}
-      style={{ top: top + 4 }}
+      style={{ top: top + 8 }}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
       onBlur={onBlurOut}
       onKeyDown={(e) => onKeyDown(e, triggerId)}
       className={cx(
-        'fixed inset-x-4 z-[999] mx-auto max-w-[1280px] overflow-hidden rounded-2xl border border-white/10 text-[#f3f5ff]',
-        'bg-[#080a26]/75 backdrop-blur-3xl backdrop-saturate-[2]',
-        'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9)]',
+        'fixed inset-x-4 z-[999] mx-auto max-w-[1100px] overflow-hidden rounded-[22px] border border-white/15 text-[#f3f5ff]',
+        'bg-[#0b0f33]/85 backdrop-blur-3xl backdrop-saturate-[1.8]',
+        'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9),inset_0_1px_0_rgba(255,255,255,0.1)]',
         `transition-[opacity,transform,visibility] duration-200 ${EASE} motion-reduce:transition-none`,
+        // invisible hover bridge so the menu doesn't close when crossing the gap
+        "before:absolute before:inset-x-0 before:-top-3 before:h-3 before:content-['']",
         'max-[1024px]:hidden',
         isOpen
           ? 'visible translate-y-0 opacity-100'
           : 'pointer-events-none invisible -translate-y-2 opacity-0'
       )}
     >
-        <div
-          className="w-full overflow-y-auto px-4 py-4 lg:px-6 lg:py-6 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]"
-          style={{ maxHeight: `calc(100vh - ${top + 20}px)` }}
-        >
-          {/* ---------- Clean top header row (no label text) ---------- */}
-          <div className="mb-2 flex items-start justify-between gap-4 border-b border-white/10 pb-2">
-          </div>
+      <div
+        className="grid gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:p-6"
+        style={{ maxHeight: `calc(100vh - ${top + 28}px)` }}
+      >
+        {/* ---------- LEFT: heading + link list ---------- */}
+        <div className="min-w-0 overflow-y-auto pr-1 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]">
+          <p className="mb-3 px-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white/55">
+            {label}
+          </p>
 
-          {/* ---------- Compact card grid ---------- */}
-          <div className={cx('grid content-start gap-2', cols)}>
-          {subItems.map((sub, i) => {
-            const subHref = resolveRoute(sub.route, sub.page);
-            const subActive = isRouteActive(pathname, subHref);
+          <div
+            className={cx(
+              'grid content-start gap-x-2 gap-y-0.5',
+              twoCols ? 'grid-cols-2' : 'grid-cols-1'
+            )}
+          >
+            {subItems.map((sub, i) => {
+              const subHref = resolveRoute(sub.route, sub.page);
+              const subActive = isRouteActive(pathname, subHref);
 
-            return (
-              <Link
-                key={`${sub.label}-${sub.id ?? i}`}
-                href={subHref}
-                role="menuitem"
-                tabIndex={isOpen ? 0 : -1}
-                target={sub.openInNewTab ? '_blank' : undefined}
-                rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
-                onClick={onNavigate}
-                className={cx(
-                  'group/card flex items-start gap-3 rounded-2xl border p-3 no-underline outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
-                  subActive
-                    ? 'border-[#F4691F]/40 bg-[#F4691F]/[0.08]'
-                    : 'border-white/[0.05] bg-[#0f1333]/60 hover:border-[#0A76E8]/45 hover:bg-[#0f1333]/80'
-                )}
-              >
-                <SubItemIcon sub={sub} active={subActive} />
+              return (
+                <Link
+                  key={`${sub.label}-${sub.id ?? i}`}
+                  href={subHref}
+                  role="menuitem"
+                  tabIndex={isOpen ? 0 : -1}
+                  target={sub.openInNewTab ? '_blank' : undefined}
+                  rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
+                  onClick={onNavigate}
+                  onMouseEnter={() => setHovered(i)}
+                  onFocus={() => setHovered(i)}
+                  className={cx(
+                    'group/row flex items-center gap-3 rounded-xl px-3 py-2.5 no-underline outline-none transition-colors duration-150',
+                    'focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
+                    subActive || hovered === i
+                      ? 'bg-white/[0.09]'
+                      : 'hover:bg-white/[0.06]'
+                  )}
+                >
+                  <SubItemIcon sub={sub} active={subActive} />
 
-                <div className="flex min-w-0 flex-1 flex-col gap-1">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-[0.9375rem] font-medium text-white">
-                      {sub.label}
+                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                    <span className="flex items-center gap-2">
+                      <span
+                        className={cx(
+                          'truncate text-[0.9375rem] font-medium transition-colors',
+                          subActive ? 'text-[#ffb48a]' : 'text-white'
+                        )}
+                      >
+                        {sub.label}
+                      </span>
+                      {sub.badge ? (
+                        <span className="flex-none rounded-full border border-[#F4691F]/40 bg-[#F4691F]/15 px-2 py-0.5 text-[0.65rem] font-semibold text-[#ffb48a]">
+                          {sub.badge}
+                        </span>
+                      ) : null}
                     </span>
-                    {sub.badge ? (
-                      <span className="flex-none rounded-full border border-[#F4691F]/35 bg-[#F4691F]/15 px-2 py-0.5 text-[0.65rem] font-semibold text-[#ffb48a]">
-                        {sub.badge}
+                    {sub.description ? (
+                      <span className="line-clamp-1 text-xs text-white/55">
+                        {sub.description}
                       </span>
                     ) : null}
-                  </div>
-                  {sub.description ? (
-                    <span className="line-clamp-2 text-xs leading-relaxed text-white/60">
-                      {sub.description}
-                    </span>
-                  ) : null}
-                </div>
-              </Link>
-            );
-          })}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
         </div>
+
+        {/* ---------- RIGHT: featured card (updates on hover) ---------- */}
+        <Link
+          href={card.href}
+          tabIndex={-1}
+          onClick={onNavigate}
+          className="group/card relative hidden min-h-[320px] overflow-hidden rounded-2xl border border-white/10 bg-[#050720] no-underline outline-none lg:block"
+        >
+          {card.image ? (
+            <Image
+              key={card.image}
+              src={card.image}
+              alt={card.imageAlt}
+              fill
+              sizes="380px"
+              className="object-cover transition-transform duration-500 group-hover/card:scale-105"
+            />
+          ) : (
+            <Image
+              key={DEFAULT_MEGA_MENU_IMAGE}
+              src={DEFAULT_MEGA_MENU_IMAGE}
+              alt={card.imageAlt || label}
+              fill
+              sizes="380px"
+              className="object-cover transition-transform duration-500 group-hover/card:scale-105"
+            />
+          )}
+
+          {/* readability gradient */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-[#03041a] via-[#03041a]/60 to-transparent"
+          />
+
+          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5">
+            <span className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#ffb48a]">
+              {label}
+            </span>
+            <span className="text-lg font-semibold leading-snug text-white">
+              {card.title}
+            </span>
+            {card.description ? (
+              <span className="line-clamp-3 text-sm leading-relaxed text-white/75">
+                {card.description}
+              </span>
+            ) : null}
+            <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-transform group-hover/card:translate-x-0.5">
+              Explore <ArrowRightIcon size={14} />
+            </span>
+          </div>
+        </Link>
       </div>
     </div>
   );
 }
 
+/* =====================================================================
+ * NAVBAR
+ * ===================================================================== */
 export function Navbar({
   data,
   initialPath = '',
+  services,
 }: {
   data: NavbarData;
   initialPath?: string;
+  services?: ServiceItem[];
 }) {
   const [pathname, setPathname] = useState(initialPath);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -447,7 +580,7 @@ export function Navbar({
 
   useEffect(() => cancelClose, [cancelClose]);
 
-  // Keep the full-width panel glued to the nav while scrolling / resizing
+  // Keep the panel glued to the nav while scrolling / resizing
   useEffect(() => {
     if (!openDropdownKey) return;
     window.addEventListener('scroll', measureNav, { passive: true });
@@ -498,11 +631,6 @@ export function Navbar({
   const logoHref = data.logoHref?.trim() || '/';
   const ctaHref = data.ctaRoute?.trim() || '/contact';
   const showCta = data.ctaShow !== false && Boolean(data.ctaLabel?.trim());
-  const megaOpen = (data.items ?? []).some(
-    (item, idx) =>
-      (item.subItems ?? []).length > MEGA_THRESHOLD &&
-      openDropdownKey === `${item.label}-${item.id ?? idx}`
-  );
 
   const toggleMobileSub = useCallback((key: string) => {
     setExpandedMobileKeys((prev) => ({
@@ -534,7 +662,7 @@ export function Navbar({
     };
   }, []);
 
-  // Lock body/html scroll when mobile menu is open to prevent background scrolling & glitches
+  // Lock body/html scroll when mobile menu is open
   useEffect(() => {
     if (!mobileOpen) return;
 
@@ -565,7 +693,10 @@ export function Navbar({
   // Handle escape key, outside click, and desktop resize
   useEffect(() => {
     function handleOutsideClick(event: MouseEvent) {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const insideNav = navRef.current?.contains(target);
+      const insidePanel = (target as HTMLElement | null)?.closest?.('[id^="wm-panel-"]');
+      if (!insideNav && !insidePanel) {
         setOpenDropdownKey(null);
       }
     }
@@ -609,454 +740,483 @@ export function Navbar({
         )}
         aria-label={data.name || 'Primary navigation'}
       >
-          <Suspense fallback={null}>
-            <PathnameTracker onChange={setPathname} />
-          </Suspense>
+        <Suspense fallback={null}>
+          <PathnameTracker onChange={setPathname} />
+        </Suspense>
 
-          <Link
-            className="flex shrink-0 items-center no-underline"
-            href={logoHref}
-            aria-label={data.logoImage?.alternativeText || 'Walstar Technologies'}
-          >
-            {logoImgUrl ? (
-              <Image
-                src={logoImgUrl}
-                alt={data.logoImage?.alternativeText || 'Walstar Technologies'}
-                width={data.logoImage?.width || 210}
-                height={data.logoImage?.height || 71}
-                loading="eager"
-                className="h-10 w-auto object-contain sm:h-11"
-              />
-            ) : (
-              <DefaultWalstarLogoSvg />
-            )}
-          </Link>
+        <Link
+          className="flex shrink-0 items-center no-underline"
+          href={logoHref}
+          aria-label={data.logoImage?.alternativeText || 'Walstar Technologies'}
+        >
+          {logoImgUrl ? (
+            <Image
+              src={logoImgUrl}
+              alt={data.logoImage?.alternativeText || 'Walstar Technologies'}
+              width={data.logoImage?.width || 210}
+              height={data.logoImage?.height || 71}
+              loading="eager"
+              className="h-10 w-auto object-contain sm:h-11"
+            />
+          ) : (
+            <DefaultWalstarLogoSvg />
+          )}
+        </Link>
 
-          <ul className="m-0 hidden list-none items-center gap-1 p-0 min-[1025px]:flex lg:gap-2 xl:gap-5">
-        {(data.items ?? []).map((item, idx) => {
-          const itemKey = `${item.label}-${item.id ?? idx}`;
-          const itemHref = resolveRoute(item.route, item.page);
-          const subItems = item.subItems ?? [];
-          const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
-          const active = isNavItemActive(pathname, item);
-          const isOpen = openDropdownKey === itemKey;
-          const isMega = subItems.length > MEGA_THRESHOLD;
-          const hasPanel = hasDropdown && subItems.length > 0;
-          const panelId = `wm-panel-${idx}`;
-          const triggerId = `wm-trigger-${idx}`;
-          const liId = `wm-li-${idx}`;
+        {/* ---------- Desktop items ---------- */}
+        <ul className="m-0 hidden list-none items-center gap-1 p-0 min-[1025px]:flex lg:gap-2 xl:gap-5">
+          {(data.items ?? []).map((item, idx) => {
+            const itemKey = `${item.label}-${item.id ?? idx}`;
+            const itemHref = resolveRoute(item.route, item.page);
+            const isServicesItem = item.label?.trim().toLowerCase() === 'services';
+            const subItems = isServicesItem && services?.length
+              ? servicesToSubNavItems(services)
+              : item.subItems ?? [];
+            const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
+            const active = isNavItemActive(pathname, item);
+            const isOpen = openDropdownKey === itemKey;
+            const isMega = subItems.length > MEGA_THRESHOLD;
+            const hasPanel = hasDropdown && subItems.length > 0;
+            const panelId = `wm-panel-${idx}`;
+            const triggerId = `wm-trigger-${idx}`;
+            const liId = `wm-li-${idx}`;
 
-          return (
-            <li
-              id={liId}
-              key={itemKey}
-              className="relative flex items-center"
-              onMouseEnter={() => {
-                if (hasPanel) openMenu(itemKey);
-              }}
-              onMouseLeave={() => {
-                if (hasPanel) scheduleClose(itemKey);
-              }}
-              onBlur={(e) => {
-                if (!hasPanel) return;
-                const next = e.relatedTarget as Node | null;
-                if (
-                  !e.currentTarget.contains(next) &&
-                  !document.getElementById(panelId)?.contains(next)
-                ) {
-                  setOpenDropdownKey((prev) => (prev === itemKey ? null : prev));
-                }
-              }}
-            >
-              <div className="flex items-center gap-1">
-                <Link
-                  href={itemHref}
-                  target={item.openInNewTab ? '_blank' : undefined}
-                  rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                  className={cx(
-                    'whitespace-nowrap px-2 py-1 text-[0.9375rem] font-medium no-underline transition-colors',
-                    active ? 'text-white' : 'text-white/80 hover:text-white'
-                  )}
-                  onClick={() => setOpenDropdownKey(null)}
-                >
-                  {item.label}
-                </Link>
-                {hasDropdown ? (
-                  <button
-                    id={triggerId}
-                    type="button"
+            return (
+              <li
+                id={liId}
+                key={itemKey}
+                className="relative flex items-center"
+                onMouseEnter={() => {
+                  if (hasPanel) openMenu(itemKey);
+                }}
+                onMouseLeave={() => {
+                  if (hasPanel) scheduleClose(itemKey);
+                }}
+                onBlur={(e) => {
+                  if (!hasPanel) return;
+                  const next = e.relatedTarget as Node | null;
+                  if (
+                    !e.currentTarget.contains(next) &&
+                    !document.getElementById(panelId)?.contains(next)
+                  ) {
+                    setOpenDropdownKey((prev) => (prev === itemKey ? null : prev));
+                  }
+                }}
+              >
+                <div className="flex items-center gap-1">
+                  <Link
+                    href={itemHref}
+                    target={item.openInNewTab ? '_blank' : undefined}
+                    rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
                     className={cx(
-                      'grid h-6 w-6 place-items-center rounded-md transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
-                      active ? 'text-white' : 'text-white/75'
+                      'whitespace-nowrap px-2 py-1 text-[0.9375rem] font-medium no-underline transition-colors',
+                      active ? 'text-white' : 'text-white/80 hover:text-white'
                     )}
-                    aria-expanded={isOpen}
-                    aria-haspopup="menu"
-                    aria-controls={hasPanel ? panelId : undefined}
-                    aria-label={`Toggle ${item.label} submenu`}
-                    onClick={() => {
-                      measureNav();
-                      setOpenDropdownKey((prev) => (prev === itemKey ? null : itemKey));
-                    }}
-                    onKeyDown={(e) => {
-                      if (!hasPanel) return;
-                      if (e.key === 'ArrowDown') {
-                        e.preventDefault();
-                        openMenu(itemKey);
-                        focusMenuItem(panelId, 'first');
-                      } else if (e.key === 'ArrowUp') {
-                        e.preventDefault();
-                        openMenu(itemKey);
-                        focusMenuItem(panelId, 'last');
-                      }
-                    }}
+                    onClick={() => setOpenDropdownKey(null)}
                   >
-                    <ChevronDownIcon rotated={isOpen} />
-                  </button>
-                ) : null}
-              </div>
+                    {item.label}
+                  </Link>
+                  {hasDropdown ? (
+                    <button
+                      id={triggerId}
+                      type="button"
+                      className={cx(
+                        'grid h-6 w-6 place-items-center rounded-md transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
+                        active ? 'text-white' : 'text-white/75'
+                      )}
+                      aria-expanded={isOpen}
+                      aria-haspopup="menu"
+                      aria-controls={hasPanel ? panelId : undefined}
+                      aria-label={`Toggle ${item.label} submenu`}
+                      onClick={() => {
+                        measureNav();
+                        setOpenDropdownKey((prev) => (prev === itemKey ? null : itemKey));
+                      }}
+                      onKeyDown={(e) => {
+                        if (!hasPanel) return;
+                        if (e.key === 'ArrowDown') {
+                          e.preventDefault();
+                          openMenu(itemKey);
+                          focusMenuItem(panelId, 'first');
+                        } else if (e.key === 'ArrowUp') {
+                          e.preventDefault();
+                          openMenu(itemKey);
+                          focusMenuItem(panelId, 'last');
+                        }
+                      }}
+                    >
+                      <ChevronDownIcon rotated={isOpen} />
+                    </button>
+                  ) : null}
+                </div>
 
-              {/* Compact glass dropdown. Mega menus render in a portal below. */}
-              {hasPanel && !isMega ? (
-                <div
-                  id={panelId}
-                  role="menu"
-                  aria-label={item.label}
-                  aria-hidden={!isOpen}
-                  className={cx(
-                    COMPACT_PANEL,
-                    isOpen
-                      ? 'visible translate-y-0 opacity-100'
-                      : 'pointer-events-none invisible -translate-y-2 opacity-0'
-                  )}
-                  onKeyDown={(e) => handleMenuKeyDown(e, triggerId)}
-                >
-                  <div className="grid grid-cols-1 gap-1">
-                    {subItems.map((sub, subIdx) => {
-                      const subHref = resolveRoute(sub.route, sub.page);
-                      const subActive = isRouteActive(pathname, subHref);
+                {/* Compact glass dropdown. Mega menus render in a portal below. */}
+                {hasPanel && !isMega ? (
+                  <div
+                    id={panelId}
+                    role="menu"
+                    aria-label={item.label}
+                    aria-hidden={!isOpen}
+                    className={cx(
+                      COMPACT_PANEL,
+                      isOpen
+                        ? 'visible translate-y-0 opacity-100'
+                        : 'pointer-events-none invisible -translate-y-2 opacity-0'
+                    )}
+                    onKeyDown={(e) => handleMenuKeyDown(e, triggerId)}
+                  >
+                    <div className="grid grid-cols-1 gap-1">
+                      {subItems.map((sub, subIdx) => {
+                        const subHref = resolveRoute(sub.route, sub.page);
+                        const subActive = isRouteActive(pathname, subHref);
 
-                      return (
-                        <Link
-                          key={`${sub.label}-${sub.id ?? subIdx}`}
-                          href={subHref}
-                          role="menuitem"
-                          tabIndex={isOpen ? 0 : -1}
-                          target={sub.openInNewTab ? '_blank' : undefined}
-                          rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
-                          className={COMPACT_ITEM}
-                          onClick={() => setOpenDropdownKey(null)}
-                        >
-                      <SubItemIcon sub={sub} active={subActive} />
+                        return (
+                          <Link
+                            key={`${sub.label}-${sub.id ?? subIdx}`}
+                            href={subHref}
+                            role="menuitem"
+                            tabIndex={isOpen ? 0 : -1}
+                            target={sub.openInNewTab ? '_blank' : undefined}
+                            rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
+                            className={COMPACT_ITEM}
+                            onClick={() => setOpenDropdownKey(null)}
+                          >
+                            <SubItemIcon sub={sub} active={subActive} />
 
-                      <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
-                            <span className="flex items-center gap-2">
-                              <span className="break-words text-[0.9375rem] font-semibold leading-snug text-white">
-                                {sub.label}
+                            <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
+                              <span className="flex items-center gap-2">
+                                <span className="break-words text-[0.9375rem] font-semibold leading-snug text-white">
+                                  {sub.label}
+                                </span>
+                                {sub.badge ? (
+                                  <span className="flex-none rounded-full border border-[#F4691F]/45 bg-[#F4691F]/20 px-2 py-0.5 text-[0.6875rem] font-semibold text-[#ffd9c4]">
+                                    {sub.badge}
+                                  </span>
+                                ) : null}
                               </span>
-                              {sub.badge ? (
-                                <span className="flex-none rounded-full border border-[#F4691F]/45 bg-[#F4691F]/20 px-2 py-0.5 text-[0.6875rem] font-semibold text-[#ffd9c4]">
-                                  {sub.badge}
+                              {sub.description ? (
+                                <span className="break-words text-[0.8125rem] leading-normal text-[#e2e6ff]/60">
+                                  {sub.description}
                                 </span>
                               ) : null}
                             </span>
-                            {sub.description ? (
-                              <span className="break-words text-[0.8125rem] leading-normal text-[#e2e6ff]/60">
-                                {sub.description}
-                              </span>
-                            ) : null}
-                          </span>
-                        </Link>
-                      );
-                    })}
+                          </Link>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              ) : null}
-            </li>
-          );
-        })}
-      </ul>
+                ) : null}
+              </li>
+            );
+          })}
+        </ul>
 
-      <div className="flex shrink-0 items-center gap-3">
-        <button
-          type="button"
-          className={cx(
-            'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/20 min-[1025px]:hidden',
-            mobileOpen && 'bg-white/20'
-          )}
-          aria-expanded={mobileOpen}
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          onClick={() => setMobileOpen((prev) => !prev)}
-        >
-          <HamburgerIcon isOpen={mobileOpen} />
-          <span>{mobileOpen ? 'Close' : 'Menu'}</span>
-        </button>
-
-        {showCta ? (
-          <WalstarButton
-            variant="orange"
+        {/* ---------- Right side: mobile toggle + CTA ---------- */}
+        <div className="flex shrink-0 items-center gap-3">
+          <button
+            type="button"
             className={cx(
-              'hidden sm:inline-flex',
-              scrolled
-                ? '!px-3 !py-1.5 !text-xs !min-h-auto !min-w-[100px]'
-                : '',
+              'inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3.5 py-2 text-sm font-medium text-white backdrop-blur-md transition hover:bg-white/20 min-[1025px]:hidden',
+              mobileOpen && 'bg-white/20'
             )}
-            href={ctaHref}
-            target={data.ctaOpenInNewTab ? '_blank' : undefined}
-            rel={data.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
+            aria-expanded={mobileOpen}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            onClick={() => setMobileOpen((prev) => !prev)}
           >
-            {data.ctaLabel}
-          </WalstarButton>
-        ) : null}
-      </div>
+            <HamburgerIcon isOpen={mobileOpen} />
+            <span>{mobileOpen ? 'Close' : 'Menu'}</span>
+          </button>
 
-      {mounted
-        ? createPortal(
-            <>
-              {(data.items ?? []).map((item, idx) => {
-                const subItems = item.subItems ?? [];
-                if (subItems.length <= MEGA_THRESHOLD) return null;
-                const itemKey = `${item.label}-${item.id ?? idx}`;
-                const triggerId = `wm-trigger-${idx}`;
-                const liId = `wm-li-${idx}`;
-                const panelId = `wm-panel-${idx}`;
+          {showCta ? (
+            <WalstarButton
+              variant="orange"
+              className={cx(
+                '!hidden md:!inline-flex',
+                scrolled
+                  ? '!px-3 !py-1.5 !text-xs !min-h-auto !min-w-[100px]'
+                  : '',
+              )}
+              href={ctaHref}
+              target={data.ctaOpenInNewTab ? '_blank' : undefined}
+              rel={data.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
+            >
+              {data.ctaLabel}
+            </WalstarButton>
+          ) : null}
+        </div>
 
-                return (
-                  <MegaPanel
-                    key={`mega-${itemKey}`}
-                    id={panelId}
-                    triggerId={triggerId}
-                    label={item.label}
-                    href={resolveRoute(item.route, item.page)}
-                    subItems={subItems}
-                    pathname={pathname}
-                    isOpen={openDropdownKey === itemKey}
-                    top={navBottom}
-                    ctaLabel={showCta ? (data.ctaLabel ?? undefined) : undefined}
-                    ctaHref={ctaHref}
-                    onEnter={() => openMenu(itemKey)}
-                    onLeave={() => scheduleClose(itemKey)}
-                    onBlurOut={(e) => {
-                      const next = e.relatedTarget as Node | null;
-                      if (
-                        !e.currentTarget.contains(next) &&
-                        !document.getElementById(liId)?.contains(next)
-                      ) {
-                        setOpenDropdownKey((prev) => (prev === itemKey ? null : prev));
-                      }
-                    }}
-                    onKeyDown={handleMenuKeyDown}
-                    onNavigate={() => setOpenDropdownKey(null)}
-                  />
-                );
-              })}
-            </>,
-            document.body
-          )
-        : null}
+        {/* ---------- Mega menu panels (portal) ---------- */}
+        {mounted
+          ? createPortal(
+              <>
+                {(data.items ?? []).map((item, idx) => {
+                  const isServicesItem = item.label?.trim().toLowerCase() === 'services';
+                  const subItems = isServicesItem && services?.length
+                    ? servicesToSubNavItems(services)
+                    : item.subItems ?? [];
+                  if (subItems.length <= MEGA_THRESHOLD) return null;
+                  const itemKey = `${item.label}-${item.id ?? idx}`;
+                  const triggerId = `wm-trigger-${idx}`;
+                  const liId = `wm-li-${idx}`;
+                  const panelId = `wm-panel-${idx}`;
 
-      {mounted && typeof document !== 'undefined'
-        ? createPortal(
-            <>
-              <div
-                className={cx(
-                  `fixed inset-0 z-[1040] bg-[#03041a]/65 backdrop-blur-sm transition-opacity duration-300 ${EASE} min-[1025px]:hidden`,
-                  mobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
-                )}
-                onClick={() => setMobileOpen(false)}
-                onTouchMove={(e) => e.preventDefault()}
-                aria-hidden="true"
-              />
+                  // Optional Strapi fields for the featured card (all have fallbacks)
+                  const f = item as typeof item & NavItemFeatured;
+                  const featured: MegaFeatured = {
+                    image: getStrapiMediaUrl(f.featuredImage?.url) || null,
+                    imageAlt: f.featuredImage?.alternativeText || item.label,
+                    title: f.featuredTitle?.trim() || item.label,
+                    description:
+                      f.featuredDescription?.trim() ||
+                      subItems[0]?.description ||
+                      null,
+                    href:
+                      f.featuredHref?.trim() ||
+                      resolveRoute(item.route, item.page),
+                  };
 
-              <aside
-                className={cx(
-                  `fixed inset-y-0 right-0 z-[1050] flex w-full max-w-[380px] flex-col overflow-hidden border-l border-white/15 bg-[#080a26]/90 text-[#f3f5ff] shadow-[-24px_0_64px_rgba(2,3,20,0.85)] backdrop-blur-2xl backdrop-saturate-[1.8] transition-transform duration-300 ${EASE} min-[1025px]:hidden`,
-                  mobileOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'
-                )}
-                role="dialog"
-                aria-modal="true"
-                aria-hidden={!mobileOpen}
-                aria-label="Mobile Navigation Drawer"
-              >
-                {/* subtle aurora accent */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-                  <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#0A76E8]/25 blur-[90px]" />
-                  <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#F4691F]/20 blur-[90px]" />
-                </div>
+                  return (
+                    <MegaPanel
+                      key={`mega-${itemKey}`}
+                      id={panelId}
+                      triggerId={triggerId}
+                      label={item.label}
+                      subItems={subItems}
+                      pathname={pathname}
+                      isOpen={openDropdownKey === itemKey}
+                      top={navBottom}
+                      featured={featured}
+                      onEnter={() => openMenu(itemKey)}
+                      onLeave={() => scheduleClose(itemKey)}
+                      onBlurOut={(e) => {
+                        const next = e.relatedTarget as Node | null;
+                        if (
+                          !e.currentTarget.contains(next) &&
+                          !document.getElementById(liId)?.contains(next)
+                        ) {
+                          setOpenDropdownKey((prev) => (prev === itemKey ? null : prev));
+                        }
+                      }}
+                      onKeyDown={handleMenuKeyDown}
+                      onNavigate={() => setOpenDropdownKey(null)}
+                    />
+                  );
+                })}
+              </>,
+              document.body
+            )
+          : null}
 
-                <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-4">
-                  <Link
-                    className="walstar-brand-link"
-                    href={logoHref}
-                    aria-label={data.logoImage?.alternativeText || 'Walstar Technologies'}
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {logoImgUrl ? (
-                      <Image
-                        src={logoImgUrl}
-                        alt={data.logoImage?.alternativeText || 'Walstar Technologies'}
-                        width={data.logoImage?.width || 150}
-                        height={data.logoImage?.height || 51}
-                        loading="eager"
-                        className="h-9 w-auto object-contain"
-                      />
-                    ) : (
-                      <DefaultWalstarLogoSvg />
-                    )}
-                  </Link>
+        {/* ---------- Mobile drawer (portal) ---------- */}
+        {mounted && typeof document !== 'undefined'
+          ? createPortal(
+              <>
+                <div
+                  className={cx(
+                    `fixed inset-0 z-[1040] bg-[#03041a]/65 backdrop-blur-sm transition-opacity duration-300 ${EASE} min-[1025px]:hidden`,
+                    mobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
+                  )}
+                  onClick={() => setMobileOpen(false)}
+                  onTouchMove={(e) => e.preventDefault()}
+                  aria-hidden="true"
+                />
 
-                  <button
-                    type="button"
-                    className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white/80 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
-                    aria-label="Close navigation menu"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
+                <aside
+                  className={cx(
+                    `fixed inset-y-0 right-0 z-[1050] flex w-full max-w-[380px] flex-col overflow-hidden border-l border-white/15 bg-[#080a26]/90 text-[#f3f5ff] shadow-[-24px_0_64px_rgba(2,3,20,0.85)] backdrop-blur-2xl backdrop-saturate-[1.8] transition-transform duration-300 ${EASE} min-[1025px]:hidden`,
+                    mobileOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'
+                  )}
+                  role="dialog"
+                  aria-modal="true"
+                  aria-hidden={!mobileOpen}
+                  aria-label="Mobile Navigation Drawer"
+                >
+                  {/* subtle aurora accent */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                    <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#0A76E8]/25 blur-[90px]" />
+                    <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#F4691F]/20 blur-[90px]" />
+                  </div>
+
+                  <div className="relative flex items-center justify-between border-b border-white/10 px-5 py-4">
+                    <Link
+                      className="walstar-brand-link"
+                      href={logoHref}
+                      aria-label={data.logoImage?.alternativeText || 'Walstar Technologies'}
+                      onClick={() => setMobileOpen(false)}
                     >
-                      <line x1="18" y1="6" x2="6" y2="18" />
-                      <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
-                  </button>
-                </div>
+                      {logoImgUrl ? (
+                        <Image
+                          src={logoImgUrl}
+                          alt={data.logoImage?.alternativeText || 'Walstar Technologies'}
+                          width={data.logoImage?.width || 150}
+                          height={data.logoImage?.height || 51}
+                          loading="eager"
+                          className="h-9 w-auto object-contain"
+                        />
+                      ) : (
+                        <DefaultWalstarLogoSvg />
+                      )}
+                    </Link>
 
-                <div className="relative flex-1 overflow-y-auto px-4 py-5 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]">
-                  <nav className="flex flex-col gap-1.5" aria-label="Mobile menu navigation">
-                    {(data.items ?? []).map((item, idx) => {
-                      const itemKey = `${item.label}-${item.id ?? idx}`;
-                      const itemHref = resolveRoute(item.route, item.page);
-                      const subItems = item.subItems ?? [];
-                      const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
-                      const active = isNavItemActive(pathname, item);
-                      const isSubOpen = Boolean(expandedMobileKeys[itemKey]);
+                    <button
+                      type="button"
+                      className="grid h-9 w-9 place-items-center rounded-full border border-white/15 bg-white/[0.06] text-white/80 transition hover:border-white/30 hover:bg-white/15 hover:text-white"
+                      aria-label="Close navigation menu"
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                      </svg>
+                    </button>
+                  </div>
 
-                      return (
-                        <div
-                          key={`m-item-${itemKey}`}
-                          className={cx(
-                            'rounded-2xl border transition-colors duration-200',
-                            active
-                              ? 'border-[#0A76E8]/35 bg-[#0A76E8]/10'
-                              : 'border-transparent bg-white/[0.02] hover:bg-white/[0.05]'
-                          )}
-                        >
-                          <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
-                            <Link
-                              href={itemHref}
-                              target={item.openInNewTab ? '_blank' : undefined}
-                              rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
-                              className={cx(
-                                'flex flex-1 items-center gap-2.5 text-[0.95rem] font-medium no-underline transition-colors',
-                                active ? 'text-white' : 'text-white/85 hover:text-white'
-                              )}
-                              onClick={() => setMobileOpen(false)}
-                            >
-                              <span>{item.label}</span>
-                              {item.isHighlighted ? (
-                                <span className="h-1.5 w-1.5 rounded-full bg-[#F4691F]" />
-                              ) : null}
-                            </Link>
+                  <div className="relative flex-1 overflow-y-auto px-4 py-5 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]">
+                    <nav className="flex flex-col gap-1.5" aria-label="Mobile menu navigation">
+                      {(data.items ?? []).map((item, idx) => {
+                        const itemKey = `${item.label}-${item.id ?? idx}`;
+                        const itemHref = resolveRoute(item.route, item.page);
+                        const isServicesItem = item.label?.trim().toLowerCase() === 'services';
+                        const subItems = isServicesItem && services?.length
+                          ? servicesToSubNavItems(services)
+                          : item.subItems ?? [];
+                        const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
+                        const active = isNavItemActive(pathname, item);
+                        const isSubOpen = Boolean(expandedMobileKeys[itemKey]);
 
-                            {hasDropdown ? (
-                              <button
-                                type="button"
+                        return (
+                          <div
+                            key={`m-item-${itemKey}`}
+                            className={cx(
+                              'rounded-2xl border transition-colors duration-200',
+                              active
+                                ? 'border-[#0A76E8]/35 bg-[#0A76E8]/10'
+                                : 'border-transparent bg-white/[0.02] hover:bg-white/[0.05]'
+                            )}
+                          >
+                            <div className="flex items-center justify-between gap-2 px-3.5 py-2.5">
+                              <Link
+                                href={itemHref}
+                                target={item.openInNewTab ? '_blank' : undefined}
+                                rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
                                 className={cx(
-                                  'grid h-8 w-8 place-items-center rounded-xl border transition-colors',
-                                  isSubOpen
-                                    ? 'border-[#0A76E8]/50 bg-[#0A76E8]/20 text-white'
-                                    : 'border-white/10 bg-white/[0.05] text-white/70 hover:bg-white/10 hover:text-white'
+                                  'flex flex-1 items-center gap-2.5 text-[0.95rem] font-medium no-underline transition-colors',
+                                  active ? 'text-white' : 'text-white/85 hover:text-white'
                                 )}
-                                aria-expanded={isSubOpen}
-                                aria-label={`Toggle ${item.label} submenu`}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  toggleMobileSub(itemKey);
-                                }}
+                                onClick={() => setMobileOpen(false)}
                               >
-                                <ChevronDownIcon rotated={isSubOpen} />
-                              </button>
-                            ) : null}
-                          </div>
+                                <span>{item.label}</span>
+                                {item.isHighlighted ? (
+                                  <span className="h-1.5 w-1.5 rounded-full bg-[#F4691F]" />
+                                ) : null}
+                              </Link>
 
-                          {hasDropdown && subItems.length > 0 && isSubOpen ? (
-                            <div className="flex flex-col gap-1 border-t border-white/10 px-2.5 py-2.5">
-                              {subItems.map((sub, subIdx) => {
-                                const subHref = resolveRoute(sub.route, sub.page);
-                                const subActive = isRouteActive(pathname, subHref);
+                              {hasDropdown ? (
+                                <button
+                                  type="button"
+                                  className={cx(
+                                    'grid h-8 w-8 place-items-center rounded-xl border transition-colors',
+                                    isSubOpen
+                                      ? 'border-[#0A76E8]/50 bg-[#0A76E8]/20 text-white'
+                                      : 'border-white/10 bg-white/[0.05] text-white/70 hover:bg-white/10 hover:text-white'
+                                  )}
+                                  aria-expanded={isSubOpen}
+                                  aria-label={`Toggle ${item.label} submenu`}
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    toggleMobileSub(itemKey);
+                                  }}
+                                >
+                                  <ChevronDownIcon rotated={isSubOpen} />
+                                </button>
+                              ) : null}
+                            </div>
 
-                                return (
-                                  <Link
-                                    key={`m-sub-${sub.label}-${sub.id ?? subIdx}`}
-                                    href={subHref}
-                                    target={sub.openInNewTab ? '_blank' : undefined}
-                                    rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
-                                    className={cx(
-                                      'group/item flex items-center gap-3 rounded-xl px-2.5 py-2 no-underline transition-colors',
-                                      subActive
-                                        ? 'bg-white/[0.1] text-white'
-                                        : 'text-white/80 hover:bg-white/[0.07] hover:text-white'
-                                    )}
-                                    onClick={() => setMobileOpen(false)}
-                                  >
-                                    <SubItemIcon sub={sub} active={subActive} />
+                            {hasDropdown && subItems.length > 0 && isSubOpen ? (
+                              <div className="flex flex-col gap-1 border-t border-white/10 px-2.5 py-2.5">
+                                {subItems.map((sub, subIdx) => {
+                                  const subHref = resolveRoute(sub.route, sub.page);
+                                  const subActive = isRouteActive(pathname, subHref);
 
-                                    <div className="flex min-w-0 flex-1 flex-col">
-                                      <div className="flex items-center gap-2">
-                                        <span className="truncate text-[0.875rem] font-medium text-white">
-                                          {sub.label}
-                                        </span>
-                                        {sub.badge ? (
-                                          <span className="flex-none rounded-full border border-[#F4691F]/45 bg-[#F4691F]/20 px-1.5 py-0.5 text-[0.625rem] font-semibold text-[#ffd9c4]">
-                                            {sub.badge}
+                                  return (
+                                    <Link
+                                      key={`m-sub-${sub.label}-${sub.id ?? subIdx}`}
+                                      href={subHref}
+                                      target={sub.openInNewTab ? '_blank' : undefined}
+                                      rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
+                                      className={cx(
+                                        'group/item flex items-center gap-3 rounded-xl px-2.5 py-2 no-underline transition-colors',
+                                        subActive
+                                          ? 'bg-white/[0.1] text-white'
+                                          : 'text-white/80 hover:bg-white/[0.07] hover:text-white'
+                                      )}
+                                      onClick={() => setMobileOpen(false)}
+                                    >
+                                      <SubItemIcon sub={sub} active={subActive} />
+
+                                      <div className="flex min-w-0 flex-1 flex-col">
+                                        <div className="flex items-center gap-2">
+                                          <span className="truncate text-[0.875rem] font-medium text-white">
+                                            {sub.label}
+                                          </span>
+                                          {sub.badge ? (
+                                            <span className="flex-none rounded-full border border-[#F4691F]/45 bg-[#F4691F]/20 px-1.5 py-0.5 text-[0.625rem] font-semibold text-[#ffd9c4]">
+                                              {sub.badge}
+                                            </span>
+                                          ) : null}
+                                        </div>
+                                        {sub.description ? (
+                                          <span className="line-clamp-1 text-[0.75rem] text-[#e2e6ff]/55">
+                                            {sub.description}
                                           </span>
                                         ) : null}
                                       </div>
-                                      {sub.description ? (
-                                        <span className="line-clamp-1 text-[0.75rem] text-[#e2e6ff]/55">
-                                          {sub.description}
-                                        </span>
-                                      ) : null}
-                                    </div>
-                                    <span className="text-xs text-white/40 transition-transform group-hover/item:translate-x-0.5 group-hover/item:text-white/80" aria-hidden="true">
-                                      →
-                                    </span>
-                                  </Link>
-                                );
-                              })}
-                            </div>
-                          ) : null}
-                        </div>
-                      );
-                    })}
-                  </nav>
-                </div>
-
-                {showCta ? (
-                  <div className="relative border-t border-white/10 bg-[#06081d]/80 px-5 py-4">
-                    <WalstarButton
-                      variant="orange"
-                      className="w-full justify-center"
-                      href={ctaHref}
-                      target={data.ctaOpenInNewTab ? '_blank' : undefined}
-                      rel={data.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
-                      onClick={() => setMobileOpen(false)}
-                    >
-                      {data.ctaLabel}
-                    </WalstarButton>
+                                      <span
+                                        className="text-xs text-white/40 transition-transform group-hover/item:translate-x-0.5 group-hover/item:text-white/80"
+                                        aria-hidden="true"
+                                      >
+                                        →
+                                      </span>
+                                    </Link>
+                                  );
+                                })}
+                              </div>
+                            ) : null}
+                          </div>
+                        );
+                      })}
+                    </nav>
                   </div>
-                ) : null}
-              </aside>
-            </>,
-            document.body
-          )
-        : null}
+
+                  {showCta ? (
+                    <div className="relative border-t border-white/10 bg-[#06081d]/80 px-5 py-4">
+                      <WalstarButton
+                        variant="orange"
+                        className="w-full justify-center"
+                        href={ctaHref}
+                        target={data.ctaOpenInNewTab ? '_blank' : undefined}
+                        rel={data.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
+                        onClick={() => setMobileOpen(false)}
+                      >
+                        {data.ctaLabel}
+                      </WalstarButton>
+                    </div>
+                  ) : null}
+                </aside>
+              </>,
+              document.body
+            )
+          : null}
       </nav>
     </div>
   );

@@ -30,6 +30,7 @@ function renderHomeSection(
           siteSetting={data.siteSetting}
           currentPath="/"
           includeNavbar={isFirstHero}
+          services={data.services}
         />
       );
     case 'sections.partner-strip':

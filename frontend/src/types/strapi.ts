@@ -789,6 +789,7 @@ export interface FaqSectionData {
   badgeText?: string | null;
   heading?: string | null;
   headingAccent?: string | null;
+  image?: StrapiMedia | null;
   items?: FaqItemData[];
 }
 

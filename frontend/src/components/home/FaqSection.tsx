@@ -1,11 +1,13 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
 import {
   cleanPill,
   renderHeadingParts,
   resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { FaqItemData, FaqSectionData } from '@/types/strapi';
 
 export const DEFAULT_FAQS: FaqItemData[] = [
@@ -57,16 +59,17 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
     section?.headingAccent,
     'With Walstar'
   );
+  const imageUrl = getStrapiMediaUrl(section?.image?.url) || '/images/placeholder.png';
 
   return (
     <section
-      className="section-container-90 py-2"
+      className="section-container-90 py-2 bg-[#DDEFFF]"
       id="faq"
       aria-labelledby="faq-title"
     >
-      <div className="grid w-full grid-cols-1 gap-8 rounded-[22px] bg-[#DDEFFF] p-6 md:p-10 lg:h-[520px] lg:grid-cols-2 lg:gap-12 lg:px-16 lg:py-14">
+      <div className="grid section-container-80 grid-cols-1 gap-8 rounded-md lg:min-h-[520px] lg:items-center lg:grid-cols-2 lg:gap-12">
         {/* Left Content */}
-        <div className="flex flex-col justify-center">
+        <div className="flex flex-col justify-start">
           <span className="mb-4 flex w-fit items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-wide text-gray-600">
             <span className="h-1.5 w-1.5 rounded-full bg-[#399cff]" aria-hidden="true" />
             {badgeText}
@@ -78,10 +81,20 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
           >
             {renderHeadingParts(heading, headingAccent)}
           </h2>
+
+          <div className="mt-3 overflow-hidden rounded-2xl">
+            <Image
+              src={imageUrl}
+              alt={section?.image?.alternativeText || 'FAQ illustration'}
+              width={480}
+              height={260}
+              className="h-auto max-h-[260px] w-full max-w-[480px] object-cover"
+            />
+          </div>
         </div>
 
         {/* Right - FAQ Accordion */}
-        <div className="flex flex-col lg:h-full lg:overflow-y-auto lg:pr-1">
+        <div className="flex flex-col lg:max-h-[440px] lg:overflow-y-auto lg:pr-1">
           <div className="my-auto flex flex-col gap-3">
             {faqs.map((faq, index) => {
             const isOpen = activeIndex === index;
@@ -124,7 +137,7 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="px-4 pb-4 text-[10px] leading-[1.6] text-gray-500 md:text-[11px]">
+                    <p className="px-4 pb-4 text-sm text-gray-500 md:text-sm">
                       {faq.answer}
                     </p>
                   </div>

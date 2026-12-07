@@ -3,7 +3,7 @@ import { WalstarButton } from '@/components/common/WalstarButton';
 import { WalstarHeaderNav } from '@/components/common/WalstarBranding';
 import { HeroBackgroundVideo } from '@/components/home/HeroBackgroundVideo';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
-import type { HeroSection, NavbarData, SiteSetting } from '@/types/strapi';
+import type { HeroSection, NavbarData, SiteSetting, ServiceItem } from '@/types/strapi';
 
 function isVideoAsset(url?: string | null, mime?: string | null) {
   if (mime?.toLowerCase().startsWith('video/')) return true;
@@ -48,6 +48,7 @@ export function HeroBlock({
   includeNavbar,
   currentPath,
   pageType,
+  services,
 }: {
   section: HeroSection;
   navbar?: NavbarData | null;
@@ -55,6 +56,7 @@ export function HeroBlock({
   includeNavbar: boolean;
   currentPath?: string;
   pageType?: string;
+  services?: ServiceItem[];
 }) {
   const bgImageIsVideo = isVideoAsset(section.backgroundImage?.url, section.backgroundImage?.mime);
   const bgImageUrl = bgImageIsVideo ? null : getStrapiMediaUrl(section.backgroundImage?.url);
@@ -126,6 +128,7 @@ export function HeroBlock({
           navbar={navbar}
           siteSetting={siteSetting}
           currentPath={currentPath}
+          services={services}
         />
       ) : null}
       <div
@@ -149,11 +152,11 @@ export function HeroBlock({
           <p className="hero-description">{renderMultilineText(formatHeroDescription(section.description))}</p>
         ) : null}
         {!isCompact && !isContactLikePage && (section.primaryCtaLabel || section.secondaryCtaLabel) ? (
-          <div className="cta">
+          <div className="cta flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto">
             {section.primaryCtaLabel ? (
               <WalstarButton
                 variant="blue"
-                className="hero-btn-primary min-w-[230px] justify-center"
+                className="hero-btn-primary w-full sm:w-auto sm:min-w-[230px] justify-center"
                 href={section.primaryCtaHref || '#cap'}
               >
                 {section.primaryCtaLabel}
@@ -162,7 +165,7 @@ export function HeroBlock({
             {section.secondaryCtaLabel ? (
               <WalstarButton
                 variant="ghost"
-                className="hero-btn-secondary min-w-[230px] justify-center"
+                className="hero-btn-secondary w-full sm:w-auto sm:min-w-[230px] justify-center"
                 href={section.secondaryCtaHref || '#case'}
               >
                 {section.secondaryCtaLabel}

@@ -6,6 +6,7 @@ import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   NavbarData,
   SiteSetting,
+  ServiceItem,
   SocialLink,
   StrapiMedia,
 } from '@/types/strapi';
@@ -221,10 +222,12 @@ export function WalstarHeaderNav({
   navbar,
   siteSetting,
   currentPath,
+  services,
 }: {
   navbar?: NavbarData | null;
   siteSetting: SiteSetting;
   currentPath?: string;
+  services?: ServiceItem[];
 }) {
   const baseNavbar =
     navbar && Array.isArray(navbar.items)
@@ -235,7 +238,7 @@ export function WalstarHeaderNav({
     logoImage: baseNavbar.logoImage ?? siteSetting.siteLogo ?? null,
   };
 
-  return <Navbar data={resolvedNavbar} initialPath={currentPath} />;
+  return <Navbar data={resolvedNavbar} initialPath={currentPath} services={services} />;
 }
 
 export function WalstarCompactHeader({
@@ -244,12 +247,14 @@ export function WalstarCompactHeader({
   title,
   summary,
   currentPath,
+  services,
 }: {
   navbar?: NavbarData | null;
   siteSetting: SiteSetting;
   title?: string;
   summary?: string | null;
   currentPath?: string;
+  services?: ServiceItem[];
 }) {
   return (
     <header className="subpage-header">
@@ -257,6 +262,7 @@ export function WalstarCompactHeader({
         navbar={navbar}
         siteSetting={siteSetting}
         currentPath={currentPath}
+        services={services}
       />
       {title ? (
         <div className="subpage-hero">

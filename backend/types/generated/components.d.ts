@@ -579,6 +579,7 @@ export interface SectionsFaqSection extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'Common Questions About\nWorking'>;
     headingAccent: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'With Walstar'>;
+    image: Schema.Attribute.Media<'images'>;
     items: Schema.Attribute.Component<'shared.faq-item', true>;
   };
 }

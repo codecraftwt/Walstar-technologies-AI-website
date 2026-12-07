@@ -165,6 +165,7 @@ export function HeroBlock({
   includeNavbar,
   currentPath,
   pageType,
+  services,
 }: {
   section: HeroSection;
   navbar?: NavbarData | null;
@@ -172,6 +173,7 @@ export function HeroBlock({
   includeNavbar: boolean;
   currentPath?: string;
   pageType?: string;
+  services?: ServiceItem[];
 }) {
   const bgImageIsVideo = isVideoAsset(section.backgroundImage?.url, section.backgroundImage?.mime);
   const bgImageUrl = bgImageIsVideo ? null : getStrapiMediaUrl(section.backgroundImage?.url);
@@ -243,6 +245,7 @@ export function HeroBlock({
           navbar={navbar}
           siteSetting={siteSetting}
           currentPath={currentPath}
+          services={services}
         />
       ) : null}
       <div
@@ -980,6 +983,7 @@ function renderDynamicSection(
           pageType={data.page.pageType}
           includeNavbar={includeHeroNavbar}
           currentPath={currentPath}
+          services={data.services}
         />
       );
     case 'sections.partner-strip':
@@ -1122,6 +1126,7 @@ export function PageSectionsRenderer({
           title={data.page.title}
           summary={data.page.summary}
           currentPath={currentPath}
+          services={data.services}
         />
       ) : null}
 
