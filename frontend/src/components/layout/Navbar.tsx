@@ -155,11 +155,11 @@ function SubItemIcon({
   active: boolean;
 }) {
   const iconUrl = getStrapiMediaUrl(sub.icon?.url);
-  const colorClass = 'text-white';
+  const colorClass = 'text-[#0A76E8]';
   const borderClass = active
-    ? 'border-[#F4691F]/50'
-    : 'border-[#0A76E8]/30';
-  const bgClass = active ? 'bg-[#F4691F]/20' : 'bg-[#0A76E8]/15';
+    ? 'border-[#F4691F]'
+    : 'border-white/80';
+  const bgClass = 'bg-white';
   const tile = cx(
     'grid h-11 w-11 flex-none place-items-center rounded-full border p-2',
     colorClass,
