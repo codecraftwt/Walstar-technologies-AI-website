@@ -166,7 +166,7 @@ export interface HeroSection {
   id?: number;
   variant?: 'default' | 'compact';
   chip?: string | null;
-  headlinePrefix: string;
+  headlinePrefix?: string | null;
   headlineSerif?: string | null;
   headlineSuffix?: string | null;
   description?: string | null;

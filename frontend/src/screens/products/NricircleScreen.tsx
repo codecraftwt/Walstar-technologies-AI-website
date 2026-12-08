@@ -11,8 +11,8 @@ import type {
   CapabilitiesSection as CapabilitiesSectionType,
   HeroSection,
   PageItem,
-  ServiceItem,
   SvcApproachGridSection,
+  SvcCapabilitiesSection,
   SvcCtaSection,
   SvcIntroSection,
   SvcProcessSection,
@@ -60,83 +60,52 @@ const DEFAULT_NRI_INTRO_2: SvcIntroSection = {
   },
 };
 
-const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
-  {
-    id: 1,
-    documentId: 'nri-parent-care',
-    title: 'Parent Care',
-    slug: 'parent-care',
-    description:
-      'Wellness visits, doctor escorts, medicine delivery, companionship and other support for parents.',
-    icon: '♥',
-    order: 1,
-    themeVariant: 'a',
-  },
-  {
-    id: 2,
-    documentId: 'nri-property-management',
-    title: 'Property Management',
-    slug: 'property-management',
-    description:
-      'Homes, land, tenants, maintenance, cleaning, inspections, repairs and bill payments without being present.',
-    icon: '🏛',
-    order: 2,
-    themeVariant: 'a',
-  },
-  {
-    id: 3,
-    documentId: 'nri-documents-government',
-    title: 'Documents & Government',
-    slug: 'documents-government',
-    description:
-      'PAN, Aadhaar updates, property tax, certificates, notary work and more.',
-    icon: '📄',
-    order: 3,
-    themeVariant: 'a',
-  },
-  {
-    id: 4,
-    documentId: 'nri-emergency-assistance',
-    title: '24x7 Emergency Assistance',
-    slug: 'emergency-assistance',
-    description:
-      'Support during medical emergencies, hospital visits, ambulance needs, break-ins and urgent situations.',
-    icon: '🚑',
-    order: 4,
-    themeVariant: 'a',
-  },
-  {
-    id: 5,
-    documentId: 'nri-gifts-celebrations',
-    title: 'Gifts & Celebrations',
-    slug: 'gifts-celebrations',
-    description:
-      'Birthdays, anniversaries and festivals made special with local gift delivery and celebration arrangements.',
-    icon: '🎁',
-    order: 5,
-    themeVariant: 'a',
-  },
-  {
-    id: 6,
-    documentId: 'nri-additional-services',
-    title: 'Additional Services',
-    slug: 'additional-services',
-    description:
-      'Legal and financial help, insurance, travel, vehicles, pets, education, farm management, religious services and return-to-India planning.',
-    icon: '⚙',
-    order: 6,
-    themeVariant: 'a',
-  },
-];
-
-const DEFAULT_NRI_CAPABILITIES: CapabilitiesSectionType = {
-  __component: 'sections.capabilities',
+const DEFAULT_NRI_CAPABILITIES: SvcCapabilitiesSection = {
+  __component: 'sections.svc-capabilities',
   pill: 'SERVICES',
   headingPrefix: 'One Platform. Multiple\n',
   headingSerif: 'India-Side Services',
-  subtitle: 'Everything an NRI family needs back home, managed by one coordinated team.',
+  description:
+    'Everything an NRI family needs back home, managed by one coordinated team.',
   showCardCta: false,
-  showOverlapBanner: false,
+  capabilityItems: [
+    {
+      icon: '♥',
+      title: 'Parent Care',
+      description:
+        'Wellness visits, doctor escorts, medicine delivery, companionship and other support for parents.',
+    },
+    {
+      icon: '🏛',
+      title: 'Property Management',
+      description:
+        'Homes, land, tenants, maintenance, cleaning, inspections, repairs and bill payments without being present.',
+    },
+    {
+      icon: '📄',
+      title: 'Documents & Government',
+      description:
+        'PAN, Aadhaar updates, property tax, certificates, notary work and more.',
+    },
+    {
+      icon: '🚑',
+      title: '24x7 Emergency Assistance',
+      description:
+        'Support during medical emergencies, hospital visits, ambulance needs, break-ins and urgent situations.',
+    },
+    {
+      icon: '🎁',
+      title: 'Gifts & Celebrations',
+      description:
+        'Birthdays, anniversaries and festivals made special with local gift delivery and celebration arrangements.',
+    },
+    {
+      icon: '⚙',
+      title: 'Additional Services',
+      description:
+        'Legal and financial help, insurance, travel, vehicles, pets, education, farm management, religious services and return-to-India planning.',
+    },
+  ],
 };
 
 const DEFAULT_NRI_PROCESS: SvcProcessSection = {
@@ -226,8 +195,11 @@ export function NricircleScreen({
   const intro2 = introSections[1] ?? DEFAULT_NRI_INTRO_2;
   const capabilitiesSection =
     (sections.find(
-      (s) => s.__component === 'sections.capabilities'
-    ) as CapabilitiesSectionType | undefined) ?? DEFAULT_NRI_CAPABILITIES;
+      (s) =>
+        s.__component === 'sections.svc-capabilities' ||
+        s.__component === 'sections.capabilities'
+    ) as CapabilitiesSectionType | SvcCapabilitiesSection | undefined) ??
+    DEFAULT_NRI_CAPABILITIES;
   const processSection =
     (sections.find(
       (s) => s.__component === 'sections.svc-process'
@@ -263,7 +235,8 @@ export function NricircleScreen({
 
       <CapabilitiesBlock
         section={capabilitiesSection}
-        fallbackServices={NRI_CAPABILITY_SERVICES}
+        fallbackServices={data.services}
+        forceSection80Width
       />
 
       <ProcessGridSection section={processSection} columns={4} />

@@ -12,7 +12,6 @@
     },
     "headlinePrefix": {
       "type": "string",
-      "required": true,
       "default": "Transform Your Business With"
     },
     "headlineSerif": {
