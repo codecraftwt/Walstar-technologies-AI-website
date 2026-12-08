@@ -6,6 +6,7 @@ import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { CapabilitiesBlock } from '@/components/home/CapabilitiesSection';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { ProductApproachSection } from '@/components/products/ProductApproachSection';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { LandingPayload } from '@/types/strapi';
 import type {
   CapabilitiesSection as CapabilitiesSectionType,
@@ -223,6 +224,7 @@ export function NricircleScreen({
         navbar={data.navbar}
         siteSetting={data.siteSetting}
         services={data.services}
+        products={data.products}
         includeNavbar={true}
       />
 
@@ -245,7 +247,11 @@ export function NricircleScreen({
 
       <ProcessGridSection section={processSection} columns={4} />
 
-      <ProductApproachSection section={approachSection} />
+      <ProductApproachSection
+        section={approachSection}
+        imageUrl={getStrapiMediaUrl(approachSection.image?.url)}
+        imageAlt={approachSection.image?.alternativeText}
+      />
 
       <LetsTalkSection section={letsTalkSection} />
 

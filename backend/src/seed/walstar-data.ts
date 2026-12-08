@@ -4271,37 +4271,31 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '♥',
             title: 'Parent Care',
             description:
               'Wellness visits, doctor escorts, medicine delivery, companionship and other support for parents.',
           },
           {
-            icon: '🏛',
             title: 'Property Management',
             description:
               'Homes, land, tenants, maintenance, cleaning, inspections, repairs and bill payments without being present.',
           },
           {
-            icon: '📄',
             title: 'Documents & Government',
             description:
               'PAN, Aadhaar updates, property tax, certificates, notary work and more.',
           },
           {
-            icon: '🚑',
             title: '24x7 Emergency Assistance',
             description:
               'Support during medical emergencies, hospital visits, ambulance needs, break-ins and urgent situations.',
           },
           {
-            icon: '🎁',
             title: 'Gifts & Celebrations',
             description:
               'Birthdays, anniversaries and festivals made special with local gift delivery and celebration arrangements.',
           },
           {
-            icon: '⚙',
             title: 'Additional Services',
             description:
               'Legal and financial help, insurance, travel, vehicles, pets, education, farm management, religious services and return-to-India planning.',
@@ -4403,30 +4397,28 @@ export const INITIAL_PAGES = [
         ctaLabel: 'Visit the website ↗',
         ctaHref: '#footer-consultation',
         metaItems: [
-          { label: 'INDUSTRY', value: 'Medical — Physiotherapy & Recovery' },
-          { label: 'REGION', value: 'Australia' },
-          { label: 'SERVICES', value: 'SEO • Local SEO • GMB • Blog Writing' },
-          { label: 'CLIENT SINCE', value: '3 Months' },
+          { title: 'INDUSTRY', description: 'Medical — Physiotherapy & Recovery' },
+          { title: 'REGION', description: 'Australia' },
+          { title: 'SERVICES', description: 'SEO • Local SEO • GMB • Blog Writing' },
+          { title: 'CLIENT SINCE', description: '3 Months' },
         ],
-        clientOverview: {
-          pill: 'OVERVIEW',
-          headingPrefix: 'Client ',
-          headingSerif: 'Overview',
-          cards: [
-            {
-              icon: 'heart',
-              title: 'Recovery & Wellness Care',
-              description:
-                'Rapid Recovery Clinic is a healthcare center offering physiotherapy, recovery treatments, and wellness services across multiple Australian locations.',
-            },
-            {
-              icon: 'globe',
-              title: 'Local SEO & Google Maps Visibility',
-              description:
-                'Bring important business processes into organized systems and reduce the complexity of managing multiple tools.',
-            },
-          ],
-        },
+        clientOverviewPill: 'OVERVIEW',
+        clientOverviewHeadingPrefix: 'Client ',
+        clientOverviewHeadingSerif: 'Overview',
+        clientOverviewCards: [
+          {
+            icon: 'heart',
+            title: 'Recovery & Wellness Care',
+            description:
+              'Rapid Recovery Clinic is a healthcare center offering physiotherapy, recovery treatments, and wellness services across multiple Australian locations.',
+          },
+          {
+            icon: 'globe',
+            title: 'Local SEO & Google Maps Visibility',
+            description:
+              'Bring important business processes into organized systems and reduce the complexity of managing multiple tools.',
+          },
+        ],
       },
       {
         __component: 'sections.svc-capabilities',
@@ -4499,6 +4491,8 @@ export const INITIAL_PAGES = [
         pill: 'KEY CAPABILITIES',
         headingPrefix: 'What the Campaign ',
         headingSerif: 'Covers',
+        description:
+          "Rapid Recovery Clinic's SEO strategy focuses on strengthening local search visibility, improving rankings for treatment and pain-related searches, increasing qualified organic traffic, and building a stronger digital presence across its Healesville, Seville, and Ferntree Gully clinics.",
         cards: [
           { icon: '✓', title: 'Local SEO and organic traffic growth' },
           { icon: '✓', title: 'Location-based keyword visibility improvement' },
@@ -4521,6 +4515,33 @@ export const INITIAL_PAGES = [
         btn1Href: '#footer-consultation',
         btn2Label: 'More case studies ↗',
         btn2Href: '/#cases',
+      },
+    ],
+  },
+  {
+    title: 'Products',
+    slug: 'products',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 19,
+    seo: {
+      metaTitle: 'Our Products | Walstar Technologies',
+      metaDescription:
+        'Explore digital products and SaaS platforms built by Walstar Technologies.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'PRODUCTS',
+        headlinePrefix: 'Find The Right Digital\nSolutions ',
+        headlineSerif: 'for Your Needs',
+        headlineSuffix: '',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
       },
     ],
   },

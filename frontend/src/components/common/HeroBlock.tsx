@@ -3,7 +3,7 @@ import { WalstarButton } from '@/components/common/WalstarButton';
 import { WalstarHeaderNav } from '@/components/common/WalstarBranding';
 import { HeroBackgroundVideo } from '@/components/home/HeroBackgroundVideo';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
-import type { HeroSection, NavbarData, SiteSetting, ServiceItem } from '@/types/strapi';
+import type { HeroSection, NavbarData, ProductItem, SiteSetting, ServiceItem } from '@/types/strapi';
 
 function isVideoAsset(url?: string | null, mime?: string | null) {
   if (mime?.toLowerCase().startsWith('video/')) return true;
@@ -49,6 +49,7 @@ export function HeroBlock({
   currentPath,
   pageType,
   services,
+  products,
 }: {
   section: HeroSection;
   navbar?: NavbarData | null;
@@ -57,6 +58,7 @@ export function HeroBlock({
   currentPath?: string;
   pageType?: string;
   services?: ServiceItem[];
+  products?: ProductItem[];
 }) {
   const bgImageIsVideo = isVideoAsset(section.backgroundImage?.url, section.backgroundImage?.mime);
   const bgImageUrl = bgImageIsVideo ? null : getStrapiMediaUrl(section.backgroundImage?.url);
@@ -128,7 +130,7 @@ export function HeroBlock({
           navbar={navbar}
           siteSetting={siteSetting}
           currentPath={currentPath}
-          services={services}
+          services={services} products={products}
         />
       ) : null}
       <div

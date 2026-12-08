@@ -1,6 +1,6 @@
-import { ApproachGridSection } from '@/components/common/ApproachGridSection';
 import { ClientOverviewSection } from '@/components/common/ClientOverviewSection';
 import { HeroBlock } from '@/components/common/HeroBlock';
+import { KeyCapabilitiesGrid } from '@/components/common/KeyCapabilitiesGrid';
 import { LetsTalkSection } from '@/components/common/LetsTalkSection';
 import { ProcessGridSection } from '@/components/common/ProcessGridSection';
 import { ServiceIntroSection } from '@/components/common/ServiceIntroSection';
@@ -49,10 +49,10 @@ const CS1_INTRO: SvcIntroSection = {
 };
 
 const CS1_META = [
-  { label: 'INDUSTRY', value: 'Medical — Physiotherapy & Recovery' },
-  { label: 'REGION', value: 'Australia' },
-  { label: 'SERVICES', value: 'SEO • Local SEO • GMB • Blog Writing' },
-  { label: 'CLIENT SINCE', value: '3 Months' },
+  { title: 'INDUSTRY', description: 'Medical — Physiotherapy & Recovery' },
+  { title: 'REGION', description: 'Australia' },
+  { title: 'SERVICES', description: 'SEO • Local SEO • GMB • Blog Writing' },
+  { title: 'CLIENT SINCE', description: '3 Months' },
 ];
 
 const CS1_CAPABILITIES: SvcCapabilitiesSection = {
@@ -128,6 +128,8 @@ const CS1_APPROACH: SvcApproachGridSection = {
   pill: 'KEY CAPABILITIES',
   headingPrefix: 'What the Campaign ',
   headingSerif: 'Covers',
+  description:
+    "Rapid Recovery Clinic's SEO strategy focuses on strengthening local search visibility, improving rankings for treatment and pain-related searches, increasing qualified organic traffic, and building a stronger digital presence across its Healesville, Seville, and Ferntree Gully clinics.",
   cards: [
     { icon: '✓', title: 'Local SEO and organic traffic growth' },
     { icon: '✓', title: 'Location-based keyword visibility improvement' },
@@ -192,6 +194,7 @@ export function CaseStudies1Screen({
         navbar={data.navbar}
         siteSetting={data.siteSetting}
         services={data.services}
+        products={data.products}
         includeNavbar={true}
       />
 
@@ -199,29 +202,35 @@ export function CaseStudies1Screen({
 
       <section className="w-full bg-[#f5f6f8] pb-10">
         <div className="section-container-80 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {(introSection.metaItems?.length ? introSection.metaItems : CS1_META).map((item) => (
-            <div
-              key={item.label}
-              className="rounded-xl border border-[#e3e8f2] bg-white px-5 py-4 shadow-[0_2px_10px_rgba(0,25,48,0.03)]"
-            >
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#5c6473]">
-                {item.label}
-              </p>
-              <p className="mt-1 text-[14.5px] font-medium text-[#001930]">
-                {item.value}
-              </p>
-            </div>
-          ))}
+          {(() => {
+            const validMeta = (introSection.metaItems ?? []).filter(
+              (m) => m.title?.trim() || m.description?.trim()
+            );
+            const metaToRender = validMeta.length > 0 ? validMeta : CS1_META;
+            return metaToRender.map((item, idx) => (
+              <div
+                key={`${item.title}-${idx}`}
+                className="rounded-xl border border-[#e3e8f2] bg-white px-5 py-4 shadow-[0_2px_10px_rgba(0,25,48,0.03)]"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wider text-[#0073DE]">
+                  {item.title}
+                </p>
+                <p className="mt-1 text-md font-medium text-[#001930]">
+                  {item.description}
+                </p>
+              </div>
+            ));
+          })()}
         </div>
       </section>
 
       <ClientOverviewSection
-        pill={introSection.clientOverview?.pill || 'OVERVIEW'}
-        headingPrefix={introSection.clientOverview?.headingPrefix || 'Client '}
-        headingSerif={introSection.clientOverview?.headingSerif || 'Overview'}
+        pill={introSection.clientOverviewPill || 'OVERVIEW'}
+        headingPrefix={introSection.clientOverviewHeadingPrefix || 'Client '}
+        headingSerif={introSection.clientOverviewHeadingSerif || 'Overview'}
         cards={
-          introSection.clientOverview?.cards?.length
-            ? introSection.clientOverview.cards
+          introSection.clientOverviewCards?.length
+            ? introSection.clientOverviewCards
             : [
                 {
                   icon: 'heart',
@@ -247,7 +256,7 @@ export function CaseStudies1Screen({
 
       <ProcessGridSection section={processSection} columns={3} />
 
-      <ApproachGridSection section={approachSection} columns={4} />
+      <KeyCapabilitiesGrid section={approachSection} />
 
       <LetsTalkSection section={ctaSection} />
 

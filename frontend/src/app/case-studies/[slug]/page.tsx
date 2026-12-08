@@ -4,7 +4,7 @@ import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { DetailShell } from '@/components/common/DetailShell';
 import { WalstarButton } from '@/components/common/WalstarButton';
-import { getCaseStudyBySlug, getLandingData, getPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
+import { getCaseStudyBySlug, getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import { CaseStudies1Screen } from '@/screens/case-studies/CaseStudies1Screen';
 
 async function CaseStudyContent({
@@ -90,9 +90,9 @@ async function CaseStudyRouteContent({
   if (decodeURIComponent(slug) === 'rapid-recovery-clinic') {
     const [landingRes, pageRes] = await Promise.all([
       getLandingData(),
-      getPageBySlug('rapid-recovery-clinic'),
+      getResolvedPageBySlug('rapid-recovery-clinic'),
     ]);
-    return <CaseStudies1Screen data={landingRes.data} page={pageRes.data} />;
+    return <CaseStudies1Screen data={landingRes.data} page={pageRes.data?.page} />;
   }
 
   return (

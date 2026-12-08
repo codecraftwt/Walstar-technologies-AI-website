@@ -13,8 +13,19 @@
     "description": { "type": "text" },
     "ctaLabel": { "type": "string", "default": "Get a Free Consultation ↗" },
     "ctaHref": { "type": "string", "default": "#contact-form" },
-    "metaItems": { "type": "json" },
-    "clientOverview": { "type": "json" },
+    "metaItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "service.benefit-item"
+    },
+    "clientOverviewPill": { "type": "string" },
+    "clientOverviewHeadingPrefix": { "type": "string" },
+    "clientOverviewHeadingSerif": { "type": "string" },
+    "clientOverviewCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "service.benefit-item"
+    },
     "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
   }
 }

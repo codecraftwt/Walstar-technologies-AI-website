@@ -165,16 +165,20 @@ function productsToSubNavItems(products?: ProductItem[]): (SubNavItem & WithFeat
 function SubItemIcon({
   sub,
   active,
+  darkBg = false,
 }: {
   sub: SubNavItem;
   active: boolean;
+  darkBg?: boolean;
 }) {
   const iconUrl = getStrapiMediaUrl(sub.icon?.url);
   const colorClass = 'text-[#0A76E8]';
   const borderClass = active
     ? 'border-[#F4691F]'
-    : 'border-white/80';
-  const bgClass = 'bg-white';
+    : darkBg
+      ? 'border-white/25'
+      : 'border-white/80';
+  const bgClass = darkBg ? 'bg-[#001a33]' : 'bg-white';
   const tile = cx(
     'grid h-11 w-11 flex-none place-items-center rounded-full border p-2',
     colorClass,
@@ -452,7 +456,7 @@ function MegaPanel({
                       : 'hover:bg-white/[0.06]'
                   )}
                 >
-                  <SubItemIcon sub={sub} active={subActive} />
+                  <SubItemIcon sub={sub} active={subActive} darkBg={label.trim().toLowerCase() === 'products'} />
 
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-center gap-2">
@@ -910,7 +914,7 @@ export function Navbar({
                             className={COMPACT_ITEM}
                             onClick={() => setOpenDropdownKey(null)}
                           >
-                            <SubItemIcon sub={sub} active={subActive} />
+                            <SubItemIcon sub={sub} active={subActive} darkBg={isProductsItem} />
 
                             <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
                               <span className="flex items-center gap-2">
@@ -1199,7 +1203,7 @@ export function Navbar({
                                       )}
                                       onClick={() => setMobileOpen(false)}
                                     >
-                                      <SubItemIcon sub={sub} active={subActive} />
+                                      <SubItemIcon sub={sub} active={subActive} darkBg={isProductsItem} />
 
                                       <div className="flex min-w-0 flex-1 flex-col">
                                         <div className="flex items-center gap-2">

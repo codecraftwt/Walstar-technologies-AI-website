@@ -170,7 +170,13 @@ export const PAGE_POPULATE = {
         populate: ['image', 'mapPins', 'offices'],
       },
       'sections.svc-intro': {
-        populate: ['image'],
+        populate: {
+          image: true,
+          metaItems: true,
+          clientOverviewCards: {
+            populate: ['iconImage'],
+          },
+        },
       },
       'sections.svc-challenges': {
         populate: {
@@ -205,6 +211,7 @@ export const PAGE_POPULATE = {
       },
       'sections.svc-approach-grid': {
         populate: {
+          image: true,
           cards: {
             populate: ['iconImage'],
           },

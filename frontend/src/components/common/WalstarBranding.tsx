@@ -5,6 +5,7 @@ import { DEFAULT_NAVBAR } from '@/lib/default-landing';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   NavbarData,
+  ProductItem,
   SiteSetting,
   ServiceItem,
   SocialLink,
@@ -223,11 +224,13 @@ export function WalstarHeaderNav({
   siteSetting,
   currentPath,
   services,
+  products,
 }: {
   navbar?: NavbarData | null;
   siteSetting: SiteSetting;
   currentPath?: string;
   services?: ServiceItem[];
+  products?: ProductItem[];
 }) {
   const baseNavbar =
     navbar && Array.isArray(navbar.items)
@@ -238,7 +241,7 @@ export function WalstarHeaderNav({
     logoImage: baseNavbar.logoImage ?? siteSetting.siteLogo ?? null,
   };
 
-  return <Navbar data={resolvedNavbar} initialPath={currentPath} services={services} />;
+  return <Navbar data={resolvedNavbar} initialPath={currentPath} services={services} products={products} />;
 }
 
 export function WalstarCompactHeader({
