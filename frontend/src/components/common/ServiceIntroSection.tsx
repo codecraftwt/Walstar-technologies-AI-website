@@ -23,9 +23,13 @@ export interface ServiceIntroDefaults {
 export function ServiceIntroSection({
   section,
   defaults,
+  reverse = false,
+  bgClassName = 'bg-[#f5f6f8]',
 }: {
   section: SvcIntroSection;
   defaults?: ServiceIntroDefaults;
+  reverse?: boolean;
+  bgClassName?: string;
 }) {
   const imageUrl =
     getStrapiMediaUrl(section.image?.url) ||
@@ -49,10 +53,18 @@ export function ServiceIntroSection({
     : defaults?.headingSuffix;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-6 sm:py-12">
-      <div className="section-container-80 grid grid-cols-1 items-center gap-9 lg:grid-cols-[minmax(320px,490px)_1fr] lg:gap-16">
+    <section className={`w-full py-6 sm:py-12 ${bgClassName}`}>
+      <div
+        className={`section-container-80 grid grid-cols-1 items-center gap-9 lg:gap-16 ${
+          reverse
+            ? 'lg:grid-cols-[1fr_minmax(320px,490px)]'
+            : 'lg:grid-cols-[minmax(320px,490px)_1fr]'
+        }`}
+      >
         <div
-          className="relative h-[280px] w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.07)] sm:h-[340px] lg:h-[clamp(320px,28vw,420px)]"
+          className={`relative h-[280px] w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.07)] sm:h-[340px] lg:h-[clamp(320px,28vw,420px)] ${
+            reverse ? 'lg:order-2' : ''
+          }`}
           role="img"
           aria-label={altText}
         >
@@ -66,7 +78,7 @@ export function ServiceIntroSection({
           />
         </div>
 
-        <div className="flex flex-col items-start gap-4">
+        <div className={`flex flex-col items-start gap-4 ${reverse ? 'lg:order-1' : ''}`}>
           <p className="section-pill">{pillLabel}</p>
           <h2 className="section-heading text-left">
             {renderHeadingParts(prefix, serif, suffix)}

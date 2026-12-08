@@ -186,8 +186,8 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
   return (
     <section className="w-full py-2" id="journey-stats">
       <div className="section-container-90">
-        <div className="rounded-[24px] bg-[#DDEFFF] pt-14 pb-24 md:pt-20 md:pb-32">
-          <div className="section-container-80 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14">
+        <div className="rounded-[24px] bg-[#DDEFFF] pt-10 pb-20 md:pt-20 md:pb-32">
+          <div className="section-container-80 grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14">
             <div className="flex flex-col items-start gap-3">
               <span className="section-pill">{pillText}</span>
               <h2 className="section-heading">
@@ -197,14 +197,14 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
                 )}
               </h2>
               {section.description ? (
-                <p className="section-description mt-1 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0]">
+                <p className="section-description mt-1 font-[Poppins,sans-serif] text-[15px] sm:text-[16px] font-normal leading-relaxed tracking-[0]">
                   {renderMultilineText(section.description)}
                 </p>
               ) : null}
             </div>
 
             {milestones.length > 0 ? (
-              <div className="relative flex flex-col gap-10 pl-8 before:absolute before:bottom-3 before:left-[9px] before:top-3 before:border-l before:border-dashed before:border-[#b8cce0]">
+              <div className="relative flex flex-col gap-7 pl-7 md:gap-10 md:pl-8 before:absolute before:bottom-3 before:left-[9px] before:top-3 before:border-l before:border-dashed before:border-[#b8cce0]">
                 {milestones.map((milestone, idx) => (
                   <div
                     key={`${milestone.era}-${milestone.id ?? idx}`}
@@ -236,7 +236,7 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
                     <h4 className="text-base font-medium text-[#001930] md:text-lg">
                       {milestone.title}
                     </h4>
-                    <p className="text-md leading-relaxed text-[#4A5A70]">
+                    <p className="text-sm md:text-base leading-relaxed text-[#4A5A70]">
                       {renderMultilineText(milestone.description)}
                     </p>
                   </div>
@@ -248,13 +248,13 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
 
         {stats.length > 0 ? (
           <div
-            className="section-container-80 -mt-12 grid grid-cols-2 gap-6 rounded-2xl bg-[#001930] px-6 py-9 shadow-lg md:grid-cols-4 md:gap-8 md:px-10 md:py-11"
+            className="section-container-80 -mt-12 grid grid-cols-2 gap-5 rounded-2xl bg-[#001930] px-4 py-7 shadow-lg sm:gap-6 sm:px-6 sm:py-9 md:grid-cols-4 md:gap-8 md:px-10 md:py-11"
             ref={statsRef}
           >
             {stats.map((stat, idx) => (
               <div
                 key={`${stat.value}-${stat.id ?? idx}`}
-                className="flex flex-row items-center justify-center gap-3 text-left"
+                className="flex flex-col items-center justify-center gap-1.5 text-center sm:flex-row sm:gap-3 sm:text-left"
               >
                 <AnimatedStatValue value={stat.value} trigger={hasAnimated} index={idx} />
                 <span className="whitespace-pre-line text-xs font-medium leading-snug text-white/90 md:text-sm">

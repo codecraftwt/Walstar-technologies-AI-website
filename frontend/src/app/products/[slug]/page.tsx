@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import { DetailShell } from '@/components/common/DetailShell';
 import { WalstarButton } from '@/components/common/WalstarButton';
-import { getProductBySlug, getStrapiMediaUrl } from '@/lib/strapi';
+import { getLandingData, getPageBySlug, getProductBySlug, getStrapiMediaUrl } from '@/lib/strapi';
+import { NricircleScreen } from '@/screens/products/NricircleScreen';
 
 async function ProductContent({
   params,
@@ -59,11 +60,20 @@ async function ProductContent({
   );
 }
 
-export default function ProductDetailPage({
+export default async function ProductDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  const { slug } = await params;
+  if (decodeURIComponent(slug) === 'nri-circle') {
+    const [landingData, nriPageRes] = await Promise.all([
+      getLandingData(),
+      getPageBySlug('nri-circle'),
+    ]);
+    return <NricircleScreen data={landingData.data} page={nriPageRes.data} />;
+  }
+
   return (
     <DetailShell backHref="/#prod" backLabel="← Back to Products">
       <Suspense fallback={<div className="h-72 animate-pulse rounded-2xl bg-zinc-200" />}>

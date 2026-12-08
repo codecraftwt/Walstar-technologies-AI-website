@@ -27,8 +27,8 @@ export const DEFAULT_SITE_SETTING: SiteSetting = {
   navLinks: [
     { label: 'Home', href: '/', hasDropdown: false },
     { label: 'Services', href: '/services', hasDropdown: true },
-    { label: 'Industries', href: '/#prod', hasDropdown: false },
-    { label: 'Our Work', href: '/#case', hasDropdown: false },
+    { label: 'Products', href: '/products', hasDropdown: false },
+    { label: 'Our Work', href: '/#', hasDropdown: false },
     { label: 'About Us', href: '/about-us', hasDropdown: false },
     { label: 'Contact', href: '/contact', hasDropdown: false },
   ],
@@ -1004,7 +1004,7 @@ export const DEFAULT_PAGES: PageItem[] = [
           },
         ],
         stats: [
-          { value: '12+', label: 'Years of\nexperience' },
+          { value: '9+', label: 'Years of\nexperience' },
           { value: '1K+', label: 'Projects\ndelivered' },
           { value: '5+', label: 'Global\noffices' },
           { value: '∞', label: 'Ideas\nin motion' },
@@ -1099,7 +1099,7 @@ export const DEFAULT_PAGES: PageItem[] = [
           {
             icon: '✪',
             iconImage: { url: '/images/why-choose/industry-experience.png', alternativeText: '8+ Years Of Industry Experience' },
-            title: '8+ Years Of Industry Experience',
+            title: '9+ Years Of Industry Experience',
             description:
               'Since 2017, we have successfully delivered 500+ digital projects across multiple industries worldwide.',
           },
@@ -2801,8 +2801,8 @@ export const DEFAULT_NAVBAR: NavbarData = {
       ],
     },
     {
-      label: 'Industries',
-      route: '/#prod',
+      label: 'Products',
+      route: '/products',
       hasDropdown: false,
       isHighlighted: false,
       openInNewTab: false,

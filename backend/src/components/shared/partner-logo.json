@@ -15,6 +15,9 @@
       "multiple": false,
       "required": false,
       "allowedTypes": ["images"]
+    },
+    "href": {
+      "type": "string"
     }
   }
 }

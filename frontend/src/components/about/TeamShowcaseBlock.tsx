@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import {
   cleanPill,
@@ -101,10 +102,14 @@ function TeamMemberCard({
   member,
   variant,
   index = 0,
+  isMobileActive,
+  onMobileToggle,
 }: {
   member: TeamMemberItem;
   variant: 'executive' | 'advisory' | 'sales' | 'avatar';
   index?: number;
+  isMobileActive: boolean;
+  onMobileToggle: () => void;
 }) {
   const photoUrl = getStrapiMediaUrl(member.photo?.url) || STRAPI_IMAGE_PLACEHOLDER;
   const isExec = variant === 'executive';
@@ -139,7 +144,22 @@ function TeamMemberCard({
         />
       ) : null}
 
-      <div className="absolute inset-x-3 bottom-3 flex translate-y-2 items-center justify-between gap-2 rounded-xl bg-white/95 px-3.5 py-2.5 opacity-0 shadow-sm backdrop-blur-sm transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+      <div
+        className={`absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#001930] shadow-sm backdrop-blur-sm transition-opacity md:hidden ${
+          isMobileActive ? 'opacity-0 pointer-events-none' : 'opacity-100'
+        }`}
+        aria-hidden="true"
+      >
+        <span className="text-sm font-semibold leading-none">+</span>
+      </div>
+
+      <div
+        className={`absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur-sm transition-all duration-300 ${
+          isMobileActive
+            ? 'translate-y-0 opacity-100'
+            : 'translate-y-2 opacity-0 pointer-events-none md:pointer-events-auto'
+        } md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100`}
+      >
         <div className="flex min-w-0 flex-col">
           <span className="truncate text-sm font-bold text-[#001930]">{displayName}</span>
           {displayRole ? (
@@ -168,6 +188,15 @@ function TeamMemberCard({
     isExec ? 'aspect-[3/4]' : 'aspect-[4/5]'
   }`;
 
+  const handleMobileTap = (e: React.MouseEvent) => {
+    if (typeof window !== 'undefined' && window.innerWidth < 768) {
+      if (!isMobileActive) {
+        e.preventDefault();
+        onMobileToggle();
+      }
+    }
+  };
+
   if (linkedinHref) {
     return (
       <a
@@ -177,6 +206,7 @@ function TeamMemberCard({
         className={sharedCardClass}
         aria-label={`${displayName || 'Team member'} LinkedIn profile`}
         onClick={(e) => {
+          handleMobileTap(e);
           e.currentTarget.blur();
         }}
       >
@@ -191,6 +221,7 @@ function TeamMemberCard({
       role={photoUrl ? undefined : 'img'}
       aria-label={photoUrl ? undefined : displayName || displayRole || 'Team member'}
       tabIndex={0}
+      onClick={handleMobileTap}
     >
       {cardInner}
     </div>
@@ -210,6 +241,9 @@ function formatExecutiveQuote(quote?: string | null): string | null | undefined 
 }
 
 export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection }) {
+  const [activeMobileKey, setActiveMobileKey] = useState<string | null>(null);
+  const toggleMobileKey = (key: string) =>
+    setActiveMobileKey((prev) => (prev === key ? null : key));
   const executives = section.executives ?? [];
   const advisoryMembers = section.advisoryMembers ?? [];
   const salesMembers = section.salesMembers ?? [];
@@ -262,14 +296,19 @@ export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection })
             ) : null}
           </div>
 
-          {executives.map((member, idx) => (
-            <TeamMemberCard
-              key={`exec-${member.id ?? idx}`}
-              member={member}
-              variant="executive"
-              index={idx}
-            />
-          ))}
+          {executives.map((member, idx) => {
+            const cardKey = `exec-${member.id ?? idx}`;
+            return (
+              <TeamMemberCard
+                key={cardKey}
+                member={member}
+                variant="executive"
+                index={idx}
+                isMobileActive={activeMobileKey === cardKey}
+                onMobileToggle={() => toggleMobileKey(cardKey)}
+              />
+            );
+          })}
         </div>
 
         {advisoryMembers.length > 0 ? (
@@ -280,14 +319,19 @@ export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection })
               </h3>
             ) : null}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {advisoryMembers.map((member, idx) => (
-                <TeamMemberCard
-                  key={`adv-${member.id ?? idx}`}
-                  member={member}
-                  variant="advisory"
-                  index={idx}
-                />
-              ))}
+              {advisoryMembers.map((member, idx) => {
+                const cardKey = `adv-${member.id ?? idx}`;
+                return (
+                  <TeamMemberCard
+                    key={cardKey}
+                    member={member}
+                    variant="advisory"
+                    index={idx}
+                    isMobileActive={activeMobileKey === cardKey}
+                    onMobileToggle={() => toggleMobileKey(cardKey)}
+                  />
+                );
+              })}
             </div>
           </div>
         ) : null}
@@ -300,14 +344,19 @@ export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection })
               </h3>
             ) : null}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {salesMembers.map((member, idx) => (
-                <TeamMemberCard
-                  key={`sales-${member.id ?? idx}`}
-                  member={member}
-                  variant="sales"
-                  index={idx}
-                />
-              ))}
+              {salesMembers.map((member, idx) => {
+                const cardKey = `sales-${member.id ?? idx}`;
+                return (
+                  <TeamMemberCard
+                    key={cardKey}
+                    member={member}
+                    variant="sales"
+                    index={idx}
+                    isMobileActive={activeMobileKey === cardKey}
+                    onMobileToggle={() => toggleMobileKey(cardKey)}
+                  />
+                );
+              })}
             </div>
           </div>
         ) : null}

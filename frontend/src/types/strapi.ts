@@ -41,6 +41,7 @@ export interface PartnerLogo {
   id?: number;
   name: string;
   image?: StrapiMedia | null;
+  href?: string | null;
 }
 
 export interface ProcessStep {
@@ -568,6 +569,7 @@ export interface GlobalOfficesSection {
 export interface SvcChallengeItem {
   id?: number;
   icon?: string | null;
+  iconImage?: StrapiMedia | null;
   title: string;
   description?: string | null;
 }

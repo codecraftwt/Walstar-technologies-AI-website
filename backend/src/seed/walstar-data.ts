@@ -13,8 +13,8 @@ export const INITIAL_SITE_SETTING = {
   navLinks: [
     { label: 'Home', href: '/', hasDropdown: false },
     { label: 'Services', href: '/services', hasDropdown: true },
-    { label: 'Industries', href: '/#prod', hasDropdown: false },
-    { label: 'Our Work', href: '/#case', hasDropdown: false },
+    { label: 'Products', href: '/products', hasDropdown: false },
+    { label: 'Our Work', href: '/#', hasDropdown: false },
     { label: 'About Us', href: '/about-us', hasDropdown: false },
     { label: 'Contact', href: '/contact', hasDropdown: false },
   ],
@@ -899,7 +899,7 @@ export const INITIAL_PAGES = [
           },
         ],
         stats: [
-          { value: '12+', label: 'Years of\nexperience' },
+          { value: '9+', label: 'Years of\nexperience' },
           { value: '1K+', label: 'Projects\ndelivered' },
           { value: '5+', label: 'Global\noffices' },
           { value: '∞', label: 'Ideas\nin motion' },
@@ -991,8 +991,8 @@ export const INITIAL_PAGES = [
               'We don’t believe in templates. Every website and application is built from scratch based on business objectives and user behavior.',
           },
           {
-            iconImage: { url: '/images/why-choose/industry-experience.png', alternativeText: '8+ Years Of Industry Experience' },
-            title: '8+ Years Of Industry Experience',
+            iconImage: { url: '/images/why-choose/industry-experience.png',             alternativeText: '9+ Years Of Industry Experience' },
+            title: '9+ Years Of Industry Experience',
             description:
               'Since 2017, we have successfully delivered 500+ digital projects across multiple industries worldwide.',
           },
@@ -4217,6 +4217,111 @@ export const INITIAL_PAGES = [
       },
     ],
   },
+  {
+    title: 'NRI Circle',
+    slug: 'nri-circle',
+    pageType: 'standard',
+    isHomepage: false,
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'NRI Circle',
+        headlinePrefix: 'Digital Platform For',
+        headlineSerif: 'NRI Family',
+        headlineSuffix: 'Care & India-Side Assistance',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'About NRI Circle',
+        headingPrefix: 'Bringing India Closer to NRIs,\n',
+        headingSerif: 'Wherever They Are',
+        description:
+          'Living abroad shouldn’t mean worrying about aging parents, property upkeep, or pending paperwork back home. NRI Circle is a digital platform that connects Non-Resident Indians with verified, reliable, and transparent India-side assistance—so your family and commitments are always in safe hands.\n\nFrom healthcare coordination and home maintenance to legal documentation and emergency support, we act as your trusted local presence in India.',
+        ctaLabel: 'Start Your India Care Journey',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'What Is It?',
+        headingPrefix: 'What Is ',
+        headingSerif: 'NRI Circle?',
+        description:
+          'NRI Circle is a dedicated concierge and care-management platform built specifically for Non-Resident Indians. Whether you need routine wellness check-ins for your parents, property inspections, government document processing, or urgent on-ground help, our vetted network handles it end-to-end.\n\nEvery request is tracked with photo/video proof, transparent pricing, and real-time WhatsApp updates—giving you complete peace of mind from anywhere in the world.',
+      },
+      {
+        __component: 'sections.capabilities',
+        pill: 'Our Services',
+        headingPrefix: 'One Platform. Multiple\n',
+        headingSerif: 'India-Side Services',
+        subtitle: 'Everything you need to manage home, family, and commitments.',
+        showCardCta: false,
+        showOverlapBanner: false,
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'How It Works',
+        headingPrefix: 'How NRI Circle ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Raise a\nRequest',
+            description:
+              'Submit your requirement online or via WhatsApp in under a minute.',
+          },
+          {
+            number: '02',
+            title: 'Verified Vendor\nAssigned',
+            description:
+              'We match your task with a background-checked local specialist.',
+          },
+          {
+            number: '03',
+            title: 'Track With\nProof',
+            description:
+              'Receive timestamped photos, videos, and status milestones.',
+          },
+          {
+            number: '04',
+            title: 'Updates on\nWhatsApp',
+            description:
+              'Stay informed in real time with a dedicated relationship manager.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'Why Us',
+        headingPrefix: 'Why NRI Circle\n',
+        headingSerif: 'Stands Out',
+        description:
+          'We combine technology with human empathy to deliver trustworthy, transparent, and accountable India-side care—built around the real challenges NRIs face.',
+        cards: [
+          { icon: '✓', title: 'Verified & Background-Checked Staff' },
+          { icon: '⚡', title: 'Real-Time Updates' },
+          { icon: '👤', title: 'Dedicated Relationship Manager' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: 'Get Started',
+        headingPrefix: 'Ready to Care for Family ',
+        headingSerif: 'From Anywhere?',
+        description1:
+          'Join thousands of NRIs who trust NRI Circle for reliable, transparent India-side support.',
+        btn1Label: 'Get Started',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Talk to Our Team',
+        btn2Href: '/contact',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_NAVBAR = {
@@ -4242,8 +4347,8 @@ export const INITIAL_NAVBAR = {
       subItems: [],
     },
     {
-      label: 'Industries',
-      route: '/#',
+      label: 'Products',
+      route: '/products',
       hasDropdown: false,
       isHighlighted: false,
       openInNewTab: false,
