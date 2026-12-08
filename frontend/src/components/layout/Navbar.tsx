@@ -16,7 +16,7 @@ import { WalstarButton } from '@/components/common/WalstarButton';
 import { resolveCmsRoute } from '@/lib/cms-routes';
 import { DEFAULT_PRODUCTS } from '@/lib/default-landing';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import type { NavItem, NavbarData, SubNavItem, ServiceItem } from '@/types/strapi';
+import type { NavItem, NavbarData, ProductItem, SubNavItem, ServiceItem } from '@/types/strapi';
 import {
   IconAiChip,
   IconMegaphone,
@@ -148,15 +148,16 @@ function servicesToSubNavItems(services: ServiceItem[]): (SubNavItem & WithFeatu
   }));
 }
 
-function productsToSubNavItems(): (SubNavItem & WithFeatured)[] {
-  return DEFAULT_PRODUCTS.map((prod) => ({
+function productsToSubNavItems(products?: ProductItem[]): (SubNavItem & WithFeatured)[] {
+  const list = products && products.length > 0 ? products : DEFAULT_PRODUCTS;
+  return list.map((prod) => ({
     label: prod.name,
     description: prod.tagline || prod.description?.split('\n')[0]?.slice(0, 120) || '',
     route: prod.slug === 'nri-circle' ? '/products/nri-circle' : '#',
     page: null,
     badge: null,
     openInNewTab: false,
-    icon: prod.image ?? null,
+    icon: prod.iconImage ?? prod.image ?? null,
     featuredImage: prod.image ?? null,
   }));
 }
@@ -543,10 +544,12 @@ export function Navbar({
   data,
   initialPath = '',
   services,
+  products,
 }: {
   data: NavbarData;
   initialPath?: string;
   services?: ServiceItem[];
+  products?: ProductItem[];
 }) {
   const [pathname, setPathname] = useState(initialPath);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -790,7 +793,7 @@ export function Navbar({
             const subItems = isServicesItem && services?.length
               ? servicesToSubNavItems(services)
               : isProductsItem
-                ? productsToSubNavItems()
+                ? productsToSubNavItems(products)
                 : item.subItems ?? [];
             const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
             const active = isNavItemActive(pathname, item);
@@ -981,7 +984,7 @@ export function Navbar({
                   const subItems = isServicesItem && services?.length
                     ? servicesToSubNavItems(services)
                     : isProductsItem
-                      ? productsToSubNavItems()
+                      ? productsToSubNavItems(products)
                       : item.subItems ?? [];
                   if (subItems.length <= MEGA_THRESHOLD) return null;
                   const itemKey = `${item.label}-${item.id ?? idx}`;
@@ -1122,7 +1125,7 @@ export function Navbar({
                         const subItems = isServicesItem && services?.length
                           ? servicesToSubNavItems(services)
                           : isProductsItem
-                            ? productsToSubNavItems()
+                            ? productsToSubNavItems(products)
                             : item.subItems ?? [];
                         const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
                         const active = isNavItemActive(pathname, item);

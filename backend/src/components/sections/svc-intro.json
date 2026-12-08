@@ -13,6 +13,8 @@
     "description": { "type": "text" },
     "ctaLabel": { "type": "string", "default": "Get a Free Consultation ↗" },
     "ctaHref": { "type": "string", "default": "#contact-form" },
+    "metaItems": { "type": "json" },
+    "clientOverview": { "type": "json" },
     "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
   }
 }

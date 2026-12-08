@@ -55,7 +55,7 @@ export function ProductGrid({
             return (
               <article
                 key={`${product.slug}-${product.id ?? idx}`}
-                className="group relative flex min-h-[260px] flex-col items-start overflow-hidden rounded-[22px] bg-[#edf6ff] p-7 shadow-[0_8px_24px_rgba(0,25,48,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,25,48,0.14)] sm:p-8"
+                className="group relative flex min-h-[220px] flex-col items-start overflow-hidden rounded-[22px] bg-[#edf6ff] p-6 shadow-[0_8px_24px_rgba(0,25,48,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_36px_rgba(0,25,48,0.14)] sm:min-h-[260px] sm:p-8"
               >
                 <div
                   className="pointer-events-none absolute inset-0 scale-105 bg-cover bg-center opacity-0 transition-[opacity,transform] duration-[450ms] ease-out group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:scale-100 group-hover:opacity-100 motion-reduce:transform-none motion-reduce:transition-none"
@@ -75,7 +75,7 @@ export function ProductGrid({
                     <img
                       src={iconImageUrl}
                       alt=""
-                      className="h-6 w-6 object-contain brightness-0 invert group-focus-within:brightness-100 group-focus-within:invert-0 group-hover:brightness-100 group-hover:invert-0"
+                      className="h-6 w-6 object-contain group-focus-within:brightness-0 group-hover:brightness-0"
                     />
                   ) : (
                     renderNamedSvgIcon(undefined, idx, product.name)

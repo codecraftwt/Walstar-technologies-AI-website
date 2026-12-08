@@ -294,7 +294,7 @@ export async function fetchSiteContext(strapi: Core.Strapi) {
         strapi.documents('api::product.product').findMany({
           status: 'published',
           sort: { order: 'asc' },
-          populate: ['image'],
+          populate: ['image', 'iconImage'],
         }),
         strapi.documents('api::case-study.case-study').findMany({
           status: 'published',

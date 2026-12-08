@@ -1,9 +1,11 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { DetailShell } from '@/components/common/DetailShell';
 import { WalstarButton } from '@/components/common/WalstarButton';
-import { getCaseStudyBySlug, getStrapiMediaUrl } from '@/lib/strapi';
+import { getCaseStudyBySlug, getLandingData, getPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
+import { CaseStudies1Screen } from '@/screens/case-studies/CaseStudies1Screen';
 
 async function CaseStudyContent({
   params,
@@ -78,16 +80,36 @@ async function CaseStudyContent({
   );
 }
 
+async function CaseStudyRouteContent({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  await connection();
+  const { slug } = await params;
+  if (decodeURIComponent(slug) === 'rapid-recovery-clinic') {
+    const [landingRes, pageRes] = await Promise.all([
+      getLandingData(),
+      getPageBySlug('rapid-recovery-clinic'),
+    ]);
+    return <CaseStudies1Screen data={landingRes.data} page={pageRes.data} />;
+  }
+
+  return (
+    <DetailShell backHref="/#case" backLabel="← Back to Case Studies">
+      <CaseStudyContent params={params} />
+    </DetailShell>
+  );
+}
+
 export default function CaseStudyDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <DetailShell backHref="/#case" backLabel="← Back to Case Studies">
-      <Suspense fallback={<div className="h-72 animate-pulse rounded-2xl bg-zinc-200" />}>
-        <CaseStudyContent params={params} />
-      </Suspense>
-    </DetailShell>
+    <Suspense fallback={<div className="min-h-screen animate-pulse bg-[#f5f6f8]" />}>
+      <CaseStudyRouteContent params={params} />
+    </Suspense>
   );
 }

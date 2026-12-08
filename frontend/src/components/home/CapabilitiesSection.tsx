@@ -587,9 +587,11 @@ export function CapabilitiesBlock({
       ? homeSection.descriptionTwo
       : '';
   const gridColsClass =
-    section.gridColumns === 'cols_3'
-      ? 'sm:grid-cols-2 lg:grid-cols-3'
-      : 'sm:grid-cols-2 lg:grid-cols-4';
+    section.gridColumns === 'cols_2'
+      ? 'sm:grid-cols-2 lg:grid-cols-2'
+      : section.gridColumns === 'cols_3'
+        ? 'sm:grid-cols-2 lg:grid-cols-3'
+        : 'sm:grid-cols-2 lg:grid-cols-4';
 
   // Pool all available services from Strapi (section-level or global fallback)
   const incomingServices =

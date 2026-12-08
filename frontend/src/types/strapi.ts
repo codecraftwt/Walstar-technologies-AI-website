@@ -214,6 +214,13 @@ export interface AboutSection {
   highlightIcon?: StrapiMedia | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  metaItems?: { label: string; value: string }[] | null;
+  clientOverview?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingSerif?: string;
+    cards?: { title: string; description: string; icon?: string }[];
+  } | null;
   primaryImage?: StrapiMedia | null;
   secondaryImage?: StrapiMedia | null;
 }
@@ -231,7 +238,7 @@ export interface CapabilitiesSection {
   showCardCta?: boolean | null;
   showOverlapBanner?: boolean | null;
   useSection80Width?: boolean | null;
-  gridColumns?: 'cols_4' | 'cols_3' | null;
+  gridColumns?: 'cols_4' | 'cols_3' | 'cols_2' | null;
   services?: ServiceItem[];
   overlapBannerTitle?: string | null;
   overlapBannerDescription?: string | null;
@@ -291,6 +298,13 @@ export interface CaseStudiesSection {
   subtitle?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  metaItems?: { label: string; value: string }[] | null;
+  clientOverview?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingSerif?: string;
+    cards?: { title: string; description: string; icon?: string }[];
+  } | null;
   showAllCaseStudies?: boolean | null;
   caseStudies?: CaseStudyItem[];
   ctaBannerTitle?: string | null;
@@ -357,6 +371,13 @@ export interface RichContentSection {
   body?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  metaItems?: { label: string; value: string }[] | null;
+  clientOverview?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingSerif?: string;
+    cards?: { title: string; description: string; icon?: string }[];
+  } | null;
 }
 
 export interface InterestOptionItem {
@@ -479,6 +500,13 @@ export interface WhoWeAreSection {
   description?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  metaItems?: { label: string; value: string }[] | null;
+  clientOverview?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingSerif?: string;
+    cards?: { title: string; description: string; icon?: string }[];
+  } | null;
   image?: StrapiMedia | null;
   iconImage?: StrapiMedia | null;
 }
@@ -596,6 +624,13 @@ export interface SvcCapabilityItem {
   isDark?: boolean | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  metaItems?: { label: string; value: string }[] | null;
+  clientOverview?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingSerif?: string;
+    cards?: { title: string; description: string; icon?: string }[];
+  } | null;
 }
 
 export interface SvcBenefitItem {
@@ -642,6 +677,13 @@ export interface SvcIntroSection {
   description?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  metaItems?: { label: string; value: string }[] | null;
+  clientOverview?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingSerif?: string;
+    cards?: { title: string; description: string; icon?: string }[];
+  } | null;
   image?: StrapiMedia | null;
   iconImage?: StrapiMedia | null;
 }
@@ -672,7 +714,7 @@ export interface SvcCapabilitiesSection {
   descriptionTwo?: string | null;
   showCardCta?: boolean | null;
   useSection80Width?: boolean | null;
-  gridColumns?: 'cols_4' | 'cols_3' | null;
+  gridColumns?: 'cols_4' | 'cols_3' | 'cols_2' | null;
   capabilityItems?: SvcCapabilityItem[];
 }
 
@@ -780,6 +822,13 @@ export interface SvcCtaSection {
   btn2Href?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  metaItems?: { label: string; value: string }[] | null;
+  clientOverview?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingSerif?: string;
+    cards?: { title: string; description: string; icon?: string }[];
+  } | null;
   secondaryCtaLabel?: string | null;
   secondaryCtaHref?: string | null;
 }

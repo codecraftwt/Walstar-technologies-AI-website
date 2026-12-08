@@ -144,7 +144,7 @@ export function ApproachGridSection({
   section: SvcApproachGridSection | SvcApproachSection;
   defaults?: ApproachGridDefaults;
   layout?: 'grid' | 'split';
-  columns?: 2 | 3;
+  columns?: 2 | 3 | 4;
   bulletedDescription?: boolean;
 }) {
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Our Approach';

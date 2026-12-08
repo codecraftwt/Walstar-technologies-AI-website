@@ -4329,6 +4329,163 @@ export const INITIAL_PAGES = [
       },
     ],
   },
+  {
+    title: 'Rapid Recovery Clinic – Local Growth Campaign',
+    slug: 'rapid-recovery-clinic',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 18,
+    seo: {
+      metaTitle: 'Rapid Recovery Clinic Case Study | Walstar Technologies',
+      metaDescription:
+        'Dominating Google Maps for a Physiotherapy & Recovery Clinic in Australia.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'CASE STUDY',
+        headlinePrefix: 'Rapid Recovery Clinic\n',
+        headlineSerif: 'Local Growth Campaign',
+        headlineSuffix: '',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'LOCAL SEO CASE STUDY',
+        headingPrefix: 'Dominating Google Maps for a\n',
+        headingSerif: 'Physiotherapy & Recovery\n',
+        headingSuffix: 'Clinic in Australia',
+        description:
+          'Most businesses lose time and leads to the same problems: slow replies, repeated manual tasks, scattered data and processes that depend on one person. AI can fix much of this, but only when it is built around how your business actually runs.',
+        ctaLabel: 'Visit the website ↗',
+        ctaHref: '#footer-consultation',
+        metaItems: [
+          { label: 'INDUSTRY', value: 'Medical — Physiotherapy & Recovery' },
+          { label: 'REGION', value: 'Australia' },
+          { label: 'SERVICES', value: 'SEO • Local SEO • GMB • Blog Writing' },
+          { label: 'CLIENT SINCE', value: '3 Months' },
+        ],
+        clientOverview: {
+          pill: 'OVERVIEW',
+          headingPrefix: 'Client ',
+          headingSerif: 'Overview',
+          cards: [
+            {
+              icon: 'heart',
+              title: 'Recovery & Wellness Care',
+              description:
+                'Rapid Recovery Clinic is a healthcare center offering physiotherapy, recovery treatments, and wellness services across multiple Australian locations.',
+            },
+            {
+              icon: 'globe',
+              title: 'Local SEO & Google Maps Visibility',
+              description:
+                'Bring important business processes into organized systems and reduce the complexity of managing multiple tools.',
+            },
+          ],
+        },
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_2',
+        pill: 'CHALLENGES',
+        headingPrefix: 'The Problems Holding\nBack ',
+        headingSerif: 'Local Visibility',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: 'briefcase',
+            title: 'Business Challenges',
+            description:
+              '• Low visibility in Google Maps and local search results\n• Difficulty attracting nearby patients to the clinics\n• Strong competition from established local clinics\n• Limited inbound leads from organic traffic',
+          },
+          {
+            icon: 'settings',
+            title: 'Technical Challenges',
+            description:
+              '• Poorly optimized Google Business Profile\n• Inconsistent NAP (Name, Address, Phone) across the web\n• Weak local SEO signals — reviews and citations\n• Service pages not optimized for local search intent',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'SOLUTION',
+        headingPrefix: "Built Around Google's\nLocal ",
+        headingSerif: 'Ranking Factors',
+        steps: [
+          {
+            number: '01',
+            title: 'Google Business Profile\nOptimization',
+            description:
+              'Complete profile audit, primary/secondary category alignment, service descriptions, and regular photo/post updates.',
+          },
+          {
+            number: '02',
+            title: 'Local Keyword\nTargeting',
+            description:
+              'Targeted "physiotherapy near me" and location-based service keywords across pages.',
+          },
+          {
+            number: '03',
+            title: 'Citations & NAP\nConsistency',
+            description:
+              'Fixed Name, Address, Phone across directories and listed the clinic on relevant local platforms.',
+          },
+          {
+            number: '04',
+            title: 'On-Page SEO\nImprovements',
+            description:
+              'Optimized titles, meta descriptions and headings; strengthened internal linking structure.',
+          },
+          {
+            number: '05',
+            title: 'Review\nStrategy',
+            description:
+              'Systematically grew customer reviews to build trust signals and lift Map Pack rankings.',
+          },
+          {
+            number: '06',
+            title: 'Content & Blog\nWriting',
+            description:
+              'Published locally relevant content to support service pages and local intent.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'KEY CAPABILITIES',
+        headingPrefix: 'What the Campaign ',
+        headingSerif: 'Covers',
+        cards: [
+          { icon: '✓', title: 'Local SEO and organic traffic growth' },
+          { icon: '✓', title: 'Location-based keyword visibility improvement' },
+          { icon: '✓', title: 'Keyword research and search-intent optimization' },
+          { icon: '✓', title: 'Technical SEO and on-page optimization' },
+          { icon: '✓', title: 'Service and treatment page optimization' },
+          { icon: '✓', title: 'Educational content and blog strategy' },
+          { icon: '✓', title: 'Local landing page optimization' },
+          { icon: '✓', title: 'Topical authority development' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: "Let's Build Your ",
+        headingSerif: 'Digital Future',
+        description1:
+          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'More case studies ↗',
+        btn2Href: '/#cases',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_NAVBAR = {
