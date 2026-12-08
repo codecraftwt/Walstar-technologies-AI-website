@@ -408,7 +408,7 @@ export const INITIAL_PRODUCTS = [
     slug: 'nri-circle',
     tagline: 'NRI Service Management Platform',
     description:
-      'NRI Circle is a digital service-management platform designed to help Indians living abroad manage their families, properties, and everyday responsibilities in India.',
+      ' NRI Circle is a digital service-management platform designed to help Indians living abroad manage their families, properties, and everyday responsibilities in India.',
     isFeatured: true,
     accentGradient: 'linear-gradient(135deg,#0d1230,#1a2b6b 60%,#2f80ff)',
     image: {

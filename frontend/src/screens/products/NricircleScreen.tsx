@@ -62,6 +62,7 @@ const DEFAULT_NRI_INTRO_2: SvcIntroSection = {
 
 const DEFAULT_NRI_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
+  gridColumns: 'cols_3',
   pill: 'SERVICES',
   headingPrefix: 'One Platform. Multiple\n',
   headingSerif: 'India-Side Services',
@@ -234,7 +235,10 @@ export function NricircleScreen({
       />
 
       <CapabilitiesBlock
-        section={capabilitiesSection}
+        section={{
+          ...capabilitiesSection,
+          gridColumns: capabilitiesSection.gridColumns || 'cols_3',
+        }}
         fallbackServices={data.services}
         forceSection80Width
       />

@@ -41,6 +41,7 @@ export interface PartnerLogo {
   id?: number;
   name: string;
   image?: StrapiMedia | null;
+  iconImage?: StrapiMedia | null;
   href?: string | null;
 }
 
@@ -125,6 +126,7 @@ export interface ProductItem {
   isFeatured: boolean;
   accentGradient?: string | null;
   image?: StrapiMedia | null;
+  iconImage?: StrapiMedia | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
   order: number;
@@ -393,6 +395,7 @@ export interface ContactInterestSection {
   headingSuffix?: string | null;
   subtitle?: string | null;
   image?: StrapiMedia | null;
+  iconImage?: StrapiMedia | null;
   options?: InterestOptionItem[];
 }
 
@@ -477,6 +480,7 @@ export interface WhoWeAreSection {
   ctaLabel?: string | null;
   ctaHref?: string | null;
   image?: StrapiMedia | null;
+  iconImage?: StrapiMedia | null;
 }
 
 export interface JourneyStatsSection {
@@ -560,6 +564,7 @@ export interface GlobalOfficesSection {
   headingSuffix?: string | null;
   showWorldMap?: boolean | null;
   image?: StrapiMedia | null;
+  iconImage?: StrapiMedia | null;
   mapPins?: WorldMapPinItem[];
   offices?: OfficeLocationItem[];
 }
@@ -638,6 +643,7 @@ export interface SvcIntroSection {
   ctaLabel?: string | null;
   ctaHref?: string | null;
   image?: StrapiMedia | null;
+  iconImage?: StrapiMedia | null;
 }
 
 export interface SvcChallengesSection {
@@ -792,6 +798,7 @@ export interface FaqSectionData {
   heading?: string | null;
   headingAccent?: string | null;
   image?: StrapiMedia | null;
+  iconImage?: StrapiMedia | null;
   items?: FaqItemData[];
 }
 

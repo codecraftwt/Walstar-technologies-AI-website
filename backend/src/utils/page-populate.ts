@@ -173,7 +173,11 @@ export const PAGE_POPULATE = {
         populate: ['image'],
       },
       'sections.svc-challenges': {
-        populate: ['challengeItems'],
+        populate: {
+          challengeItems: {
+            populate: ['iconImage'],
+          },
+        },
       },
       'sections.svc-capabilities': {
         populate: {

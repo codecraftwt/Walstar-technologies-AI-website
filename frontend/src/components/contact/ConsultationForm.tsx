@@ -598,7 +598,7 @@ export function ConsultationForm({
   }
 
   return (
-    <div id={anchorId} className="footer-newsletter-wrapper">
+    <div id={anchorId} className="footer-newsletter-wrapper !flex !flex-col !items-start">
       <form className="fnews footer-newsletter-form" onSubmit={handleSubmit}>
         <div className="fnews-label footer-newsletter-label">
           {title}
@@ -625,8 +625,8 @@ export function ConsultationForm({
       {feedback ? (
         <p
           aria-live="polite"
-          className={`mt-2 text-right text-[11px] ${
-            status === 'success' ? 'text-emerald-300' : 'text-amber-300'
+          className={`mt-4 text-left text-sm ${
+            status === 'success' ? 'text-green-400' : 'text-red-400'
           }`}
         >
           {feedback}
