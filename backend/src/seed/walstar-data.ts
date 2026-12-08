@@ -4261,14 +4261,52 @@ export const INITIAL_PAGES = [
           'Living thousands of kilometres away from home shouldn’t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
       },
       {
-        __component: 'sections.capabilities',
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
         pill: 'SERVICES',
         headingPrefix: 'One Platform. Multiple\n',
         headingSerif: 'India-Side Services',
-        subtitle:
+        description:
           'Everything an NRI family needs back home, managed by one coordinated team.',
         showCardCta: false,
-        showOverlapBanner: false,
+        capabilityItems: [
+          {
+            icon: '♥',
+            title: 'Parent Care',
+            description:
+              'Wellness visits, doctor escorts, medicine delivery, companionship and other support for parents.',
+          },
+          {
+            icon: '🏛',
+            title: 'Property Management',
+            description:
+              'Homes, land, tenants, maintenance, cleaning, inspections, repairs and bill payments without being present.',
+          },
+          {
+            icon: '📄',
+            title: 'Documents & Government',
+            description:
+              'PAN, Aadhaar updates, property tax, certificates, notary work and more.',
+          },
+          {
+            icon: '🚑',
+            title: '24x7 Emergency Assistance',
+            description:
+              'Support during medical emergencies, hospital visits, ambulance needs, break-ins and urgent situations.',
+          },
+          {
+            icon: '🎁',
+            title: 'Gifts & Celebrations',
+            description:
+              'Birthdays, anniversaries and festivals made special with local gift delivery and celebration arrangements.',
+          },
+          {
+            icon: '⚙',
+            title: 'Additional Services',
+            description:
+              'Legal and financial help, insurance, travel, vehicles, pets, education, farm management, religious services and return-to-India planning.',
+          },
+        ],
       },
       {
         __component: 'sections.svc-process',
