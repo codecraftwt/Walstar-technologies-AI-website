@@ -75,7 +75,7 @@ export const PAGE_POPULATE = {
       'sections.capabilities': {
         populate: {
           services: {
-            populate: ['image', 'iconImage'],
+            populate: ['image', 'iconImage'] as any,
             sort: { order: 'asc' },
           },
         },
@@ -221,7 +221,7 @@ export const PAGE_POPULATE = {
       'sections.service-grid': {
         populate: {
           services: {
-            populate: ['image', 'iconImage'],
+            populate: ['image', 'iconImage'] as any,
             sort: { order: 'asc' },
           },
         },
@@ -289,12 +289,12 @@ export async function fetchSiteContext(strapi: Core.Strapi) {
         strapi.documents('api::service.service').findMany({
           status: 'published',
           sort: { order: 'asc' },
-          populate: ['image', 'iconImage'],
+          populate: ['image', 'iconImage'] as any,
         }),
         strapi.documents('api::product.product').findMany({
           status: 'published',
           sort: { order: 'asc' },
-          populate: ['image', 'iconImage'],
+          populate: ['image', 'iconImage'] as any,
         }),
         strapi.documents('api::case-study.case-study').findMany({
           status: 'published',
