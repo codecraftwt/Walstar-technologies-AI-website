@@ -1,15 +1,17 @@
-import { ApproachGridSection } from '@/components/common/ApproachGridSection';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { LetsTalkSection } from '@/components/common/LetsTalkSection';
 import { ProcessGridSection } from '@/components/common/ProcessGridSection';
 import { ServiceIntroSection } from '@/components/common/ServiceIntroSection';
+import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { CapabilitiesBlock } from '@/components/home/CapabilitiesSection';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import { ProductApproachSection } from '@/components/products/ProductApproachSection';
+import type { LandingPayload } from '@/types/strapi';
 import type {
   CapabilitiesSection as CapabilitiesSectionType,
   HeroSection,
-  LandingPayload,
   PageItem,
+  ServiceItem,
   SvcApproachGridSection,
   SvcCtaSection,
   SvcIntroSection,
@@ -57,6 +59,75 @@ const DEFAULT_NRI_INTRO_2: SvcIntroSection = {
     alternativeText: 'What Is NRI Circle',
   },
 };
+
+const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
+  {
+    id: 1,
+    documentId: 'nri-parent-care',
+    title: 'Parent Care',
+    slug: 'parent-care',
+    description:
+      'Regular wellness check-ins, doctor appointment coordination, medicine delivery, and companionship visits for your loved ones.',
+    icon: '♥',
+    order: 1,
+    themeVariant: 'a',
+  },
+  {
+    id: 2,
+    documentId: 'nri-property-management',
+    title: 'Property Management',
+    slug: 'property-management',
+    description:
+      'Periodic property inspections, tenant coordination, utility bill payments, repairs, and upkeep with photo/video reports.',
+    icon: '🏛',
+    order: 2,
+    themeVariant: 'a',
+  },
+  {
+    id: 3,
+    documentId: 'nri-documents-government',
+    title: 'Documents & Government',
+    slug: 'documents-government',
+    description:
+      'Hassle-free assistance with PAN, Aadhaar, birth/marriage certificates, notarization, and local municipal paperwork.',
+    icon: '📄',
+    order: 3,
+    themeVariant: 'a',
+  },
+  {
+    id: 4,
+    documentId: 'nri-emergency-assistance',
+    title: '24x7 Emergency Assistance',
+    slug: 'emergency-assistance',
+    description:
+      'Rapid on-ground response for medical emergencies, hospitalization support, and urgent family situations anytime.',
+    icon: '🚑',
+    order: 4,
+    themeVariant: 'a',
+  },
+  {
+    id: 5,
+    documentId: 'nri-gifts-celebrations',
+    title: 'Gifts & Celebrations',
+    slug: 'gifts-celebrations',
+    description:
+      'Thoughtful festive deliveries, birthday surprises, and personalized occasion planning to stay close to family milestones.',
+    icon: '🎁',
+    order: 5,
+    themeVariant: 'a',
+  },
+  {
+    id: 6,
+    documentId: 'nri-additional-services',
+    title: 'Additional Services',
+    slug: 'additional-services',
+    description:
+      'Custom errands, banking coordination, travel pickups, and tailored local assistance based on your family’s needs.',
+    icon: '⚙',
+    order: 6,
+    themeVariant: 'a',
+  },
+];
 
 const DEFAULT_NRI_CAPABILITIES: CapabilitiesSectionType = {
   __component: 'sections.capabilities',
@@ -172,6 +243,8 @@ export function NricircleScreen({
 
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-[#11142d]">
+      <WalstarTopbar siteSetting={data.siteSetting} />
+
       <HeroBlock
         section={heroSection}
         navbar={data.navbar}
@@ -188,11 +261,14 @@ export function NricircleScreen({
         bgClassName="bg-[#DDEFFF]"
       />
 
-      <CapabilitiesBlock section={capabilitiesSection} />
+      <CapabilitiesBlock
+        section={capabilitiesSection}
+        fallbackServices={NRI_CAPABILITY_SERVICES}
+      />
 
-      <ProcessGridSection section={processSection} />
+      <ProcessGridSection section={processSection} columns={4} />
 
-      <ApproachGridSection section={approachSection} />
+      <ProductApproachSection section={approachSection} />
 
       <LetsTalkSection section={letsTalkSection} />
 

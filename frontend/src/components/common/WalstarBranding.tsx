@@ -159,22 +159,22 @@ export function WalstarTopbar({ siteSetting }: { siteSetting: SiteSetting }) {
 
   return (
     <div className="topbar">
-      <div className="wrap">
-        <div className="topbar-contacts">
+      <div className="wrap !flex !flex-wrap !items-center !justify-between !gap-x-3 !gap-y-1 !py-1.5 sm:!py-2">
+        <div className="topbar-contacts !flex !flex-wrap !items-center !gap-x-3 !gap-y-1 !text-[11px] sm:!text-xs">
           {email ? (
-            <a href={`mailto:${email}`} className="topbar-item">
+            <a href={`mailto:${email}`} className="topbar-item !inline-flex !items-center !gap-1.5 !whitespace-nowrap">
               <ContactGlyph kind="email" media={siteSetting.topbarEmailIcon} />
               <span className="topbar-contact-label">{email}</span>
             </a>
           ) : null}
           {phone ? (
-            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="topbar-item">
+            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="topbar-item !inline-flex !items-center !gap-1.5 !whitespace-nowrap">
               <ContactGlyph kind="phone" media={siteSetting.topbarPhoneIcon} />
               <span className="topbar-contact-label">{phone}</span>
             </a>
           ) : null}
         </div>
-        <span className="soc" aria-label="Social media">
+        <span className="soc !hidden sm:!inline-flex !items-center !gap-2" aria-label="Social media">
           {siteSetting.socialLinks.map((social) => {
             const hasCustomIcon = Boolean(social.icon?.url);
             const openNewTab = social.openInNewTab && social.href.startsWith('http');

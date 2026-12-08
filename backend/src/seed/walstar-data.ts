@@ -4349,7 +4349,7 @@ export const INITIAL_NAVBAR = {
     {
       label: 'Products',
       route: '/products',
-      hasDropdown: false,
+      hasDropdown: true,
       isHighlighted: false,
       openInNewTab: false,
       subItems: [],

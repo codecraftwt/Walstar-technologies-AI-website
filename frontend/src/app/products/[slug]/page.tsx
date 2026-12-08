@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { DetailShell } from '@/components/common/DetailShell';
 import { WalstarButton } from '@/components/common/WalstarButton';
@@ -60,11 +61,12 @@ async function ProductContent({
   );
 }
 
-export default async function ProductDetailPage({
+async function ProductRouteContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
+  await connection();
   const { slug } = await params;
   if (decodeURIComponent(slug) === 'nri-circle') {
     const [landingData, nriPageRes] = await Promise.all([
@@ -76,9 +78,19 @@ export default async function ProductDetailPage({
 
   return (
     <DetailShell backHref="/#prod" backLabel="← Back to Products">
-      <Suspense fallback={<div className="h-72 animate-pulse rounded-2xl bg-zinc-200" />}>
-        <ProductContent params={params} />
-      </Suspense>
+      <ProductContent params={params} />
     </DetailShell>
+  );
+}
+
+export default function ProductDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen animate-pulse bg-[#f5f6f8]" />}>
+      <ProductRouteContent params={params} />
+    </Suspense>
   );
 }

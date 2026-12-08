@@ -21,7 +21,7 @@ const DEFAULT_PUBLIC_URL = 'https://walstar-technologies-ai-website.onrender.com
 const DEFAULT_SERVER_URL = 'https://walstar-technologies-ai-website.onrender.com';
 
 export const STRAPI_IMAGE_PLACEHOLDER =
-  'https://res.cloudinary.com/dwwykeft2/image/upload/v1795168221/placeholder_f03d9a6f2e.png';
+  'https://strapicrm.walstartechnologies.com/uploads/placeholder_f03d9a6f2e.png';
 
 export function getStrapiPublicUrl(): string {
   return (process.env.NEXT_PUBLIC_STRAPI_URL || DEFAULT_PUBLIC_URL).replace(/\/+$/, '');
