@@ -4222,6 +4222,12 @@ export const INITIAL_PAGES = [
     slug: 'nri-circle',
     pageType: 'standard',
     isHomepage: false,
+    order: 17,
+    seo: {
+      metaTitle: 'NRI Circle | Walstar Technologies',
+      metaDescription:
+        'Digital platform for NRI family care and India-side assistance.',
+    },
     sections: [
       {
         __component: 'sections.hero',
@@ -4259,7 +4265,8 @@ export const INITIAL_PAGES = [
         pill: 'SERVICES',
         headingPrefix: 'One Platform. Multiple\n',
         headingSerif: 'India-Side Services',
-        subtitle: 'Everything an NRI family needs back home, managed by one coordinated team.',
+        subtitle:
+          'Everything an NRI family needs back home, managed by one coordinated team.',
         showCardCta: false,
         showOverlapBanner: false,
       },
@@ -4273,7 +4280,7 @@ export const INITIAL_PAGES = [
             number: '01',
             title: 'Raise a\nRequest',
             description:
-              'Book from the app, website or WhatsApp, or call your Relationship Manager and they\'ll do it for you.',
+              "Book from the app, website or WhatsApp, or call your Relationship Manager and they'll do it for you.",
           },
           {
             number: '02',
@@ -4291,7 +4298,7 @@ export const INITIAL_PAGES = [
             number: '04',
             title: 'Report on\nWhatsApp',
             description:
-              'Your manager reviews the report and sends it to you on the app and WhatsApp. Rate it, and you\'re done.',
+              "Your manager reviews the report and sends it to you on the app and WhatsApp. Rate it, and you're done.",
           },
         ],
       },
@@ -4310,11 +4317,11 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: 'LET\'S TALK',
+        pill: "LET'S TALK",
         headingPrefix: 'Ready to Care for Family ',
         headingSerif: 'From Anywhere?',
         description1:
-          'Whether it\'s a parent\'s check-up or a property inspection, NRI Circle gets it done with proof.',
+          "Whether it's a parent's check-up or a property inspection, NRI Circle gets it done with proof.",
         btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
         btn2Label: 'Get a free consultation ↗',
