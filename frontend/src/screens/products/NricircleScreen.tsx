@@ -34,12 +34,12 @@ const DEFAULT_NRI_HERO: HeroSection = {
 
 const DEFAULT_NRI_INTRO_1: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'About NRI Circle',
+  pill: 'ABOUT THE PLATFORM',
   headingPrefix: 'Bringing India Closer to NRIs,\n',
   headingSerif: 'Wherever They Are',
   description:
-    'Living abroad shouldn’t mean worrying about aging parents, property upkeep, or pending paperwork back home. NRI Circle is a digital platform that connects Non-Resident Indians with verified, reliable, and transparent India-side assistance—so your family and commitments are always in safe hands.\n\nFrom healthcare coordination and home maintenance to legal documentation and emergency support, we act as your trusted local presence in India.',
-  ctaLabel: 'Start Your India Care Journey',
+    'Living thousands of kilometres away from home shouldn’t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
+  ctaLabel: 'Discuss Your Software Project ↗',
   ctaHref: '#footer-consultation',
   image: {
     url: '/images/placeholder.png',
@@ -49,11 +49,11 @@ const DEFAULT_NRI_INTRO_1: SvcIntroSection = {
 
 const DEFAULT_NRI_INTRO_2: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'What Is It?',
+  pill: 'OVERVIEW',
   headingPrefix: 'What Is ',
   headingSerif: 'NRI Circle?',
   description:
-    'NRI Circle is a dedicated concierge and care-management platform built specifically for Non-Resident Indians. Whether you need routine wellness check-ins for your parents, property inspections, government document processing, or urgent on-ground help, our vetted network handles it end-to-end.\n\nEvery request is tracked with photo/video proof, transparent pricing, and real-time WhatsApp updates—giving you complete peace of mind from anywhere in the world.',
+    'Living thousands of kilometres away from home shouldn’t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
   image: {
     url: '/images/placeholder.png',
     alternativeText: 'What Is NRI Circle',
@@ -67,7 +67,7 @@ const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
     title: 'Parent Care',
     slug: 'parent-care',
     description:
-      'Regular wellness check-ins, doctor appointment coordination, medicine delivery, and companionship visits for your loved ones.',
+      'Wellness visits, doctor escorts, medicine delivery, companionship and other support for parents.',
     icon: '♥',
     order: 1,
     themeVariant: 'a',
@@ -78,7 +78,7 @@ const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
     title: 'Property Management',
     slug: 'property-management',
     description:
-      'Periodic property inspections, tenant coordination, utility bill payments, repairs, and upkeep with photo/video reports.',
+      'Homes, land, tenants, maintenance, cleaning, inspections, repairs and bill payments without being present.',
     icon: '🏛',
     order: 2,
     themeVariant: 'a',
@@ -89,7 +89,7 @@ const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
     title: 'Documents & Government',
     slug: 'documents-government',
     description:
-      'Hassle-free assistance with PAN, Aadhaar, birth/marriage certificates, notarization, and local municipal paperwork.',
+      'PAN, Aadhaar updates, property tax, certificates, notary work and more.',
     icon: '📄',
     order: 3,
     themeVariant: 'a',
@@ -100,7 +100,7 @@ const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
     title: '24x7 Emergency Assistance',
     slug: 'emergency-assistance',
     description:
-      'Rapid on-ground response for medical emergencies, hospitalization support, and urgent family situations anytime.',
+      'Support during medical emergencies, hospital visits, ambulance needs, break-ins and urgent situations.',
     icon: '🚑',
     order: 4,
     themeVariant: 'a',
@@ -111,7 +111,7 @@ const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
     title: 'Gifts & Celebrations',
     slug: 'gifts-celebrations',
     description:
-      'Thoughtful festive deliveries, birthday surprises, and personalized occasion planning to stay close to family milestones.',
+      'Birthdays, anniversaries and festivals made special with local gift delivery and celebration arrangements.',
     icon: '🎁',
     order: 5,
     themeVariant: 'a',
@@ -122,7 +122,7 @@ const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
     title: 'Additional Services',
     slug: 'additional-services',
     description:
-      'Custom errands, banking coordination, travel pickups, and tailored local assistance based on your family’s needs.',
+      'Legal and financial help, insurance, travel, vehicles, pets, education, farm management, religious services and return-to-India planning.',
     icon: '⚙',
     order: 6,
     themeVariant: 'a',
@@ -131,17 +131,17 @@ const NRI_CAPABILITY_SERVICES: ServiceItem[] = [
 
 const DEFAULT_NRI_CAPABILITIES: CapabilitiesSectionType = {
   __component: 'sections.capabilities',
-  pill: 'Our Services',
+  pill: 'SERVICES',
   headingPrefix: 'One Platform. Multiple\n',
   headingSerif: 'India-Side Services',
-  subtitle: 'Everything you need to manage home, family, and commitments.',
+  subtitle: 'Everything an NRI family needs back home, managed by one coordinated team.',
   showCardCta: false,
   showOverlapBanner: false,
 };
 
 const DEFAULT_NRI_PROCESS: SvcProcessSection = {
   __component: 'sections.svc-process',
-  pill: 'How It Works',
+  pill: 'PROCESS',
   headingPrefix: 'How NRI Circle ',
   headingSerif: 'Works',
   steps: [
@@ -149,62 +149,62 @@ const DEFAULT_NRI_PROCESS: SvcProcessSection = {
       number: '01',
       title: 'Raise a\nRequest',
       description:
-        'Submit your requirement online or via WhatsApp in under a minute.',
+        'Book from the app, website or WhatsApp, or call your Relationship Manager and they\'ll do it for you.',
     },
     {
       number: '02',
       title: 'Verified Vendor\nAssigned',
       description:
-        'We match your task with a background-checked local specialist.',
+        'We assign a suitable local provider based on the service, location and other relevant criteria.',
     },
     {
       number: '03',
-      title: 'Track With\nProof',
+      title: 'Done, With\nProof',
       description:
-        'Receive timestamped photos, videos, and status milestones.',
+        'The job is completed with GPS check-in and geo-tagged photos and videos. No visit goes unverified.',
     },
     {
       number: '04',
-      title: 'Updates on\nWhatsApp',
+      title: 'Report on\nWhatsApp',
       description:
-        'Stay informed in real time with a dedicated relationship manager.',
+        'Your manager reviews the report and sends it to you on the app and WhatsApp. Rate it, and you\'re done.',
     },
   ],
 };
 
 const DEFAULT_NRI_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
-  pill: 'Why Us',
+  pill: 'WHY US',
   headingPrefix: 'Why NRI Circle\n',
   headingSerif: 'Stands Out',
   description:
-    'We combine technology with human empathy to deliver trustworthy, transparent, and accountable India-side care—built around the real challenges NRIs face.',
+    'NRI Circle goes beyond a marketplace or directory. It combines technology, verified local execution and human coordination into one complete support ecosystem. No more searching for vendors, making endless calls or depending on family members to coordinate everything.',
   cards: [
     {
       icon: '✓',
-      title: 'Verified & Background-Checked Staff',
+      title: 'Verified & transparent services',
     },
     {
       icon: '⚡',
-      title: 'Real-Time Updates',
+      title: 'Faster response',
     },
     {
-      icon: '👤',
-      title: 'Dedicated Relationship Manager',
+      icon: '⊞',
+      title: 'Centralized service management',
     },
   ],
 };
 
 const DEFAULT_NRI_LETS_TALK: SvcCtaSection = {
   __component: 'sections.svc-cta',
-  pill: 'Get Started',
+  pill: 'LET\'S TALK',
   headingPrefix: 'Ready to Care for Family ',
   headingSerif: 'From Anywhere?',
   description1:
-    'Join thousands of NRIs who trust NRI Circle for reliable, transparent India-side support.',
-  btn1Label: 'Get Started',
+    'Whether it\'s a parent\'s check-up or a property inspection, NRI Circle gets it done with proof.',
+  btn1Label: 'Connect Us ↗',
   btn1Href: '#footer-consultation',
-  btn2Label: 'Talk to Our Team',
+  btn2Label: 'Get a free consultation ↗',
   btn2Href: '/contact',
 };
 
