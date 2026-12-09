@@ -22,10 +22,10 @@ import type {
 const DEFAULT_TEAM_TRACKIFY_HERO: HeroSection = {
   __component: 'sections.hero',
   variant: 'compact',
-  chip: 'Team Trackify',
-  headlinePrefix: 'Field Workforce &',
-  headlineSerif: 'Location Tracking',
-  headlineSuffix: 'Software',
+  chip: 'Team Trackify • TrackEveryMove. ProveEveryVisit.',
+  headlinePrefix: 'Manage Your Field Workforce',
+  headlineSerif: 'With Real-Time Location',
+  headlineSuffix: '& Verified Visit Proof',
   description: '',
   primaryCtaLabel: '',
   primaryCtaHref: '',
@@ -35,16 +35,16 @@ const DEFAULT_TEAM_TRACKIFY_HERO: HeroSection = {
 
 const DEFAULT_TEAM_TRACKIFY_INTRO_1: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'ABOUT THE PLATFORM',
-  headingPrefix: 'Real-Time Visibility Into\n',
-  headingSerif: 'Your Field Operations',
+  pill: 'TRUSTED BY 500+ BUSINESSES',
+  headingPrefix: 'Move From Guesswork to\n',
+  headingSerif: 'Verified Field Accountability',
   description:
-    'Team Trackify is a workforce tracking and field-operations platform that gives managers real-time visibility into employee locations, attendance, routes, and task execution through a centralized system and mobile app support.\nEliminate operational blind spots and empower your field teams with effortless check-ins and live task updates.',
-  ctaLabel: 'Discuss Your Software Project ↗',
+    'Replace manual paper logs and unverified check-ins with live GPS tracking, timestamped photo and location visit proof, attendance insights, and mobile apps for iOS and Android.\nBuilt for teams from 10 to 10,000+ users, Team Trackify eliminates blind spots in daily field reporting and customer visits.',
+  ctaLabel: 'Book a Live Demo ↗',
   ctaHref: '#footer-consultation',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'Team Trackify Field Workforce Tracking',
+    alternativeText: 'Team Trackify Field Workforce Dashboard',
   },
 };
 
@@ -54,7 +54,7 @@ const DEFAULT_TEAM_TRACKIFY_INTRO_2: SvcIntroSection = {
   headingPrefix: 'What Is ',
   headingSerif: 'Team Trackify?',
   description:
-    'Team Trackify combines live GPS tracking, geo-tagged attendance, route history, and field task management into one unified platform.\nManagers gain actionable insights into workforce activity and productivity, while field staff can submit updates and check-ins seamlessly from the mobile app.',
+    'Team Trackify is a real-time GPS field workforce tracking, visit proof, and mobile operations platform.\nEvery field visit is backed by photo + GPS location proof, geo-verified attendance logs, and clear performance metrics inside a centralized admin dashboard.',
   image: {
     url: '/images/placeholder.png',
     alternativeText: 'What Is Team Trackify',
@@ -64,104 +64,104 @@ const DEFAULT_TEAM_TRACKIFY_INTRO_2: SvcIntroSection = {
 const DEFAULT_TEAM_TRACKIFY_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
   gridColumns: 'cols_3',
-  pill: 'CAPABILITIES',
-  headingPrefix: 'One Platform. Complete\n',
-  headingSerif: 'Field Accountability',
+  pill: 'WHO IT IS FOR',
+  headingPrefix: 'Built for Every Mobile &\n',
+  headingSerif: 'On-Site Role',
   description:
-    'Everything operations managers need to track attendance, routes, and field tasks in real time.',
+    'Real-time GPS movement, territory visibility, and photo + location verified check-ins across 6 core field teams.',
   showCardCta: false,
   capabilityItems: [
     {
-      icon: '📍',
-      title: 'Live GPS Tracking',
+      icon: '💼',
+      title: 'Field Sales Teams',
       description:
-        'Monitors field employee movements in real time across territories.',
+        'Track active field movement, monitor client meetings, and collect faster, more accurate visit reporting.',
     },
     {
-      icon: '✓',
-      title: 'Geo-Tagging & Attendance',
+      icon: '💳',
+      title: 'Collection Agents',
       description:
-        'Verifies attendance and location check-ins to support complete transparency.',
+        'Capture reliable location proof for every payment or recovery visit made in the field.',
     },
     {
-      icon: '🗺',
-      title: 'Route History',
+      icon: '🔧',
+      title: 'Service Engineers',
       description:
-        'Tracks travel routes to review field coverage and optimize daily operations.',
+        'Coordinate on-site service visits, track technician progress, and streamline task execution on the go.',
+    },
+    {
+      icon: '📣',
+      title: 'Marketing Executives',
+      description:
+        'Map territory coverage, review field activity, and evaluate ground-level campaign execution.',
     },
     {
       icon: '📋',
-      title: 'Task Management',
+      title: 'Survey & Inspection Teams',
       description:
-        'Assigns, tracks, and manages field tasks efficiently from a central dashboard.',
+        'Record location-tagged site checks and inspections with clear verification trails.',
     },
     {
-      icon: '📊',
-      title: 'Performance Analytics',
+      icon: '🚚',
+      title: 'Delivery & Logistics',
       description:
-        'Delivers insights into workforce activity, attendance, and overall productivity.',
-    },
-    {
-      icon: '📱',
-      title: 'Mobile App Support',
-      description:
-        'Enables field staff to submit easy updates and check-ins while on the move.',
+        'Monitor on-ground movement and support timely, accountable local deliveries.',
     },
   ],
 };
 
 const DEFAULT_TEAM_TRACKIFY_PROCESS: SvcProcessSection = {
   __component: 'sections.svc-process',
-  pill: 'PROCESS',
-  headingPrefix: 'How Team Trackify ',
-  headingSerif: 'Works',
+  pill: 'HOW IT WORKS',
+  headingPrefix: 'Start Tracking & Verifying ',
+  headingSerif: 'In Simple Steps',
   steps: [
     {
       number: '01',
-      title: 'Geo-Tagged\nCheck-In',
+      title: 'Sign Up &\nInvite Team',
       description:
-        'Field staff mark attendance with verified GPS and location check-ins via mobile.',
+        'Create your organization workspace and onboard field executives, engineers, or agents quickly.',
     },
     {
       number: '02',
-      title: 'Assign &\nTrack Tasks',
+      title: 'Track &\nVerify Visits',
       description:
-        'Managers assign field tasks and monitor live GPS movement and route coverage.',
+        'Team members log visits from the iOS/Android app using GPS coordinates and live photo verification.',
     },
     {
       number: '03',
-      title: 'Submit\nField Updates',
+      title: 'Monitor\nLive Routes',
       description:
-        'Staff log task progress and completion updates directly from the mobile app.',
+        'Follow real-time field movement, territory coverage, and geo-verified attendance logs.',
     },
     {
       number: '04',
-      title: 'Analyze &\nOptimize',
+      title: 'Get Real-Time\nInsights',
       description:
-        'Review route history, attendance logs, and productivity analytics to optimize operations.',
+        'Review attendance summaries and team performance inside the centralized admin dashboard.',
     },
   ],
 };
 
 const DEFAULT_TEAM_TRACKIFY_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
-  pill: 'WHY US',
-  headingPrefix: 'Why Team Trackify\n',
-  headingSerif: 'Stands Out',
+  pill: 'PLATFORM STRENGTHS',
+  headingPrefix: 'Accuracy, Security &\n',
+  headingSerif: 'Enterprise Scalability',
   description:
-    'Team Trackify improves field accountability, reduces operational blind spots, and helps teams optimize routes and productivity.',
+    'Trusted by 500+ businesses with iOS & Android mobile apps, cloud backups, and architecture built to scale from 10 to 10,000+ users.',
   cards: [
     {
       icon: '📍',
-      title: 'Verified GPS & attendance',
+      title: 'Real-time GPS & visit accuracy',
     },
     {
-      icon: '🗺',
-      title: 'Optimized field route coverage',
+      icon: '🛡',
+      title: 'Secure & reliable cloud backups',
     },
     {
-      icon: '📊',
-      title: 'Actionable workforce analytics',
+      icon: '📈',
+      title: 'Scalable from 10 to 10,000+ users',
     },
   ],
 };
@@ -169,13 +169,13 @@ const DEFAULT_TEAM_TRACKIFY_APPROACH: SvcApproachGridSection = {
 const DEFAULT_TEAM_TRACKIFY_LETS_TALK: SvcCtaSection = {
   __component: 'sections.svc-cta',
   pill: "LET'S TALK",
-  headingPrefix: 'Ready to Empower Your ',
-  headingSerif: 'Field Workforce?',
+  headingPrefix: 'Ready to Track Every Move & ',
+  headingSerif: 'Prove Every Visit?',
   description1:
-    'Gain real-time visibility into attendance, routes, and field tasks with Team Trackify.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
+    'Launch Team Trackify on iOS and Android or connect with Walstar Technologies for custom workflows, ERP/CRM integrations, and enterprise rollout.',
+  btn1Label: 'Get Started on TeamTrackify.com ↗',
+  btn1Href: 'https://www.teamtrackify.com/',
+  btn2Label: 'Book a Live Demo ↗',
   btn2Href: '/contact',
 };
 

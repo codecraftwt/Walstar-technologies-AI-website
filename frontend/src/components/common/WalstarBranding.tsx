@@ -251,6 +251,7 @@ export function WalstarCompactHeader({
   summary,
   currentPath,
   services,
+  products,
 }: {
   navbar?: NavbarData | null;
   siteSetting: SiteSetting;
@@ -258,6 +259,7 @@ export function WalstarCompactHeader({
   summary?: string | null;
   currentPath?: string;
   services?: ServiceItem[];
+  products?: ProductItem[];
 }) {
   return (
     <header className="subpage-header">
@@ -266,6 +268,7 @@ export function WalstarCompactHeader({
         siteSetting={siteSetting}
         currentPath={currentPath}
         services={services}
+        products={products}
       />
       {title ? (
         <div className="subpage-hero">

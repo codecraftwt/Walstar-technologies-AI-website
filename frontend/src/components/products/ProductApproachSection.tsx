@@ -79,16 +79,17 @@ export function ProductApproachSection({
           </div>
 
           <div
-            className="relative h-[280px] w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.08)] sm:h-[340px] lg:h-[clamp(320px,28vw,400px)]"
+            className="group relative w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.08)] transition-all duration-500 ease-out [perspective:1000px] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(0,25,48,0.14)]"
             role="img"
             aria-label={resolvedAlt}
           >
             <Image
               src={resolvedImageUrl}
               alt={resolvedAlt}
-              fill
+              width={800}
+              height={600}
               sizes="(max-width: 1024px) 100vw, 45vw"
-              className="object-cover"
+              className="h-auto max-h-[460px] w-full object-contain transition-transform duration-500 ease-out group-hover:[transform:rotateX(2deg)_rotateY(-2deg)_scale(1.03)]"
             />
           </div>
         </div>

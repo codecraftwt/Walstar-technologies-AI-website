@@ -22,10 +22,10 @@ import type {
 const DEFAULT_SMART_APTI_HERO: HeroSection = {
   __component: 'sections.hero',
   variant: 'compact',
-  chip: 'Smart Aptitude',
-  headlinePrefix: 'Multi-Tenant Online',
-  headlineSerif: 'Assessment & Aptitude',
-  headlineSuffix: 'Examination Platform',
+  chip: 'SmartApti • Multi-Tenant Aptitude Assessment SaaS',
+  headlinePrefix: 'Create, Manage & Analyze',
+  headlineSerif: 'Aptitude Exams',
+  headlineSuffix: 'In Minutes',
   description: '',
   primaryCtaLabel: '',
   primaryCtaHref: '',
@@ -35,29 +35,29 @@ const DEFAULT_SMART_APTI_HERO: HeroSection = {
 
 const DEFAULT_SMART_APTI_INTRO_1: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'ABOUT THE PLATFORM',
-  headingPrefix: 'Conduct Secure Online Exams\n',
-  headingSerif: 'At Any Scale',
+  pill: 'BUILT BY WALSTAR TECHNOLOGIES',
+  headingPrefix: 'White-Labeled Exam Workspaces\n',
+  headingSerif: 'At 50,000+ Candidate Scale',
   description:
-    'Smart Aptitude (SmartApti) is a multi-tenant online assessment platform that lets institutions and organizations create, conduct, proctor, evaluate, and analyze aptitude exams from a centralized dashboard across small tests or large candidate drives.\nWith AI-assisted question generation, automated grading, and built-in exam integrity controls, SmartApti eliminates manual bottlenecks from start to finish.',
-  ctaLabel: 'Discuss Your Software Project ↗',
+    'SmartApti gives institutions, coaching academies, and hiring teams their own white-labeled workspace ({workspace}.smartapti.com), question bank, built-in proctoring, and instant analytics—without managing any exam infrastructure.\nEngineered with under 80KB JS footprint and graceful 3G low-bandwidth support so candidates never drop off.',
+  ctaLabel: 'Book Institutional Demo ↗',
   ctaHref: '#footer-consultation',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'Smart Aptitude Online Examination Platform',
+    alternativeText: 'SmartApti Multi-Tenant Assessment Portal',
   },
 };
 
 const DEFAULT_SMART_APTI_INTRO_2: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'OVERVIEW',
-  headingPrefix: 'What Is ',
-  headingSerif: 'Smart Aptitude?',
+  pill: 'CORE ARCHITECTURE',
+  headingPrefix: 'Why Institutions Choose ',
+  headingSerif: 'SmartApti?',
   description:
-    'SmartApti brings question banks, candidate management, proctoring controls, automated evaluation, and real-time analytics together in one multi-device portal.\nWhether you are running campus placement drives, institutional assessments, or corporate hiring tests, candidates can take exams seamlessly on desktops, tablets, or smartphones.',
+    'Every institution gets an isolated workspace, custom subdomain, logo, and accent color with row-level database isolation and audit trails.\nProctoring is native to the exam surface—combining full-screen lockdown, copy/paste/right-click restriction, tab-switch tracking, periodic webcam snapshots, and revocable unique exam codes.',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'What Is Smart Aptitude',
+    alternativeText: 'SmartApti Proctoring & Integrity Controls',
   },
 };
 
@@ -65,74 +65,80 @@ const DEFAULT_SMART_APTI_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
   gridColumns: 'cols_3',
   pill: 'CAPABILITIES',
-  headingPrefix: 'One Portal. Complete\n',
-  headingSerif: 'Assessment Control',
+  headingPrefix: 'Built for Administrators,\n',
+  headingSerif: 'Evaluators & Candidates',
   description:
-    'Everything institutions and hiring teams need to author, proctor, grade, and analyze online aptitude tests.',
+    'Everything an institution needs—without stitching spreadsheets together.',
   showCardCta: false,
   capabilityItems: [
     {
-      icon: '📝',
-      title: 'Online Examination Management',
+      icon: '🏢',
+      title: 'True Multi-Tenant Isolation',
       description:
-        'Configure and run aptitude tests through a structured, centralized digital portal.',
+        'Dedicated white-labeled subdomain ({workspace}.smartapti.com), custom branding, and row-level database isolation.',
     },
     {
       icon: '🧠',
       title: 'Question Bank & AI Generation',
       description:
-        'Organize questions by subject, topic, difficulty, and type, or generate aptitude questions with AI assistance.',
+        'Organize, tag, version, and reuse questions across drives, or generate topic- and difficulty-aligned questions with AI.',
     },
     {
       icon: '🛡',
-      title: 'Candidate & Exam Security Controls',
+      title: 'Anti-Cheating & Webcam Proctoring',
       description:
-        'Manage exam codes alongside tab-switch detection, full-screen mode, IP restrictions, and auto-submission.',
+        'Full-screen lock, copy/paste/right-click block, tab-switch detection, periodic webcam snapshots, and unique exam codes.',
     },
     {
       icon: '⚡',
-      title: 'Automated Evaluation & Bulk Ops',
+      title: 'Low-Bandwidth 3G Ready',
       description:
-        'Grade submissions automatically, bulk-import questions and candidates via CSV/Excel, and export in CSV, PDF, or Excel.',
+        'Under 80KB JS footprint with graceful 3G support, 5-minute timer warnings, keyboard navigation, and multi-device access.',
     },
     {
       icon: '📊',
-      title: 'Real-Time Analytics & Multi-Device',
+      title: 'Real-Time Analytics & Exports',
       description:
-        'Inspect candidate scores, performance trends, and question-level insights across desktops, tablets, and smartphones.',
+        'Track completion rates, pass trends, score distributions, and item difficulty with one-click CSV, Excel, and PDF exports.',
+    },
+    {
+      icon: '🔔',
+      title: 'Custom Rules & Notifications',
+      description:
+        'Configure timers, negative marking, shuffling, cut-offs, and automated email/in-app alerts for invites and results.',
     },
   ],
 };
 
 const DEFAULT_SMART_APTI_PROCESS: SvcProcessSection = {
   __component: 'sections.svc-process',
-  pill: 'PROCESS',
-  headingPrefix: 'How Smart Aptitude ',
-  headingSerif: 'Works',
+  pill: 'HOW IT WORKS',
+  headingPrefix: 'Workspace to Ranked Results ',
+  headingSerif: 'In 4 Steps',
   steps: [
     {
       number: '01',
-      title: 'Build Your\nQuestion Bank',
+      title: 'Create & Brand\nWorkspace',
       description:
-        'Import questions via CSV/Excel or generate topic-wise aptitude questions using AI.',
+        'Set up your institution portal ({workspace}.smartapti.com) with your logo and brand accent color.',
     },
     {
       number: '02',
-      title: 'Configure &\nSecure Exam',
+      title: 'Build &\nConfigure Exams',
       description:
-        'Set exam codes, time limits, full-screen enforcement, tab-switch detection, and IP rules.',
+        'Curate from your tagged bank or AI-generate questions; set duration, negative marking, shuffling, and cut-offs.',
     },
     {
       number: '03',
-      title: 'Conduct\nOnline Test',
+      title: 'Share Codes\n& Launch',
       description:
-        'Candidates complete the assessment on desktop, tablet, or mobile with automated submission.',
+        'Candidates join in one click using a unique exam code across desktop, tablet, or mobile browsers.',
     },
     {
       number: '04',
-      title: 'Evaluate &\nExport Reports',
+      title: 'Review Instant\nRanked Results',
       description:
-        'Review instant scores, question-level analytics, and export results in CSV, PDF, or Excel.',
+        'Scores, rankings, item difficulty, and pass trends refresh immediately with CSV, Excel, and PDF exports.',
     },
   ],
 };
@@ -140,22 +146,22 @@ const DEFAULT_SMART_APTI_PROCESS: SvcProcessSection = {
 const DEFAULT_SMART_APTI_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
   pill: 'WHY US',
-  headingPrefix: 'Why Smart Aptitude\n',
-  headingSerif: 'Stands Out',
+  headingPrefix: 'Trusted by Educators &\n',
+  headingSerif: 'Hiring Teams',
   description:
-    'Smart Aptitude cuts manual grading time, safeguards exam integrity, and gives administrators instant analytics across devices.',
+    'Built to handle 50,000+ candidates with under 10-minute setup and a 4-hour paid support SLA.',
   cards: [
     {
       icon: '⚡',
-      title: 'Zero manual grading effort',
+      title: '50,000+ candidate scale',
+    },
+    {
+      icon: '⏱',
+      title: 'Under 10-minute workspace setup',
     },
     {
       icon: '🛡',
-      title: 'Built-in exam integrity controls',
-    },
-    {
-      icon: '📊',
-      title: 'Instant multi-device analytics',
+      title: '4-hour paid support SLA',
     },
   ],
 };
@@ -163,13 +169,13 @@ const DEFAULT_SMART_APTI_APPROACH: SvcApproachGridSection = {
 const DEFAULT_SMART_APTI_LETS_TALK: SvcCtaSection = {
   __component: 'sections.svc-cta',
   pill: "LET'S TALK",
-  headingPrefix: 'Ready to Modernize Your ',
-  headingSerif: 'Online Assessments?',
+  headingPrefix: 'Need Custom LMS/ERP Integration or ',
+  headingSerif: 'Managed Exam Operations?',
   description1:
-    'Run secure, scalable aptitude exams with automated grading and instant analytics using Smart Aptitude.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
+    'Built and supported by Walstar Technologies, SmartApti can be adopted as a ready-to-use SaaS workspace or paired with custom integrations and dedicated onboarding.',
+  btn1Label: 'Start Free on SmartApti.com ↗',
+  btn1Href: 'https://smartapti.com',
+  btn2Label: 'Talk to Walstar Technologies ↗',
   btn2Href: '/contact',
 };
 

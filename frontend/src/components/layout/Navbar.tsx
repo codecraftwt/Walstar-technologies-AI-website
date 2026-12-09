@@ -800,7 +800,11 @@ export function Navbar({
                 ? productsToSubNavItems(products)
                 : item.subItems ?? [];
             const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
-            const active = isNavItemActive(pathname, item);
+            const active =
+              isNavItemActive(pathname, item) ||
+              subItems.some((sub) =>
+                isRouteActive(pathname, resolveRoute(sub.route, sub.page))
+              );
             const isOpen = openDropdownKey === itemKey;
             const isMega = subItems.length > MEGA_THRESHOLD;
             const hasPanel = hasDropdown && subItems.length > 0;
@@ -837,7 +841,7 @@ export function Navbar({
                     rel={item.openInNewTab ? 'noopener noreferrer' : undefined}
                     className={cx(
                       'whitespace-nowrap px-2 py-1 text-[0.9375rem] font-medium no-underline transition-colors',
-                      active ? 'text-white' : 'text-white/80 hover:text-white'
+                      active ? 'text-[#E96D01]' : 'text-white/80 hover:text-white'
                     )}
                     onClick={() => setOpenDropdownKey(null)}
                   >
@@ -918,7 +922,12 @@ export function Navbar({
 
                             <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
                               <span className="flex items-center gap-2">
-                                <span className="break-words text-[0.9375rem] font-semibold leading-snug text-white">
+                                <span
+                                  className={cx(
+                                    'break-words text-[0.9375rem] font-semibold leading-snug',
+                                    subActive ? 'text-[#ffb48a]' : 'text-white'
+                                  )}
+                                >
                                   {sub.label}
                                 </span>
                                 {sub.badge ? (
@@ -1132,7 +1141,11 @@ export function Navbar({
                             ? productsToSubNavItems(products)
                             : item.subItems ?? [];
                         const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
-                        const active = isNavItemActive(pathname, item);
+                        const active =
+              isNavItemActive(pathname, item) ||
+              subItems.some((sub) =>
+                isRouteActive(pathname, resolveRoute(sub.route, sub.page))
+              );
                         const isSubOpen = Boolean(expandedMobileKeys[itemKey]);
 
                         return (

@@ -28,6 +28,7 @@ function renderUiUxSection(
           section={section}
           navbar={data.navbar ?? data.page.navbar}
           services={data.services}
+          products={data.products}
           siteSetting={data.siteSetting}
           currentPath={currentPath}
           includeNavbar={isFirstHero}
@@ -130,6 +131,7 @@ export function UIUXScreen({
         <WalstarCompactHeader
           navbar={data.navbar ?? data.page.navbar}
           services={data.services}
+          products={data.products}
           siteSetting={data.siteSetting}
           title={data.page.title}
           summary={data.page.summary}

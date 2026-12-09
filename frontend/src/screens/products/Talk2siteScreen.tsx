@@ -22,10 +22,10 @@ import type {
 const DEFAULT_TALK2SITE_HERO: HeroSection = {
   __component: 'sections.hero',
   variant: 'compact',
-  chip: 'Talk2Site',
-  headlinePrefix: 'AI Chatbot SaaS For',
-  headlineSerif: 'Website Automation',
-  headlineSuffix: '& Lead Generation',
+  chip: 'Talk2Site • Autonomous AI Sales Agent',
+  headlinePrefix: 'Turn Website Traffic Into',
+  headlineSerif: 'Revenue',
+  headlineSuffix: 'With an Autonomous AI Sales Agent',
   description: '',
   primaryCtaLabel: '',
   primaryCtaHref: '',
@@ -35,12 +35,12 @@ const DEFAULT_TALK2SITE_HERO: HeroSection = {
 
 const DEFAULT_TALK2SITE_INTRO_1: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'ABOUT THE PLATFORM',
-  headingPrefix: 'Turn Every Website Visit Into\n',
-  headingSerif: 'A Qualified Conversation',
+  pill: 'BUILT FOR REVENUE, NOT JUST REPLIES',
+  headingPrefix: 'Autonomous AI Sales Agent For\n',
+  headingSerif: 'Websites & E-Commerce',
   description:
-    'Talk2Site turns business websites into a 24/7 AI sales and support assistant that engages visitors in real time, answers questions, qualifies leads, and drives conversions without manual delays.\nBuilt for modern businesses that cannot afford missed inquiries, it delivers instant, accurate responses around the clock while routing qualified prospects directly into your sales pipeline.',
-  ctaLabel: 'Discuss Your Software Project ↗',
+    'Talk2Site crawls your live website and product catalog, qualifies visitor intent across 5 behavioral stages, and books verified calendar demos 24/7—deployed with a single embed snippet.\nEngineered by Walstar Technologies with Dual-Tier Agentic RAG (< 1.0s response SLA) and 700+ webhook integrations, it turns passive traffic into qualified pipeline.',
+  ctaLabel: 'Request Custom Enterprise Setup ↗',
   ctaHref: '#footer-consultation',
   image: {
     url: '/images/placeholder.png',
@@ -50,14 +50,14 @@ const DEFAULT_TALK2SITE_INTRO_1: SvcIntroSection = {
 
 const DEFAULT_TALK2SITE_INTRO_2: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'OVERVIEW',
-  headingPrefix: 'What Is ',
-  headingSerif: 'Talk2Site?',
+  pill: 'CORE ARCHITECTURE',
+  headingPrefix: 'What Makes Talk2Site ',
+  headingSerif: 'Different?',
   description:
-    'Talk2Site is an AI-powered chatbot SaaS platform designed to automate customer engagement and lead capture on your website.\nInstead of static contact forms or slow email replies, Talk2Site greets visitors, understands their intent, answers product or service questions, and qualifies leads in real time across multiple languages.',
+    'Unlike legacy rule-based bots, Talk2Site combines Live Catalog Intelligence (Shopify & WooCommerce product cards with pricing, stock badges, and 1-click checkout) with a 5-Stage Autonomous Qualification Funnel (0–10 Intent Score).\nTier-1 Fast-Path answers FAQs in < 800ms, while Tier-2 Agentic Engine orchestrates vector catalog search, Google Calendar slot booking, and CRM webhooks.',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'What Is Talk2Site',
+    alternativeText: 'Talk2Site 5-Stage Qualification Funnel',
   },
 };
 
@@ -65,80 +65,98 @@ const DEFAULT_TALK2SITE_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
   gridColumns: 'cols_3',
   pill: 'CAPABILITIES',
-  headingPrefix: 'One AI Assistant. Multiple\n',
-  headingSerif: 'Growth Workflows',
+  headingPrefix: 'Everything You Need to\n',
+  headingSerif: 'Automate Inbound Sales',
   description:
-    'Everything your website needs to engage visitors, qualify leads, and automate support 24/7.',
+    '9 signature features built for sub-second retrieval, live catalog sync, and autonomous conversion.',
   showCardCta: false,
   capabilityItems: [
     {
-      icon: '💬',
-      title: 'AI-Powered Conversations',
+      icon: '🛍',
+      title: 'Shopify & WooCommerce Live Sync',
       description:
-        'Delivers accurate, human-like responses in real time to handle visitor questions and guide users.',
-    },
-    {
-      icon: '🎯',
-      title: 'Lead Generation & Qualification',
-      description:
-        'Captures and qualifies prospective customers around the clock without manual intervention.',
-    },
-    {
-      icon: '⚙',
-      title: 'Custom Chatbot Workflows',
-      description:
-        'Tailors conversation journeys for customer support, sales, or onboarding.',
-    },
-    {
-      icon: '🌐',
-      title: 'Multi-Language Support',
-      description:
-        'Communicates across multiple languages to serve broader regional and global audiences.',
+        'Real-time product recommendations, pricing sync, stock indicators, and 1-click checkout permalinks inside the chat window.',
     },
     {
       icon: '🔗',
-      title: 'CRM & Third-Party Integrations',
+      title: 'Universal Webhooks (700+ Apps)',
       description:
-        'Connects with CRM systems, email tools, and business applications to sync leads and workflows.',
+        'Signed HMAC-SHA256 event payloads dispatched instantly to Zapier, Make, HubSpot, Salesforce, Zoho, and custom REST endpoints.',
+    },
+    {
+      icon: '⚡',
+      title: 'Proactive Behavior Triggers',
+      description:
+        'Engage high-intent visitors automatically using exit-intent modals, scroll-depth triggers, time-on-page rules, and branded greeting bubbles.',
+    },
+    {
+      icon: '📅',
+      title: 'Verified Google Calendar Booking',
+      description:
+        'Displays real-time availability and schedules demos directly inside chat with instant calendar invites.',
+    },
+    {
+      icon: '🧠',
+      title: 'Smart Lead Enrichment & AI Summaries',
+      description:
+        'Generates concise conversation summaries, buyer intent scores, and next-step action items for your sales reps.',
+    },
+    {
+      icon: '🔍',
+      title: 'Website Intelligence & SEO Audits',
+      description:
+        'Monitors page crawl latency, flags broken links, and uncovers unanswered visitor questions to improve site content.',
+    },
+    {
+      icon: '✉',
+      title: 'Automated SMTP Email Workflows',
+      description:
+        'Sends instant lead notifications to your team and branded follow-up confirmations to prospects via your own SMTP server.',
     },
     {
       icon: '📊',
-      title: 'Analytics & Insights',
+      title: 'GA4 Analytics Integration',
       description:
-        'Tracks performance metrics, user behavior, and chatbot effectiveness via reporting dashboards.',
+        'Connects Google Analytics 4 traffic and conversion events directly to chat interactions for clear ROI tracking.',
+    },
+    {
+      icon: '🛡',
+      title: 'Enterprise Data Isolation & Security',
+      description:
+        'Strict tenant isolation ensures responses are grounded exclusively in your approved URLs and documents—never public hallucinations.',
     },
   ],
 };
 
 const DEFAULT_TALK2SITE_PROCESS: SvcProcessSection = {
   __component: 'sections.svc-process',
-  pill: 'PROCESS',
-  headingPrefix: 'How Talk2Site ',
-  headingSerif: 'Works',
+  pill: 'HOW IT WORKS',
+  headingPrefix: 'Go Live in ',
+  headingSerif: 'Under 5 Minutes',
   steps: [
     {
       number: '01',
-      title: 'Connect Your\nWebsite',
+      title: 'Add Website\nURL & PDFs',
       description:
-        'Embed Talk2Site on your site and train it on your pages, FAQs, and product details.',
+        'Paste your domain (React, Laravel, WordPress, Shopify, Webflow) and upload PDF brochures or pricing sheets.',
     },
     {
       number: '02',
-      title: 'Engage\nVisitors 24/7',
+      title: 'AI Trains &\nAuto-Re-Scrapes',
       description:
-        'The AI assistant greets visitors in real time, answers questions, and guides them.',
+        'Talk2Site builds an isolated knowledge base and keeps it fresh automatically via scheduled re-scraping.',
     },
     {
       number: '03',
-      title: 'Qualify &\nCapture Leads',
+      title: 'Embed One\nSnippet',
       description:
-        'Custom workflows collect contact details and qualify intent automatically.',
+        'Paste a single lightweight script tag into your site header—zero coding required.',
     },
     {
       number: '04',
-      title: 'Sync &\nOptimize',
+      title: 'Qualify &\nBook 24/7',
       description:
-        'Leads sync to your CRM while analytics dashboards track conversions and performance.',
+        'Activate proactive greeting bubbles, 0–10 intent scoring, lead summaries, and Google Calendar bookings.',
     },
   ],
 };
@@ -146,22 +164,30 @@ const DEFAULT_TALK2SITE_PROCESS: SvcProcessSection = {
 const DEFAULT_TALK2SITE_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
   pill: 'WHY US',
-  headingPrefix: 'Why Talk2Site\n',
-  headingSerif: 'Stands Out',
+  headingPrefix: 'Trusted by 1,000+\n',
+  headingSerif: 'Growing Businesses',
   description:
-    'Talk2Site boosts conversions and customer satisfaction with 24/7 responsiveness while lowering repetitive support workload and operational costs.',
+    'Delivers 3.2x higher CTR on live interactive product cards, +48% lead volume via 5-stage qualification, and < 1.0s response SLA powered by Dual-Tier Agentic RAG.',
   cards: [
     {
-      icon: '⚡',
-      title: '24/7 instant responsiveness',
+      icon: '🤖',
+      title: 'AI-powered website chatbot',
     },
     {
       icon: '🎯',
-      title: 'Higher lead conversion rates',
+      title: 'Lead generation and qualification',
     },
     {
-      icon: '📉',
-      title: 'Lower repetitive support workload',
+      icon: '💬',
+      title: 'Automated conversations',
+    },
+    {
+      icon: '📅',
+      title: 'Meeting booking',
+    },
+    {
+      icon: '🕒',
+      title: '24/7 availability',
     },
   ],
 };
@@ -169,13 +195,13 @@ const DEFAULT_TALK2SITE_APPROACH: SvcApproachGridSection = {
 const DEFAULT_TALK2SITE_LETS_TALK: SvcCtaSection = {
   __component: 'sections.svc-cta',
   pill: "LET'S TALK",
-  headingPrefix: 'Ready to Automate Your ',
-  headingSerif: 'Website Conversations?',
+  headingPrefix: 'Need Custom CRM Webhooks or ',
+  headingSerif: 'Done-For-You AI Setup?',
   description1:
-    'Turn your website into a 24/7 AI sales and support engine with Talk2Site.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
+    'As the engineering team behind Talk2Site, Walstar Technologies helps enterprises design custom agentic workflows, bespoke ERP/CRM integrations, and high-converting storefront deployments.',
+  btn1Label: 'Launch Free on Talk2Site.com ↗',
+  btn1Href: 'https://talk2site.com',
+  btn2Label: 'Book Enterprise Consultation ↗',
   btn2Href: '/contact',
 };
 

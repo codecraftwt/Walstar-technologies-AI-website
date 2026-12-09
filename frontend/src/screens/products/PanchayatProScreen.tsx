@@ -22,10 +22,10 @@ import type {
 const DEFAULT_PANCHAYAT_HERO: HeroSection = {
   __component: 'sections.hero',
   variant: 'compact',
-  chip: 'Panchayat Pro',
-  headlinePrefix: 'Digital Gram Panchayat &',
-  headlineSerif: 'Village Management',
-  headlineSuffix: 'Platform',
+  chip: 'PanchayatPro • Digital Panchayat & Village Operations',
+  headlinePrefix: 'Smart Digital Management For',
+  headlineSerif: 'Modern Village &',
+  headlineSuffix: 'Panchayat Operations',
   description: '',
   primaryCtaLabel: '',
   primaryCtaHref: '',
@@ -35,16 +35,16 @@ const DEFAULT_PANCHAYAT_HERO: HeroSection = {
 
 const DEFAULT_PANCHAYAT_INTRO_1: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'ABOUT THE PLATFORM',
-  headingPrefix: 'Modernizing Village Governance\n',
-  headingSerif: 'With Paperless Precision',
+  pill: 'BUILT BY WALSTAR TECHNOLOGIES',
+  headingPrefix: 'Marathi-Friendly Web & Mobile\n',
+  headingSerif: 'Village Administration',
   description:
-    'Panchayat Pro is a digital management platform built to make village and Gram Panchayat administration simpler, faster, more accurate, and paperless—with dedicated focus on Gram Panchayats in Maharashtra as well as community request and record workflows.\nIt replaces manual registers and fragmented paperwork with a unified digital system for certificates, tax collection, citizen requests, and transparent reporting.',
-  ctaLabel: 'Discuss Your Software Project ↗',
+    'Streamline record-keeping, tax collection workflows, certificate/request tracking, and community coordination in a simple Marathi-friendly web and mobile platform.\nDesigned to reduce manual paperwork, save time, and bring clarity to everyday local operations.',
+  ctaLabel: 'Request a Demo ↗',
   ctaHref: '#footer-consultation',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'Panchayat Pro Digital Gram Panchayat Platform',
+    alternativeText: 'PanchayatPro Digital Village Management',
   },
 };
 
@@ -52,12 +52,12 @@ const DEFAULT_PANCHAYAT_INTRO_2: SvcIntroSection = {
   __component: 'sections.svc-intro',
   pill: 'OVERVIEW',
   headingPrefix: 'What Is ',
-  headingSerif: 'Panchayat Pro?',
+  headingSerif: 'PanchayatPro?',
   description:
-    'Panchayat Pro empowers Gram Panchayats to digitize village records, issue civic certificates, collect taxes online, and handle citizen requests from one centralized portal.\nDesigned for both administrators and residents, it streamlines Namuna 8, 9, and 10 workflows, improves transparency, and provides data analytics for local development planning.',
+    'PanchayatPro is a digital village and Gram Panchayat administration platform built by Walstar Technologies in Kolhapur, Maharashtra.\nWith a native Marathi interface (मराठी भाषेतील इंटरफेस), Property Tax & Namuna 8, 9, 10 registers, and online payment support (Cash, UPI, Net Banking), staff can work confidently without heavy technical training.',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'What Is Panchayat Pro',
+    alternativeText: 'What Is PanchayatPro',
   },
 };
 
@@ -65,97 +65,107 @@ const DEFAULT_PANCHAYAT_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
   gridColumns: 'cols_3',
   pill: 'CAPABILITIES',
-  headingPrefix: 'One Platform. Complete\n',
-  headingSerif: 'Gram Panchayat Control',
+  headingPrefix: 'Comprehensive Tools\n',
+  headingSerif: 'In One Place',
   description:
-    'Everything a Gram Panchayat needs to digitize records, serve citizens faster, and manage village administration.',
+    'Designed to reduce manual paperwork, save time, and bring clarity to everyday local operations.',
   showCardCta: false,
   capabilityItems: [
     {
-      icon: '📁',
-      title: 'Paperless Administration & Records',
+      icon: '🏛',
+      title: 'Property Tax & Namuna 8, 9, 10',
       description:
-        'Digitizes Gram Panchayat documentation and village records to reduce paperwork, time, and administrative effort.',
+        'Track property records, tax dues, and standard registers/forms (Namuna 8, 9, 10) in an organized digital format.',
     },
     {
       icon: '📜',
-      title: 'Certificates & Civic Workflows',
+      title: 'Certificate & Record Workflows',
       description:
-        'Supports workflows for property tax, birth, death, marriage, and residence certificates, plus Namuna 8, 9, and 10.',
+        'Manage birth, death, marriage, and residence record requests and documentation smoothly without scattered registers.',
     },
     {
       icon: '💳',
-      title: 'Online Tax & Fee Payments',
+      title: 'Online & Offline Payment Support',
       description:
-        'Enables convenient citizen payments across methods such as cash, UPI, and net banking.',
+        'Support convenient payment collection including Cash, UPI, and Net Banking options.',
     },
     {
-      icon: '📢',
-      title: 'Citizen Requests & Announcements',
+      icon: '🌐',
+      title: 'Marathi-First Usability',
       description:
-        'Allows residents to submit service requests, track issues, and view local announcements while administrators share updates.',
+        'Intuitive Marathi interface built so staff and operators can work confidently without heavy technical training.',
     },
     {
-      icon: '📊',
-      title: 'Data Analytics & Custom Reports',
+      icon: '📁',
+      title: 'Paperless & Time-Saving Ops',
       description:
-        'Provides structured reporting and insights to support village development planning and audits.',
+        'Reduce physical register handling, speed up lookups, and minimize repetitive manual work.',
+    },
+    {
+      icon: '📱',
+      title: 'Web & Mobile Accessibility',
+      description:
+        'Access records and updates from the web portal and mobile app during working hours.',
     },
   ],
 };
 
 const DEFAULT_PANCHAYAT_PROCESS: SvcProcessSection = {
   __component: 'sections.svc-process',
-  pill: 'PROCESS',
-  headingPrefix: 'How Panchayat Pro ',
-  headingSerif: 'Works',
+  pill: 'HOW IT WORKS',
+  headingPrefix: 'Get Started With ',
+  headingSerif: 'Digital Workflows',
   steps: [
     {
       number: '01',
-      title: 'Digitize\nVillage Records',
+      title: 'Workspace &\nSetup',
       description:
-        'Onboard Gram Panchayat registers, property records, and Namuna 8, 9, and 10 data into the system.',
+        'Configure your organization/community workspace and onboard authorized staff members.',
     },
     {
       number: '02',
-      title: 'Submit Citizen\nRequests',
+      title: 'Digitize Records\n& Masters',
       description:
-        'Residents apply for certificates, submit service requests, or pay property taxes via UPI, net banking, or cash.',
+        'Organize property/record entries, standard forms, and service requests in a central system.',
     },
     {
       number: '03',
-      title: 'Process &\nVerify',
+      title: 'Collect &\nTrack Payments',
       description:
-        'Administrators review, approve, and issue digital certificates with full audit trails.',
+        'Process Cash, UPI, and Net Banking payments and track request statuses in real time.',
     },
     {
       number: '04',
-      title: 'Track &\nReport',
+      title: 'Generate\nCustom Reports',
       description:
-        'Generate custom reports, publish announcements, and monitor village development metrics.',
+        'Generate clear operational summaries and custom reports for routine administrative review.',
     },
   ],
 };
 
 const DEFAULT_PANCHAYAT_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
-  pill: 'WHY US',
-  headingPrefix: 'Why Panchayat Pro\n',
-  headingSerif: 'Stands Out',
+  pill: 'KEY BENEFITS',
+  headingPrefix: 'Built for Teams &\n',
+  headingSerif: 'Communities',
   description:
-    'Panchayat Pro streamlines village record-keeping, speeds up citizen services and fee collection, and improves transparency and reporting across Gram Panchayats.',
+    'PanchayatPro is a privately developed software application by Walstar Technologies that lowers paper overhead, speeds up lookups, and keeps records access-controlled.',
   cards: [
     {
-      icon: '✓',
-      title: 'Paperless & accurate records',
+      icon: '🛡',
+      title: 'Data security & privacy',
+    },
+    {
+      icon: '💰',
+      title: 'Cost-effective paperless solution',
     },
     {
       icon: '⚡',
-      title: 'Faster citizen service delivery',
+      title: 'Faster turnaround & lookups',
     },
     {
-      icon: '⊞',
-      title: 'Transparent reporting & analytics',
+      icon: '📊',
+      title: 'Custom administrative reporting',
     },
   ],
 };
@@ -163,13 +173,13 @@ const DEFAULT_PANCHAYAT_APPROACH: SvcApproachGridSection = {
 const DEFAULT_PANCHAYAT_LETS_TALK: SvcCtaSection = {
   __component: 'sections.svc-cta',
   pill: "LET'S TALK",
-  headingPrefix: 'Ready to Digitize Your ',
-  headingSerif: 'Gram Panchayat?',
+  headingPrefix: 'Digitize Your Operations With ',
+  headingSerif: 'Walstar Technologies',
   description1:
-    'Bring paperless efficiency, online tax collection, and transparent citizen services to your village with Panchayat Pro.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
+    'Connect with Walstar Technologies in Kolhapur for a live walkthrough, custom reporting requirements, and guided onboarding.',
+  btn1Label: 'Visit PanchayatPro.in ↗',
+  btn1Href: 'https://panchayatpro.in/',
+  btn2Label: 'Book Demo With Walstar ↗',
   btn2Href: '/contact',
 };
 

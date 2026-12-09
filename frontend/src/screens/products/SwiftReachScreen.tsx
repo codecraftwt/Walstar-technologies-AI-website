@@ -22,10 +22,10 @@ import type {
 const DEFAULT_SWIFT_HERO: HeroSection = {
   __component: 'sections.hero',
   variant: 'compact',
-  chip: 'Swift Reach',
-  headlinePrefix: 'Smart Vehicle Service &',
-  headlineSerif: 'Car Care',
-  headlineSuffix: 'Booking App',
+  chip: 'SwiftReach • Doorstep Vehicle Care in Kolhapur',
+  headlinePrefix: 'Sparkling Clean, Every Time —',
+  headlineSerif: 'Your Ride,',
+  headlineSuffix: 'Our Priority',
   description: '',
   primaryCtaLabel: '',
   primaryCtaHref: '',
@@ -35,121 +35,125 @@ const DEFAULT_SWIFT_HERO: HeroSection = {
 
 const DEFAULT_SWIFT_INTRO_1: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'ABOUT THE PLATFORM',
-  headingPrefix: 'Effortless Car Care,\n',
-  headingSerif: 'Booked In Seconds',
+  pill: 'MOBILE APP & MONTHLY PLANS',
+  headingPrefix: 'Skip Washing Queues &\n',
+  headingSerif: 'Save Weekend Hours',
   description:
-    'Swift Reach is a mobile vehicle-care platform that helps vehicle owners discover, compare, and book car wash, cleaning, and maintenance services from their phones with streamlined booking, tracking, and payments.\nIt removes the hassle of calling workshops or waiting in queues by bringing transparent service options and real-time updates into one mobile app.',
-  ctaLabel: 'Discuss Your Software Project ↗',
+    'Get reliable doorstep two-wheeler and four-wheeler washing, interior vacuuming, and care right at your home, office, or preferred spot in Kolhapur.\nBuilt and operated by Walstar Technologies / SwiftReach Services with transparent monthly subscription plans starting at ₹400/month.',
+  ctaLabel: 'Book Your Doorstep Wash ↗',
   ctaHref: '#footer-consultation',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'Swift Reach Vehicle Service Booking App',
+    alternativeText: 'SwiftReach Doorstep Vehicle Care',
   },
 };
 
 const DEFAULT_SWIFT_INTRO_2: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'OVERVIEW',
-  headingPrefix: 'What Is ',
-  headingSerif: 'Swift Reach?',
+  pill: 'SERVING KOLHAPUR',
+  headingPrefix: 'Where Does ',
+  headingSerif: 'SwiftReach Serve?',
   description:
-    'Swift Reach connects vehicle owners with trusted car wash, detailing, and maintenance providers through an intuitive mobile interface.\nUsers can add their vehicles once, browse transparent service details, schedule bookings in a few taps, and track service progress and payments all in one place.',
+    'Serving key neighborhoods across Kolhapur including Rukmini Nagar / Shivaji Park, Shahupuri, Tarabai Park, Laxmipuri, Rajarampuri, Udyamnagar, and Gandhinagar.\nChoose from Two-Wheeler Basic (₹400/mo), Two-Wheeler Premium (₹600/mo), Four-Wheeler Basic (₹800/mo), or Four-Wheeler Premium (₹1,000/mo) plans.',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'What Is Swift Reach',
+    alternativeText: 'SwiftReach Kolhapur Coverage',
   },
 };
 
 const DEFAULT_SWIFT_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
-  gridColumns: 'cols_3',
-  pill: 'CAPABILITIES',
-  headingPrefix: 'One App. Complete\n',
-  headingSerif: 'Vehicle Care Control',
+  gridColumns: 'cols_2',
+  pill: 'WHAT WE DO',
+  headingPrefix: 'Complete Vehicle Care\n',
+  headingSerif: 'At Your Doorstep',
   description:
-    'Everything vehicle owners and service providers need for fast, transparent car care.',
+    'Gentle, thorough cleaning tailored for daily commuters, family cars, and local fleets.',
   showCardCta: false,
   capabilityItems: [
     {
-      icon: '🚗',
-      title: 'Easy Account & Vehicle Setup',
+      icon: '🧽',
+      title: 'Exterior Hand Wash',
       description:
-        'Create an account and add personal and vehicle details to get started quickly.',
+        'Careful manual washing using microfiber mitts and pH-neutral shampoos to protect paintwork and gloss without harsh abrasion.',
     },
     {
-      icon: '🔍',
-      title: 'Service Discovery & Transparency',
+      icon: '🧹',
+      title: 'Interior Vacuuming',
       description:
-        'Browse car wash, cleaning, and automotive care options with upfront service details before booking.',
+        'Thorough vacuuming of seats, floor mats, footwells, and hard-to-reach cabin corners for a fresh interior.',
     },
     {
-      icon: '⚡',
-      title: 'Quick Booking & Tracking',
+      icon: '🛞',
+      title: 'Tyre & Rim Detailing',
       description:
-        'Select a service and place a request in a few steps, supported by real-time tracking, payments, and workflow automation.',
+        'Focused cleaning of tyres, alloys, and wheel arches to remove road grime, mud, and brake dust.',
     },
     {
-      icon: '📱',
-      title: 'Centralized Vehicle Care',
+      icon: '📍',
+      title: 'Doorstep Service',
       description:
-        'Keep routine vehicle cleaning and maintenance requests organized in one mobile interface.',
+        'Convenient on-location service at your home, office, or apartment complex across Kolhapur—no driving to wash bays required.',
     },
   ],
 };
 
 const DEFAULT_SWIFT_PROCESS: SvcProcessSection = {
   __component: 'sections.svc-process',
-  pill: 'PROCESS',
-  headingPrefix: 'How Swift Reach ',
+  pill: 'HOW IT WORKS',
+  headingPrefix: 'How SwiftReach ',
   headingSerif: 'Works',
   steps: [
     {
       number: '01',
-      title: 'Add Your\nVehicle',
+      title: 'Register &\nAdd Vehicles',
       description:
-        'Create your account and save your vehicle details in seconds.',
+        'Create your account and add your two-wheeler(s) or four-wheeler(s) in minutes.',
     },
     {
       number: '02',
-      title: 'Browse &\nCompare',
+      title: 'Select a\nSubscription',
       description:
-        'Explore car wash, cleaning, and maintenance services with upfront pricing and details.',
+        'Pick a monthly plan that matches your vehicle type and care expectations.',
     },
     {
       number: '03',
-      title: 'Book &\nTrack Live',
+      title: 'Schedule\nYour Wash',
       description:
-        'Place a booking in a few taps and follow real-time service status updates.',
+        'Choose your vehicle, doorstep address, and convenient time slot.',
     },
     {
       number: '04',
-      title: 'Pay &\nManage',
+      title: 'Get Washed\n& Reviewed',
       description:
-        'Complete seamless digital payments and keep all maintenance history in one place.',
+        'Your vehicle is cleaned on schedule and paired with before/after wash photos and a service report.',
     },
   ],
 };
 
 const DEFAULT_SWIFT_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
-  pill: 'WHY US',
-  headingPrefix: 'Why Swift Reach\n',
-  headingSerif: 'Stands Out',
+  pill: 'WHY CHOOSE SWIFTREACH',
+  headingPrefix: 'Built for Convenience,\n',
+  headingSerif: 'Consistency & Care',
   description:
-    'Swift Reach makes routine vehicle care easier to schedule and manage while helping service providers streamline operations and customer retention.',
+    'Reliable, on-time doorstep slots with quality cleaning agents, flexible monthly plans, and mindful water usage.',
   cards: [
     {
-      icon: '⚡',
-      title: 'Fast, tap-and-book scheduling',
+      icon: '🕒',
+      title: 'Scheduled on-time washes',
     },
     {
-      icon: '✓',
-      title: 'Upfront transparent service details',
+      icon: '✨',
+      title: 'Premium pH-neutral products',
     },
     {
-      icon: '📱',
-      title: 'Real-time tracking & payments',
+      icon: '💳',
+      title: 'Flexible monthly plans',
+    },
+    {
+      icon: '💧',
+      title: 'Sustainable water practices',
     },
   ],
 };
@@ -157,11 +161,11 @@ const DEFAULT_SWIFT_APPROACH: SvcApproachGridSection = {
 const DEFAULT_SWIFT_LETS_TALK: SvcCtaSection = {
   __component: 'sections.svc-cta',
   pill: "LET'S TALK",
-  headingPrefix: 'Ready to Simplify ',
-  headingSerif: 'Vehicle Care?',
+  headingPrefix: 'Book Your Doorstep ',
+  headingSerif: 'Wash Today',
   description1:
-    'Deliver seamless car wash and maintenance bookings with Swift Reach.',
-  btn1Label: 'Connect Us ↗',
+    'Available on Google Play & App Store across Kolhapur. Call +91 96234 48771 or connect with our team.',
+  btn1Label: 'Book Now / Get Started ↗',
   btn1Href: '#footer-consultation',
   btn2Label: 'Get a free consultation ↗',
   btn2Href: '/contact',

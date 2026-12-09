@@ -22,10 +22,10 @@ import type {
 const DEFAULT_CHAT_WALSTAR_HERO: HeroSection = {
   __component: 'sections.hero',
   variant: 'compact',
-  chip: 'Chat Walstargroup',
-  headlinePrefix: 'AI WhatsApp Automation &',
-  headlineSerif: 'Business Messaging',
-  headlineSuffix: 'SaaS',
+  chip: 'Chat WalstarGroup • WhatsApp Marketing & AI Automation SaaS',
+  headlinePrefix: 'Turn WhatsApp Conversations',
+  headlineSerif: 'Into Business Growth',
+  headlineSuffix: 'With AI Automation',
   description: '',
   primaryCtaLabel: '',
   primaryCtaHref: '',
@@ -35,110 +35,122 @@ const DEFAULT_CHAT_WALSTAR_HERO: HeroSection = {
 
 const DEFAULT_CHAT_WALSTAR_INTRO_1: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'ABOUT THE PLATFORM',
-  headingPrefix: 'Turn WhatsApp Into Your\n',
-  headingSerif: 'Highest-Converting Channel',
+  pill: 'TRUSTED BY 2,400+ TEAMS',
+  headingPrefix: 'Smarter Conversations.\n',
+  headingSerif: 'Stronger Relationships.',
   description:
-    'Chat Walstargroup is a WhatsApp marketing, automation, and business messaging platform that helps teams manage customer conversations, run targeted campaigns, and automate responses using AI tools.\nFrom instant AI replies to segmented bulk broadcasts and CRM sync, it scales your customer engagement without adding manual overhead.',
-  ctaLabel: 'Discuss Your Software Project ↗',
+    'Manage customer conversations, launch targeted WhatsApp campaigns, build AI-powered bot flows, and automate follow-ups from one unified workspace—trusted by 2,400+ teams messaging smarter every day.\nEverything businesses need for WhatsApp marketing, automated support, and CRM-connected engagement in one platform.',
+  ctaLabel: 'Request Custom Setup ↗',
   ctaHref: '#footer-consultation',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'Chat Walstargroup WhatsApp Automation Platform',
+    alternativeText: 'Chat WalstarGroup WhatsApp Team Inbox',
   },
 };
 
 const DEFAULT_CHAT_WALSTAR_INTRO_2: SvcIntroSection = {
   __component: 'sections.svc-intro',
-  pill: 'OVERVIEW',
-  headingPrefix: 'What Is ',
-  headingSerif: 'Chat Walstargroup?',
+  pill: 'AI BOT & FLOW BUILDER',
+  headingPrefix: 'Build Smart Automated ',
+  headingSerif: 'Chatbots Without Friction',
   description:
-    'Chat Walstargroup unifies AI chatbots, bulk campaign broadcasting, customer segmentation, and automated sales/support workflows on WhatsApp.\nEvery conversation, campaign metric, and customer profile syncs with your CRM so teams can deliver faster support and stronger sales conversions.',
+    'Visually design conversation flows and connect triggers between bots using interactive buttons and list row links, with Flowise AI support and scheduled bot timing restrictions.\nConfigure fallback responses and automatically enable AI bots for new contacts from incoming messages or imports.',
   image: {
     url: '/images/placeholder.png',
-    alternativeText: 'What Is Chat Walstargroup',
+    alternativeText: 'Chat WalstarGroup Bot Flow Builder',
   },
 };
 
 const DEFAULT_CHAT_WALSTAR_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
-  gridColumns: 'cols_3',
+  gridColumns: 'cols_4',
   pill: 'CAPABILITIES',
-  headingPrefix: 'One WhatsApp Suite. Full\n',
-  headingSerif: 'Engagement Automation',
+  headingPrefix: 'Features That Make WhatsApp\n',
+  headingSerif: 'Automation Effortless',
   description:
-    'Everything your sales, marketing, and support teams need to automate WhatsApp at scale.',
+    '8 core capabilities for WhatsApp marketing, shared team inbox, AI bots, and CRM-connected workflows.',
   showCardCta: false,
   capabilityItems: [
     {
-      icon: '🤖',
-      title: 'AI Chatbot Automation',
-      description:
-        'Automates replies and handles routine customer queries instantaneously 24/7.',
-    },
-    {
       icon: '📣',
-      title: 'Bulk Messaging & Campaigns',
+      title: 'Campaign Management',
       description:
-        'Runs targeted promotional or update campaigns at scale with high deliverability.',
+        'Create targeted WhatsApp campaigns that feel personal, reaching the right audience segments with timely messages.',
     },
     {
-      icon: '👥',
-      title: 'Customer Segmentation',
+      icon: '🤖',
+      title: 'AI Bot & Flowise Integration',
       description:
-        'Groups contacts by behavior or attributes for relevant, personalized outreach.',
+        'Connect AI-powered chatbot capabilities (including Flowise AI) and visual bot flows to answer queries 24/7.',
     },
     {
-      icon: '⚙',
-      title: 'Workflow Automation',
+      icon: '💬',
+      title: 'Familiar WhatsApp Team Inbox',
       description:
-        'Automates sales, support, and engagement sequences across customer touchpoints.',
+        'Native-style shared chat interface where multiple agents collaborate with custom contact attributes.',
+    },
+    {
+      icon: '📝',
+      title: 'In-App Template Management',
+      description:
+        'Create and manage WhatsApp message templates directly inside the platform without bouncing between tools.',
+    },
+    {
+      icon: '📱',
+      title: 'Multiple Phone Numbers',
+      description:
+        'Manage multiple phone numbers under the same WhatsApp Business Account with embedded signup.',
     },
     {
       icon: '🔗',
-      title: 'CRM Integration',
+      title: 'API & Webhook Access',
       description:
-        'Syncs customer data and messaging history seamlessly with your CRM systems.',
+        'Connect external CRMs, ERPs, and business tools via APIs and webhooks to sync customer data and trigger actions.',
     },
     {
-      icon: '📊',
-      title: 'Campaign Analytics',
+      icon: '👥',
+      title: 'Custom Fields & Import/Export',
       description:
-        'Tracks message delivery, engagement, and campaign performance in real time.',
+        'Store custom contact attributes for personalized outreach and easily import/export segmented contact lists.',
+    },
+    {
+      icon: '💳',
+      title: 'Subscription & Billing System',
+      description:
+        'Streamline recurring plans and automated subscription billing (with Stripe integration) and brand color systems.',
     },
   ],
 };
 
 const DEFAULT_CHAT_WALSTAR_PROCESS: SvcProcessSection = {
   __component: 'sections.svc-process',
-  pill: 'PROCESS',
-  headingPrefix: 'How Chat Walstargroup ',
+  pill: 'HOW IT WORKS',
+  headingPrefix: 'How Chat WalstarGroup ',
   headingSerif: 'Works',
   steps: [
     {
       number: '01',
-      title: 'Connect &\nSegment',
+      title: 'Embedded\nSignup',
       description:
-        'Link your WhatsApp Business account, sync CRM contacts, and segment your audience.',
+        'Connect your WhatsApp Business Account and multiple phone numbers in minutes.',
     },
     {
       number: '02',
-      title: 'Build AI\nWorkflows',
+      title: 'Design AI\nBot Flows',
       description:
-        'Configure AI chatbot replies and automated sales or support sequences.',
+        'Build visual bot flows, set timing restrictions, and configure Flowise AI responses.',
     },
     {
       number: '03',
       title: 'Launch\nCampaigns',
       description:
-        'Send targeted bulk broadcasts and personalized updates to segmented lists.',
+        'Send targeted broadcasts using approved templates and custom contact fields.',
     },
     {
       number: '04',
-      title: 'Track &\nConvert',
+      title: 'Collaborate &\nSync CRM',
       description:
-        'Monitor delivery, engagement, and conversion analytics from one dashboard.',
+        'Manage replies in the shared team inbox and sync data via APIs and webhooks.',
     },
   ],
 };
@@ -146,22 +158,22 @@ const DEFAULT_CHAT_WALSTAR_PROCESS: SvcProcessSection = {
 const DEFAULT_CHAT_WALSTAR_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
   pill: 'WHY US',
-  headingPrefix: 'Why Chat Walstargroup\n',
-  headingSerif: 'Stands Out',
+  headingPrefix: 'Powering Better Customer\n',
+  headingSerif: 'Conversations at Scale',
   description:
-    'Chat Walstargroup turns WhatsApp conversations into a scalable channel for faster support, higher engagement, and stronger sales conversions.',
+    'Trusted by 2,400+ teams messaging smarter every day on WhatsApp with instant reach, higher conversions, and 24/7 automated support.',
   cards: [
     {
       icon: '⚡',
-      title: 'Instant AI-powered replies',
+      title: 'Instant, personal WhatsApp reach',
     },
     {
       icon: '🎯',
-      title: 'Targeted segmented campaigns',
+      title: 'Higher lead & sales conversions',
     },
     {
-      icon: '🔗',
-      title: 'Seamless CRM & analytics sync',
+      icon: '🤖',
+      title: '24/7 automated customer support',
     },
   ],
 };
@@ -169,13 +181,13 @@ const DEFAULT_CHAT_WALSTAR_APPROACH: SvcApproachGridSection = {
 const DEFAULT_CHAT_WALSTAR_LETS_TALK: SvcCtaSection = {
   __component: 'sections.svc-cta',
   pill: "LET'S TALK",
-  headingPrefix: 'Ready to Scale Your ',
-  headingSerif: 'WhatsApp Engagement?',
+  headingPrefix: 'Need Custom CRM Sync or ',
+  headingSerif: 'Dedicated WhatsApp Setup?',
   description1:
-    'Automate support, run targeted campaigns, and convert more leads with Chat Walstargroup.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
+    'Built by Walstar Technologies, Chat WalstarGroup can be launched directly as a SaaS workspace or customized with bespoke CRM integrations and tailored bot workflows.',
+  btn1Label: 'Launch Chat WalstarGroup ↗',
+  btn1Href: 'https://chat.walstargroup.com/',
+  btn2Label: 'Talk to Walstar Technologies ↗',
   btn2Href: '/contact',
 };
 

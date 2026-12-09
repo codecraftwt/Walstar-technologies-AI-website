@@ -36,16 +36,17 @@ export function AiIntroSection({ section }: { section: SvcIntroSection }) {
     <section className="w-full bg-[#f5f6f8] py-6 md:py-12">
       <div className="section-container-80 grid grid-cols-1 items-center gap-9 lg:grid-cols-[minmax(320px,490px)_1fr] lg:gap-16">
         <div
-          className="relative h-[280px] w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.07)] sm:h-[340px] lg:h-[clamp(320px,28vw,420px)]"
+          className="group relative w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.07)] transition-all duration-500 ease-out [perspective:1000px] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(0,25,48,0.14)]"
           role="img"
           aria-label={altText}
         >
           <Image
             src={imageUrl}
             alt={altText}
-            fill
+            width={800}
+            height={600}
             sizes="(max-width: 1024px) 100vw, 45vw"
-            className="object-cover"
+            className="h-auto max-h-[460px] w-full object-contain transition-transform duration-500 ease-out group-hover:[transform:rotateX(2deg)_rotateY(-2deg)_scale(1.03)]"
             priority
           />
         </div>

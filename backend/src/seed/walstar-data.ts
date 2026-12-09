@@ -1392,9 +1392,7 @@ export const INITIAL_PAGES = [
         headlinePrefix: '',
         headlineSerif: 'AI',
         headlineSuffix: 'Solutions &\nBusiness Automation',
-        description:
-          'From autonomous customer agents and ERP integrations to cloud SaaS architecture, we engineer end-to-end systems that ship smoothly into production.',
-      },
+        },
       {
         __component: 'sections.svc-intro' as const,
         pill: '● AI Solutions & Business Automation',
@@ -4376,10 +4374,10 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Talk2Site',
-        headlinePrefix: 'AI Chatbot SaaS For',
-        headlineSerif: 'Website Automation',
-        headlineSuffix: '& Lead Generation',
+        chip: 'Talk2Site • Autonomous AI Sales Agent',
+        headlinePrefix: 'Turn Website Traffic Into',
+        headlineSerif: 'Revenue',
+        headlineSuffix: 'With an Autonomous AI Sales Agent',
         description: '',
         primaryCtaLabel: '',
         primaryCtaHref: '',
@@ -4388,125 +4386,145 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'ABOUT THE PLATFORM',
-        headingPrefix: 'Turn Every Website Visit Into\n',
-        headingSerif: 'A Qualified Conversation',
+        pill: 'BUILT FOR REVENUE, NOT JUST REPLIES',
+        headingPrefix: 'Autonomous AI Sales Agent For\n',
+        headingSerif: 'Websites & E-Commerce',
         description:
-          'Talk2Site turns business websites into a 24/7 AI sales and support assistant that engages visitors in real time, answers questions, qualifies leads, and drives conversions without manual delays.\nBuilt for modern businesses that cannot afford missed inquiries, it delivers instant, accurate responses around the clock while routing qualified prospects directly into your sales pipeline.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+          'Talk2Site crawls your live website and product catalog, qualifies visitor intent across 5 behavioral stages, and books verified calendar demos 24/7—deployed with a single embed snippet.\nEngineered by Walstar Technologies with Dual-Tier Agentic RAG (< 1.0s response SLA) and 700+ webhook integrations, it turns passive traffic into qualified pipeline.',
+        ctaLabel: 'Request Custom Enterprise Setup ↗',
         ctaHref: '#footer-consultation',
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'OVERVIEW',
-        headingPrefix: 'What Is ',
-        headingSerif: 'Talk2Site?',
+        pill: 'CORE ARCHITECTURE',
+        headingPrefix: 'What Makes Talk2Site ',
+        headingSerif: 'Different?',
         description:
-          'Talk2Site is an AI-powered chatbot SaaS platform designed to automate customer engagement and lead capture on your website.\nInstead of static contact forms or slow email replies, Talk2Site greets visitors, understands their intent, answers product or service questions, and qualifies leads in real time across multiple languages.',
+          'Unlike legacy rule-based bots, Talk2Site combines Live Catalog Intelligence (Shopify & WooCommerce product cards with pricing, stock badges, and 1-click checkout) with a 5-Stage Autonomous Qualification Funnel (0–10 Intent Score).\nTier-1 Fast-Path answers FAQs in < 800ms, while Tier-2 Agentic Engine orchestrates vector catalog search, Google Calendar slot booking, and CRM webhooks.',
       },
       {
         __component: 'sections.svc-capabilities',
         gridColumns: 'cols_3',
         pill: 'CAPABILITIES',
-        headingPrefix: 'One AI Assistant. Multiple\n',
-        headingSerif: 'Growth Workflows',
+        headingPrefix: 'Everything You Need to\n',
+        headingSerif: 'Automate Inbound Sales',
         description:
-          'Everything your website needs to engage visitors, qualify leads, and automate support 24/7.',
+          '9 signature features built for sub-second retrieval, live catalog sync, and autonomous conversion.',
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '💬',
-            title: 'AI-Powered Conversations',
+            icon: '🛍',
+            title: 'Shopify & WooCommerce Live Sync',
             description:
-              'Delivers accurate, human-like responses in real time to handle visitor questions and guide users.',
-          },
-          {
-            icon: '🎯',
-            title: 'Lead Generation & Qualification',
-            description:
-              'Captures and qualifies prospective customers around the clock without manual intervention.',
-          },
-          {
-            icon: '⚙',
-            title: 'Custom Chatbot Workflows',
-            description:
-              'Tailors conversation journeys for customer support, sales, or onboarding.',
-          },
-          {
-            icon: '🌐',
-            title: 'Multi-Language Support',
-            description:
-              'Communicates across multiple languages to serve broader regional and global audiences.',
+              'Real-time product recommendations, pricing sync, stock indicators, and 1-click checkout permalinks inside the chat window.',
           },
           {
             icon: '🔗',
-            title: 'CRM & Third-Party Integrations',
+            title: 'Universal Webhooks (700+ Apps)',
             description:
-              'Connects with CRM systems, email tools, and business applications to sync leads and workflows.',
+              'Signed HMAC-SHA256 event payloads dispatched instantly to Zapier, Make, HubSpot, Salesforce, Zoho, and custom REST endpoints.',
+          },
+          {
+            icon: '⚡',
+            title: 'Proactive Behavior Triggers',
+            description:
+              'Engage high-intent visitors automatically using exit-intent modals, scroll-depth triggers, time-on-page rules, and branded greeting bubbles.',
+          },
+          {
+            icon: '📅',
+            title: 'Verified Google Calendar Booking',
+            description:
+              'Displays real-time availability and schedules demos directly inside chat with instant calendar invites.',
+          },
+          {
+            icon: '🧠',
+            title: 'Smart Lead Enrichment & AI Summaries',
+            description:
+              'Generates concise conversation summaries, buyer intent scores, and next-step action items for your sales reps.',
+          },
+          {
+            icon: '🔍',
+            title: 'Website Intelligence & SEO Audits',
+            description:
+              'Monitors page crawl latency, flags broken links, and uncovers unanswered visitor questions to improve site content.',
+          },
+          {
+            icon: '✉',
+            title: 'Automated SMTP Email Workflows',
+            description:
+              'Sends instant lead notifications to your team and branded follow-up confirmations to prospects via your own SMTP server.',
           },
           {
             icon: '📊',
-            title: 'Analytics & Insights',
+            title: 'GA4 Analytics Integration',
             description:
-              'Tracks performance metrics, user behavior, and chatbot effectiveness via reporting dashboards.',
+              'Connects Google Analytics 4 traffic and conversion events directly to chat interactions for clear ROI tracking.',
+          },
+          {
+            icon: '🛡',
+            title: 'Enterprise Data Isolation & Security',
+            description:
+              'Strict tenant isolation ensures responses are grounded exclusively in your approved URLs and documents—never public hallucinations.',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'PROCESS',
-        headingPrefix: 'How Talk2Site ',
-        headingSerif: 'Works',
+        pill: 'HOW IT WORKS',
+        headingPrefix: 'Go Live in ',
+        headingSerif: 'Under 5 Minutes',
         steps: [
           {
             number: '01',
-            title: 'Connect Your\nWebsite',
+            title: 'Add Website\nURL & PDFs',
             description:
-              'Embed Talk2Site on your site and train it on your pages, FAQs, and product details.',
+              'Paste your domain (React, Laravel, WordPress, Shopify, Webflow) and upload PDF brochures or pricing sheets.',
           },
           {
             number: '02',
-            title: 'Engage\nVisitors 24/7',
+            title: 'AI Trains &\nAuto-Re-Scrapes',
             description:
-              'The AI assistant greets visitors in real time, answers questions, and guides them.',
+              'Talk2Site builds an isolated knowledge base and keeps it fresh automatically via scheduled re-scraping.',
           },
           {
             number: '03',
-            title: 'Qualify &\nCapture Leads',
+            title: 'Embed One\nSnippet',
             description:
-              'Custom workflows collect contact details and qualify intent automatically.',
+              'Paste a single lightweight script tag into your site header—zero coding required.',
           },
           {
             number: '04',
-            title: 'Sync &\nOptimize',
+            title: 'Qualify &\nBook 24/7',
             description:
-              'Leads sync to your CRM while analytics dashboards track conversions and performance.',
+              'Activate proactive greeting bubbles, 0–10 intent scoring, lead summaries, and Google Calendar bookings.',
           },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
         pill: 'WHY US',
-        headingPrefix: 'Why Talk2Site\n',
-        headingSerif: 'Stands Out',
+        headingPrefix: 'Trusted by 1,000+\n',
+        headingSerif: 'Growing Businesses',
         description:
-          'Talk2Site boosts conversions and customer satisfaction with 24/7 responsiveness while lowering repetitive support workload and operational costs.',
+          'Delivers 3.2x higher CTR on live interactive product cards, +48% lead volume via 5-stage qualification, and < 1.0s response SLA powered by Dual-Tier Agentic RAG.',
         cards: [
-          { icon: '⚡', title: '24/7 instant responsiveness' },
-          { icon: '🎯', title: 'Higher lead conversion rates' },
-          { icon: '📉', title: 'Lower repetitive support workload' },
+          { icon: '🤖', title: 'AI-powered website chatbot' },
+          { icon: '🎯', title: 'Lead generation and qualification' },
+          { icon: '💬', title: 'Automated conversations' },
+          { icon: '📅', title: 'Meeting booking' },
+          { icon: '🕒', title: '24/7 availability' },
         ],
       },
       {
         __component: 'sections.svc-cta',
         pill: "LET'S TALK",
-        headingPrefix: 'Ready to Automate Your ',
-        headingSerif: 'Website Conversations?',
+        headingPrefix: 'Need Custom CRM Webhooks or ',
+        headingSerif: 'Done-For-You AI Setup?',
         description1:
-          'Turn your website into a 24/7 AI sales and support engine with Talk2Site.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+          'As the engineering team behind Talk2Site, Walstar Technologies helps enterprises design custom agentic workflows, bespoke ERP/CRM integrations, and high-converting storefront deployments.',
+        btn1Label: 'Launch Free on Talk2Site.com ↗',
+        btn1Href: 'https://talk2site.com',
+        btn2Label: 'Book Enterprise Consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -4526,10 +4544,10 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Panchayat Pro',
-        headlinePrefix: 'Digital Gram Panchayat &',
-        headlineSerif: 'Village Management',
-        headlineSuffix: 'Platform',
+        chip: 'PanchayatPro • Digital Panchayat & Village Operations',
+        headlinePrefix: 'Smart Digital Management For',
+        headlineSerif: 'Modern Village &',
+        headlineSuffix: 'Panchayat Operations',
         description: '',
         primaryCtaLabel: '',
         primaryCtaHref: '',
@@ -4538,119 +4556,126 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'ABOUT THE PLATFORM',
-        headingPrefix: 'Modernizing Village Governance\n',
-        headingSerif: 'With Paperless Precision',
+        pill: 'BUILT BY WALSTAR TECHNOLOGIES',
+        headingPrefix: 'Marathi-Friendly Web & Mobile\n',
+        headingSerif: 'Village Administration',
         description:
-          'Panchayat Pro is a digital management platform built to make village and Gram Panchayat administration simpler, faster, more accurate, and paperless—with dedicated focus on Gram Panchayats in Maharashtra as well as community request and record workflows.\nIt replaces manual registers and fragmented paperwork with a unified digital system for certificates, tax collection, citizen requests, and transparent reporting.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+          'Streamline record-keeping, tax collection workflows, certificate/request tracking, and community coordination in a simple Marathi-friendly web and mobile platform.\nDesigned to reduce manual paperwork, save time, and bring clarity to everyday local operations.',
+        ctaLabel: 'Request a Demo ↗',
         ctaHref: '#footer-consultation',
       },
       {
         __component: 'sections.svc-intro',
         pill: 'OVERVIEW',
         headingPrefix: 'What Is ',
-        headingSerif: 'Panchayat Pro?',
+        headingSerif: 'PanchayatPro?',
         description:
-          'Panchayat Pro empowers Gram Panchayats to digitize village records, issue civic certificates, collect taxes online, and handle citizen requests from one centralized portal.\nDesigned for both administrators and residents, it streamlines Namuna 8, 9, and 10 workflows, improves transparency, and provides data analytics for local development planning.',
+          'PanchayatPro is a digital village and Gram Panchayat administration platform built by Walstar Technologies in Kolhapur, Maharashtra.\nWith a native Marathi interface (मराठी भाषेतील इंटरफेस), Property Tax & Namuna 8, 9, 10 registers, and online payment support (Cash, UPI, Net Banking), staff can work confidently without heavy technical training.',
       },
       {
         __component: 'sections.svc-capabilities',
         gridColumns: 'cols_3',
         pill: 'CAPABILITIES',
-        headingPrefix: 'One Platform. Complete\n',
-        headingSerif: 'Gram Panchayat Control',
+        headingPrefix: 'Comprehensive Tools\n',
+        headingSerif: 'In One Place',
         description:
-          'Everything a Gram Panchayat needs to digitize records, serve citizens faster, and manage village administration.',
+          'Designed to reduce manual paperwork, save time, and bring clarity to everyday local operations.',
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '📁',
-            title: 'Paperless Administration & Records',
+            icon: '🏛',
+            title: 'Property Tax & Namuna 8, 9, 10',
             description:
-              'Digitizes Gram Panchayat documentation and village records to reduce paperwork, time, and administrative effort.',
+              'Track property records, tax dues, and standard registers/forms (Namuna 8, 9, 10) in an organized digital format.',
           },
           {
             icon: '📜',
-            title: 'Certificates & Civic Workflows',
+            title: 'Certificate & Record Workflows',
             description:
-              'Supports workflows for property tax, birth, death, marriage, and residence certificates, plus Namuna 8, 9, and 10.',
+              'Manage birth, death, marriage, and residence record requests and documentation smoothly without scattered registers.',
           },
           {
             icon: '💳',
-            title: 'Online Tax & Fee Payments',
+            title: 'Online & Offline Payment Support',
             description:
-              'Enables convenient citizen payments across methods such as cash, UPI, and net banking.',
+              'Support convenient payment collection including Cash, UPI, and Net Banking options.',
           },
           {
-            icon: '📢',
-            title: 'Citizen Requests & Announcements',
+            icon: '🌐',
+            title: 'Marathi-First Usability',
             description:
-              'Allows residents to submit service requests, track issues, and view local announcements while administrators share updates.',
+              'Intuitive Marathi interface built so staff and operators can work confidently without heavy technical training.',
           },
           {
-            icon: '📊',
-            title: 'Data Analytics & Custom Reports',
+            icon: '📁',
+            title: 'Paperless & Time-Saving Ops',
             description:
-              'Provides structured reporting and insights to support village development planning and audits.',
+              'Reduce physical register handling, speed up lookups, and minimize repetitive manual work.',
+          },
+          {
+            icon: '📱',
+            title: 'Web & Mobile Accessibility',
+            description:
+              'Access records and updates from the web portal and mobile app during working hours.',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'PROCESS',
-        headingPrefix: 'How Panchayat Pro ',
-        headingSerif: 'Works',
+        pill: 'HOW IT WORKS',
+        headingPrefix: 'Get Started With ',
+        headingSerif: 'Digital Workflows',
         steps: [
           {
             number: '01',
-            title: 'Digitize\nVillage Records',
+            title: 'Workspace &\nSetup',
             description:
-              'Onboard Gram Panchayat registers, property records, and Namuna 8, 9, and 10 data into the system.',
+              'Configure your organization/community workspace and onboard authorized staff members.',
           },
           {
             number: '02',
-            title: 'Submit Citizen\nRequests',
+            title: 'Digitize Records\n& Masters',
             description:
-              'Residents apply for certificates, submit service requests, or pay property taxes via UPI, net banking, or cash.',
+              'Organize property/record entries, standard forms, and service requests in a central system.',
           },
           {
             number: '03',
-            title: 'Process &\nVerify',
+            title: 'Collect &\nTrack Payments',
             description:
-              'Administrators review, approve, and issue digital certificates with full audit trails.',
+              'Process Cash, UPI, and Net Banking payments and track request statuses in real time.',
           },
           {
             number: '04',
-            title: 'Track &\nReport',
+            title: 'Generate\nCustom Reports',
             description:
-              'Generate custom reports, publish announcements, and monitor village development metrics.',
+              'Generate clear operational summaries and custom reports for routine administrative review.',
           },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
-        pill: 'WHY US',
-        headingPrefix: 'Why Panchayat Pro\n',
-        headingSerif: 'Stands Out',
+        pill: 'KEY BENEFITS',
+        headingPrefix: 'Built for Teams &\n',
+        headingSerif: 'Communities',
         description:
-          'Panchayat Pro streamlines village record-keeping, speeds up citizen services and fee collection, and improves transparency and reporting across Gram Panchayats.',
+          'PanchayatPro is a privately developed software application by Walstar Technologies that lowers paper overhead, speeds up lookups, and keeps records access-controlled.',
         cards: [
-          { icon: '✓', title: 'Paperless & accurate records' },
-          { icon: '⚡', title: 'Faster citizen service delivery' },
-          { icon: '⊞', title: 'Transparent reporting & analytics' },
+          { icon: '🛡', title: 'Data security & privacy' },
+          { icon: '💰', title: 'Cost-effective paperless solution' },
+          { icon: '⚡', title: 'Faster turnaround & lookups' },
+          { icon: '📊', title: 'Custom administrative reporting' },
         ],
       },
       {
         __component: 'sections.svc-cta',
         pill: "LET'S TALK",
-        headingPrefix: 'Ready to Digitize Your ',
-        headingSerif: 'Gram Panchayat?',
+        headingPrefix: 'Digitize Your Operations With ',
+        headingSerif: 'Walstar Technologies',
         description1:
-          'Bring paperless efficiency, online tax collection, and transparent citizen services to your village with Panchayat Pro.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+          'Connect with Walstar Technologies in Kolhapur for a live walkthrough, custom reporting requirements, and guided onboarding.',
+        btn1Label: 'Visit PanchayatPro.in ↗',
+        btn1Href: 'https://panchayatpro.in/',
+        btn2Label: 'Book Demo With Walstar ↗',
         btn2Href: '/contact',
       },
     ],
@@ -4670,10 +4695,10 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Smart Aptitude',
-        headlinePrefix: 'Multi-Tenant Online',
-        headlineSerif: 'Assessment & Aptitude',
-        headlineSuffix: 'Examination Platform',
+        chip: 'SmartApti • Multi-Tenant Aptitude Assessment SaaS',
+        headlinePrefix: 'Create, Manage & Analyze',
+        headlineSerif: 'Aptitude Exams',
+        headlineSuffix: 'In Minutes',
         description: '',
         primaryCtaLabel: '',
         primaryCtaHref: '',
@@ -4682,119 +4707,125 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'ABOUT THE PLATFORM',
-        headingPrefix: 'Conduct Secure Online Exams\n',
-        headingSerif: 'At Any Scale',
+        pill: 'BUILT BY WALSTAR TECHNOLOGIES',
+        headingPrefix: 'White-Labeled Exam Workspaces\n',
+        headingSerif: 'At 50,000+ Candidate Scale',
         description:
-          'Smart Aptitude (SmartApti) is a multi-tenant online assessment platform that lets institutions and organizations create, conduct, proctor, evaluate, and analyze aptitude exams from a centralized dashboard across small tests or large candidate drives.\nWith AI-assisted question generation, automated grading, and built-in exam integrity controls, SmartApti eliminates manual bottlenecks from start to finish.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+          'SmartApti gives institutions, coaching academies, and hiring teams their own white-labeled workspace ({workspace}.smartapti.com), question bank, built-in proctoring, and instant analytics—without managing any exam infrastructure.\nEngineered with under 80KB JS footprint and graceful 3G low-bandwidth support so candidates never drop off.',
+        ctaLabel: 'Book Institutional Demo ↗',
         ctaHref: '#footer-consultation',
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'OVERVIEW',
-        headingPrefix: 'What Is ',
-        headingSerif: 'Smart Aptitude?',
+        pill: 'CORE ARCHITECTURE',
+        headingPrefix: 'Why Institutions Choose ',
+        headingSerif: 'SmartApti?',
         description:
-          'SmartApti brings question banks, candidate management, proctoring controls, automated evaluation, and real-time analytics together in one multi-device portal.\nWhether you are running campus placement drives, institutional assessments, or corporate hiring tests, candidates can take exams seamlessly on desktops, tablets, or smartphones.',
+          'Every institution gets an isolated workspace, custom subdomain, logo, and accent color with row-level database isolation and audit trails.\nProctoring is native to the exam surface—combining full-screen lockdown, copy/paste/right-click restriction, tab-switch tracking, periodic webcam snapshots, and revocable unique exam codes.',
       },
       {
         __component: 'sections.svc-capabilities',
         gridColumns: 'cols_3',
         pill: 'CAPABILITIES',
-        headingPrefix: 'One Portal. Complete\n',
-        headingSerif: 'Assessment Control',
+        headingPrefix: 'Built for Administrators,\n',
+        headingSerif: 'Evaluators & Candidates',
         description:
-          'Everything institutions and hiring teams need to author, proctor, grade, and analyze online aptitude tests.',
+          'Everything an institution needs—without stitching spreadsheets together.',
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '📝',
-            title: 'Online Examination Management',
+            icon: '🏢',
+            title: 'True Multi-Tenant Isolation',
             description:
-              'Configure and run aptitude tests through a structured, centralized digital portal.',
+              'Dedicated white-labeled subdomain ({workspace}.smartapti.com), custom branding, and row-level database isolation.',
           },
           {
             icon: '🧠',
             title: 'Question Bank & AI Generation',
             description:
-              'Organize questions by subject, topic, difficulty, and type, or generate aptitude questions with AI assistance.',
+              'Organize, tag, version, and reuse questions across drives, or generate topic- and difficulty-aligned questions with AI.',
           },
           {
             icon: '🛡',
-            title: 'Candidate & Exam Security Controls',
+            title: 'Anti-Cheating & Webcam Proctoring',
             description:
-              'Manage exam codes alongside tab-switch detection, full-screen mode, IP restrictions, and auto-submission.',
+              'Full-screen lock, copy/paste/right-click block, tab-switch detection, periodic webcam snapshots, and unique exam codes.',
           },
           {
             icon: '⚡',
-            title: 'Automated Evaluation & Bulk Ops',
+            title: 'Low-Bandwidth 3G Ready',
             description:
-              'Grade submissions automatically, bulk-import questions and candidates via CSV/Excel, and export in CSV, PDF, or Excel.',
+              'Under 80KB JS footprint with graceful 3G support, 5-minute timer warnings, keyboard navigation, and multi-device access.',
           },
           {
             icon: '📊',
-            title: 'Real-Time Analytics & Multi-Device',
+            title: 'Real-Time Analytics & Exports',
             description:
-              'Inspect candidate scores, performance trends, and question-level insights across desktops, tablets, and smartphones.',
+              'Track completion rates, pass trends, score distributions, and item difficulty with one-click CSV, Excel, and PDF exports.',
+          },
+          {
+            icon: '🔔',
+            title: 'Custom Rules & Notifications',
+            description:
+              'Configure timers, negative marking, shuffling, cut-offs, and automated email/in-app alerts for invites and results.',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'PROCESS',
-        headingPrefix: 'How Smart Aptitude ',
-        headingSerif: 'Works',
+        pill: 'HOW IT WORKS',
+        headingPrefix: 'Workspace to Ranked Results ',
+        headingSerif: 'In 4 Steps',
         steps: [
           {
             number: '01',
-            title: 'Build Your\nQuestion Bank',
+            title: 'Create & Brand\nWorkspace',
             description:
-              'Import questions via CSV/Excel or generate topic-wise aptitude questions using AI.',
+              'Set up your institution portal ({workspace}.smartapti.com) with your logo and brand accent color.',
           },
           {
             number: '02',
-            title: 'Configure &\nSecure Exam',
+            title: 'Build &\nConfigure Exams',
             description:
-              'Set exam codes, time limits, full-screen enforcement, tab-switch detection, and IP rules.',
+              'Curate from your tagged bank or AI-generate questions; set duration, negative marking, shuffling, and cut-offs.',
           },
           {
             number: '03',
-            title: 'Conduct\nOnline Test',
+            title: 'Share Codes\n& Launch',
             description:
-              'Candidates complete the assessment on desktop, tablet, or mobile with automated submission.',
+              'Candidates join in one click using a unique exam code across desktop, tablet, or mobile browsers.',
           },
           {
             number: '04',
-            title: 'Evaluate &\nExport Reports',
+            title: 'Review Instant\nRanked Results',
             description:
-              'Review instant scores, question-level analytics, and export results in CSV, PDF, or Excel.',
+              'Scores, rankings, item difficulty, and pass trends refresh immediately with CSV, Excel, and PDF exports.',
           },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
         pill: 'WHY US',
-        headingPrefix: 'Why Smart Aptitude\n',
-        headingSerif: 'Stands Out',
+        headingPrefix: 'Trusted by Educators &\n',
+        headingSerif: 'Hiring Teams',
         description:
-          'Smart Aptitude cuts manual grading time, safeguards exam integrity, and gives administrators instant analytics across devices.',
+          'Built to handle 50,000+ candidates with under 10-minute setup and a 4-hour paid support SLA.',
         cards: [
-          { icon: '⚡', title: 'Zero manual grading effort' },
-          { icon: '🛡', title: 'Built-in exam integrity controls' },
-          { icon: '📊', title: 'Instant multi-device analytics' },
+          { icon: '⚡', title: '50,000+ candidate scale' },
+          { icon: '⏱', title: 'Under 10-minute workspace setup' },
+          { icon: '🛡', title: '4-hour paid support SLA' },
         ],
       },
       {
         __component: 'sections.svc-cta',
         pill: "LET'S TALK",
-        headingPrefix: 'Ready to Modernize Your ',
-        headingSerif: 'Online Assessments?',
+        headingPrefix: 'Need Custom LMS/ERP Integration or ',
+        headingSerif: 'Managed Exam Operations?',
         description1:
-          'Run secure, scalable aptitude exams with automated grading and instant analytics using Smart Aptitude.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+          'Built and supported by Walstar Technologies, SmartApti can be adopted as a ready-to-use SaaS workspace or paired with custom integrations and dedicated onboarding.',
+        btn1Label: 'Start Free on SmartApti.com ↗',
+        btn1Href: 'https://smartapti.com',
+        btn2Label: 'Talk to Walstar Technologies ↗',
         btn2Href: '/contact',
       },
     ],
@@ -4958,10 +4989,10 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Swift Reach',
-        headlinePrefix: 'Smart Vehicle Service &',
-        headlineSerif: 'Car Care',
-        headlineSuffix: 'Booking App',
+        chip: 'SwiftReach • Doorstep Vehicle Care in Kolhapur',
+        headlinePrefix: 'Sparkling Clean, Every Time —',
+        headlineSerif: 'Your Ride,',
+        headlineSuffix: 'Our Priority',
         description: '',
         primaryCtaLabel: '',
         primaryCtaHref: '',
@@ -4970,111 +5001,112 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'ABOUT THE PLATFORM',
-        headingPrefix: 'Effortless Car Care,\n',
-        headingSerif: 'Booked In Seconds',
+        pill: 'MOBILE APP & MONTHLY PLANS',
+        headingPrefix: 'Skip Washing Queues &\n',
+        headingSerif: 'Save Weekend Hours',
         description:
-          'Swift Reach is a mobile vehicle-care platform that helps vehicle owners discover, compare, and book car wash, cleaning, and maintenance services from their phones with streamlined booking, tracking, and payments.\nIt removes the hassle of calling workshops or waiting in queues by bringing transparent service options and real-time updates into one mobile app.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+          'Get reliable doorstep two-wheeler and four-wheeler washing, interior vacuuming, and care right at your home, office, or preferred spot in Kolhapur.\nBuilt and operated by Walstar Technologies / SwiftReach Services with transparent monthly subscription plans starting at ₹400/month.',
+        ctaLabel: 'Book Your Doorstep Wash ↗',
         ctaHref: '#footer-consultation',
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'OVERVIEW',
-        headingPrefix: 'What Is ',
-        headingSerif: 'Swift Reach?',
+        pill: 'SERVING KOLHAPUR',
+        headingPrefix: 'Where Does ',
+        headingSerif: 'SwiftReach Serve?',
         description:
-          'Swift Reach connects vehicle owners with trusted car wash, detailing, and maintenance providers through an intuitive mobile interface.\nUsers can add their vehicles once, browse transparent service details, schedule bookings in a few taps, and track service progress and payments all in one place.',
+          'Serving key neighborhoods across Kolhapur including Rukmini Nagar / Shivaji Park, Shahupuri, Tarabai Park, Laxmipuri, Rajarampuri, Udyamnagar, and Gandhinagar.\nChoose from Two-Wheeler Basic (₹400/mo), Two-Wheeler Premium (₹600/mo), Four-Wheeler Basic (₹800/mo), or Four-Wheeler Premium (₹1,000/mo) plans.',
       },
       {
         __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_3',
-        pill: 'CAPABILITIES',
-        headingPrefix: 'One App. Complete\n',
-        headingSerif: 'Vehicle Care Control',
+        gridColumns: 'cols_2',
+        pill: 'WHAT WE DO',
+        headingPrefix: 'Complete Vehicle Care\n',
+        headingSerif: 'At Your Doorstep',
         description:
-          'Everything vehicle owners and service providers need for fast, transparent car care.',
+          'Gentle, thorough cleaning tailored for daily commuters, family cars, and local fleets.',
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '🚗',
-            title: 'Easy Account & Vehicle Setup',
+            icon: '🧽',
+            title: 'Exterior Hand Wash',
             description:
-              'Create an account and add personal and vehicle details to get started quickly.',
+              'Careful manual washing using microfiber mitts and pH-neutral shampoos to protect paintwork and gloss without harsh abrasion.',
           },
           {
-            icon: '🔍',
-            title: 'Service Discovery & Transparency',
+            icon: '🧹',
+            title: 'Interior Vacuuming',
             description:
-              'Browse car wash, cleaning, and automotive care options with upfront service details before booking.',
+              'Thorough vacuuming of seats, floor mats, footwells, and hard-to-reach cabin corners for a fresh interior.',
           },
           {
-            icon: '⚡',
-            title: 'Quick Booking & Tracking',
+            icon: '🛞',
+            title: 'Tyre & Rim Detailing',
             description:
-              'Select a service and place a request in a few steps, supported by real-time tracking, payments, and workflow automation.',
+              'Focused cleaning of tyres, alloys, and wheel arches to remove road grime, mud, and brake dust.',
           },
           {
-            icon: '📱',
-            title: 'Centralized Vehicle Care',
+            icon: '📍',
+            title: 'Doorstep Service',
             description:
-              'Keep routine vehicle cleaning and maintenance requests organized in one mobile interface.',
+              'Convenient on-location service at your home, office, or apartment complex across Kolhapur—no driving to wash bays required.',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'PROCESS',
-        headingPrefix: 'How Swift Reach ',
+        pill: 'HOW IT WORKS',
+        headingPrefix: 'How SwiftReach ',
         headingSerif: 'Works',
         steps: [
           {
             number: '01',
-            title: 'Add Your\nVehicle',
+            title: 'Register &\nAdd Vehicles',
             description:
-              'Create your account and save your vehicle details in seconds.',
+              'Create your account and add your two-wheeler(s) or four-wheeler(s) in minutes.',
           },
           {
             number: '02',
-            title: 'Browse &\nCompare',
+            title: 'Select a\nSubscription',
             description:
-              'Explore car wash, cleaning, and maintenance services with upfront pricing and details.',
+              'Pick a monthly plan that matches your vehicle type and care expectations.',
           },
           {
             number: '03',
-            title: 'Book &\nTrack Live',
+            title: 'Schedule\nYour Wash',
             description:
-              'Place a booking in a few taps and follow real-time service status updates.',
+              'Choose your vehicle, doorstep address, and convenient time slot.',
           },
           {
             number: '04',
-            title: 'Pay &\nManage',
+            title: 'Get Washed\n& Reviewed',
             description:
-              'Complete seamless digital payments and keep all maintenance history in one place.',
+              'Your vehicle is cleaned on schedule and paired with before/after wash photos and a service report.',
           },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
-        pill: 'WHY US',
-        headingPrefix: 'Why Swift Reach\n',
-        headingSerif: 'Stands Out',
+        pill: 'WHY CHOOSE SWIFTREACH',
+        headingPrefix: 'Built for Convenience,\n',
+        headingSerif: 'Consistency & Care',
         description:
-          'Swift Reach makes routine vehicle care easier to schedule and manage while helping service providers streamline operations and customer retention.',
+          'Reliable, on-time doorstep slots with quality cleaning agents, flexible monthly plans, and mindful water usage.',
         cards: [
-          { icon: '⚡', title: 'Fast, tap-and-book scheduling' },
-          { icon: '✓', title: 'Upfront transparent service details' },
-          { icon: '📱', title: 'Real-time tracking & payments' },
+          { icon: '🕒', title: 'Scheduled on-time washes' },
+          { icon: '✨', title: 'Premium pH-neutral products' },
+          { icon: '💳', title: 'Flexible monthly plans' },
+          { icon: '💧', title: 'Sustainable water practices' },
         ],
       },
       {
         __component: 'sections.svc-cta',
         pill: "LET'S TALK",
-        headingPrefix: 'Ready to Simplify ',
-        headingSerif: 'Vehicle Care?',
+        headingPrefix: 'Book Your Doorstep ',
+        headingSerif: 'Wash Today',
         description1:
-          'Deliver seamless car wash and maintenance bookings with Swift Reach.',
-        btn1Label: 'Connect Us ↗',
+          'Available on Google Play & App Store across Kolhapur. Call +91 96234 48771 or connect with our team.',
+        btn1Label: 'Book Now / Get Started ↗',
         btn1Href: '#footer-consultation',
         btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
@@ -5096,10 +5128,10 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Chat Walstargroup',
-        headlinePrefix: 'AI WhatsApp Automation &',
-        headlineSerif: 'Business Messaging',
-        headlineSuffix: 'SaaS',
+        chip: 'Chat WalstarGroup • WhatsApp Marketing & AI Automation SaaS',
+        headlinePrefix: 'Turn WhatsApp Conversations',
+        headlineSerif: 'Into Business Growth',
+        headlineSuffix: 'With AI Automation',
         description: '',
         primaryCtaLabel: '',
         primaryCtaHref: '',
@@ -5108,125 +5140,137 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'ABOUT THE PLATFORM',
-        headingPrefix: 'Turn WhatsApp Into Your\n',
-        headingSerif: 'Highest-Converting Channel',
+        pill: 'TRUSTED BY 2,400+ TEAMS',
+        headingPrefix: 'Smarter Conversations.\n',
+        headingSerif: 'Stronger Relationships.',
         description:
-          'Chat Walstargroup is a WhatsApp marketing, automation, and business messaging platform that helps teams manage customer conversations, run targeted campaigns, and automate responses using AI tools.\nFrom instant AI replies to segmented bulk broadcasts and CRM sync, it scales your customer engagement without adding manual overhead.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+          'Manage customer conversations, launch targeted WhatsApp campaigns, build AI-powered bot flows, and automate follow-ups from one unified workspace—trusted by 2,400+ teams messaging smarter every day.\nEverything businesses need for WhatsApp marketing, automated support, and CRM-connected engagement in one platform.',
+        ctaLabel: 'Request Custom Setup ↗',
         ctaHref: '#footer-consultation',
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'OVERVIEW',
-        headingPrefix: 'What Is ',
-        headingSerif: 'Chat Walstargroup?',
+        pill: 'AI BOT & FLOW BUILDER',
+        headingPrefix: 'Build Smart Automated ',
+        headingSerif: 'Chatbots Without Friction',
         description:
-          'Chat Walstargroup unifies AI chatbots, bulk campaign broadcasting, customer segmentation, and automated sales/support workflows on WhatsApp.\nEvery conversation, campaign metric, and customer profile syncs with your CRM so teams can deliver faster support and stronger sales conversions.',
+          'Visually design conversation flows and connect triggers between bots using interactive buttons and list row links, with Flowise AI support and scheduled bot timing restrictions.\nConfigure fallback responses and automatically enable AI bots for new contacts from incoming messages or imports.',
       },
       {
         __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_3',
+        gridColumns: 'cols_4',
         pill: 'CAPABILITIES',
-        headingPrefix: 'One WhatsApp Suite. Full\n',
-        headingSerif: 'Engagement Automation',
+        headingPrefix: 'Features That Make WhatsApp\n',
+        headingSerif: 'Automation Effortless',
         description:
-          'Everything your sales, marketing, and support teams need to automate WhatsApp at scale.',
+          '8 core capabilities for WhatsApp marketing, shared team inbox, AI bots, and CRM-connected workflows.',
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '🤖',
-            title: 'AI Chatbot Automation',
-            description:
-              'Automates replies and handles routine customer queries instantaneously 24/7.',
-          },
-          {
             icon: '📣',
-            title: 'Bulk Messaging & Campaigns',
+            title: 'Campaign Management',
             description:
-              'Runs targeted promotional or update campaigns at scale with high deliverability.',
+              'Create targeted WhatsApp campaigns that feel personal, reaching the right audience segments with timely messages.',
           },
           {
-            icon: '👥',
-            title: 'Customer Segmentation',
+            icon: '🤖',
+            title: 'AI Bot & Flowise Integration',
             description:
-              'Groups contacts by behavior or attributes for relevant, personalized outreach.',
+              'Connect AI-powered chatbot capabilities (including Flowise AI) and visual bot flows to answer queries 24/7.',
           },
           {
-            icon: '⚙',
-            title: 'Workflow Automation',
+            icon: '💬',
+            title: 'Familiar WhatsApp Team Inbox',
             description:
-              'Automates sales, support, and engagement sequences across customer touchpoints.',
+              'Native-style shared chat interface where multiple agents collaborate with custom contact attributes.',
+          },
+          {
+            icon: '📝',
+            title: 'In-App Template Management',
+            description:
+              'Create and manage WhatsApp message templates directly inside the platform without bouncing between tools.',
+          },
+          {
+            icon: '📱',
+            title: 'Multiple Phone Numbers',
+            description:
+              'Manage multiple phone numbers under the same WhatsApp Business Account with embedded signup.',
           },
           {
             icon: '🔗',
-            title: 'CRM Integration',
+            title: 'API & Webhook Access',
             description:
-              'Syncs customer data and messaging history seamlessly with your CRM systems.',
+              'Connect external CRMs, ERPs, and business tools via APIs and webhooks to sync customer data and trigger actions.',
           },
           {
-            icon: '📊',
-            title: 'Campaign Analytics',
+            icon: '👥',
+            title: 'Custom Fields & Import/Export',
             description:
-              'Tracks message delivery, engagement, and campaign performance in real time.',
+              'Store custom contact attributes for personalized outreach and easily import/export segmented contact lists.',
+          },
+          {
+            icon: '💳',
+            title: 'Subscription & Billing System',
+            description:
+              'Streamline recurring plans and automated subscription billing (with Stripe integration) and brand color systems.',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'PROCESS',
-        headingPrefix: 'How Chat Walstargroup ',
+        pill: 'HOW IT WORKS',
+        headingPrefix: 'How Chat WalstarGroup ',
         headingSerif: 'Works',
         steps: [
           {
             number: '01',
-            title: 'Connect &\nSegment',
+            title: 'Embedded\nSignup',
             description:
-              'Link your WhatsApp Business account, sync CRM contacts, and segment your audience.',
+              'Connect your WhatsApp Business Account and multiple phone numbers in minutes.',
           },
           {
             number: '02',
-            title: 'Build AI\nWorkflows',
+            title: 'Design AI\nBot Flows',
             description:
-              'Configure AI chatbot replies and automated sales or support sequences.',
+              'Build visual bot flows, set timing restrictions, and configure Flowise AI responses.',
           },
           {
             number: '03',
             title: 'Launch\nCampaigns',
             description:
-              'Send targeted bulk broadcasts and personalized updates to segmented lists.',
+              'Send targeted broadcasts using approved templates and custom contact fields.',
           },
           {
             number: '04',
-            title: 'Track &\nConvert',
+            title: 'Collaborate &\nSync CRM',
             description:
-              'Monitor delivery, engagement, and conversion analytics from one dashboard.',
+              'Manage replies in the shared team inbox and sync data via APIs and webhooks.',
           },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
         pill: 'WHY US',
-        headingPrefix: 'Why Chat Walstargroup\n',
-        headingSerif: 'Stands Out',
+        headingPrefix: 'Powering Better Customer\n',
+        headingSerif: 'Conversations at Scale',
         description:
-          'Chat Walstargroup turns WhatsApp conversations into a scalable channel for faster support, higher engagement, and stronger sales conversions.',
+          'Trusted by 2,400+ teams messaging smarter every day on WhatsApp with instant reach, higher conversions, and 24/7 automated support.',
         cards: [
-          { icon: '⚡', title: 'Instant AI-powered replies' },
-          { icon: '🎯', title: 'Targeted segmented campaigns' },
-          { icon: '🔗', title: 'Seamless CRM & analytics sync' },
+          { icon: '⚡', title: 'Instant, personal WhatsApp reach' },
+          { icon: '🎯', title: 'Higher lead & sales conversions' },
+          { icon: '🤖', title: '24/7 automated customer support' },
         ],
       },
       {
         __component: 'sections.svc-cta',
         pill: "LET'S TALK",
-        headingPrefix: 'Ready to Scale Your ',
-        headingSerif: 'WhatsApp Engagement?',
+        headingPrefix: 'Need Custom CRM Sync or ',
+        headingSerif: 'Dedicated WhatsApp Setup?',
         description1:
-          'Automate support, run targeted campaigns, and convert more leads with Chat Walstargroup.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+          'Built by Walstar Technologies, Chat WalstarGroup can be launched directly as a SaaS workspace or customized with bespoke CRM integrations and tailored bot workflows.',
+        btn1Label: 'Launch Chat WalstarGroup ↗',
+        btn1Href: 'https://chat.walstargroup.com/',
+        btn2Label: 'Talk to Walstar Technologies ↗',
         btn2Href: '/contact',
       },
     ],
@@ -5246,10 +5290,10 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Team Trackify',
-        headlinePrefix: 'Field Workforce &',
-        headlineSerif: 'Location Tracking',
-        headlineSuffix: 'Software',
+        chip: 'Team Trackify • TrackEveryMove. ProveEveryVisit.',
+        headlinePrefix: 'Manage Your Field Workforce',
+        headlineSerif: 'With Real-Time Location',
+        headlineSuffix: '& Verified Visit Proof',
         description: '',
         primaryCtaLabel: '',
         primaryCtaHref: '',
@@ -5258,12 +5302,12 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'ABOUT THE PLATFORM',
-        headingPrefix: 'Real-Time Visibility Into\n',
-        headingSerif: 'Your Field Operations',
+        pill: 'TRUSTED BY 500+ BUSINESSES',
+        headingPrefix: 'Move From Guesswork to\n',
+        headingSerif: 'Verified Field Accountability',
         description:
-          'Team Trackify is a workforce tracking and field-operations platform that gives managers real-time visibility into employee locations, attendance, routes, and task execution through a centralized system and mobile app support.\nEliminate operational blind spots and empower your field teams with effortless check-ins and live task updates.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+          'Replace manual paper logs and unverified check-ins with live GPS tracking, timestamped photo and location visit proof, attendance insights, and mobile apps for iOS and Android.\nBuilt for teams from 10 to 10,000+ users, Team Trackify eliminates blind spots in daily field reporting and customer visits.',
+        ctaLabel: 'Book a Live Demo ↗',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5272,111 +5316,111 @@ export const INITIAL_PAGES = [
         headingPrefix: 'What Is ',
         headingSerif: 'Team Trackify?',
         description:
-          'Team Trackify combines live GPS tracking, geo-tagged attendance, route history, and field task management into one unified platform.\nManagers gain actionable insights into workforce activity and productivity, while field staff can submit updates and check-ins seamlessly from the mobile app.',
+          'Team Trackify is a real-time GPS field workforce tracking, visit proof, and mobile operations platform.\nEvery field visit is backed by photo + GPS location proof, geo-verified attendance logs, and clear performance metrics inside a centralized admin dashboard.',
       },
       {
         __component: 'sections.svc-capabilities',
         gridColumns: 'cols_3',
-        pill: 'CAPABILITIES',
-        headingPrefix: 'One Platform. Complete\n',
-        headingSerif: 'Field Accountability',
+        pill: 'WHO IT IS FOR',
+        headingPrefix: 'Built for Every Mobile &\n',
+        headingSerif: 'On-Site Role',
         description:
-          'Everything operations managers need to track attendance, routes, and field tasks in real time.',
+          'Real-time GPS movement, territory visibility, and photo + location verified check-ins across 6 core field teams.',
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '📍',
-            title: 'Live GPS Tracking',
+            icon: '💼',
+            title: 'Field Sales Teams',
             description:
-              'Monitors field employee movements in real time across territories.',
+              'Track active field movement, monitor client meetings, and collect faster, more accurate visit reporting.',
           },
           {
-            icon: '✓',
-            title: 'Geo-Tagging & Attendance',
+            icon: '💳',
+            title: 'Collection Agents',
             description:
-              'Verifies attendance and location check-ins to support complete transparency.',
+              'Capture reliable location proof for every payment or recovery visit made in the field.',
           },
           {
-            icon: '🗺',
-            title: 'Route History',
+            icon: '🔧',
+            title: 'Service Engineers',
             description:
-              'Tracks travel routes to review field coverage and optimize daily operations.',
+              'Coordinate on-site service visits, track technician progress, and streamline task execution on the go.',
+          },
+          {
+            icon: '📣',
+            title: 'Marketing Executives',
+            description:
+              'Map territory coverage, review field activity, and evaluate ground-level campaign execution.',
           },
           {
             icon: '📋',
-            title: 'Task Management',
+            title: 'Survey & Inspection Teams',
             description:
-              'Assigns, tracks, and manages field tasks efficiently from a central dashboard.',
+              'Record location-tagged site checks and inspections with clear verification trails.',
           },
           {
-            icon: '📊',
-            title: 'Performance Analytics',
+            icon: '🚚',
+            title: 'Delivery & Logistics',
             description:
-              'Delivers insights into workforce activity, attendance, and overall productivity.',
-          },
-          {
-            icon: '📱',
-            title: 'Mobile App Support',
-            description:
-              'Enables field staff to submit easy updates and check-ins while on the move.',
+              'Monitor on-ground movement and support timely, accountable local deliveries.',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'PROCESS',
-        headingPrefix: 'How Team Trackify ',
-        headingSerif: 'Works',
+        pill: 'HOW IT WORKS',
+        headingPrefix: 'Start Tracking & Verifying ',
+        headingSerif: 'In Simple Steps',
         steps: [
           {
             number: '01',
-            title: 'Geo-Tagged\nCheck-In',
+            title: 'Sign Up &\nInvite Team',
             description:
-              'Field staff mark attendance with verified GPS and location check-ins via mobile.',
+              'Create your organization workspace and onboard field executives, engineers, or agents quickly.',
           },
           {
             number: '02',
-            title: 'Assign &\nTrack Tasks',
+            title: 'Track &\nVerify Visits',
             description:
-              'Managers assign field tasks and monitor live GPS movement and route coverage.',
+              'Team members log visits from the iOS/Android app using GPS coordinates and live photo verification.',
           },
           {
             number: '03',
-            title: 'Submit\nField Updates',
+            title: 'Monitor\nLive Routes',
             description:
-              'Staff log task progress and completion updates directly from the mobile app.',
+              'Follow real-time field movement, territory coverage, and geo-verified attendance logs.',
           },
           {
             number: '04',
-            title: 'Analyze &\nOptimize',
+            title: 'Get Real-Time\nInsights',
             description:
-              'Review route history, attendance logs, and productivity analytics to optimize operations.',
+              'Review attendance summaries and team performance inside the centralized admin dashboard.',
           },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
-        pill: 'WHY US',
-        headingPrefix: 'Why Team Trackify\n',
-        headingSerif: 'Stands Out',
+        pill: 'PLATFORM STRENGTHS',
+        headingPrefix: 'Accuracy, Security &\n',
+        headingSerif: 'Enterprise Scalability',
         description:
-          'Team Trackify improves field accountability, reduces operational blind spots, and helps teams optimize routes and productivity.',
+          'Trusted by 500+ businesses with iOS & Android mobile apps, cloud backups, and architecture built to scale from 10 to 10,000+ users.',
         cards: [
-          { icon: '📍', title: 'Verified GPS & attendance' },
-          { icon: '🗺', title: 'Optimized field route coverage' },
-          { icon: '📊', title: 'Actionable workforce analytics' },
+          { icon: '📍', title: 'Real-time GPS & visit accuracy' },
+          { icon: '🛡', title: 'Secure & reliable cloud backups' },
+          { icon: '📈', title: 'Scalable from 10 to 10,000+ users' },
         ],
       },
       {
         __component: 'sections.svc-cta',
         pill: "LET'S TALK",
-        headingPrefix: 'Ready to Empower Your ',
-        headingSerif: 'Field Workforce?',
+        headingPrefix: 'Ready to Track Every Move & ',
+        headingSerif: 'Prove Every Visit?',
         description1:
-          'Gain real-time visibility into attendance, routes, and field tasks with Team Trackify.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+          'Launch Team Trackify on iOS and Android or connect with Walstar Technologies for custom workflows, ERP/CRM integrations, and enterprise rollout.',
+        btn1Label: 'Get Started on TeamTrackify.com ↗',
+        btn1Href: 'https://www.teamtrackify.com/',
+        btn2Label: 'Book a Live Demo ↗',
         btn2Href: '/contact',
       },
     ],

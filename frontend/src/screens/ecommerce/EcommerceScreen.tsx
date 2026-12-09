@@ -29,6 +29,7 @@ function renderEcommerceSection(
           section={section}
           navbar={data.navbar ?? data.page.navbar}
           services={data.services}
+          products={data.products}
           siteSetting={data.siteSetting}
           currentPath={currentPath}
           includeNavbar={isFirstHero}
@@ -156,6 +157,7 @@ export function EcommerceScreen({
         <WalstarCompactHeader
           navbar={data.navbar ?? data.page.navbar}
           services={data.services}
+          products={data.products}
           siteSetting={data.siteSetting}
           title={data.page.title}
           summary={data.page.summary}
