@@ -89,15 +89,15 @@
     },
     "ctaBandHeading": {
       "type": "string",
-      "default": "Still have a question?"
+      "default": "For Instant Support, Please Contact Us"
     },
     "ctaBandSubheading": {
       "type": "string",
-      "default": "Our team is happy to help."
+      "default": "Have a project in mind?"
     },
     "ctaBandButtonLabel": {
       "type": "string",
-      "default": "Talk to Our Team ↗"
+      "default": "Connect With Us ↗"
     },
     "ctaBandButtonHref": {
       "type": "string",

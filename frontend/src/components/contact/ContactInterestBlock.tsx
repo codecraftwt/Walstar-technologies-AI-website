@@ -88,7 +88,7 @@ export function ContactInterestBlock({
   }
 
   return (
-    <section className="w-full py-12 md:py-16" id="contact-interest">
+    <section className="w-full py-6 md:py-16" id="contact-interest">
       <div className="section-container-80 grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
         <div
           className="relative mx-auto aspect-square w-full max-w-[450px] overflow-hidden rounded-2xl bg-[#f1f3f6] lg:mx-0"

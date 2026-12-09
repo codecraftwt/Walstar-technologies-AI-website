@@ -76,7 +76,7 @@ export function AiCapabilitiesSection({ section }: { section: SvcCapabilitiesSec
   return (
     <section className="my-8 w-full md:my-12" aria-label={pillText}>
       <div className="section-container-90 rounded-[20px] bg-[#001930] px-5 py-14 text-white sm:px-8 md:rounded-[28px] lg:px-11 lg:py-20">
-        <div className="mb-10 flex flex-col items-center text-center md:mb-12">
+        <div className="mb-6 flex flex-col items-center text-center md:mb-12">
           <span className="section-pill">{pillText}</span>
           <h2 className="font-[Urbanist,Poppins,system-ui,sans-serif] text-[clamp(28px,2.7vw,44px)] font-semibold leading-[1.2] tracking-[-0.015em] text-white [&_.serif]:font-[Georgia,'Instrument_Serif',serif] [&_.serif]:font-normal [&_.serif]:italic [&_.serif]:text-[#2f80ff]">
             {renderHeadingParts(prefix, serif, suffix)}

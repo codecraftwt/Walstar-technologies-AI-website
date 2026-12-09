@@ -19,9 +19,9 @@ export function ProcessSection({ section }: { section: SvcProcessSection }) {
   const pillText = cleanPill(section.pill) || 'How we work';
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-4">
+    <section className="w-full bg-[#DDEFFF] py-6 md:py-12">
       <div className="section-container-80">
-        <div className="mb-10 flex flex-col items-center text-center md:mb-14">
+        <div className="mb-6 flex flex-col items-center text-center md:mb-14">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading text-center">
             {renderHeadingParts(
@@ -70,7 +70,7 @@ export function ProcessSection({ section }: { section: SvcProcessSection }) {
                     {step.number}
                   </b>
                   <div
-                    className={`flex h-full min-h-[260px] w-full flex-col justify-start gap-2 rounded-2xl border border-[#D2D2D2] bg-white px-4 py-7 shadow-[0_4px_14px_rgba(0,25,48,0.03)] transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-[#B8D5FA] group-hover:shadow-[0_16px_32px_rgba(0,25,48,0.1)] ${alignClass}`}
+                    className={`flex h-full w-full flex-col justify-start gap-2 rounded-2xl border border-[#D2D2D2] bg-white px-4 py-7 shadow-[0_4px_14px_rgba(0,25,48,0.03)] transition-all duration-300 group-hover:-translate-y-1.5 group-hover:border-[#B8D5FA] group-hover:shadow-[0_16px_32px_rgba(0,25,48,0.1)] md:min-h-[260px] ${alignClass}`}
                   >
                     <h4 className="text-[18px] font-medium leading-snug text-[#001930]">
                       {step.title}

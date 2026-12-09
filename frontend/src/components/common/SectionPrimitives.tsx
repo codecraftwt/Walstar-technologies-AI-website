@@ -46,7 +46,12 @@ export function renderTextWithBreaks(text?: string | null): ReactNode {
       lower.includes('desktop-line-break') ||
       part === '\n'
     ) {
-      return <br key={index} className="desktop-line-break d" />;
+      return (
+        <span key={index}>
+          {' '}
+          <br className="hidden md:inline" />
+        </span>
+      );
     }
     if (lower.startsWith('<br')) {
       return <br key={index} />;

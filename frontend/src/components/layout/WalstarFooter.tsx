@@ -31,18 +31,21 @@ export function WalstarCtaBand({
 }) {
   return (
     <section
-      className={`section-container-80 relative z-10 rounded-2xl bg-[#0077ed] text-white shadow-lg ${
+      className={`section-container-80 relative z-10 rounded-2xl border border-[#A6D4FF] bg-[#DDEFFF] text-[#11142d] shadow-lg ${
         inline ? 'my-8' : '-mb-10 md:-mb-12'
       }`}
       aria-label={cleanPill(section.pill) || 'Call to action'}
     >
       <div className="flex flex-col items-start justify-between gap-6 px-6 py-7 md:flex-row md:items-center md:px-10 md:py-8">
         <div>
-          <h3 className="text-xl font-medium leading-snug text-white md:text-2xl">
+          <span className="section-pill mb-3 inline-flex">
+            {cleanPill(section.pill) || 'CTA'}
+          </span>
+          <h3 className="text-xl font-medium leading-snug text-[#11142d] md:text-2xl">
             {renderMultilineText(section.heading)}
           </h3>
           {section.subheading ? (
-            <p className="mt-2 text-xs leading-relaxed text-white/85 md:text-sm">
+            <p className="mt-2 text-xs leading-relaxed text-[#4f5872] md:text-sm">
               {renderMultilineText(section.subheading)}
             </p>
           ) : null}
@@ -207,7 +210,7 @@ export function WalstarFooter({
   const logoUrl = getStrapiMediaUrl(resolved.logoImage?.url);
   const aboutLogoUrl = resolveAboutLogoUrl(resolved.aboutLogo);
 
-  const showCtaBand = footer?.ctaBandShow ?? Boolean(trailingCta);
+  const showCtaBand = footer?.ctaBandShow ?? true;
   const resolvedCtaBand: CtaBandSection | null = showCtaBand
     ? {
         __component: 'sections.cta-band',
@@ -215,15 +218,15 @@ export function WalstarFooter({
         heading:
           footer?.ctaBandHeading ||
           trailingCta?.heading ||
-          'Still have a question?',
+          'For Instant Support, Please Contact Us',
         subheading:
           footer?.ctaBandSubheading ||
           trailingCta?.subheading ||
-          'Our team is happy to help.',
+          'Have a project in mind?',
         buttonLabel:
           footer?.ctaBandButtonLabel ||
           trailingCta?.buttonLabel ||
-          'Talk to Our Team ↗',
+          'Connect With Us ↗',
         buttonHref:
           footer?.ctaBandButtonHref ||
           trailingCta?.buttonHref ||
@@ -487,7 +490,7 @@ export function WalstarFooter({
                     aria-label={social.platform}
                     title={social.platform}
                     className={
-                      'grid h-[26px] w-[26px] place-items-center rounded-[5px] bg-transparent transition-colors overflow-hidden [&_svg]:text-current [&_svg]:fill-current'
+                      'grid h-5 w-5 place-items-center rounded-[5px] bg-transparent transition-colors overflow-hidden [&_svg]:text-current [&_svg]:fill-current'
                     }
                     target={openNewTab ? '_blank' : undefined}
                     rel={openNewTab ? 'noopener noreferrer' : undefined}

@@ -682,11 +682,11 @@ export function CapabilitiesBlock({
         aria-labelledby="capabilities-title"
       >
         <div className="mx-auto w-full">
-          <div className="flex w-full flex-col items-center text-center">
+          <div className="flex w-full flex-col items-center text-center px-4">
             <span className="section-pill mx-auto">{pill}</span>
             <h2
               id="capabilities-title"
-              className="mx-auto my-4 w-full text-center font-[Urbanist,Poppins,system-ui,sans-serif] text-[clamp(28px,2.7vw,44px)] font-semibold leading-[1.18] tracking-[-0.015em] text-white"
+              className=" mx-3 sm:mx-auto my-4 w-full text-center font-[Urbanist,Poppins,system-ui,sans-serif] text-[clamp(28px,2.7vw,44px)] font-semibold leading-[1.18] tracking-[-0.015em] text-white"
             >
               {renderHeadingParts(prefix, serif, suffix)}
             </h2>

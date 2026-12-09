@@ -82,7 +82,7 @@ export function ContactSectionView({
   return (
     <section className="w-full py-2" id="contact-form">
       <div className="section-container-90">
-        <div className="rounded-[24px] bg-[#DDEFFF] py-12 md:py-16">
+        <div className="rounded-[24px] bg-[#DDEFFF] py-6 md:py-16">
           <div className="section-container-80 grid grid-cols-1 items-start gap-8 lg:grid-cols-[0.9fr_1.35fr] lg:gap-8">
             <div className="flex flex-col items-start gap-4">
               {pillText ? <span className="section-pill">{pillText}</span> : null}

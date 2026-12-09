@@ -54,7 +54,7 @@ export function BenefitsSection({ section }: { section: SvcBenefitsSection }) {
               return (
                 <article
                   key={`${item.title}-${item.id ?? idx}`}
-                  className={`group flex min-h-[300px] w-full cursor-pointer flex-col rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#001930] hover:bg-[#001930] hover:shadow-[0_18px_40px_rgba(0,25,48,0.22)] ${alignClass}`}
+                  className={`group flex w-full cursor-pointer flex-col rounded-2xl border border-[#e2e8f0] bg-[#f8fafc] p-5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#001930] hover:bg-[#001930] hover:shadow-[0_18px_40px_rgba(0,25,48,0.22)] md:min-h-[300px] ${alignClass}`}
                 >
                   <div
                     className="mb-5 flex h-12 w-full shrink-0 items-center justify-center rounded-lg border border-[#C3E0FC] bg-[#DDEFFF] text-[#2B8AEF] transition-colors duration-300 group-hover:border-[#1E4468] group-hover:bg-[#102E4A] group-hover:text-white [&_svg]:h-6 [&_svg]:w-6 [&_svg]:stroke-current"

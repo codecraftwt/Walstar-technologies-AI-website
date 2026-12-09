@@ -760,7 +760,7 @@ export function Navbar({
         ref={navRef}
         className={cx(
           'mx-auto flex w-full max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10',
-          scrolled ? 'min-h-[58px] py-1.5' : 'min-h-[76px] py-3'
+          scrolled ? 'min-h-[58px] py-2 pt-2' : 'min-h-[76px] py-3 pt-3 md:pt-8'
         )}
         aria-label={data.name || 'Primary navigation'}
       >

@@ -563,10 +563,10 @@ export interface ApiFooterFooter extends Struct.CollectionTypeSchema {
     ctaBandButtonLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Talk to Our Team \u2197'>;
     ctaBandHeading: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Still have a question?'>;
+      Schema.Attribute.DefaultTo<'For Instant Support, Please Contact Us'>;
     ctaBandShow: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     ctaBandSubheading: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Our team is happy to help.'>;
+      Schema.Attribute.DefaultTo<'Have a project in mind?'>;
     ctaLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Contact Now \u2197'>;
     ctaOpenInNewTab: Schema.Attribute.Boolean &

@@ -83,7 +83,7 @@ function ApproachGridCard({
         )}
       </div>
       <div className="flex flex-col gap-1.5">
-        <h3 className="m-0 text-base font-medium leading-snug text-[#0b1d36]">
+        <h3 className="m-0 text-sm sm:text-base font-medium leading-snug text-[#0b1d36]">
           {item.title}
         </h3>
         {points.length > 0 ? (

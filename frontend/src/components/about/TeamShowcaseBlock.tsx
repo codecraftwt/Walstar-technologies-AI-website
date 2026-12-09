@@ -260,7 +260,7 @@ export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection })
   return (
     <section className="w-full bg-[#DDEFFF] py-10 md:py-14" id="leadership">
       <div className="section-container-80">
-        <div className="mb-10 flex flex-col items-center text-center">
+        <div className="mb-6 flex flex-col items-center text-center">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading mt-2 text-center">
             {renderHeadingParts(teamPrefix, teamSerif, teamSuffix)}

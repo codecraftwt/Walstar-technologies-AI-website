@@ -89,6 +89,9 @@ function InteractiveSolutionsMarquee({
   const scrollTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const startXRef = useRef(0);
   const startPosRef = useRef(0);
+  const lastXRef = useRef(0);
+  const lastMoveTimeRef = useRef(0);
+  const velocityRef = useRef(0);
   const movedRef = useRef(false);
   const lastTimeRef = useRef<number>(performance.now());
   const rafRef = useRef<number | null>(null);
@@ -110,11 +113,16 @@ function InteractiveSolutionsMarquee({
 
         // Auto-scroll continuously unless actively dragging or wheel-scrolling
         if (!isDraggingRef.current && !isUserScrollingRef.current && cycleWidth > 0) {
-          const pixelsPerSecond = cycleWidth / Math.max(8, speed);
           const safeDt = Math.min(dt, 0.05);
-          const delta = pixelsPerSecond * safeDt * (direction === 'right' ? -1 : 1);
-
-          posRef.current += delta;
+          if (Math.abs(velocityRef.current) > 0.25) {
+            posRef.current += velocityRef.current * (safeDt * 60);
+            velocityRef.current *= Math.pow(0.92, safeDt * 60);
+          } else {
+            velocityRef.current = 0;
+            const pixelsPerSecond = cycleWidth / Math.max(8, speed);
+            const delta = pixelsPerSecond * safeDt * (direction === 'right' ? -1 : 1);
+            posRef.current += delta;
+          }
 
           // Wrap around seamlessly
           if (posRef.current >= cycleWidth) {
@@ -158,14 +166,27 @@ function InteractiveSolutionsMarquee({
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     isDraggingRef.current = true;
     startXRef.current = e.clientX;
+    lastXRef.current = e.clientX;
+    lastMoveTimeRef.current = performance.now();
+    velocityRef.current = 0;
     startPosRef.current = posRef.current;
     movedRef.current = false;
     setIsGrabbing(true);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {}
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current) return;
-    const dx = e.clientX - startXRef.current;
+    const now = performance.now();
+    const dt = Math.max(1, now - lastMoveTimeRef.current);
+    const stepDx = e.clientX - lastXRef.current;
+    velocityRef.current = (-stepDx * 1.4 / dt) * 16;
+    lastXRef.current = e.clientX;
+    lastMoveTimeRef.current = now;
+
+    const dx = (e.clientX - startXRef.current) * 1.4;
     if (Math.abs(dx) > 4) {
       movedRef.current = true;
     }
@@ -368,8 +389,8 @@ export function SolutionsGridBlock({ section }: { section: SolutionsGridSection 
 
   return (
     <section
-      className={`w-full py-10 md:py-14 ${
-        section.hasTopOverlap !== false ? '-mt-4 pt-12 md:pt-14' : ''
+      className={`w-full py-6 md:py-14 ${
+        section.hasTopOverlap !== false ? '-mt-4 pt-6 md:pt-14' : ''
       }`}
       id="solutions-grid"
     >

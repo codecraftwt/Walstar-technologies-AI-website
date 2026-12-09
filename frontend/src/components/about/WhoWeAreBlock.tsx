@@ -20,7 +20,7 @@ export function WhoWeAreBlock({ section }: { section: WhoWeAreSection }) {
   const serif = resolveHeadingText(section.headingSerif, 'what’s next');
 
   return (
-    <section className="w-full bg-[#F3F4F6] py-10 md:py-14" id="who-we-are">
+    <section className="w-full bg-[#F3F4F6] py-6 md:py-14" id="who-we-are">
       <div className="section-container-80 grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div
           className="relative min-h-[260px] w-full overflow-hidden rounded-2xl bg-[#f1f3f6] md:min-h-[380px]"

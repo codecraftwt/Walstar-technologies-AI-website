@@ -186,7 +186,7 @@ export function JourneyStatsBlock({ section }: { section: JourneyStatsSection })
   return (
     <section className="w-full py-2" id="journey-stats">
       <div className="section-container-90">
-        <div className="rounded-[24px] bg-[#DDEFFF] pt-10 pb-20 md:pt-20 md:pb-32">
+        <div className="rounded-[24px] bg-[#DDEFFF] pt-6 pb-20 md:pt-20 md:pb-32">
           <div className="section-container-80 grid grid-cols-1 gap-8 md:gap-10 lg:grid-cols-[1fr_1.15fr] lg:items-center lg:gap-14">
             <div className="flex flex-col items-start gap-3">
               <span className="section-pill">{pillText}</span>

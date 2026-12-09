@@ -455,7 +455,7 @@ export function ServiceGrid({
 
   return (
     <section
-      className="w-full bg-[#f3f4f6] py-[56px] pb-[72px] md:py-[72px] md:pb-[96px]"
+      className="w-full bg-[#f3f4f6] py-5 md:py-[72px] md:pb-[96px]"
       aria-labelledby="services-title"
     >
       <div className="section-container-80">

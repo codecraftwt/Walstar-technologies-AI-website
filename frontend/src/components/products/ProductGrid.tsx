@@ -25,9 +25,9 @@ export function ProductGrid({
   const items = products && products.length > 0 ? products : DEFAULT_PRODUCTS;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-10 sm:py-14">
+    <section className="w-full bg-[#f5f6f8] py-6 sm:py-14">
       <div className="section-container-80">
-        <header className="mb-10 flex flex-col items-center text-center">
+        <header className="mb-6 flex flex-col items-center text-center">
           <span className="section-pill">{cleanPill(pill) || 'PRODUCTS'}</span>
           <h2 className="section-heading mt-2 text-center">
             {renderHeadingParts(headingPrefix, headingSerif)}

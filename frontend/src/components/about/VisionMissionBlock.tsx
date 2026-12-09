@@ -26,9 +26,9 @@ export function VisionMissionBlock({ section }: { section: VisionMissionSection 
   const isAnyHovered = hoveredCard !== null;
 
   return (
-    <section className="w-full py-10 md:py-14" id="vision-mission">
+    <section className="w-full py-6 md:py-14" id="vision-mission">
       <div className="section-container-80">
-        <div className="mb-10 flex flex-col items-center text-center">
+        <div className="mb-6 flex flex-col items-center text-center">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading mt-2 text-center">
             {renderHeadingParts(vmPrefix, vmSerif, vmSuffix)}

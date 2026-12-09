@@ -120,7 +120,7 @@ export function WhyChooseBlock({ section }: { section: WhyChooseSection }) {
   return (
     <div className="w-full py-2" id="why-choose">
       <div className="section-container-90">
-        <section className="rounded-[24px] bg-[#DDEFFF] py-12 md:py-16">
+        <section className="rounded-[24px] bg-[#DDEFFF] py-6 md:py-16">
           <div className="section-container-80">
             <div className="flex flex-col items-center text-center">
               <span className="section-pill">{pillText}</span>

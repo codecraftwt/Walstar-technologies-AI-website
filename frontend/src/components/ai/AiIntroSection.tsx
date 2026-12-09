@@ -34,7 +34,7 @@ export function AiIntroSection({ section }: { section: SvcIntroSection }) {
 
   return (
     <section className="w-full bg-[#f5f6f8] py-6 md:py-12">
-      <div className="section-container-80 grid grid-cols-1 items-center gap-9 lg:grid-cols-[minmax(320px,490px)_1fr] lg:gap-16">
+      <div className="section-container-80 grid grid-cols-1 items-center gap-9 lg:grid-cols-[minmax(320px,490px)_1fr] lg:gap-12">
         <div
           className="group relative w-full overflow-hidden rounded-[24px] bg-[#edf6ff] shadow-[0_12px_32px_rgba(0,25,48,0.07)] transition-all duration-500 ease-out [perspective:1000px] hover:-translate-y-1.5 hover:shadow-[0_24px_48px_rgba(0,25,48,0.14)]"
           role="img"

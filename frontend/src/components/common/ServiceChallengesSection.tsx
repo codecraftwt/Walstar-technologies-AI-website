@@ -71,7 +71,7 @@ export function ServiceChallengesSection({
                   {renderChallengeIcon(item.icon, idx)}
                 </div>
                 <div className="flex flex-col gap-1">
-                  <h3 className="text-[16px] font-medium leading-snug text-[#001930] sm:text-[18px]">
+                  <h3 className="text-xs font-medium leading-snug text-[#001930] sm:text-sm">
                     {item.title}
                   </h3>
                   {item.description ? (

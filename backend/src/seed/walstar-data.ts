@@ -1251,10 +1251,10 @@ export const INITIAL_PAGES = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
-        heading: 'Still have a question?',
-        subheading: 'Our team is happy to help.',
-        buttonLabel: 'Talk to Our Team ↗',
+        pill: 'CTA',
+        heading: 'For Instant Support, Please Contact Us',
+        subheading: 'Have a project in mind?',
+        buttonLabel: 'Connect With Us ↗',
         buttonHref: '/contact',
       },
     ],
@@ -1318,9 +1318,9 @@ export const INITIAL_PAGES = [
       {
         ...SHARED_CTA_BAND,
         pill: 'CTA',
-        heading: 'Still have a question?',
-        subheading: 'Our team is happy to help.',
-        buttonLabel: 'Talk to Our Team ↗',
+        heading: 'For Instant Support, Please Contact Us',
+        subheading: 'Have a project in mind?',
+        buttonLabel: 'Connect With Us ↗',
         buttonHref: '#',
       },
     ],
@@ -1526,7 +1526,7 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-benefits' as const,
         pill: '● Benefits',
         headingPrefix: 'What an AI Automation do',
-        headingSerif: 'for Your Business?',
+        headingSerif: '\nfor Your Business?',
         benefitItems: [
           {
             icon: '◷',
@@ -1635,7 +1635,7 @@ export const INITIAL_PAGES = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
+        pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
@@ -1913,7 +1913,7 @@ export const INITIAL_PAGES = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
+        pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
@@ -4204,7 +4204,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● CTA',
+        pill: 'CTA',
         headingPrefix: 'Looking for a Reliable\n',
         headingSerif: 'Development Partner?',
         headingSuffix: '',

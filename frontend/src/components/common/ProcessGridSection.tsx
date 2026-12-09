@@ -60,7 +60,7 @@ export function ProcessGridSection({
 
   return (
     <section className="w-full bg-[#F3F4F6] pt-4 sm:pt-1">
-      <div className="section-container-90 rounded-sm bg-[#DDEFFF] py-14 md:rounded-sm md:py-14">
+      <div className="section-container-90 rounded-sm bg-[#DDEFFF] py-6 md:rounded-sm md:py-14">
         <div className="section-container-80">
           <header className="flex flex-col items-center text-center">
             <p className="section-pill">{pillText}</p>

@@ -31,9 +31,9 @@ export function ProductsShowcaseBlock({
   );
 
   return (
-    <section className="w-full bg-[#F3F4F6] py-10 md:py-14" id="prod">
+    <section className="w-full bg-[#F3F4F6] py-6 md:py-14" id="prod">
       <div className="section-container-90 mx-auto">
-        <div className="mb-10 flex flex-col items-center text-center">
+        <div className="mb-6 flex flex-col items-center text-center">
           {section.tag ? <span className="section-pill">{cleanPill(section.tag)}</span> : null}
           <h2 className="section-heading mt-3 text-center">
             <span className="block">{renderMultilineText(section.headingPrefix)}</span>
