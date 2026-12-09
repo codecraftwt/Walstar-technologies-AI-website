@@ -226,6 +226,8 @@ export function NricircleScreen({
         services={data.services}
         products={data.products}
         includeNavbar={true}
+        pageType="service"
+        currentPath="/products/nri-circle"
       />
 
       <ServiceIntroSection section={intro1} />

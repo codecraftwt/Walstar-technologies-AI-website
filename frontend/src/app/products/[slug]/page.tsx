@@ -5,7 +5,14 @@ import { Suspense } from 'react';
 import { DetailShell } from '@/components/common/DetailShell';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { getLandingData, getProductBySlug, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
+import { ChatWalstargroupScreen } from '@/screens/products/ChatWalstargroupScreen';
+import { MultispecialtyHospitalScreen } from '@/screens/products/MultispecialtyHospitalScreen';
 import { NricircleScreen } from '@/screens/products/NricircleScreen';
+import { PanchayatProScreen } from '@/screens/products/PanchayatProScreen';
+import { SmartAptitudeScreen } from '@/screens/products/SmartAptitudeScreen';
+import { SwiftReachScreen } from '@/screens/products/SwiftReachScreen';
+import { Talk2siteScreen } from '@/screens/products/Talk2siteScreen';
+import { TeamTrackifyScreen } from '@/screens/products/TeamTrackifyScreen';
 
 async function ProductContent({
   params,
@@ -61,6 +68,17 @@ async function ProductContent({
   );
 }
 
+const PRODUCT_SCREENS = {
+  'nri-circle': NricircleScreen,
+  talk2site: Talk2siteScreen,
+  'panchayat-pro': PanchayatProScreen,
+  'smart-aptitude': SmartAptitudeScreen,
+  'multispecialty-hospital': MultispecialtyHospitalScreen,
+  'swift-reach': SwiftReachScreen,
+  'chat-walstargroup': ChatWalstargroupScreen,
+  'team-trackify': TeamTrackifyScreen,
+} as const;
+
 async function ProductRouteContent({
   params,
 }: {
@@ -68,12 +86,14 @@ async function ProductRouteContent({
 }) {
   await connection();
   const { slug } = await params;
-  if (decodeURIComponent(slug) === 'nri-circle') {
-    const [landingData, nriPageRes] = await Promise.all([
+  const decodedSlug = decodeURIComponent(slug);
+  const Screen = PRODUCT_SCREENS[decodedSlug as keyof typeof PRODUCT_SCREENS];
+  if (Screen) {
+    const [landingData, pageRes] = await Promise.all([
       getLandingData(),
-      getResolvedPageBySlug('nri-circle'),
+      getResolvedPageBySlug(decodedSlug),
     ]);
-    return <NricircleScreen data={landingData.data} page={nriPageRes.data?.page} />;
+    return <Screen data={landingData.data} page={pageRes.data?.page} />;
   }
 
   return (

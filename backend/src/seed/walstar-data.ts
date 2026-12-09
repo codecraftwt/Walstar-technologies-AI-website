@@ -4362,6 +4362,1026 @@ export const INITIAL_PAGES = [
     ],
   },
   {
+    title: 'Talk2Site',
+    slug: 'talk2site',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 18,
+    seo: {
+      metaTitle: 'Talk2Site | Walstar Technologies',
+      metaDescription:
+        'AI chatbot SaaS for website automation, lead generation, and 24/7 customer support.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Talk2Site',
+        headlinePrefix: 'AI Chatbot SaaS For',
+        headlineSerif: 'Website Automation',
+        headlineSuffix: '& Lead Generation',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'Turn Every Website Visit Into\n',
+        headingSerif: 'A Qualified Conversation',
+        description:
+          'Talk2Site turns business websites into a 24/7 AI sales and support assistant that engages visitors in real time, answers questions, qualifies leads, and drives conversions without manual delays.\nBuilt for modern businesses that cannot afford missed inquiries, it delivers instant, accurate responses around the clock while routing qualified prospects directly into your sales pipeline.',
+        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'OVERVIEW',
+        headingPrefix: 'What Is ',
+        headingSerif: 'Talk2Site?',
+        description:
+          'Talk2Site is an AI-powered chatbot SaaS platform designed to automate customer engagement and lead capture on your website.\nInstead of static contact forms or slow email replies, Talk2Site greets visitors, understands their intent, answers product or service questions, and qualifies leads in real time across multiple languages.',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'CAPABILITIES',
+        headingPrefix: 'One AI Assistant. Multiple\n',
+        headingSerif: 'Growth Workflows',
+        description:
+          'Everything your website needs to engage visitors, qualify leads, and automate support 24/7.',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: '💬',
+            title: 'AI-Powered Conversations',
+            description:
+              'Delivers accurate, human-like responses in real time to handle visitor questions and guide users.',
+          },
+          {
+            icon: '🎯',
+            title: 'Lead Generation & Qualification',
+            description:
+              'Captures and qualifies prospective customers around the clock without manual intervention.',
+          },
+          {
+            icon: '⚙',
+            title: 'Custom Chatbot Workflows',
+            description:
+              'Tailors conversation journeys for customer support, sales, or onboarding.',
+          },
+          {
+            icon: '🌐',
+            title: 'Multi-Language Support',
+            description:
+              'Communicates across multiple languages to serve broader regional and global audiences.',
+          },
+          {
+            icon: '🔗',
+            title: 'CRM & Third-Party Integrations',
+            description:
+              'Connects with CRM systems, email tools, and business applications to sync leads and workflows.',
+          },
+          {
+            icon: '📊',
+            title: 'Analytics & Insights',
+            description:
+              'Tracks performance metrics, user behavior, and chatbot effectiveness via reporting dashboards.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'PROCESS',
+        headingPrefix: 'How Talk2Site ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Connect Your\nWebsite',
+            description:
+              'Embed Talk2Site on your site and train it on your pages, FAQs, and product details.',
+          },
+          {
+            number: '02',
+            title: 'Engage\nVisitors 24/7',
+            description:
+              'The AI assistant greets visitors in real time, answers questions, and guides them.',
+          },
+          {
+            number: '03',
+            title: 'Qualify &\nCapture Leads',
+            description:
+              'Custom workflows collect contact details and qualify intent automatically.',
+          },
+          {
+            number: '04',
+            title: 'Sync &\nOptimize',
+            description:
+              'Leads sync to your CRM while analytics dashboards track conversions and performance.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'WHY US',
+        headingPrefix: 'Why Talk2Site\n',
+        headingSerif: 'Stands Out',
+        description:
+          'Talk2Site boosts conversions and customer satisfaction with 24/7 responsiveness while lowering repetitive support workload and operational costs.',
+        cards: [
+          { icon: '⚡', title: '24/7 instant responsiveness' },
+          { icon: '🎯', title: 'Higher lead conversion rates' },
+          { icon: '📉', title: 'Lower repetitive support workload' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: 'Ready to Automate Your ',
+        headingSerif: 'Website Conversations?',
+        description1:
+          'Turn your website into a 24/7 AI sales and support engine with Talk2Site.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a free consultation ↗',
+        btn2Href: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'Panchayat Pro',
+    slug: 'panchayat-pro',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 19,
+    seo: {
+      metaTitle: 'Panchayat Pro | Walstar Technologies',
+      metaDescription:
+        'Digital Gram Panchayat and village management platform for paperless administration.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Panchayat Pro',
+        headlinePrefix: 'Digital Gram Panchayat &',
+        headlineSerif: 'Village Management',
+        headlineSuffix: 'Platform',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'Modernizing Village Governance\n',
+        headingSerif: 'With Paperless Precision',
+        description:
+          'Panchayat Pro is a digital management platform built to make village and Gram Panchayat administration simpler, faster, more accurate, and paperless—with dedicated focus on Gram Panchayats in Maharashtra as well as community request and record workflows.\nIt replaces manual registers and fragmented paperwork with a unified digital system for certificates, tax collection, citizen requests, and transparent reporting.',
+        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'OVERVIEW',
+        headingPrefix: 'What Is ',
+        headingSerif: 'Panchayat Pro?',
+        description:
+          'Panchayat Pro empowers Gram Panchayats to digitize village records, issue civic certificates, collect taxes online, and handle citizen requests from one centralized portal.\nDesigned for both administrators and residents, it streamlines Namuna 8, 9, and 10 workflows, improves transparency, and provides data analytics for local development planning.',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'CAPABILITIES',
+        headingPrefix: 'One Platform. Complete\n',
+        headingSerif: 'Gram Panchayat Control',
+        description:
+          'Everything a Gram Panchayat needs to digitize records, serve citizens faster, and manage village administration.',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: '📁',
+            title: 'Paperless Administration & Records',
+            description:
+              'Digitizes Gram Panchayat documentation and village records to reduce paperwork, time, and administrative effort.',
+          },
+          {
+            icon: '📜',
+            title: 'Certificates & Civic Workflows',
+            description:
+              'Supports workflows for property tax, birth, death, marriage, and residence certificates, plus Namuna 8, 9, and 10.',
+          },
+          {
+            icon: '💳',
+            title: 'Online Tax & Fee Payments',
+            description:
+              'Enables convenient citizen payments across methods such as cash, UPI, and net banking.',
+          },
+          {
+            icon: '📢',
+            title: 'Citizen Requests & Announcements',
+            description:
+              'Allows residents to submit service requests, track issues, and view local announcements while administrators share updates.',
+          },
+          {
+            icon: '📊',
+            title: 'Data Analytics & Custom Reports',
+            description:
+              'Provides structured reporting and insights to support village development planning and audits.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'PROCESS',
+        headingPrefix: 'How Panchayat Pro ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Digitize\nVillage Records',
+            description:
+              'Onboard Gram Panchayat registers, property records, and Namuna 8, 9, and 10 data into the system.',
+          },
+          {
+            number: '02',
+            title: 'Submit Citizen\nRequests',
+            description:
+              'Residents apply for certificates, submit service requests, or pay property taxes via UPI, net banking, or cash.',
+          },
+          {
+            number: '03',
+            title: 'Process &\nVerify',
+            description:
+              'Administrators review, approve, and issue digital certificates with full audit trails.',
+          },
+          {
+            number: '04',
+            title: 'Track &\nReport',
+            description:
+              'Generate custom reports, publish announcements, and monitor village development metrics.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'WHY US',
+        headingPrefix: 'Why Panchayat Pro\n',
+        headingSerif: 'Stands Out',
+        description:
+          'Panchayat Pro streamlines village record-keeping, speeds up citizen services and fee collection, and improves transparency and reporting across Gram Panchayats.',
+        cards: [
+          { icon: '✓', title: 'Paperless & accurate records' },
+          { icon: '⚡', title: 'Faster citizen service delivery' },
+          { icon: '⊞', title: 'Transparent reporting & analytics' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: 'Ready to Digitize Your ',
+        headingSerif: 'Gram Panchayat?',
+        description1:
+          'Bring paperless efficiency, online tax collection, and transparent citizen services to your village with Panchayat Pro.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a free consultation ↗',
+        btn2Href: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'Smart Aptitude',
+    slug: 'smart-aptitude',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 20,
+    seo: {
+      metaTitle: 'Smart Aptitude | Walstar Technologies',
+      metaDescription:
+        'Multi-tenant online assessment and aptitude examination platform.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Smart Aptitude',
+        headlinePrefix: 'Multi-Tenant Online',
+        headlineSerif: 'Assessment & Aptitude',
+        headlineSuffix: 'Examination Platform',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'Conduct Secure Online Exams\n',
+        headingSerif: 'At Any Scale',
+        description:
+          'Smart Aptitude (SmartApti) is a multi-tenant online assessment platform that lets institutions and organizations create, conduct, proctor, evaluate, and analyze aptitude exams from a centralized dashboard across small tests or large candidate drives.\nWith AI-assisted question generation, automated grading, and built-in exam integrity controls, SmartApti eliminates manual bottlenecks from start to finish.',
+        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'OVERVIEW',
+        headingPrefix: 'What Is ',
+        headingSerif: 'Smart Aptitude?',
+        description:
+          'SmartApti brings question banks, candidate management, proctoring controls, automated evaluation, and real-time analytics together in one multi-device portal.\nWhether you are running campus placement drives, institutional assessments, or corporate hiring tests, candidates can take exams seamlessly on desktops, tablets, or smartphones.',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'CAPABILITIES',
+        headingPrefix: 'One Portal. Complete\n',
+        headingSerif: 'Assessment Control',
+        description:
+          'Everything institutions and hiring teams need to author, proctor, grade, and analyze online aptitude tests.',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: '📝',
+            title: 'Online Examination Management',
+            description:
+              'Configure and run aptitude tests through a structured, centralized digital portal.',
+          },
+          {
+            icon: '🧠',
+            title: 'Question Bank & AI Generation',
+            description:
+              'Organize questions by subject, topic, difficulty, and type, or generate aptitude questions with AI assistance.',
+          },
+          {
+            icon: '🛡',
+            title: 'Candidate & Exam Security Controls',
+            description:
+              'Manage exam codes alongside tab-switch detection, full-screen mode, IP restrictions, and auto-submission.',
+          },
+          {
+            icon: '⚡',
+            title: 'Automated Evaluation & Bulk Ops',
+            description:
+              'Grade submissions automatically, bulk-import questions and candidates via CSV/Excel, and export in CSV, PDF, or Excel.',
+          },
+          {
+            icon: '📊',
+            title: 'Real-Time Analytics & Multi-Device',
+            description:
+              'Inspect candidate scores, performance trends, and question-level insights across desktops, tablets, and smartphones.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'PROCESS',
+        headingPrefix: 'How Smart Aptitude ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Build Your\nQuestion Bank',
+            description:
+              'Import questions via CSV/Excel or generate topic-wise aptitude questions using AI.',
+          },
+          {
+            number: '02',
+            title: 'Configure &\nSecure Exam',
+            description:
+              'Set exam codes, time limits, full-screen enforcement, tab-switch detection, and IP rules.',
+          },
+          {
+            number: '03',
+            title: 'Conduct\nOnline Test',
+            description:
+              'Candidates complete the assessment on desktop, tablet, or mobile with automated submission.',
+          },
+          {
+            number: '04',
+            title: 'Evaluate &\nExport Reports',
+            description:
+              'Review instant scores, question-level analytics, and export results in CSV, PDF, or Excel.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'WHY US',
+        headingPrefix: 'Why Smart Aptitude\n',
+        headingSerif: 'Stands Out',
+        description:
+          'Smart Aptitude cuts manual grading time, safeguards exam integrity, and gives administrators instant analytics across devices.',
+        cards: [
+          { icon: '⚡', title: 'Zero manual grading effort' },
+          { icon: '🛡', title: 'Built-in exam integrity controls' },
+          { icon: '📊', title: 'Instant multi-device analytics' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: 'Ready to Modernize Your ',
+        headingSerif: 'Online Assessments?',
+        description1:
+          'Run secure, scalable aptitude exams with automated grading and instant analytics using Smart Aptitude.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a free consultation ↗',
+        btn2Href: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'Multispecialty Hospital',
+    slug: 'multispecialty-hospital',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 21,
+    seo: {
+      metaTitle: 'Multispecialty Hospital | Walstar Technologies',
+      metaDescription:
+        'All-in-one cloud healthcare and hospital management platform.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Multispecialty Hospital',
+        headlinePrefix: 'All-In-One Cloud',
+        headlineSerif: 'Healthcare & Hospital',
+        headlineSuffix: 'Management Platform',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'Unified Hospital Operations\n',
+        headingSerif: 'For Better Patient Care',
+        description:
+          'Multispecialty Hospital Management System is a unified cloud-based healthcare platform for clinics and multispecialty hospitals that connects patient care, appointments, diagnostics, pharmacy, billing, and analytics.\nBy bringing every department onto a single real-time system, healthcare teams reduce manual errors and focus more time on patients.',
+        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'OVERVIEW',
+        headingPrefix: 'What Is ',
+        headingSerif: 'Multispecialty Hospital?',
+        description:
+          'Designed for both growing clinics and full-scale multispecialty hospitals, the platform centralizes Electronic Medical Records (EMR), appointment scheduling, lab and pharmacy coordination, and automated billing & insurance claims.\nAuthorized staff can access real-time dashboards and patient histories securely from any location.',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'CAPABILITIES',
+        headingPrefix: 'One Cloud Platform. Complete\n',
+        headingSerif: 'Hospital Coordination',
+        description:
+          'Everything clinics and multispecialty hospitals need to connect clinical care, diagnostics, and administration.',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: '🩺',
+            title: 'Electronic Medical Records (EMR)',
+            description:
+              'Maintains centralized, accurate patient records for faster, informed treatment decisions.',
+          },
+          {
+            icon: '📅',
+            title: 'Appointment & Patient Flow',
+            description:
+              'Simplifies scheduling, reduces waiting times, and coordinates clinic or hospital visits.',
+          },
+          {
+            icon: '💳',
+            title: 'Billing & Insurance Processing',
+            description:
+              'Automates billing operations and supports insurance claim workflows with higher accuracy.',
+          },
+          {
+            icon: '🧪',
+            title: 'Lab & Pharmacy Integration',
+            description:
+              'Connects diagnostic labs and pharmacy operations with clinical workflows for smoother coordination.',
+          },
+          {
+            icon: '📊',
+            title: 'Real-Time Analytics & Cloud Access',
+            description:
+              'Offers reporting dashboards and scalable cloud access from authorized locations.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'PROCESS',
+        headingPrefix: 'How Hospital Management ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Register &\nSchedule',
+            description:
+              'Book appointments and manage patient check-ins to minimize waiting times.',
+          },
+          {
+            number: '02',
+            title: 'Clinical Care\n& EMR',
+            description:
+              'Doctors access centralized EMR histories and record diagnoses and prescriptions.',
+          },
+          {
+            number: '03',
+            title: 'Lab & Pharmacy\nSync',
+            description:
+              'Diagnostic orders and prescriptions flow directly to lab and pharmacy teams.',
+          },
+          {
+            number: '04',
+            title: 'Billing &\nAnalytics',
+            description:
+              'Automate invoices, process insurance claims, and monitor hospital performance in real time.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'WHY US',
+        headingPrefix: 'Why Multispecialty Hospital\n',
+        headingSerif: 'Stands Out',
+        description:
+          'Reduces manual errors, improves inter-departmental coordination, and supports faster, more reliable patient care across your entire healthcare facility.',
+        cards: [
+          { icon: '✓', title: 'Fewer manual & billing errors' },
+          { icon: '🔗', title: 'Seamless inter-department sync' },
+          { icon: '☁', title: 'Scalable cloud access anywhere' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: 'Ready to Streamline Your ',
+        headingSerif: 'Hospital Operations?',
+        description1:
+          'Unify EMR, appointments, labs, pharmacy, and billing in one cloud platform.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a free consultation ↗',
+        btn2Href: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'Swift Reach',
+    slug: 'swift-reach',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 22,
+    seo: {
+      metaTitle: 'Swift Reach | Walstar Technologies',
+      metaDescription:
+        'Smart vehicle service and car care booking app with real-time tracking and payments.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Swift Reach',
+        headlinePrefix: 'Smart Vehicle Service &',
+        headlineSerif: 'Car Care',
+        headlineSuffix: 'Booking App',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'Effortless Car Care,\n',
+        headingSerif: 'Booked In Seconds',
+        description:
+          'Swift Reach is a mobile vehicle-care platform that helps vehicle owners discover, compare, and book car wash, cleaning, and maintenance services from their phones with streamlined booking, tracking, and payments.\nIt removes the hassle of calling workshops or waiting in queues by bringing transparent service options and real-time updates into one mobile app.',
+        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'OVERVIEW',
+        headingPrefix: 'What Is ',
+        headingSerif: 'Swift Reach?',
+        description:
+          'Swift Reach connects vehicle owners with trusted car wash, detailing, and maintenance providers through an intuitive mobile interface.\nUsers can add their vehicles once, browse transparent service details, schedule bookings in a few taps, and track service progress and payments all in one place.',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'CAPABILITIES',
+        headingPrefix: 'One App. Complete\n',
+        headingSerif: 'Vehicle Care Control',
+        description:
+          'Everything vehicle owners and service providers need for fast, transparent car care.',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: '🚗',
+            title: 'Easy Account & Vehicle Setup',
+            description:
+              'Create an account and add personal and vehicle details to get started quickly.',
+          },
+          {
+            icon: '🔍',
+            title: 'Service Discovery & Transparency',
+            description:
+              'Browse car wash, cleaning, and automotive care options with upfront service details before booking.',
+          },
+          {
+            icon: '⚡',
+            title: 'Quick Booking & Tracking',
+            description:
+              'Select a service and place a request in a few steps, supported by real-time tracking, payments, and workflow automation.',
+          },
+          {
+            icon: '📱',
+            title: 'Centralized Vehicle Care',
+            description:
+              'Keep routine vehicle cleaning and maintenance requests organized in one mobile interface.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'PROCESS',
+        headingPrefix: 'How Swift Reach ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Add Your\nVehicle',
+            description:
+              'Create your account and save your vehicle details in seconds.',
+          },
+          {
+            number: '02',
+            title: 'Browse &\nCompare',
+            description:
+              'Explore car wash, cleaning, and maintenance services with upfront pricing and details.',
+          },
+          {
+            number: '03',
+            title: 'Book &\nTrack Live',
+            description:
+              'Place a booking in a few taps and follow real-time service status updates.',
+          },
+          {
+            number: '04',
+            title: 'Pay &\nManage',
+            description:
+              'Complete seamless digital payments and keep all maintenance history in one place.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'WHY US',
+        headingPrefix: 'Why Swift Reach\n',
+        headingSerif: 'Stands Out',
+        description:
+          'Swift Reach makes routine vehicle care easier to schedule and manage while helping service providers streamline operations and customer retention.',
+        cards: [
+          { icon: '⚡', title: 'Fast, tap-and-book scheduling' },
+          { icon: '✓', title: 'Upfront transparent service details' },
+          { icon: '📱', title: 'Real-time tracking & payments' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: 'Ready to Simplify ',
+        headingSerif: 'Vehicle Care?',
+        description1:
+          'Deliver seamless car wash and maintenance bookings with Swift Reach.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a free consultation ↗',
+        btn2Href: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'Chat Walstargroup',
+    slug: 'chat-walstargroup',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 23,
+    seo: {
+      metaTitle: 'Chat Walstargroup | Walstar Technologies',
+      metaDescription:
+        'AI WhatsApp automation, bulk campaigns, and business messaging SaaS.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Chat Walstargroup',
+        headlinePrefix: 'AI WhatsApp Automation &',
+        headlineSerif: 'Business Messaging',
+        headlineSuffix: 'SaaS',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'Turn WhatsApp Into Your\n',
+        headingSerif: 'Highest-Converting Channel',
+        description:
+          'Chat Walstargroup is a WhatsApp marketing, automation, and business messaging platform that helps teams manage customer conversations, run targeted campaigns, and automate responses using AI tools.\nFrom instant AI replies to segmented bulk broadcasts and CRM sync, it scales your customer engagement without adding manual overhead.',
+        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'OVERVIEW',
+        headingPrefix: 'What Is ',
+        headingSerif: 'Chat Walstargroup?',
+        description:
+          'Chat Walstargroup unifies AI chatbots, bulk campaign broadcasting, customer segmentation, and automated sales/support workflows on WhatsApp.\nEvery conversation, campaign metric, and customer profile syncs with your CRM so teams can deliver faster support and stronger sales conversions.',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'CAPABILITIES',
+        headingPrefix: 'One WhatsApp Suite. Full\n',
+        headingSerif: 'Engagement Automation',
+        description:
+          'Everything your sales, marketing, and support teams need to automate WhatsApp at scale.',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: '🤖',
+            title: 'AI Chatbot Automation',
+            description:
+              'Automates replies and handles routine customer queries instantaneously 24/7.',
+          },
+          {
+            icon: '📣',
+            title: 'Bulk Messaging & Campaigns',
+            description:
+              'Runs targeted promotional or update campaigns at scale with high deliverability.',
+          },
+          {
+            icon: '👥',
+            title: 'Customer Segmentation',
+            description:
+              'Groups contacts by behavior or attributes for relevant, personalized outreach.',
+          },
+          {
+            icon: '⚙',
+            title: 'Workflow Automation',
+            description:
+              'Automates sales, support, and engagement sequences across customer touchpoints.',
+          },
+          {
+            icon: '🔗',
+            title: 'CRM Integration',
+            description:
+              'Syncs customer data and messaging history seamlessly with your CRM systems.',
+          },
+          {
+            icon: '📊',
+            title: 'Campaign Analytics',
+            description:
+              'Tracks message delivery, engagement, and campaign performance in real time.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'PROCESS',
+        headingPrefix: 'How Chat Walstargroup ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Connect &\nSegment',
+            description:
+              'Link your WhatsApp Business account, sync CRM contacts, and segment your audience.',
+          },
+          {
+            number: '02',
+            title: 'Build AI\nWorkflows',
+            description:
+              'Configure AI chatbot replies and automated sales or support sequences.',
+          },
+          {
+            number: '03',
+            title: 'Launch\nCampaigns',
+            description:
+              'Send targeted bulk broadcasts and personalized updates to segmented lists.',
+          },
+          {
+            number: '04',
+            title: 'Track &\nConvert',
+            description:
+              'Monitor delivery, engagement, and conversion analytics from one dashboard.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'WHY US',
+        headingPrefix: 'Why Chat Walstargroup\n',
+        headingSerif: 'Stands Out',
+        description:
+          'Chat Walstargroup turns WhatsApp conversations into a scalable channel for faster support, higher engagement, and stronger sales conversions.',
+        cards: [
+          { icon: '⚡', title: 'Instant AI-powered replies' },
+          { icon: '🎯', title: 'Targeted segmented campaigns' },
+          { icon: '🔗', title: 'Seamless CRM & analytics sync' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: 'Ready to Scale Your ',
+        headingSerif: 'WhatsApp Engagement?',
+        description1:
+          'Automate support, run targeted campaigns, and convert more leads with Chat Walstargroup.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a free consultation ↗',
+        btn2Href: '/contact',
+      },
+    ],
+  },
+  {
+    title: 'Team Trackify',
+    slug: 'team-trackify',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 24,
+    seo: {
+      metaTitle: 'Team Trackify | Walstar Technologies',
+      metaDescription:
+        'Field workforce and location tracking software with live GPS, attendance, and task management.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Team Trackify',
+        headlinePrefix: 'Field Workforce &',
+        headlineSerif: 'Location Tracking',
+        headlineSuffix: 'Software',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'Real-Time Visibility Into\n',
+        headingSerif: 'Your Field Operations',
+        description:
+          'Team Trackify is a workforce tracking and field-operations platform that gives managers real-time visibility into employee locations, attendance, routes, and task execution through a centralized system and mobile app support.\nEliminate operational blind spots and empower your field teams with effortless check-ins and live task updates.',
+        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaHref: '#footer-consultation',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'OVERVIEW',
+        headingPrefix: 'What Is ',
+        headingSerif: 'Team Trackify?',
+        description:
+          'Team Trackify combines live GPS tracking, geo-tagged attendance, route history, and field task management into one unified platform.\nManagers gain actionable insights into workforce activity and productivity, while field staff can submit updates and check-ins seamlessly from the mobile app.',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'CAPABILITIES',
+        headingPrefix: 'One Platform. Complete\n',
+        headingSerif: 'Field Accountability',
+        description:
+          'Everything operations managers need to track attendance, routes, and field tasks in real time.',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: '📍',
+            title: 'Live GPS Tracking',
+            description:
+              'Monitors field employee movements in real time across territories.',
+          },
+          {
+            icon: '✓',
+            title: 'Geo-Tagging & Attendance',
+            description:
+              'Verifies attendance and location check-ins to support complete transparency.',
+          },
+          {
+            icon: '🗺',
+            title: 'Route History',
+            description:
+              'Tracks travel routes to review field coverage and optimize daily operations.',
+          },
+          {
+            icon: '📋',
+            title: 'Task Management',
+            description:
+              'Assigns, tracks, and manages field tasks efficiently from a central dashboard.',
+          },
+          {
+            icon: '📊',
+            title: 'Performance Analytics',
+            description:
+              'Delivers insights into workforce activity, attendance, and overall productivity.',
+          },
+          {
+            icon: '📱',
+            title: 'Mobile App Support',
+            description:
+              'Enables field staff to submit easy updates and check-ins while on the move.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'PROCESS',
+        headingPrefix: 'How Team Trackify ',
+        headingSerif: 'Works',
+        steps: [
+          {
+            number: '01',
+            title: 'Geo-Tagged\nCheck-In',
+            description:
+              'Field staff mark attendance with verified GPS and location check-ins via mobile.',
+          },
+          {
+            number: '02',
+            title: 'Assign &\nTrack Tasks',
+            description:
+              'Managers assign field tasks and monitor live GPS movement and route coverage.',
+          },
+          {
+            number: '03',
+            title: 'Submit\nField Updates',
+            description:
+              'Staff log task progress and completion updates directly from the mobile app.',
+          },
+          {
+            number: '04',
+            title: 'Analyze &\nOptimize',
+            description:
+              'Review route history, attendance logs, and productivity analytics to optimize operations.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'WHY US',
+        headingPrefix: 'Why Team Trackify\n',
+        headingSerif: 'Stands Out',
+        description:
+          'Team Trackify improves field accountability, reduces operational blind spots, and helps teams optimize routes and productivity.',
+        cards: [
+          { icon: '📍', title: 'Verified GPS & attendance' },
+          { icon: '🗺', title: 'Optimized field route coverage' },
+          { icon: '📊', title: 'Actionable workforce analytics' },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "LET'S TALK",
+        headingPrefix: 'Ready to Empower Your ',
+        headingSerif: 'Field Workforce?',
+        description1:
+          'Gain real-time visibility into attendance, routes, and field tasks with Team Trackify.',
+        btn1Label: 'Connect Us ↗',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a free consultation ↗',
+        btn2Href: '/contact',
+      },
+    ],
+  },
+  {
     title: 'Rapid Recovery Clinic – Local Growth Campaign',
     slug: 'rapid-recovery-clinic',
     pageType: 'standard',
