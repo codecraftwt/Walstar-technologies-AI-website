@@ -28,6 +28,7 @@ function renderHomeSection(
           section={section}
           navbar={data.navbar ?? data.page.navbar}
           services={data.services}
+          products={data.products}
           siteSetting={data.siteSetting}
           currentPath="/"
           includeNavbar={isFirstHero}
