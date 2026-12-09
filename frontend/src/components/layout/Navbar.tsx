@@ -153,7 +153,7 @@ function productsToSubNavItems(products?: ProductItem[]): (SubNavItem & WithFeat
   return list.map((prod) => ({
     label: prod.name,
     description: prod.tagline || prod.description?.split('\n')[0]?.slice(0, 120) || '',
-    route: prod.slug === 'nri-circle' ? '/products/nri-circle' : '#',
+    route: prod.slug ? `/products/${prod.slug}` : '#',
     page: null,
     badge: null,
     openInNewTab: false,
