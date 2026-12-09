@@ -161,7 +161,7 @@ export function WalstarTopbar({ siteSetting }: { siteSetting: SiteSetting }) {
   return (
     <div className="topbar">
       <div className="wrap !flex !flex-wrap !items-center !justify-between !gap-x-3 !gap-y-1 !py-1.5 sm:!py-2">
-        <div className="topbar-contacts !flex !flex-wrap !items-center !gap-x-3 !gap-y-1 !text-[11px] sm:!text-xs mx-auto">
+        <div className="topbar-contacts !flex !flex-wrap !items-center !gap-x-3 !gap-y-1 !text-[11px] sm:!text-xs mx-auto sm:mx-0">
           {email ? (
             <a href={`mailto:${email}`} className="topbar-item !inline-flex !items-center !gap-1.5 !whitespace-nowrap">
               <ContactGlyph kind="email" media={siteSetting.topbarEmailIcon} />
