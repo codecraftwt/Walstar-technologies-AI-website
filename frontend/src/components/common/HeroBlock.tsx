@@ -73,8 +73,9 @@ export function HeroBlock({
     pageType === 'service' ||
     Boolean(currentPath?.startsWith('/service')) ||
     currentPath === '/custom-software-development';
-  // Contact, about, and service pages share the same compact-hero banner treatment
-  const isContactLikePage = isContactPage || isAboutPage || isServicePage;
+  const isCaseStudiesPage = pageType === 'case-studies';
+  // Contact, about, service, and case-studies pages share the same compact-hero banner treatment
+  const isContactLikePage = isContactPage || isAboutPage || isServicePage || isCaseStudiesPage;
   const HeroWrapper = includeNavbar ? 'header' : 'section';
   const wrapperClass = includeNavbar
     ? [

@@ -5,7 +5,56 @@ import { Suspense } from 'react';
 import { DetailShell } from '@/components/common/DetailShell';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { getCaseStudyBySlug, getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
-import { CaseStudies1Screen } from '@/screens/case-studies/CaseStudies1Screen';
+import { RapidRecoveryClinicScreen } from '@/screens/case-studies/RapidRecoveryClinicScreen';
+import { SteadfastGolfScreen } from '@/screens/case-studies/SteadfastGolfScreen';
+import { TerraBellaFlowersScreen } from '@/screens/case-studies/TerraBellaFlowersScreen';
+import { MiraiClinicalScreen } from '@/screens/case-studies/MiraiClinicalScreen';
+import { JockeyAustraliaScreen } from '@/screens/case-studies/JockeyAustraliaScreen';
+import { PatientCapitalScreen } from '@/screens/case-studies/PatientCapitalScreen';
+import { FredAiScreen } from '@/screens/case-studies/FredAiScreen';
+import { AlcoEazeScreen } from '@/screens/case-studies/AlcoEazeScreen';
+import { NamaScreen } from '@/screens/case-studies/NamaScreen';
+import { EverByXScreen } from '@/screens/case-studies/EverByXScreen';
+import { AgeDefyScreen } from '@/screens/case-studies/AgeDefyScreen';
+import { MacwellScreen } from '@/screens/case-studies/MacwellScreen';
+import { ItineraryInsidersScreen } from '@/screens/case-studies/ItineraryInsidersScreen';
+import { OnhandSolutionScreen } from '@/screens/case-studies/OnhandSolutionScreen';
+import { EzyrackScreen } from '@/screens/case-studies/EzyrackScreen';
+import { SiroScreen } from '@/screens/case-studies/SiroScreen';
+import { AiFitnessCoachingScreen } from '@/screens/case-studies/AiFitnessCoachingScreen';
+import { KonduskarKiaScreen } from '@/screens/case-studies/KonduskarKiaScreen';
+import { TopTutorsConnectScreen } from '@/screens/case-studies/TopTutorsConnectScreen';
+import { EcosTravelScreen } from '@/screens/case-studies/EcosTravelScreen';
+import { RoverDentScreen } from '@/screens/case-studies/RoverDentScreen';
+import type { LandingPayload, PageItem } from '@/types/strapi';
+
+const CASE_STUDY_SCREENS: Record<
+  string,
+  React.ComponentType<{ data: LandingPayload; page?: PageItem | null }>
+> = {
+  'rapid-recovery-clinic': RapidRecoveryClinicScreen,
+  'steadfast-golf': SteadfastGolfScreen,
+  'terra-bella-flowers': TerraBellaFlowersScreen,
+  'mirai-clinical-organic-growth': MiraiClinicalScreen,
+  'jockey-australia-e-commerce-website-revamp-mothers-day-campaign': JockeyAustraliaScreen,
+  'building-a-high-conversion-patient-financing-website-for-ophthalmology': PatientCapitalScreen,
+  'fred-ai-ai-strategy-automation-website': FredAiScreen,
+  'building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand': AlcoEazeScreen,
+  'elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences': NamaScreen,
+  'building-a-luxury-shopify-experience-for-a-global-fashion-brand': EverByXScreen,
+  'building-a-premium-e-commerce-experience-for-a-modern-wellness-brand': AgeDefyScreen,
+  'building-a-premium-brand-presence-for-a-global-creative-agency': MacwellScreen,
+  'itinerary-insiders-travel-planning-itinerary-website': ItineraryInsidersScreen,
+  'onhand-solution-business-digitalization-website': OnhandSolutionScreen,
+  'building-a-modern-e-commerce-experience-for-modular-storage-solutions': EzyrackScreen,
+  'siro-strategic-growth-advisory-website': SiroScreen,
+  'ai-fitness-coaching-platform-transforming-personal-training-with-smart-technology':
+    AiFitnessCoachingScreen,
+  'fast-website-delivery-building-online-presence-for-family-business': KonduskarKiaScreen,
+  'top-tutors-connect': TopTutorsConnectScreen,
+  'ecostravel-blog-website': EcosTravelScreen,
+  roverdent: RoverDentScreen,
+};
 
 async function CaseStudyContent({
   params,
@@ -87,12 +136,14 @@ async function CaseStudyRouteContent({
 }) {
   await connection();
   const { slug } = await params;
-  if (decodeURIComponent(slug) === 'rapid-recovery-clinic') {
+  const decodedSlug = decodeURIComponent(slug);
+  const ScreenComponent = CASE_STUDY_SCREENS[decodedSlug];
+  if (ScreenComponent) {
     const [landingRes, pageRes] = await Promise.all([
       getLandingData(),
-      getResolvedPageBySlug('rapid-recovery-clinic'),
+      getResolvedPageBySlug(decodedSlug),
     ]);
-    return <CaseStudies1Screen data={landingRes.data} page={pageRes.data?.page} />;
+    return <ScreenComponent data={landingRes.data} page={pageRes.data?.page} />;
   }
 
   return (

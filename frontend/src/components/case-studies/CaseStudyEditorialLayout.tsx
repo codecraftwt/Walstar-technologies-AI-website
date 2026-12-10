@@ -1,0 +1,301 @@
+import { HeroBlock } from '@/components/common/HeroBlock';
+import { LetsTalkSection } from '@/components/common/LetsTalkSection';
+import { WalstarTopbar } from '@/components/common/WalstarBranding';
+import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import type { HeroSection, LandingPayload, SvcCtaSection } from '@/types/strapi';
+
+export interface EditorialMetaItem {
+  label: string;
+  value: string;
+}
+
+export interface EditorialSolutionStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface EditorialResultItem {
+  value: string;
+  label: string;
+  description: string;
+}
+
+export interface CaseStudyEditorialProps {
+  data: LandingPayload;
+  heroSection: HeroSection;
+  meta: EditorialMetaItem[];
+  sidebarTitle?: string;
+  sidebarItems: string[];
+  overviewHeading: string;
+  overviewParagraphs: string[];
+  overviewCallout: string;
+  challengesHeading: string;
+  businessChallenges: string[];
+  technicalChallenges: string[];
+  solutionHeading: string;
+  solutionSteps: EditorialSolutionStep[];
+  results?: EditorialResultItem[];
+  capabilitiesHeading: string;
+  capabilitiesSummary: string;
+  capabilitiesList: string[];
+  ctaSection: SvcCtaSection;
+}
+
+export function CaseStudyEditorialLayout({
+  data,
+  heroSection,
+  meta,
+  sidebarTitle = 'PROJECT SCOPE',
+  sidebarItems,
+  overviewHeading,
+  overviewParagraphs,
+  overviewCallout,
+  challengesHeading,
+  businessChallenges,
+  technicalChallenges,
+  solutionHeading,
+  solutionSteps,
+  results = [],
+  capabilitiesHeading,
+  capabilitiesSummary,
+  capabilitiesList,
+  ctaSection,
+}: CaseStudyEditorialProps) {
+  return (
+    <div className="min-h-screen bg-white text-[#0b1d36]">
+      <WalstarTopbar siteSetting={data.siteSetting} />
+
+      <HeroBlock
+        section={heroSection}
+        navbar={data.navbar}
+        siteSetting={data.siteSetting}
+        services={data.services}
+        products={data.products}
+        includeNavbar={true}
+        pageType="case-studies"
+      />
+
+      <section className="w-full bg-[#f5f6f8] pt-8">
+        <div className="section-container-80 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {meta.map((m, idx) => (
+            <div
+              key={idx}
+              className="rounded-xl border border-[#e3e8f2] bg-white px-5 py-4 shadow-[0_2px_10px_rgba(0,25,48,0.03)]"
+            >
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#41A3FF]">
+                {m.label}
+              </p>
+              <p className="mt-1 text-sm font-medium text-[#0b1d36]">{m.value}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 2-Column Editorial Body */}
+      <section className="w-full bg-white py-14 sm:py-20">
+        <div className="section-container-80 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Left Sticky Sidebar */}
+          <aside className="space-y-5 lg:col-span-3">
+            <div className="rounded-2xl border border-[#e3e8f2] bg-[#f8fafd] p-5">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#41A3FF]">
+                CASE STUDY INDEX
+              </p>
+              <ul className="mt-3 space-y-2.5 text-xs font-medium text-[#3d4659]">
+                <li>
+                  <a href="#overview" className="block transition-colors hover:text-[#41A3FF]">
+                    1. Client Overview
+                  </a>
+                </li>
+                <li>
+                  <a href="#challenges" className="block transition-colors hover:text-[#41A3FF]">
+                    2. Business & Technical Challenges
+                  </a>
+                </li>
+                <li>
+                  <a href="#solution" className="block transition-colors hover:text-[#41A3FF]">
+                    3. Solution &amp; Technologies
+                  </a>
+                </li>
+                {results.length > 0 ? (
+                  <li>
+                    <a href="#results" className="block transition-colors hover:text-[#41A3FF]">
+                      4. Results
+                    </a>
+                  </li>
+                ) : null}
+                <li>
+                  <a href="#capabilities" className="block transition-colors hover:text-[#41A3FF]">
+                    {results.length > 0 ? '5.' : '4.'} Key Capabilities &amp; Outcomes
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-[#e3e8f2] bg-white p-5 shadow-[0_4px_16px_rgba(0,25,48,0.03)]">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5d6478]">
+                {sidebarTitle}
+              </p>
+              <ul className="mt-3 space-y-2 text-xs text-[#3d4659]">
+                {sidebarItems.map((item, idx) => (
+                  <li key={idx} className="flex items-start gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E96D01]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
+
+          {/* Right Main Content */}
+          <div className="space-y-16 lg:col-span-9">
+            {/* Overview */}
+            <div id="overview">
+              <span className="section-pill">CLIENT OVERVIEW</span>
+              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                {overviewHeading}
+              </h2>
+              <div className="mt-4 space-y-3 text-[15px] leading-7 text-[#4c5468]">
+                {overviewParagraphs.map((p, idx) => (
+                  <p key={idx}>{p}</p>
+                ))}
+              </div>
+              <div className="mt-6 rounded-r-2xl border-l-2 border-[#41A3FF] bg-[#f8fafd] p-5 text-sm leading-relaxed text-[#3d4659]">
+                {overviewCallout}
+              </div>
+            </div>
+
+            {/* Challenges */}
+            <div id="challenges" className="border-t border-[#e3e8f2] pt-12">
+              <span className="section-pill">CHALLENGES</span>
+              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                {challengesHeading}
+              </h2>
+
+              <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
+                <div>
+                  <h3 className="border-b border-[#e3e8f2] pb-2.5 text-sm font-semibold text-[#0b1d36]">
+                    Business Challenges
+                  </h3>
+                  <ul className="mt-4 space-y-3 text-sm text-[#4c5468]">
+                    {businessChallenges.map((c, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E96D01]" />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="border-b border-[#e3e8f2] pb-2.5 text-sm font-semibold text-[#0b1d36]">
+                    Technical Challenges
+                  </h3>
+                  <ul className="mt-4 space-y-3 text-sm text-[#4c5468]">
+                    {technicalChallenges.map((c, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#41A3FF]" />
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            {/* Solution */}
+            <div id="solution" className="border-t border-[#e3e8f2] pt-12">
+              <span className="section-pill">SOLUTION &amp; TECHNOLOGIES</span>
+              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                {solutionHeading}
+              </h2>
+
+              <div className="mt-6 divide-y divide-[#e3e8f2] border-y border-[#e3e8f2]">
+                {solutionSteps.map((step, idx) => (
+                  <div
+                    key={idx}
+                    className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12 sm:items-center"
+                  >
+                    <div className="flex items-center gap-3 sm:col-span-5">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#41A3FF]">
+                        {step.number}
+                      </span>
+                      <h3 className="text-sm font-semibold text-[#0b1d36]">{step.title}</h3>
+                    </div>
+                    <p className="text-sm leading-relaxed text-[#5d6478] sm:col-span-7">
+                      {step.description}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Results (when provided) */}
+            {results.length > 0 ? (
+              <div id="results" className="border-t border-[#e3e8f2] pt-12">
+                <span className="section-pill">RESULTS</span>
+                <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                  Measurable Impact &amp; Performance
+                </h2>
+
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {results.map((r, idx) => (
+                    <div
+                      key={`${r.label}-${idx}`}
+                      className="group relative overflow-hidden rounded-2xl border border-[#dce4f0] bg-[#f8fafd] p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:bg-white hover:shadow-[0_14px_30px_rgba(0,25,48,0.07)]"
+                    >
+                      <span
+                        className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-to-r from-[#41A3FF] to-[#E96D01] transition-transform duration-300 group-hover:scale-x-100"
+                        aria-hidden="true"
+                      />
+                      <p className="font-['Georgia',serif] lining-nums tabular-nums text-3xl font-semibold tracking-tight text-[#41A3FF] sm:text-4xl">
+                        {r.value}
+                      </p>
+                      <p className="mt-1.5 text-xs font-bold uppercase tracking-[0.14em] text-[#0b1d36]">
+                        {r.label}
+                      </p>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#5d6478]">
+                        {r.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Key Capabilities */}
+            <div id="capabilities" className="border-t border-[#e3e8f2] pt-12">
+              <span className="section-pill">KEY CAPABILITIES</span>
+              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                {capabilitiesHeading}
+              </h2>
+
+              <div className="mt-6 rounded-2xl bg-[#edf6ff] p-6 sm:p-8">
+                <p className="text-sm leading-relaxed text-[#3d4659] sm:text-[15px]">
+                  {capabilitiesSummary}
+                </p>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                {capabilitiesList.map((cap, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-3 rounded-xl border border-[#e3e8f2] bg-white px-4 py-3 text-sm font-medium text-[#0b1d36]"
+                  >
+                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#edf6ff] text-xs font-bold text-[#41A3FF]">
+                      ✓
+                    </span>
+                    <span>{cap}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <LetsTalkSection section={ctaSection} />
+
+      <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
+    </div>
+  );
+}

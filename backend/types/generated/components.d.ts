@@ -619,7 +619,6 @@ export interface SectionsHero extends Struct.ComponentSchema {
       Schema.Attribute.DefaultTo<'AI-Powered Innovation \u2022 Digital Solutions \u2022 Business Growth'>;
     description: Schema.Attribute.Text;
     headlinePrefix: Schema.Attribute.String &
-      Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'Transform Your Business With'>;
     headlineSerif: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'The Power'>;
@@ -822,6 +821,7 @@ export interface SectionsSvcApproachGrid extends Struct.ComponentSchema {
     headingPrefix: Schema.Attribute.String;
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
     pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Our Approach'>;
   };
 }
@@ -855,7 +855,7 @@ export interface SectionsSvcCapabilities extends Struct.ComponentSchema {
     >;
     description: Schema.Attribute.Text;
     descriptionTwo: Schema.Attribute.Text;
-    gridColumns: Schema.Attribute.Enumeration<['cols_4', 'cols_3']> &
+    gridColumns: Schema.Attribute.Enumeration<['cols_4', 'cols_3', 'cols_2']> &
       Schema.Attribute.DefaultTo<'cols_4'>;
     headingPrefix: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'What we'>;
@@ -930,6 +930,13 @@ export interface SectionsSvcIntro extends Struct.ComponentSchema {
     icon: 'feather';
   };
   attributes: {
+    clientOverviewCards: Schema.Attribute.Component<
+      'service.benefit-item',
+      true
+    >;
+    clientOverviewHeadingPrefix: Schema.Attribute.String;
+    clientOverviewHeadingSerif: Schema.Attribute.String;
+    clientOverviewPill: Schema.Attribute.String;
     ctaHref: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'#contact-form'>;
     ctaLabel: Schema.Attribute.String &
@@ -939,6 +946,7 @@ export interface SectionsSvcIntro extends Struct.ComponentSchema {
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
+    metaItems: Schema.Attribute.Component<'service.benefit-item', true>;
     pill: Schema.Attribute.String;
   };
 }
@@ -1219,6 +1227,7 @@ export interface ServiceChallengeItem extends Struct.ComponentSchema {
   attributes: {
     description: Schema.Attribute.Text;
     icon: Schema.Attribute.String & Schema.Attribute.DefaultTo<'\u25F7'>;
+    iconImage: Schema.Attribute.Media<'images'>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
@@ -1298,6 +1307,7 @@ export interface SharedPartnerLogo extends Struct.ComponentSchema {
     icon: 'star';
   };
   attributes: {
+    href: Schema.Attribute.String;
     image: Schema.Attribute.Media<'images'>;
     name: Schema.Attribute.String & Schema.Attribute.Required;
   };

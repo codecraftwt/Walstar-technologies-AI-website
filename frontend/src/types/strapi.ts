@@ -996,6 +996,7 @@ export interface PageItem {
   slug: string;
   isHomepage?: boolean;
   pageType?: PageType;
+  caseStudyLayout?: 'layout_1' | 'layout_2';
   summary?: string | null;
   content?: string | null;
   order?: number;
@@ -1011,6 +1012,7 @@ export interface PageSummary {
   title: string;
   slug: string;
   pageType?: PageType;
+  caseStudyLayout?: 'layout_1' | 'layout_2';
   isHomepage?: boolean;
   order?: number;
 }

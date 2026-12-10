@@ -561,7 +561,7 @@ export interface ApiFooterFooter extends Struct.CollectionTypeSchema {
     ctaBandButtonHref: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'#footer-consultation'>;
     ctaBandButtonLabel: Schema.Attribute.String &
-      Schema.Attribute.DefaultTo<'Talk to Our Team \u2197'>;
+      Schema.Attribute.DefaultTo<'Connect With Us \u2197'>;
     ctaBandHeading: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'For Instant Support, Please Contact Us'>;
     ctaBandShow: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
@@ -740,6 +740,7 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
       Schema.Attribute.DefaultTo<'Read More \u2197'>;
     ctaUrl: Schema.Attribute.String;
     description: Schema.Attribute.Text & Schema.Attribute.Required;
+    iconImage: Schema.Attribute.Media<'images'>;
     image: Schema.Attribute.Media<'images'>;
     isFeatured: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;

@@ -1,0 +1,77 @@
+import { CaseStudyGrid } from '@/components/case-studies/CaseStudyGrid';
+import { HeroBlock } from '@/components/common/HeroBlock';
+import { LetsTalkSection } from '@/components/common/LetsTalkSection';
+import { WalstarTopbar } from '@/components/common/WalstarBranding';
+import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import type {
+  HeroSection,
+  LandingPayload,
+  PageItem,
+  SvcCtaSection,
+} from '@/types/strapi';
+
+const CASE_STUDIES_HERO: HeroSection = {
+  __component: 'sections.hero',
+  variant: 'compact',
+  chip: 'CASE STUDIES',
+  headlinePrefix: 'Real-World Projects &\n',
+  headlineSerif: 'Client Success Stories',
+  headlineSuffix: '',
+  description:
+    'Explore how Walstar Technologies helps global brands scale with high-converting websites, Shopify stores, AI automation, and organic growth.',
+  primaryCtaLabel: '',
+  primaryCtaHref: '',
+  secondaryCtaLabel: '',
+  secondaryCtaHref: '',
+};
+
+const CASE_STUDIES_CTA: SvcCtaSection = {
+  __component: 'sections.svc-cta',
+  pill: "LET'S TALK",
+  headingPrefix: "Let's Build Your ",
+  headingSerif: 'Digital Future',
+  description1:
+    'Have a project in mind? Let our team design and engineer a tailored solution that drives measurable growth.',
+  btn1Label: 'Connect Us ↗',
+  btn1Href: '#footer-consultation',
+  btn2Label: 'Get a free consultation ↗',
+  btn2Href: '/contact',
+};
+
+export function CaseStudiesScreen({
+  data,
+  page,
+}: {
+  data: LandingPayload;
+  page?: PageItem | null;
+}) {
+  const sections = page?.sections ?? [];
+  const heroSection =
+    (sections.find((s) => s.__component === 'sections.hero') as HeroSection | undefined) ??
+    CASE_STUDIES_HERO;
+  const ctaSection =
+    (sections.find((s) => s.__component === 'sections.svc-cta') as SvcCtaSection | undefined) ??
+    CASE_STUDIES_CTA;
+
+  return (
+    <div className="min-h-screen bg-[#f5f6f8] text-[#11142d]">
+      <WalstarTopbar siteSetting={data.siteSetting} />
+
+      <HeroBlock
+        section={heroSection}
+        navbar={data.navbar}
+        siteSetting={data.siteSetting}
+        services={data.services}
+        products={data.products}
+        includeNavbar={true}
+        pageType="case-studies"
+      />
+
+      <CaseStudyGrid />
+
+      <LetsTalkSection section={ctaSection} />
+
+      <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
+    </div>
+  );
+}
