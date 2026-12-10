@@ -6252,7 +6252,7 @@ export const INITIAL_PAGES = [
         description:
           'The Mirai Clinical Organic Growth engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Mirai Clinical Organic Growth Case Study | Walstar Technologies Skip to content We Do Things That Matters Mirai Clinical Organic Growth eCommerce · Skincare & Wellness Mirai Clinical Organic Growth Aging is a privilege that not everyone gets to experience. ...' },
+          { icon: '✓', title: 'Mirai Clinical Organic Growth Case Study | Walstar Technologies Skip to content We Do Things That Matters Mirai Clinical Organic Growth eCommerce · Skincare & Wellness Mirai Clinical Organic Growth...' },
           { icon: '✓', title: 'Heavy reliance on paid traffic' },
           { icon: '✓', title: 'Low organic customer acquisition' },
           { icon: '✓', title: 'Limited authority in competitive skincare niches' },
@@ -6375,7 +6375,7 @@ export const INITIAL_PAGES = [
         description:
           'The Jockey engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Jockey E-commerce Website Case Study | Walstar Technologies Skip to content We Do Things That Matters Jockey Fashion & Apparel / Innerwear & Lifestyle Jockey Australia. E-commerce Website Revamp & Mother’s Day Campaign Jockey Australia is a globally recogni...' },
+          { icon: '✓', title: 'Jockey E-commerce Website Case Study | Walstar Technologies Skip to content We Do Things That Matters Jockey Fashion & Apparel / Innerwear & Lifestyle Jockey Australia. E-commerce Website Revamp & ...' },
           { icon: '✓', title: 'Improve customer engagement and shopping experience' },
           { icon: '✓', title: 'Increase campaign visibility and seasonal conversions' },
           { icon: '✓', title: 'Deliver a premium mobile-first experience' },
@@ -6498,7 +6498,7 @@ export const INITIAL_PAGES = [
         description:
           'The Patient Capital engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Patient Capital - Walstar Technologies Skip to content We Do Things That Matters Patient Capital Healthcare / Patient Financing / Ophthalmology Building a High-Conversion Patient Financing Website for Ophthalmology LH Patient Capital — A purpose-built digit...' },
+          { icon: '✓', title: 'Patient Capital - Walstar Technologies Skip to content We Do Things That Matters Patient Capital Healthcare / Patient Financing / Ophthalmology Building a High-Conversion Patient Financing Website ...' },
           { icon: '✓', title: 'The messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.' },
           { icon: '✓', title: 'The site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.' },
           { icon: '✓', title: 'Multiple proof points and calls-to-action needed to be organized without making the experience feel crowded.' },
@@ -6621,7 +6621,7 @@ export const INITIAL_PAGES = [
         description:
           'The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai – AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...' },
+          { icon: '✓', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai – AI Integration & Automation Platform FRED.ai is an AI strate...' },
           { icon: '✓', title: 'Brand Positioning' },
           { icon: '✓', title: 'SEO Optimization' },
           { icon: '✓', title: 'CMS Implementation' },
@@ -6744,7 +6744,7 @@ export const INITIAL_PAGES = [
         description:
           'The AlcoEaze engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'AlcoEaze - Walstar Technologies Skip to content We Do Things That Matter AlcoEaze E-Commerce Growth & Consumer Wellness AlcoEaze: Creating a Premium Shopify Experience We partnered with AlcoEaze to build a conversion-focused Shopify store that effectively c...' },
+          { icon: '✓', title: 'AlcoEaze - Walstar Technologies Skip to content We Do Things That Matter AlcoEaze E-Commerce Growth & Consumer Wellness AlcoEaze: Creating a Premium Shopify Experience We partnered with AlcoEaze to...' },
           { icon: '✓', title: 'Conversion Rate Optimization (CRO)' },
           { icon: '✓', title: 'Mobile-First Responsive Development' },
           { icon: '✓', title: 'Speed & Performance Optimization' },
@@ -6867,7 +6867,7 @@ export const INITIAL_PAGES = [
         description:
           'The NAMA engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'NAMA - Walstar Technologies Skip to content Brand Growth & E-Commerce Optimization NAMA Brand Growth & E-Commerce Optimization NAMA: Creating A High-Converting Digital Storefront For Modern Activewear NAMA is a premium activewear and lifestyle apparel brand...' },
+          { icon: '✓', title: 'NAMA - Walstar Technologies Skip to content Brand Growth & E-Commerce Optimization NAMA Brand Growth & E-Commerce Optimization NAMA: Creating A High-Converting Digital Storefront For Modern Activew...' },
           { icon: '✓', title: 'UX/UI Design Optimization' },
           { icon: '✓', title: 'E-Commerce Conversion Optimization' },
           { icon: '✓', title: 'Product Catalog Architecture' },
@@ -6990,7 +6990,7 @@ export const INITIAL_PAGES = [
         description:
           'The Ever by X engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Ever by X - Walstar Technologies Skip to content Fashion E-Commerce & Premium Brand Growth Ever by X Fashion E-Commerce & Premium Brand Growth Ever by X: Creating a High-Converting Shopify Store for a Luxury Multiwear Fashion Brand Ever by X approached us w...' },
+          { icon: '✓', title: 'Ever by X - Walstar Technologies Skip to content Fashion E-Commerce & Premium Brand Growth Ever by X Fashion E-Commerce & Premium Brand Growth Ever by X: Creating a High-Converting Shopify Store fo...' },
           { icon: '✓', title: 'Mobile-First Responsive Design' },
           { icon: '✓', title: 'Shopify App Integration' },
           { icon: '✓', title: 'Speed & Performance Optimization' },
@@ -7113,7 +7113,7 @@ export const INITIAL_PAGES = [
         description:
           'The AGE Defy engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'AGE Defy - Walstar Technologies Skip to content We Do Things That Matter AGE Defy E-Commerce Growth & Brand Transformation Premium Shopify Store Development for Shop Defy We partnered with Shop Defy to create a modern Shopify store that delivers a seamless ...' },
+          { icon: '✓', title: 'AGE Defy - Walstar Technologies Skip to content We Do Things That Matter AGE Defy E-Commerce Growth & Brand Transformation Premium Shopify Store Development for Shop Defy We partnered with Shop Def...' },
           { icon: '✓', title: 'Product Page Design & Optimization' },
           { icon: '✓', title: 'Conversion Rate Optimization' },
           { icon: '✓', title: 'Third-Party App Integration' },
@@ -7236,11 +7236,11 @@ export const INITIAL_PAGES = [
         description:
           'The Macwell engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Macwell - Walstar Technologies Skip to content We Do Things That Matter Macwell Brand Strategy, Storytelling & Creative Production Macwell: Creating a Digital Experience That Reflects Ambition and Growth Macwell is a global creative collective that helps am...' },
+          { icon: '✓', title: 'Macwell - Walstar Technologies Skip to content We Do Things That Matter Macwell Brand Strategy, Storytelling & Creative Production Macwell: Creating a Digital Experience That Reflects Ambition and ...' },
           { icon: '✓', title: 'Premium UI/UX Design' },
           { icon: '✓', title: 'SEO Foundation Setup' },
           { icon: '✓', title: 'Conversion-Focused Landing Pages' },
-          { icon: '✓', title: 'Macwell offers a combination of strategy, storytelling, creative production, and growth consulting. Presenting these interconnected services in a clear and compelling way required a carefully structured content strategy.' },
+          { icon: '✓', title: 'Macwell offers a combination of strategy, storytelling, creative production, and growth consulting. Presenting these interconnected services in a clear and compelling way required a carefully struc...' },
           { icon: '✓', title: 'The website needed to demonstrate Macwell\'s experience working with globally recognized brands while maintaining a modern and approachable brand personality.' },
           { icon: '✓', title: 'Client Overview' },
           { icon: '✓', title: 'Business Challenges' },
@@ -7359,7 +7359,7 @@ export const INITIAL_PAGES = [
         description:
           'The Itinerary Insiders engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Itinerary Insiders - Walstar Technologies Skip to content We Do Things That Matters Itinerary Insiders Travel & Tourism Itinerary Insiders – Personalized Travel Planning Platform Itinerary Insiders is a travel-focused platform dedicated to helping travelers...' },
+          { icon: '✓', title: 'Itinerary Insiders - Walstar Technologies Skip to content We Do Things That Matters Itinerary Insiders Travel & Tourism Itinerary Insiders – Personalized Travel Planning Platform Itinerary Insiders...' },
           { icon: '✓', title: 'Travel Website Design' },
           { icon: '✓', title: 'CMS Implementation' },
           { icon: '✓', title: 'SEO Optimization' },
@@ -7482,7 +7482,7 @@ export const INITIAL_PAGES = [
         description:
           'The Onhand Solution engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Onhand Solution - Walstar Technologies Skip to content We Do Things That Matters Onhand Solution Technology & Business Solutions OnHand Solution – Digital Business Platform OnHand Solution is a technology-driven company providing modern software products an...' },
+          { icon: '✓', title: 'Onhand Solution - Walstar Technologies Skip to content We Do Things That Matters Onhand Solution Technology & Business Solutions OnHand Solution – Digital Business Platform OnHand Solution is a tec...' },
           { icon: '✓', title: 'Responsive Website Design' },
           { icon: '✓', title: 'SEO Optimization' },
           { icon: '✓', title: 'CMS Implementation' },
@@ -7605,12 +7605,12 @@ export const INITIAL_PAGES = [
         description:
           'The Ezyrack engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Ezyrack - Walstar Technologies Skip to content We Do Things That Matter Ezyrack Product Launch & E-Commerce Growth EzyRack: Creating a High-Converting Digital Storefront for a Revolutionary Storage System EzyRack approached us with the goal of launching a p...' },
+          { icon: '✓', title: 'Ezyrack - Walstar Technologies Skip to content We Do Things That Matter Ezyrack Product Launch & E-Commerce Growth EzyRack: Creating a High-Converting Digital Storefront for a Revolutionary Storage...' },
           { icon: '✓', title: 'UI/UX Design & Conversion Optimization' },
           { icon: '✓', title: 'CMS Architecture & Content Management' },
           { icon: '✓', title: 'Analytics & Tracking Integration' },
-          { icon: '✓', title: 'As a new storage solution entering the market, EzyRack needed a website that could educate visitors about the benefits of modular storage while differentiating itself from traditional shelving products.' },
-          { icon: '✓', title: 'The storage system offers multiple configurations and customization options. Presenting these possibilities in a simple, user-friendly format was critical to helping customers understand the product\'s value.' },
+          { icon: '✓', title: 'As a new storage solution entering the market, EzyRack needed a website that could educate visitors about the benefits of modular storage while differentiating itself from traditional shelving prod...' },
+          { icon: '✓', title: 'The storage system offers multiple configurations and customization options. Presenting these possibilities in a simple, user-friendly format was critical to helping customers understand the produc...' },
           { icon: '✓', title: 'Client Overview' },
           { icon: '✓', title: 'Business Challenges' },
         ],
@@ -7728,7 +7728,7 @@ export const INITIAL_PAGES = [
         description:
           'The SIRO engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'SIRO - Walstar Technologies Skip to content We Do Things That Matters SIRO Siro – Strategic Growth Advisory Platform Siro is a premium strategic growth advisory firm helping enterprise leaders and growth-stage companies build institutional-grade revenue sys...' },
+          { icon: '✓', title: 'SIRO - Walstar Technologies Skip to content We Do Things That Matters SIRO Siro – Strategic Growth Advisory Platform Siro is a premium strategic growth advisory firm helping enterprise leaders and ...' },
           { icon: '✓', title: 'Present complex advisory services in a clear and compelling format.' },
           { icon: '✓', title: 'Differentiate the firm from traditional consulting agencies.' },
           { icon: '✓', title: 'Communicate measurable business outcomes without publishing detailed client case studies.' },
@@ -7851,11 +7851,11 @@ export const INITIAL_PAGES = [
         description:
           'The AI Fitness Coaching Platform engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'AI Fitness Coaching Platform - Walstar Technologies Skip to content We Do Things That Matter AI Fitness Coaching Platform Fitness Technology & Digital Innovation AI Fitness Coaching Platform: Transforming Personal Training with Smart Technology Chairon appr...' },
+          { icon: '✓', title: 'AI Fitness Coaching Platform - Walstar Technologies Skip to content We Do Things That Matter AI Fitness Coaching Platform Fitness Technology & Digital Innovation AI Fitness Coaching Platform: Trans...' },
           { icon: '✓', title: 'UI/UX Design & User Journey Optimization' },
           { icon: '✓', title: 'SEO Optimization (On-Page SEO Setup)' },
           { icon: '✓', title: 'Analytics & Tracking Integration' },
-          { icon: '✓', title: 'Chairon combines AI, computer vision, coaching, analytics, and adaptive training into one platform. Communicating this complex value proposition in a simple and engaging way was a significant challenge.' },
+          { icon: '✓', title: 'Chairon combines AI, computer vision, coaching, analytics, and adaptive training into one platform. Communicating this complex value proposition in a simple and engaging way was a significant chall...' },
           { icon: '✓', title: 'Fitness users needed confidence that AI-generated coaching could provide meaningful guidance comparable to traditional personal trainers.' },
           { icon: '✓', title: 'Client Overview' },
           { icon: '✓', title: 'Business Challenges' },
@@ -7974,7 +7974,7 @@ export const INITIAL_PAGES = [
         description:
           'The Konduskar Kia engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Fast Website Delivery for Family Business | Walstar Technologies Skip to content We Do Things That Matters Konduskar Kia Rapid Business Digitization Fast Website Delivery: Building Online Presence for Family Business In just two days, we successfully delive...' },
+          { icon: '✓', title: 'Fast Website Delivery for Family Business | Walstar Technologies Skip to content We Do Things That Matters Konduskar Kia Rapid Business Digitization Fast Website Delivery: Building Online Presence ...' },
           { icon: '✓', title: 'UI/UX Design using Elementor' },
           { icon: '✓', title: 'SEO Optimization (On-page SEO setup)' },
           { icon: '✓', title: 'Booking System Setup & Integration' },
@@ -8097,7 +8097,7 @@ export const INITIAL_PAGES = [
         description:
           'The Top Tutors For Us engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Top Tutors Connect Case Study | Intelligent Tutoring Platform Skip to content We Do Things That Matters Top Tutors For Us Education / Tutoring & Student Success Top Tutors Connect — Intelligent Tutoring Platform Top Tutors Connect is a platform that streaml...' },
+          { icon: '✓', title: 'Top Tutors Connect Case Study | Intelligent Tutoring Platform Skip to content We Do Things That Matters Top Tutors For Us Education / Tutoring & Student Success Top Tutors Connect — Intelligent Tut...' },
           { icon: '✓', title: 'Intelligent tutor–student matching engine' },
           { icon: '✓', title: 'Scheduling and availability management' },
           { icon: '✓', title: 'Messaging and notification system' },
@@ -8220,7 +8220,7 @@ export const INITIAL_PAGES = [
         description:
           'The EcosTravel engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Ecos Travel – Travel Blog Website | Walstar Technologies Skip to content We Do Things That Matters EcosTravel Travel Ecos Travel – Travel Blog Website Ecos Travel is a travel blog platform designed to inspire readers with engaging travel stories, photograph...' },
+          { icon: '✓', title: 'Ecos Travel – Travel Blog Website | Walstar Technologies Skip to content We Do Things That Matters EcosTravel Travel Ecos Travel – Travel Blog Website Ecos Travel is a travel blog platform designed...' },
           { icon: '✓', title: 'SEO Optimization' },
           { icon: '✓', title: 'Page Speed Optimization' },
           { icon: '✓', title: 'The client wanted a visually appealing travel blog that could showcase inspiring stories and photography while maintaining a clean and organized structure for readers.' },
@@ -8343,7 +8343,7 @@ export const INITIAL_PAGES = [
         description:
           'The RoverDent engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'RoverDent – AI-Powered Dental Practice Management Skip to content We Do Things That Matters RoverDent Healthcare Technology RoverDent — AI-Powered Dental Practice Management Walstar Technologies designed an intelligent platform unifying patient engagement, ...' },
+          { icon: '✓', title: 'RoverDent – AI-Powered Dental Practice Management Skip to content We Do Things That Matters RoverDent Healthcare Technology RoverDent — AI-Powered Dental Practice Management Walstar Technologies de...' },
           { icon: '✓', title: 'End-to-end UI/UX design' },
           { icon: '✓', title: 'Design system creation' },
           { icon: '✓', title: 'Workflow optimization for front desk teams' },
