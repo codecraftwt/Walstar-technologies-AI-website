@@ -28,9 +28,17 @@ export function CaseStudiesBlock({
         ? section.caseStudies
         : fallbackCaseStudies;
 
-  const caseStudies = [...rawCaseStudies].sort(
+  const sortedCaseStudies = [...rawCaseStudies].sort(
     (a, b) => (a.order ?? 0) - (b.order ?? 0)
   );
+  const featuredPair = sortedCaseStudies.filter(
+    (cs) =>
+      cs.slug?.includes('jockey') ||
+      cs.slug?.includes('patient-financing') ||
+      cs.slug?.includes('rapid-recovery') ||
+      cs.category?.toLowerCase() === 'healthcare'
+  );
+  const caseStudies = (featuredPair.length >= 2 ? featuredPair : sortedCaseStudies).slice(0, 2);
 
   return (
     <div className="relative z-10 my-5">

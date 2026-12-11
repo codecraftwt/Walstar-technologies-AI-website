@@ -20,7 +20,7 @@
   ],
   headerCtaLabel: 'Book a strategy call ?',
   headerCtaHref: '/contact',
-  tagline: 'AI-Powered Innovation � Digital Solutions � Business Growth',
+  tagline: 'AI-Powered Innovation  Digital Solutions  Business Growth',
   heroTitle: 'AI-Powered Software, Apps & Websites That Grow Your Business',
   heroSubtitle:
     'Walstar Technologies helps startups, SMEs, and enterprises build intelligent AI solutions, scalable software, high-performance websites, and digital experiences that turn business ideas into measurable results.',
@@ -51,7 +51,7 @@
     '2103/47 E, Rukmini Nagar, Front of Datta Mandir Kolhapur, Maharashtra 416005',
   officePhones: '+91 9665764568\n+44 787 791 0843\n+18178109184',
   copyrightText:
-    'Copyright � 2026 All Rights Reserved, Terms of Use and Privacy Policy',
+    'Copyright  2026 All Rights Reserved, Terms of Use and Privacy Policy',
 };
 
 const SHARED_PARTNER_LOGOS = [
@@ -76,7 +76,7 @@ const SHARED_PARTNER_LOGOS = [
     image: { url: '/images/partners/certified.png', alternativeText: 'Certified' },
   },
   {
-    name: '� Clutch',
+    name: ' Clutch',
     image: { url: '/images/partners/clutch.png', alternativeText: 'Clutch' },
   },
 ];
@@ -86,7 +86,7 @@ const SHARED_TRUSTED_LOGOS = [
   { name: 'Meridian' },
   { name: 'LEXOPULUS' },
   { name: 'CENTURY' },
-  { name: '�' },
+  { name: '' },
   { name: 'GLN' },
   { name: '? HOT' },
   { name: 'WebWorks' },
@@ -156,8 +156,8 @@ const CONTACT_INTEREST_OPTIONS = [
 
 const CONTACT_BUDGET_OPTIONS = [
   'Under $5,000',
-  '$5,000 � $15,000',
-  '$15,000 � $50,000',
+  '$5,000  $15,000',
+  '$15,000  $50,000',
   '$50,000+',
   'Not sure yet',
 ].map((label) => ({ label }));
@@ -204,7 +204,7 @@ const SHARED_GLOBAL_OFFICES = {
   ],
   offices: [
     {
-      regionLabel: 'India � HQ',
+      regionLabel: 'India  HQ',
       title: 'SHIVAJI PARK',
       cityRegion: 'Kolhapur, Maharashtra',
       address:
@@ -518,7 +518,7 @@ export const INITIAL_PRODUCTS = [
   {
     name: 'Team Trackify',
     slug: 'team-trackify',
-    tagline: 'Team Trackify � Manage Your Workforce',
+    tagline: 'Team Trackify  Manage Your Workforce',
     description:
       'Real-time workforce tracking, verified visit proof, and complete operational control all from one intelligent platform.',
     isFeatured: false,
@@ -539,7 +539,7 @@ export const INITIAL_CASE_STUDIES = [
     slug: 'rapid-recovery-clinic',
     category: 'Healthcare',
     metaOneLabel: 'INDUSTRY',
-    metaOneValue: 'Medical � Physiotherapy & Recovery',
+    metaOneValue: 'Medical  Physiotherapy & Recovery',
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Australia',
     metaThreeLabel: 'SERVICES',
@@ -561,7 +561,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'United States',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify � E-Commerce',
+    metaThreeValue: 'Shopify  E-Commerce',
     summary:
       'High-converting direct-to-consumer Shopify storefront and digital growth strategy for Steadfast Golf.',
     content:
@@ -575,7 +575,7 @@ export const INITIAL_CASE_STUDIES = [
     slug: 'terra-bella-flowers',
     category: 'E-commerce',
     metaOneLabel: 'INDUSTRY',
-    metaOneValue: 'eCommerce � Floral & Gifting',
+    metaOneValue: 'eCommerce  Floral & Gifting',
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
@@ -617,7 +617,7 @@ export const INITIAL_CASE_STUDIES = [
     metaThreeLabel: 'SERVICES',
     metaThreeValue: 'Magento to Shopify Migration',
     summary:
-      'Migrated Jockey Australia from Magento to Shopify while preserving SEO rankings and delivering a mobile-first Mother�s Day campaign.',
+      'Migrated Jockey Australia from Magento to Shopify while preserving SEO rankings and delivering a mobile-first Mothers Day campaign.',
     content:
       'Partnered with Fix Web Issue to optimize Core Web Vitals, mobile speed, and SEO visibility during platform migration.',
     coverImage: { url: '/images/placeholder.png', alternativeText: 'Jockey Australia Website Revamp' },
@@ -651,7 +651,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Framer � UI/UX � SEO',
+    metaThreeValue: 'Framer  UI/UX  SEO',
     summary:
       'Modern, responsive Framer website, brand positioning, and SEO optimization for FRED.ai.',
     content:
@@ -669,7 +669,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'United States',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify � CRO � E-Commerce',
+    metaThreeValue: 'Shopify  CRO  E-Commerce',
     summary:
       'High-converting Shopify store built for customer acquisition, retention, and fast mobile checkout.',
     content:
@@ -687,7 +687,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify � UI/UX',
+    metaThreeValue: 'Shopify  UI/UX',
     summary:
       'Elevated a premium activewear brand with a modern, high-speed e-commerce experience.',
     content:
@@ -705,7 +705,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify � Luxury UI/UX',
+    metaThreeValue: 'Shopify  Luxury UI/UX',
     summary:
       'Luxury Shopify experience designed for a global fashion brand with refined typography and fast performance.',
     content:
@@ -723,7 +723,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify � Branding',
+    metaThreeValue: 'Shopify  Branding',
     summary:
       'Premium e-commerce experience for a modern longevity and wellness brand.',
     content:
@@ -741,7 +741,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development � Branding',
+    metaThreeValue: 'Web Development  Branding',
     summary:
       'Premium digital brand presence and portfolio experience for a global creative agency.',
     content:
@@ -759,7 +759,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development � UI/UX',
+    metaThreeValue: 'Web Development  UI/UX',
     summary:
       'Custom travel planning and itinerary website built for seamless trip discovery.',
     content:
@@ -777,7 +777,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development � UI/UX',
+    metaThreeValue: 'Web Development  UI/UX',
     summary:
       'Business digitalization website presenting workflow automation and operational efficiency.',
     content:
@@ -795,7 +795,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Australia',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'E-Commerce � UI/UX',
+    metaThreeValue: 'E-Commerce  UI/UX',
     summary:
       'Modern e-commerce experience for modular storage solutions with clear product categorization.',
     content:
@@ -813,7 +813,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development � Branding',
+    metaThreeValue: 'Web Development  Branding',
     summary:
       'Executive-grade strategic growth advisory website built for credibility and lead conversion.',
     content:
@@ -831,7 +831,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'AI Platform � Web & Mobile',
+    metaThreeValue: 'AI Platform  Web & Mobile',
     summary:
       'AI-powered fitness coaching platform transforming personal training with smart technology.',
     content:
@@ -849,7 +849,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'India',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Fast Website Delivery � SEO',
+    metaThreeValue: 'Fast Website Delivery  SEO',
     summary:
       'Fast website delivery building a strong online presence and lead funnel for Konduskar Kia.',
     content:
@@ -867,7 +867,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Platform � UI/UX',
+    metaThreeValue: 'Web Platform  UI/UX',
     summary:
       'Connected students and tutors through a streamlined, responsive EdTech web platform.',
     content:
@@ -885,7 +885,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'CMS � SEO � Blog Platform',
+    metaThreeValue: 'CMS  SEO  Blog Platform',
     summary:
       'SEO-optimized travel blog and editorial publishing platform for EcosTravel.',
     content:
@@ -903,7 +903,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'United States',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development � SEO',
+    metaThreeValue: 'Web Development  SEO',
     summary:
       'Modern healthcare web platform for RoverDent focused on patient trust and appointment bookings.',
     content:
@@ -1195,7 +1195,7 @@ export const INITIAL_PAGES = [
         __component: 'sections.who-we-are' as const,
         pill: '? Who we are',
         headingPrefix: 'A trusted partner for\n',
-        headingSerif: 'what�s next',
+        headingSerif: 'whats next',
         description: [
           'Founded with a mission to transform digital experiences, Walstar Technologies has grown into a trusted IT partner for startups, SMEs, and enterprises worldwide.',
           'We focus on performance, security, scalability, and user-centric design to maximize engagement and conversions.',
@@ -1323,7 +1323,7 @@ export const INITIAL_PAGES = [
             iconImage: { url: '/images/why-choose/web-app-solutions.png', alternativeText: 'Customized Web And App Solutions' },
             title: 'Customized Web And App Solutions',
             description:
-              'We don�t believe in templates. Every website and application is built from scratch based on business objectives and user behavior.',
+              'We dont believe in templates. Every website and application is built from scratch based on business objectives and user behavior.',
           },
           {
             iconImage: { url: '/images/why-choose/industry-experience.png',             alternativeText: '9+ Years Of Industry Experience' },
@@ -1392,7 +1392,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'We do things that\n',
         headingSerif: 'matter',
         executiveLabel: 'Executive Team',
-        executiveQuote: '�Quality Is Not Optional. It Is Our Foundation.�',
+        executiveQuote: 'Quality Is Not Optional. It Is Our Foundation.',
         executiveQuoteAuthor: '-Walstar Technologies',
         executives: [
           {
@@ -1442,9 +1442,9 @@ export const INITIAL_PAGES = [
             linkedinUrl: 'https://www.linkedin.com/in/uxbystefan/',
           },
           {
-            name: 'Aslan-Gabriel Mor�n',
+            name: 'Aslan-Gabriel Morn',
             role: 'Regional Sales Manager (USA)',
-            linkedinUrl: 'https://www.linkedin.com/in/aslan-gabriel-mor�n-a49aaa232',
+            linkedinUrl: 'https://www.linkedin.com/in/aslan-gabriel-morn-a49aaa232',
           },
           {
             name: 'Amber Nicole Clement',
@@ -1525,7 +1525,7 @@ export const INITIAL_PAGES = [
         ],
         offices: [
           {
-            regionLabel: 'India � HQ',
+            regionLabel: 'India  HQ',
             title: 'SHIVAJI PARK',
             cityRegion: 'Kolhapur, Maharashtra',
             address:
@@ -1625,7 +1625,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'great',
         headingSuffix: 'together',
         subtitle:
-          'Have an idea, project, or challenge in mind? Let�s connect and turn it into something impactful.',
+          'Have an idea, project, or challenge in mind? Lets connect and turn it into something impactful.',
         options: CONTACT_INTEREST_OPTIONS,
       },
       {
@@ -2547,7 +2547,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Ready to Turn Your Digital\nPresence Into ',
         headingSerif: 'Business Growth?',
         description1:
@@ -2790,7 +2790,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Have an Idea for Your\n Next ',
         headingSerif: 'Digital Product?',
         description1:
@@ -3038,7 +3038,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Usability & Scalability',
         description:
-          'A successful mobile application needs more than attractive screens. It should\n provide a reliable experience, work smoothly across supported devices, and\n adapt as your business grows.\n\nWe select the development technologies and architecture based on the\n application�s functionality, target platforms, and long-term requirements.',
+          'A successful mobile application needs more than attractive screens. It should\n provide a reliable experience, work smoothly across supported devices, and\n adapt as your business grows.\n\nWe select the development technologies and architecture based on the\n applications functionality, target platforms, and long-term requirements.',
         cards: [
           { icon: 'layout-grid', title: 'Intuitive and user-friendly interfaces' },
           { icon: 'responsive-devices', title: 'Responsive experiences across supported devices' },
@@ -3052,7 +3052,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Mobile App?',
         description1:
@@ -3319,7 +3319,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Ready to Take Your\n',
         headingSerif: 'Business Online?',
         description1:
@@ -3586,7 +3586,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Ready to Strengthen Your\n',
         headingSerif: 'Amazon Brand Presence?',
         description1:
@@ -3877,7 +3877,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Ready to Improve Your\n',
         headingSerif: 'Cloud Infrastructure?',
         description1:
@@ -4096,7 +4096,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Give Your Business a More\n',
         headingSerif: 'Secure IT Foundation',
         description1:
@@ -4363,7 +4363,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Let�s talk',
+        pill: '? Lets talk',
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Digital Product?',
         description1:
@@ -4581,7 +4581,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Bringing India Closer to NRIs,\n',
         headingSerif: 'Wherever They Are',
         description:
-          'Living thousands of kilometres away from home shouldn�t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
+          'Living thousands of kilometres away from home shouldnt mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
         ctaLabel: 'Discuss Your Software Project ?',
         ctaHref: '#footer-consultation',
       },
@@ -4591,7 +4591,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'What Is ',
         headingSerif: 'NRI Circle?',
         description:
-          'Living thousands of kilometres away from home shouldn�t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
+          'Living thousands of kilometres away from home shouldnt mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -4687,9 +4687,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'From Anywhere?',
         description1:
           "Whether it's a parent's check-up or a property inspection, NRI Circle gets it done with proof.",
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ?',
+        btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -4709,7 +4709,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Talk2Site � Autonomous AI Sales Agent',
+        chip: 'Talk2Site  Autonomous AI Sales Agent',
         headlinePrefix: 'Turn Website Traffic Into',
         headlineSerif: 'Revenue',
         headlineSuffix: 'With an Autonomous AI Sales Agent',
@@ -4725,7 +4725,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Autonomous AI Sales Agent For\n',
         headingSerif: 'Websites & E-Commerce',
         description:
-          'Talk2Site crawls your live website and product catalog, qualifies visitor intent across 5 behavioral stages, and books verified calendar demos 24/7�deployed with a single embed snippet.\nEngineered by Walstar Technologies with Dual-Tier Agentic RAG (< 1.0s response SLA) and 700+ webhook integrations, it turns passive traffic into qualified pipeline.',
+          'Talk2Site crawls your live website and product catalog, qualifies visitor intent across 5 behavioral stages, and books verified calendar demos 24/7deployed with a single embed snippet.\nEngineered by Walstar Technologies with Dual-Tier Agentic RAG (< 1.0s response SLA) and 700+ webhook integrations, it turns passive traffic into qualified pipeline.',
         ctaLabel: 'Request Custom Enterprise Setup ?',
         ctaHref: '#footer-consultation',
       },
@@ -4735,7 +4735,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'What Makes Talk2Site ',
         headingSerif: 'Different?',
         description:
-          'Unlike legacy rule-based bots, Talk2Site combines Live Catalog Intelligence (Shopify & WooCommerce product cards with pricing, stock badges, and 1-click checkout) with a 5-Stage Autonomous Qualification Funnel (0�10 Intent Score).\nTier-1 Fast-Path answers FAQs in < 800ms, while Tier-2 Agentic Engine orchestrates vector catalog search, Google Calendar slot booking, and CRM webhooks.',
+          'Unlike legacy rule-based bots, Talk2Site combines Live Catalog Intelligence (Shopify & WooCommerce product cards with pricing, stock badges, and 1-click checkout) with a 5-Stage Autonomous Qualification Funnel (010 Intent Score).\nTier-1 Fast-Path answers FAQs in < 800ms, while Tier-2 Agentic Engine orchestrates vector catalog search, Google Calendar slot booking, and CRM webhooks.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -4799,7 +4799,7 @@ export const INITIAL_PAGES = [
             icon: '??',
             title: 'Enterprise Data Isolation & Security',
             description:
-              'Strict tenant isolation ensures responses are grounded exclusively in your approved URLs and documents�never public hallucinations.',
+              'Strict tenant isolation ensures responses are grounded exclusively in your approved URLs and documentsnever public hallucinations.',
           },
         ],
       },
@@ -4825,13 +4825,13 @@ export const INITIAL_PAGES = [
             number: '03',
             title: 'Embed One\nSnippet',
             description:
-              'Paste a single lightweight script tag into your site header�zero coding required.',
+              'Paste a single lightweight script tag into your site headerzero coding required.',
           },
           {
             number: '04',
             title: 'Qualify &\nBook 24/7',
             description:
-              'Activate proactive greeting bubbles, 0�10 intent scoring, lead summaries, and Google Calendar bookings.',
+              'Activate proactive greeting bubbles, 010 intent scoring, lead summaries, and Google Calendar bookings.',
           },
         ],
       },
@@ -4879,7 +4879,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'PanchayatPro � Digital Panchayat & Village Operations',
+        chip: 'PanchayatPro  Digital Panchayat & Village Operations',
         headlinePrefix: 'Smart Digital Management For',
         headlineSerif: 'Modern Village &',
         headlineSuffix: 'Panchayat Operations',
@@ -5030,7 +5030,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'SmartApti � Multi-Tenant Aptitude Assessment SaaS',
+        chip: 'SmartApti  Multi-Tenant Aptitude Assessment SaaS',
         headlinePrefix: 'Create, Manage & Analyze',
         headlineSerif: 'Aptitude Exams',
         headlineSuffix: 'In Minutes',
@@ -5046,7 +5046,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'White-Labeled Exam Workspaces\n',
         headingSerif: 'At 50,000+ Candidate Scale',
         description:
-          'SmartApti gives institutions, coaching academies, and hiring teams their own white-labeled workspace ({workspace}.smartapti.com), question bank, built-in proctoring, and instant analytics�without managing any exam infrastructure.\nEngineered with under 80KB JS footprint and graceful 3G low-bandwidth support so candidates never drop off.',
+          'SmartApti gives institutions, coaching academies, and hiring teams their own white-labeled workspace ({workspace}.smartapti.com), question bank, built-in proctoring, and instant analyticswithout managing any exam infrastructure.\nEngineered with under 80KB JS footprint and graceful 3G low-bandwidth support so candidates never drop off.',
         ctaLabel: 'Book Institutional Demo ?',
         ctaHref: '#footer-consultation',
       },
@@ -5056,7 +5056,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Why Institutions Choose ',
         headingSerif: 'SmartApti?',
         description:
-          'Every institution gets an isolated workspace, custom subdomain, logo, and accent color with row-level database isolation and audit trails.\nProctoring is native to the exam surface�combining full-screen lockdown, copy/paste/right-click restriction, tab-switch tracking, periodic webcam snapshots, and revocable unique exam codes.',
+          'Every institution gets an isolated workspace, custom subdomain, logo, and accent color with row-level database isolation and audit trails.\nProctoring is native to the exam surfacecombining full-screen lockdown, copy/paste/right-click restriction, tab-switch tracking, periodic webcam snapshots, and revocable unique exam codes.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -5065,7 +5065,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Built for Administrators,\n',
         headingSerif: 'Evaluators & Candidates',
         description:
-          'Everything an institution needs�without stitching spreadsheets together.',
+          'Everything an institution needswithout stitching spreadsheets together.',
         showCardCta: false,
         capabilityItems: [
           {
@@ -5302,9 +5302,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Hospital Operations?',
         description1:
           'Unify EMR, appointments, labs, pharmacy, and billing in one cloud platform.',
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ?',
+        btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -5324,8 +5324,8 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'SwiftReach � Doorstep Vehicle Care in Kolhapur',
-        headlinePrefix: 'Sparkling Clean, Every Time �',
+        chip: 'SwiftReach  Doorstep Vehicle Care in Kolhapur',
+        headlinePrefix: 'Sparkling Clean, Every Time ',
         headlineSerif: 'Your Ride,',
         headlineSuffix: 'Our Priority',
         description: '',
@@ -5384,7 +5384,7 @@ export const INITIAL_PAGES = [
             icon: '??',
             title: 'Doorstep Service',
             description:
-              'Convenient on-location service at your home, office, or apartment complex across Kolhapur�no driving to wash bays required.',
+              'Convenient on-location service at your home, office, or apartment complex across Kolhapurno driving to wash bays required.',
           },
         ],
       },
@@ -5443,7 +5443,7 @@ export const INITIAL_PAGES = [
           'Available on Google Play & App Store across Kolhapur. Call +91 96234 48771 or connect with our team.',
         btn1Label: 'Book Now / Get Started ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ?',
+        btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -5463,7 +5463,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Chat WalstarGroup � WhatsApp Marketing & AI Automation SaaS',
+        chip: 'Chat WalstarGroup  WhatsApp Marketing & AI Automation SaaS',
         headlinePrefix: 'Turn WhatsApp Conversations',
         headlineSerif: 'Into Business Growth',
         headlineSuffix: 'With AI Automation',
@@ -5479,7 +5479,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Smarter Conversations.\n',
         headingSerif: 'Stronger Relationships.',
         description:
-          'Manage customer conversations, launch targeted WhatsApp campaigns, build AI-powered bot flows, and automate follow-ups from one unified workspace�trusted by 2,400+ teams messaging smarter every day.\nEverything businesses need for WhatsApp marketing, automated support, and CRM-connected engagement in one platform.',
+          'Manage customer conversations, launch targeted WhatsApp campaigns, build AI-powered bot flows, and automate follow-ups from one unified workspacetrusted by 2,400+ teams messaging smarter every day.\nEverything businesses need for WhatsApp marketing, automated support, and CRM-connected engagement in one platform.',
         ctaLabel: 'Request Custom Setup ?',
         ctaHref: '#footer-consultation',
       },
@@ -5625,7 +5625,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Team Trackify � TrackEveryMove. ProveEveryVisit.',
+        chip: 'Team Trackify  TrackEveryMove. ProveEveryVisit.',
         headlinePrefix: 'Manage Your Field Workforce',
         headlineSerif: 'With Real-Time Location',
         headlineSuffix: '& Verified Visit Proof',
@@ -5761,7 +5761,7 @@ export const INITIAL_PAGES = [
     ],
   },
   {
-    title: 'Rapid Recovery Clinic � Local Growth Campaign',
+    title: 'Rapid Recovery Clinic  Local Growth Campaign',
     slug: 'rapid-recovery-clinic',
     caseStudyLayout: 'layout_2',
     pageType: 'standard',
@@ -5794,12 +5794,12 @@ export const INITIAL_PAGES = [
         headingSuffix: 'Clinic in Australia',
         description:
           'Most businesses lose time and leads to the same problems: slow replies, repeated manual tasks, scattered data and processes that depend on one person. AI can fix much of this, but only when it is built around how your business actually runs.',
-        ctaLabel: 'Visit the website ?',
+        ctaLabel: 'Visit the website ↗',
         ctaHref: '#footer-consultation',
         metaItems: [
-          { title: 'INDUSTRY', description: 'Medical � Physiotherapy & Recovery' },
+          { title: 'INDUSTRY', description: 'Medical  Physiotherapy & Recovery' },
           { title: 'REGION', description: 'Australia' },
-          { title: 'SERVICES', description: 'SEO � Local SEO � GMB � Blog Writing' },
+          { title: 'SERVICES', description: 'SEO  Local SEO  GMB  Blog Writing' },
           { title: 'CLIENT SINCE', description: '3 Months' },
         ],
         clientOverviewPill: 'OVERVIEW',
@@ -5832,13 +5832,13 @@ export const INITIAL_PAGES = [
             icon: 'briefcase',
             title: 'Business Challenges',
             description:
-              '� Low visibility in Google Maps and local search results\n� Difficulty attracting nearby patients to the clinics\n� Strong competition from established local clinics\n� Limited inbound leads from organic traffic',
+              ' Low visibility in Google Maps and local search results\n Difficulty attracting nearby patients to the clinics\n Strong competition from established local clinics\n Limited inbound leads from organic traffic',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
             description:
-              '� Poorly optimized Google Business Profile\n� Inconsistent NAP (Name, Address, Phone) across the web\n� Weak local SEO signals � reviews and citations\n� Service pages not optimized for local search intent',
+              ' Poorly optimized Google Business Profile\n Inconsistent NAP (Name, Address, Phone) across the web\n Weak local SEO signals  reviews and citations\n Service pages not optimized for local search intent',
           },
         ],
       },
@@ -5911,7 +5911,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
         btn2Label: 'More case studies ?',
         btn2Href: '/#cases',
@@ -6005,14 +6005,14 @@ export const INITIAL_PAGES = [
         headingSerif: 'Cited AI Search Source',
         headingSuffix: '',
         description:
-          'Steadfast Golf is an eCommerce brand specializing in custom and carbon fiber golf shafts, helping golfers fit their driver, iron, and wedge shafts to their exact swing profile.\nGolf equipment shoppers research heavily before buying�comparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
-        ctaLabel: 'Visit the website ?',
+          'Steadfast Golf is an eCommerce brand specializing in custom and carbon fiber golf shafts, helping golfers fit their driver, iron, and wedge shafts to their exact swing profile.\nGolf equipment shoppers research heavily before buyingcomparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
+        ctaLabel: 'Visit the website ↗',
         ctaHref: '#footer-consultation',
         metaItems: [
-          { title: 'INDUSTRY', description: 'eCommerce � Custom Golf Shafts & Equipment' },
+          { title: 'INDUSTRY', description: 'eCommerce  Custom Golf Shafts & Equipment' },
           { title: 'REGION', description: 'United States' },
-          { title: 'SERVICES', description: 'SEO � Meta Ads � Google Ads' },
-          { title: 'CLIENT SINCE', description: 'January 2026 � starting from zero organic & AI presence' },
+          { title: 'SERVICES', description: 'SEO  Meta Ads  Google Ads' },
+          { title: 'CLIENT SINCE', description: 'January 2026  starting from zero organic & AI presence' },
         ],
         clientOverviewPill: 'OVERVIEW',
         clientOverviewHeadingPrefix: 'Client ',
@@ -6028,7 +6028,7 @@ export const INITIAL_PAGES = [
             icon: 'globe',
             title: 'AI & Search-Driven Buyer Research',
             description:
-              'Golf equipment shoppers research heavily before buying�comparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
+              'Golf equipment shoppers research heavily before buyingcomparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
           },
         ],
       },
@@ -6043,13 +6043,13 @@ export const INITIAL_PAGES = [
           {
             icon: 'briefcase',
             title: 'Business Challenges',
-            description: '� Build SEO & Organic Traffic\n� Establish AI Search Presence',
+            description: ' Build SEO & Organic Traffic\n Establish AI Search Presence',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
             description:
-              '� Cut Meta Ads CPA:  ? \n� Stand Up a Profitable Google Ads Funnel',
+              ' Cut Meta Ads CPA:  ? \n Stand Up a Profitable Google Ads Funnel',
           },
         ],
       },
@@ -6073,7 +6073,7 @@ export const INITIAL_PAGES = [
           },
           {
             number: '03',
-            title: 'Ahrefs � Site Explorer\n& Brand Radar',
+            title: 'Ahrefs  Site Explorer\n& Brand Radar',
             description:
               'Analyzed organic visibility, backlinks, competitors, and brand mentions across search and AI-driven platforms.',
           },
@@ -6122,9 +6122,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Ready to grow your organic, AI search, and paid acquisition performance? Let our team craft a tailored strategy.',
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ?',
+        btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -6166,14 +6166,14 @@ export const INITIAL_PAGES = [
       headingSerif: 'Flowers',
       headingSuffix: '',
       description:
-        'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.\n\nThe business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine�s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
-      ctaLabel: 'Visit the website ?',
+        'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.\n\nThe business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentines Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
+      ctaLabel: 'Visit the website ↗',
       ctaHref: '#footer-consultation',
 
       metaItems: [
         {
           title: 'INDUSTRY',
-          description: 'eCommerce � Floral & Gifting',
+          description: 'eCommerce  Floral & Gifting',
         },
         {
           title: 'REGION',
@@ -6204,7 +6204,7 @@ export const INITIAL_PAGES = [
           icon: 'chart-no-axes-combined',
           title: 'Advertising-Driven Business',
           description:
-            'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine�s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
+            'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentines Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
         },
       ],
     },
@@ -6228,7 +6228,7 @@ export const INITIAL_PAGES = [
           icon: 'triangle-alert',
           title: 'Technical Challenges',
           description:
-            'Inconsistent ROAS\nReturn on ad spend fluctuated sharply from week to week, making budget planning difficult.\n\nRising Cost per Acquisition\nCPA crept upward as competition for floral & gifting keywords intensified.\n\nNo Structured Funnel\nCampaigns targeted all users the same way, with no clear path from awareness to purchase.\n\nLimited Scalability\nWithout a repeatable structure, the account couldn�t scale spend without eroding efficiency.',
+            'Inconsistent ROAS\nReturn on ad spend fluctuated sharply from week to week, making budget planning difficult.\n\nRising Cost per Acquisition\nCPA crept upward as competition for floral & gifting keywords intensified.\n\nNo Structured Funnel\nCampaigns targeted all users the same way, with no clear path from awareness to purchase.\n\nLimited Scalability\nWithout a repeatable structure, the account couldnt scale spend without eroding efficiency.',
         },
       ],
     },
@@ -6267,7 +6267,7 @@ export const INITIAL_PAGES = [
       headingPrefix: 'Driving Growth Through ',
       headingSerif: 'Performance',
       description:
-        'By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers� campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.',
+        'By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.',
 
       cards: [
         {
@@ -6290,25 +6290,25 @@ export const INITIAL_PAGES = [
         },
         {
           icon: 'dollar-sign',
-          title: '$224 � Ad Spend',
+          title: '$224  Ad Spend',
           description:
             'Total advertising spend.',
         },
         {
           icon: 'trending-up',
-          title: '5,378.80% � Actual ROAS',
+          title: '5,378.80%  Actual ROAS',
           description:
             'Achieved actual return on ad spend.',
         },
         {
           icon: 'shopping-cart',
-          title: '71 � Purchases / Sales',
+          title: '71  Purchases / Sales',
           description:
             'Total purchases and sales generated.',
         },
         {
           icon: 'wallet',
-          title: '$12K � Conversion Value',
+          title: '$12K  Conversion Value',
           description:
             'Total conversion value generated.',
         },
@@ -6352,9 +6352,9 @@ export const INITIAL_PAGES = [
       headingSerif: 'Digital Future',
       description1:
         'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-      btn1Label: 'Connect Us ?',
+      btn1Label: 'Connect Us ↗',
       btn1Href: '#footer-consultation',
-      btn2Label: 'Get a free consultation ?',
+      btn2Label: 'Get a free consultation ↗',
       btn2Href: '/contact',
     },
   ],
@@ -6394,10 +6394,10 @@ export const INITIAL_PAGES = [
         headingSuffix: '',
         description:
           'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.',
-        ctaLabel: 'Visit the website ?',
+        ctaLabel: 'Visit the website ↗',
         ctaHref: '#footer-consultation',
         metaItems: [
-          { title: 'INDUSTRY', description: 'eCommerce � Floral & Gifting' },
+          { title: 'INDUSTRY', description: 'eCommerce  Floral & Gifting' },
           { title: 'REGION', description: 'Global' },
           { title: 'SERVICES', description: 'Google Ads Strategy & Management' },
           { title: 'CLIENT SINCE', description: '1 Year' },
@@ -6416,7 +6416,7 @@ export const INITIAL_PAGES = [
             icon: 'globe',
             title: 'Paid Advertising & Peak Season Demand',
             description:
-              'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine�s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
+              'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentines Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
           },
         ],
       },
@@ -6432,13 +6432,13 @@ export const INITIAL_PAGES = [
             icon: 'briefcase',
             title: 'Business Challenges',
             description:
-              '� Build a scalable ad funnel: Structured campaigns and ad groups that could grow with demand.\n� Align ads with user intent: Matched messaging and offers to each stage of the buyer journey.\n� Continuous testing: Ongoing experimentation across creatives and audience segments.\n� Data-driven optimization: Weekly performance reviews guided every budget and bid decision.',
+              ' Build a scalable ad funnel: Structured campaigns and ad groups that could grow with demand.\n Align ads with user intent: Matched messaging and offers to each stage of the buyer journey.\n Continuous testing: Ongoing experimentation across creatives and audience segments.\n Data-driven optimization: Weekly performance reviews guided every budget and bid decision.',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
             description:
-              '� Inconsistent ROAS: Return on ad spend fluctuated sharply from week to week, making budget planning difficult.\n� Rising Cost per Acquisition: CPA crept upward as competition for floral & gifting keywords intensified.\n� No Structured Funnel: Campaigns targeted all users the same way, with no clear path from awareness to purchase.\n� Limited Scalability: Without a repeatable structure, the account couldn�t scale spend without eroding efficiency.',
+              ' Inconsistent ROAS: Return on ad spend fluctuated sharply from week to week, making budget planning difficult.\n Rising Cost per Acquisition: CPA crept upward as competition for floral & gifting keywords intensified.\n No Structured Funnel: Campaigns targeted all users the same way, with no clear path from awareness to purchase.\n Limited Scalability: Without a repeatable structure, the account couldnt scale spend without eroding efficiency.',
           },
         ],
       },
@@ -6508,9 +6508,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Ready to scale your paid acquisition and achieve consistent ROAS? Let our team craft a tailored strategy.',
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ?',
+        btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -6525,7 +6525,7 @@ export const INITIAL_PAGES = [
     seo: {
       metaTitle: 'Mirai Clinical Organic Growth Case Study | Walstar Technologies',
       metaDescription:
-        'Mirai Clinical�s SEO + AEO strategy helped strengthen organic search visibility, increase non-branded traffic, improve Google rankings, and build long-term digital authority through educational content and technical optimization.',
+        'Mirai Clinicals SEO + AEO strategy helped strengthen organic search visibility, increase non-branded traffic, improve Google rankings, and build long-term digital authority through educational content and technical optimization.',
     },
     sections: [
       {
@@ -6535,7 +6535,7 @@ export const INITIAL_PAGES = [
         headlinePrefix: 'Mirai Clinical Organic Growth\n',
         headlineSerif: 'Case Study',
         headlineSuffix: '',
-        description: 'eCommerce � Skincare & Wellness',
+        description: 'eCommerce  Skincare & Wellness',
         primaryCtaLabel: '',
         primaryCtaHref: '',
         secondaryCtaLabel: '',
@@ -6548,8 +6548,8 @@ export const INITIAL_PAGES = [
         headingSerif: '',
         headingSuffix: '',
         description:
-          'Aging is a privilege that not everyone gets to experience. Mirai Clinical (mr � ai) celebrates it by helping you feel fresh and confident.',
-        ctaLabel: 'Visit the website ?',
+          'Aging is a privilege that not everyone gets to experience. Mirai Clinical (mr  ai) celebrates it by helping you feel fresh and confident.',
+        ctaLabel: 'Visit the website ↗',
         ctaHref: 'https://miraiclinical.com/',
         metaItems: [
           { title: 'PROJECT NAME', description: 'Mirai Clinical Organic Growth' },
@@ -6693,9 +6693,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ?',
+        btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -6734,7 +6734,7 @@ export const INITIAL_PAGES = [
         headingSuffix: '',
         description:
           'Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.',
-        ctaLabel: 'Visit the website ?',
+        ctaLabel: 'Visit the website ↗',
         ctaHref: '',
         metaItems: [
           { title: 'PLATFORM USED', description: 'Shopify, Fix Web Issue & Website Optimization Platform' },
@@ -6892,7 +6892,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '/contact',
         btn2Label: '',
         btn2Href: '',
@@ -6998,7 +6998,7 @@ export const INITIAL_PAGES = [
             number: '02',
             title: 'Conversion-Focused\nExperience',
             description:
-              'The website consistently reinforces the primary business outcome � converting more patients and capturing more revenue. Key proof points are surfaced early, while the platform, case study, advantage, team, and FAQ sections provide supporting information for users who need more confidence before requesting a demo.',
+              'The website consistently reinforces the primary business outcome  converting more patients and capturing more revenue. Key proof points are surfaced early, while the platform, case study, advantage, team, and FAQ sections provide supporting information for users who need more confidence before requesting a demo.',
           },
           {
             number: '03',
@@ -7174,12 +7174,12 @@ export const INITIAL_PAGES = [
         headingSerif: 'Fred.ai',
         headingSuffix: '',
         description: 'Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.',
-        ctaLabel: 'Visit the website ?',
+        ctaLabel: 'Visit the website ↗',
         ctaHref: '#footer-consultation',
         metaItems: [
           { title: 'INDUSTRY', description: 'AI & Automation' },
           { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Design � AI Strategy � Development' },
+          { title: 'SERVICES', description: 'Web Design  AI Strategy  Development' },
           { title: 'STATUS', description: 'Delivered' },
         ],
         clientOverviewPill: 'OVERVIEW',
@@ -7193,7 +7193,7 @@ export const INITIAL_PAGES = [
           },
           {
             icon: 'globe',
-            title: 'Web Design � AI Strategy � Development',
+            title: 'Web Design  AI Strategy  Development',
             description:
               'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
           },
@@ -7210,12 +7210,12 @@ export const INITIAL_PAGES = [
           {
             icon: 'briefcase',
             title: 'Business Challenges',
-            description: '� Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai � AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n� Brand Positioning\n� SEO Optimization',
+            description: ' Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n Brand Positioning\n SEO Optimization',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
-            description: '� CMS Implementation\n� Performance Optimization\n� Simplify complex AI concepts for non-technical business owners.',
+            description: ' CMS Implementation\n Performance Optimization\n Simplify complex AI concepts for non-technical business owners.',
           },
         ],
       },
@@ -7241,7 +7241,7 @@ export const INITIAL_PAGES = [
         description:
           'The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '?', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai � AI Integration & Automation Platform FRED.ai is an AI strate...' },
+          { icon: '?', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strate...' },
           { icon: '?', title: 'Brand Positioning' },
           { icon: '?', title: 'SEO Optimization' },
           { icon: '?', title: 'CMS Implementation' },
@@ -7299,9 +7299,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ?',
+        btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ?',
+        btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
       },
     ],
@@ -9255,5 +9255,5 @@ export const INITIAL_FOOTER = {
     { platform: 'Facebook', href: '#' },
   ],
   copyrightText:
-    'Copyright � 2026 All Rights Reserved, Terms of Use and Privacy Policy',
+    'Copyright  2026 All Rights Reserved, Terms of Use and Privacy Policy',
 };

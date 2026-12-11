@@ -1,4 +1,4 @@
-import { CaseStudyRenderer } from '@/components/case-studies/CaseStudyRenderer';
+﻿import { CaseStudyRenderer } from '@/components/case-studies/CaseStudyRenderer';
 import type { CaseStudyDefaults } from '@/components/case-studies/CaseStudyRenderer';
 import type { LandingPayload, PageItem } from '@/types/strapi';
 
@@ -150,7 +150,7 @@ export function ItineraryInsidersScreen({
     <CaseStudyRenderer
       data={data}
       page={page}
-      defaultLayout="layout_1"
+      defaultLayout="layout_2"
       defaults={DEFAULTS}
     />
   );

@@ -171,7 +171,7 @@ export function RapidRecoveryClinicScreen({
     <CaseStudyRenderer
       data={data}
       page={page}
-      defaultLayout="layout_1"
+      defaultLayout="layout_2"
       defaults={{
         hero: CS_HERO,
         intro: CS_INTRO,

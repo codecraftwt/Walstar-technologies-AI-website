@@ -98,6 +98,7 @@ function ArrowRight({ className = '' }: { className?: string }) {
 
 export function CaseStudyGrid({
   caseStudies,
+  strapiImages,
   pill = 'CASE STUDY',
   headingPrefix = 'Turning Ideas Into ',
   headingSerif = 'Impact',
@@ -105,6 +106,7 @@ export function CaseStudyGrid({
   pageSize = 9,
 }: {
   caseStudies?: CaseStudyItem[];
+  strapiImages?: Record<string, string>;
   pill?: string;
   headingPrefix?: string;
   headingSerif?: string;
@@ -226,7 +228,7 @@ export function CaseStudyGrid({
                   <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[16px] bg-[#edf6ff]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={item.imageUrl || '/images/placeholder.png'}
+                      src={strapiImages?.[item.slug] || item.imageUrl || '/images/placeholder.png'}
                       alt={item.title}
                       loading="lazy"
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"

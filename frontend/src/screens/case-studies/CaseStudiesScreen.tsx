@@ -3,6 +3,7 @@ import { HeroBlock } from '@/components/common/HeroBlock';
 import { LetsTalkSection } from '@/components/common/LetsTalkSection';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   HeroSection,
   LandingPayload,
@@ -53,6 +54,14 @@ export function CaseStudiesScreen({
     (sections.find((s) => s.__component === 'sections.svc-cta') as SvcCtaSection | undefined) ??
     CASE_STUDIES_CTA;
 
+  const strapiImages: Record<string, string> = {};
+  for (const cs of data.caseStudies ?? []) {
+    const url = getStrapiMediaUrl(cs.coverImage?.url);
+    if (cs.slug && url) {
+      strapiImages[cs.slug] = url;
+    }
+  }
+
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-[#11142d]">
       <WalstarTopbar siteSetting={data.siteSetting} />
@@ -67,7 +76,7 @@ export function CaseStudiesScreen({
         pageType="case-studies"
       />
 
-      <CaseStudyGrid />
+      <CaseStudyGrid strapiImages={strapiImages} />
 
       <LetsTalkSection section={ctaSection} />
 
