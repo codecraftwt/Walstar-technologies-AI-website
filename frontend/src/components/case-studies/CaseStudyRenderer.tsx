@@ -3,6 +3,7 @@ import {
   CaseStudyLayoutOne,
   type LayoutOneResultItem as CaseStudyResultItem,
 } from '@/components/case-studies/CaseStudyLayoutOne';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   HeroSection,
   LandingPayload,
@@ -169,7 +170,7 @@ export function CaseStudyRenderer({
           ' '
         )}
         overviewImage={{
-          url: introSection.image?.url || '/images/placeholder.png',
+          url: getStrapiMediaUrl(introSection.image?.url) || '/images/placeholder.png',
           alternativeText:
             introSection.image?.alternativeText ||
             heroSection.headlinePrefix?.trim() ||
