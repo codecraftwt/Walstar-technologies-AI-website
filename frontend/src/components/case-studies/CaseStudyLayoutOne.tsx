@@ -139,6 +139,24 @@ export function CaseStudyLayoutOne({
           ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
           : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
 
+  const metaGridCols =
+    metaItems.length === 1
+      ? 'grid-cols-1 max-w-md mx-auto'
+      : metaItems.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-y-0'
+        : metaItems.length === 3
+          ? 'grid-cols-1 sm:grid-cols-3 sm:divide-x sm:divide-y-0'
+          : 'grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4';
+
+  const resultsGridCols =
+    results.length === 1
+      ? 'grid-cols-1 max-w-md mx-auto'
+      : results.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto'
+        : results.length === 3
+          ? 'grid-cols-1 sm:grid-cols-3'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-[#11142d]">
       <WalstarTopbar siteSetting={data.siteSetting} />
@@ -184,7 +202,9 @@ export function CaseStudyLayoutOne({
       {metaItems.length > 0 ? (
         <section className="w-full bg-white pb-14">
           <div className="section-container-80">
-            <div className="grid grid-cols-1 divide-y divide-[#dce4f0] rounded-2xl border border-[#dce4f0] bg-[#f8fafd] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+            <div
+              className={`grid divide-y divide-[#dce4f0] rounded-2xl border border-[#dce4f0] bg-[#f8fafd] ${metaGridCols}`}
+            >
               {metaItems.map((m, idx) => (
                 <div key={`${m.title}-${idx}`} className="px-6 py-5">
                   <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#41A3FF]">
@@ -363,7 +383,7 @@ export function CaseStudyLayoutOne({
               </h2>
             </header>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className={`grid gap-5 ${resultsGridCols}`}>
               {results.map((r, idx) => (
                 <div
                   key={`${r.label}-${idx}`}
@@ -412,7 +432,25 @@ export function CaseStudyLayoutOne({
                   ? 'bg-[#E96D01]/12 text-[#E96D01] group-hover:bg-[#E96D01] group-hover:text-white'
                   : 'bg-[#41A3FF]/12 text-[#41A3FF] group-hover:bg-[#41A3FF] group-hover:text-white';
 
-                return (
+                const metaGridCols =
+    metaItems.length === 1
+      ? 'grid-cols-1 max-w-md mx-auto'
+      : metaItems.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-y-0'
+        : metaItems.length === 3
+          ? 'grid-cols-1 sm:grid-cols-3 sm:divide-x sm:divide-y-0'
+          : 'grid-cols-1 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4';
+
+  const resultsGridCols =
+    results.length === 1
+      ? 'grid-cols-1 max-w-md mx-auto'
+      : results.length === 2
+        ? 'grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto'
+        : results.length === 3
+          ? 'grid-cols-1 sm:grid-cols-3'
+          : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
+
+  return (
                   <div
                     key={`${col.title}-${idx}`}
                     className={`group relative overflow-hidden rounded-3xl border border-[#dce4f0] p-7 shadow-[0_10px_28px_rgba(0,25,48,0.04)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(0,25,48,0.08)] sm:p-8 ${cardBg}`}
@@ -470,7 +508,7 @@ export function CaseStudyLayoutOne({
               </h2>
             </header>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className={`grid gap-5 ${resultsGridCols}`}>
               {highlightsSection.items.map((item, idx) => (
                 <div
                   key={`${item.title}-${idx}`}

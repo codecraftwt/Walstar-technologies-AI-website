@@ -405,7 +405,7 @@ function MegaPanel({
       onBlur={onBlurOut}
       onKeyDown={(e) => onKeyDown(e, triggerId)}
       className={cx(
-        'fixed inset-x-4 z-[9998] mx-auto max-w-[1100px] overflow-visible rounded-[22px] border border-white/15 text-[#f3f5ff]',
+        'fixed inset-x-0 z-[9998] mx-auto w-[90%] overflow-visible rounded-[22px] border border-white/15 text-[#f3f5ff]',
         'bg-[#0b0f33]/85 backdrop-blur-3xl backdrop-saturate-[1.8]',
         'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9),inset_0_1px_0_rgba(255,255,255,0.1)]',
         `transition-[opacity,transform,visibility] duration-200 ${EASE} motion-reduce:transition-none`,

@@ -101,26 +101,25 @@ export function CaseStudyRenderer({
   );
   const metaItems = validMeta.length > 0 ? validMeta : defaults.meta;
 
-  const overviewCards =
+  const rawOverviewCards =
     introSection.clientOverviewCards && introSection.clientOverviewCards.length > 0
-      ? introSection.clientOverviewCards.map((c, idx) => ({
-          tag: idx === 0 ? 'CLIENT' : 'OBJECTIVE',
-          title: c.title || '',
-          description: c.description || '',
-        }))
-      : [
-          {
-            tag: 'CLIENT',
-            title: heroSection.headlinePrefix?.trim() || 'Client Overview',
-            description: introSection.description || '',
-          },
-          {
-            tag: 'OBJECTIVE',
-            title: metaItems[2]?.description || 'Digital Solution',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ];
+      ? introSection.clientOverviewCards
+          .filter((c) => Boolean(c.description?.trim()))
+          .map((c, idx) => ({
+            tag: idx === 0 ? 'CLIENT' : 'OBJECTIVE',
+            title: c.title || '',
+            description: c.description?.trim() || '',
+          }))
+      : introSection.description?.trim()
+        ? [
+            {
+              tag: 'CLIENT',
+              title: heroSection.headlinePrefix?.trim() || 'Client Overview',
+              description: introSection.description.trim(),
+            },
+          ]
+        : [];
+  const overviewCards = rawOverviewCards;
 
   const capItems = capabilitiesSection.capabilityItems ?? [];
   const businessPoints = parseBulletLines(capItems[0]?.description);
@@ -169,6 +168,13 @@ export function CaseStudyRenderer({
           /\n/g,
           ' '
         )}
+        overviewImage={{
+          url: introSection.image?.url || '/images/placeholder.png',
+          alternativeText:
+            introSection.image?.alternativeText ||
+            heroSection.headlinePrefix?.trim() ||
+            'Case Study Overview',
+        }}
         overviewParagraphs={[introSection.description || '']}
         overviewCallout={overviewCards[0]?.description || introSection.description || ''}
         challengesHeading={`${capabilitiesSection.headingPrefix || ''}${capabilitiesSection.headingSerif || ''}`.replace(

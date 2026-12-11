@@ -6069,7 +6069,7 @@ html.walstar-scroll-locked {
 .hero-box--compact.hero-box--contact {
   display: flex;
   flex-direction: column;
-  min-height: clamp(475px, 53vh, 620px);
+  min-height: clamp(340px, 38vh, 440px);
   border-radius: clamp(16px, 1.6vw, 28px);
   margin: 0 var(--page-px) 12px;
   /* Base fill for Figma Multiply blend on the photo layer */
@@ -6131,7 +6131,7 @@ html.walstar-scroll-locked {
   justify-content: flex-start;
   flex: 1;
   min-height: 0;
-  padding: clamp(28px, 3.2vw, 48px) clamp(20px, 3vw, 40px) clamp(44px, 5vw, 72px);
+  padding: clamp(20px, 2.5vw, 36px) clamp(20px, 3vw, 40px) clamp(32px, 3.5vw, 48px);
   max-width: min(980px, 94vw);
 }
 

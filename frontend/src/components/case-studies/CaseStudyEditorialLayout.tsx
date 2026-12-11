@@ -31,6 +31,7 @@ export interface CaseStudyEditorialProps {
   sidebarTitle?: string;
   sidebarItems: string[];
   overviewHeading: string;
+  overviewImage?: { url: string; alternativeText?: string };
   overviewParagraphs: string[];
   overviewCallout: string;
   challengesHeading: string;
@@ -67,6 +68,7 @@ export function CaseStudyEditorialLayout({
   sidebarTitle = 'PROJECT SCOPE',
   sidebarItems,
   overviewHeading,
+  overviewImage,
   overviewParagraphs,
   overviewCallout,
   challengesHeading,
@@ -217,6 +219,15 @@ export function CaseStudyEditorialLayout({
               <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {overviewHeading}
               </h2>
+              <div className="group mt-6 [perspective:1200px]">
+                <div className="overflow-hidden rounded-2xl border border-[#cbd5e1] bg-[#f8fafd] shadow-[0_12px_30px_rgba(0,25,48,0.08)] transition-all duration-500 ease-out group-hover:shadow-[0_24px_48px_rgba(0,25,48,0.16)] group-hover:[transform:rotateX(2deg)_rotateY(-2deg)_scale(1.015)]">
+                  <img
+                    src={overviewImage?.url || '/images/placeholder.png'}
+                    alt={overviewImage?.alternativeText || overviewHeading}
+                    className="h-[220px] w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105 sm:h-[280px] lg:h-[350px]"
+                  />
+                </div>
+              </div>
               <div className="mt-4 space-y-3 text-[15px] leading-7 text-[#4c5468]">
                 {overviewParagraphs.map((p, idx) => (
                   <p key={idx}>{p}</p>

@@ -201,10 +201,10 @@ export function CaseStudyGrid({
                 role="tab"
                 aria-selected={active}
                 onClick={() => selectTab(tab)}
-                className={`rounded-full border px-5 py-2.5 text-[14px] font-medium uppercase leading-none transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a66d6] sm:px-7 sm:py-3.5 ${
+                className={`rounded-full border px-5 py-2.5 font-['Poppins',sans-serif] text-[14px] font-medium uppercase leading-none transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073DE] sm:px-7 sm:py-3.5 ${
                   active
-                    ? 'border-[#12356b] bg-[#12356b] text-white'
-                    : 'border-[#12356b] bg-transparent text-[#12356b] hover:bg-[#12356b]/10'
+                    ? 'border-[#143B5F] bg-[#143B5F] text-[#9ECCF7]'
+                    : 'border-[#0073DE] bg-transparent text-[#0073DE] hover:bg-[#143B5F] hover:text-[#9ECCF7]'
                 }`}
               >
                 {tab}
@@ -224,24 +224,13 @@ export function CaseStudyGrid({
                   className="group flex flex-col rounded-[18px] bg-white p-5 shadow-[0_4px_20px_rgba(0,25,48,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(0,25,48,0.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a66d6] motion-reduce:transform-none"
                 >
                   <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[16px] bg-[#edf6ff]">
-                    {item.imageUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={item.imageUrl}
-                        alt={item.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
-                      />
-                    ) : (
-                      <div
-                        className="h-full w-full"
-                        style={{
-                          background:
-                            'radial-gradient(circle at 80% 28%, rgba(59,158,255,0.38), transparent 46%), linear-gradient(135deg, #0b2b52, #001a33)',
-                        }}
-                        aria-hidden="true"
-                      />
-                    )}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.imageUrl || '/images/placeholder.png'}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
+                    />
                   </div>
 
                   <div className="mt-6 flex items-end justify-between gap-4 px-1 pb-1">
@@ -251,11 +240,11 @@ export function CaseStudyGrid({
                           {item.category}
                         </p>
                       ) : null}
-                      <h3 className="m-0 font-[var(--font-body)] text-[22px] font-medium leading-[1.25] text-[#0b1d36] sm:text-[24px]">
+                      <h3 className="m-0 font-[var(--font-body)] text-sm font-medium leading-[1.25] text-[#0b1d36] sm:text-xl">
                         {item.title}
                       </h3>
                     </div>
-                    <ArrowRight className="mb-1 shrink-0 text-[#e96d00] transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transform-none" />
+                    <ArrowRight className="mb-1 shrink-0 text-[#e96d00] transition-transform duration-300 ease-out group-hover:-rotate-45 group-hover:translate-x-0.5 motion-reduce:transform-none" />
                   </div>
                 </Link>
               ))}
@@ -269,35 +258,47 @@ export function CaseStudyGrid({
 
         {/* Pagination */}
         {totalPages > 1 ? (
-          <nav aria-label="Case study pages" className="mt-12 flex items-center justify-center gap-3">
-            {pageList.map((p, i) =>
-              p === '…' ? (
-                <span key={`gap-${i}`} className="px-1 text-[#8a90a0]" aria-hidden="true">
-                  …
-                </span>
-              ) : (
-                <button
-                  key={p}
-                  type="button"
-                  onClick={() => setPage(p)}
-                  aria-label={`Page ${p}`}
-                  aria-current={p === currentPage ? 'page' : undefined}
-                  className={`grid h-10 w-10 place-items-center rounded-full text-[14px] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96d00] ${
-                    p === currentPage
-                      ? 'bg-[#e96d00] text-white'
-                      : 'bg-[#d9d9d9] text-[#6b7280] hover:bg-[#c9c9c9]'
-                  }`}
-                >
-                  {p}
-                </button>
-              ),
-            )}
+          <nav aria-label="Case study pages" className="mt-12 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => setPage(Math.max(1, currentPage - 1))}
+              disabled={currentPage === 1}
+              aria-label="Previous page"
+              className={`grid h-10 w-10 place-items-center rounded-full transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96d00] ${
+                currentPage === 1
+                  ? 'cursor-not-allowed bg-[#d9d9d9] text-[#6b7280] opacity-70'
+                  : 'bg-[#e96d00] text-white hover:bg-[#d15f00]'
+              }`}
+            >
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+
+            <span className="text-[15px] font-medium tabular-nums text-[#6b7280]">
+              <span className="text-[#0b1d36]">{currentPage}</span>/{totalPages}
+            </span>
+
             <button
               type="button"
               onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage === totalPages}
               aria-label="Next page"
-              className="grid h-10 w-10 place-items-center rounded-full bg-[#d9d9d9] text-[#6b7280] transition-colors duration-200 hover:bg-[#c9c9c9] disabled:cursor-not-allowed disabled:opacity-40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96d00]"
+              className={`grid h-10 w-10 place-items-center rounded-full transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96d00] ${
+                currentPage === totalPages
+                  ? 'cursor-not-allowed bg-[#d9d9d9] text-[#6b7280] opacity-70'
+                  : 'bg-[#e96d00] text-white hover:bg-[#d15f00]'
+              }`}
             >
               <svg
                 width="16"

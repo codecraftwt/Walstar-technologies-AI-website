@@ -1,4 +1,4 @@
-export const INITIAL_SITE_SETTING = {
+ï»¿export const INITIAL_SITE_SETTING = {
   siteName: 'Walstar Technologies',
   logoAccentText: 'TECHNOLOGIES',
   footerLogoAccentText: 'TECHNOLOGIES PVT. LTD.',
@@ -539,7 +539,7 @@ export const INITIAL_CASE_STUDIES = [
     slug: 'rapid-recovery-clinic',
     category: 'Healthcare',
     metaOneLabel: 'INDUSTRY',
-    metaOneValue: 'Medical — Physiotherapy & Recovery',
+    metaOneValue: 'Medical ï¿½ Physiotherapy & Recovery',
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Australia',
     metaThreeLabel: 'SERVICES',
@@ -561,7 +561,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'United States',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify • E-Commerce',
+    metaThreeValue: 'Shopify ï¿½ E-Commerce',
     summary:
       'High-converting direct-to-consumer Shopify storefront and digital growth strategy for Steadfast Golf.',
     content:
@@ -575,7 +575,7 @@ export const INITIAL_CASE_STUDIES = [
     slug: 'terra-bella-flowers',
     category: 'E-commerce',
     metaOneLabel: 'INDUSTRY',
-    metaOneValue: 'eCommerce — Floral & Gifting',
+    metaOneValue: 'eCommerce ï¿½ Floral & Gifting',
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
@@ -617,7 +617,7 @@ export const INITIAL_CASE_STUDIES = [
     metaThreeLabel: 'SERVICES',
     metaThreeValue: 'Magento to Shopify Migration',
     summary:
-      'Migrated Jockey Australia from Magento to Shopify while preserving SEO rankings and delivering a mobile-first Mother’s Day campaign.',
+      'Migrated Jockey Australia from Magento to Shopify while preserving SEO rankings and delivering a mobile-first Motherï¿½s Day campaign.',
     content:
       'Partnered with Fix Web Issue to optimize Core Web Vitals, mobile speed, and SEO visibility during platform migration.',
     coverImage: { url: '/images/placeholder.png', alternativeText: 'Jockey Australia Website Revamp' },
@@ -651,7 +651,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Framer • UI/UX • SEO',
+    metaThreeValue: 'Framer ï¿½ UI/UX ï¿½ SEO',
     summary:
       'Modern, responsive Framer website, brand positioning, and SEO optimization for FRED.ai.',
     content:
@@ -669,7 +669,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'United States',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify • CRO • E-Commerce',
+    metaThreeValue: 'Shopify ï¿½ CRO ï¿½ E-Commerce',
     summary:
       'High-converting Shopify store built for customer acquisition, retention, and fast mobile checkout.',
     content:
@@ -687,7 +687,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify • UI/UX',
+    metaThreeValue: 'Shopify ï¿½ UI/UX',
     summary:
       'Elevated a premium activewear brand with a modern, high-speed e-commerce experience.',
     content:
@@ -705,7 +705,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify • Luxury UI/UX',
+    metaThreeValue: 'Shopify ï¿½ Luxury UI/UX',
     summary:
       'Luxury Shopify experience designed for a global fashion brand with refined typography and fast performance.',
     content:
@@ -723,7 +723,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Shopify • Branding',
+    metaThreeValue: 'Shopify ï¿½ Branding',
     summary:
       'Premium e-commerce experience for a modern longevity and wellness brand.',
     content:
@@ -741,7 +741,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development • Branding',
+    metaThreeValue: 'Web Development ï¿½ Branding',
     summary:
       'Premium digital brand presence and portfolio experience for a global creative agency.',
     content:
@@ -759,7 +759,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development • UI/UX',
+    metaThreeValue: 'Web Development ï¿½ UI/UX',
     summary:
       'Custom travel planning and itinerary website built for seamless trip discovery.',
     content:
@@ -777,7 +777,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development • UI/UX',
+    metaThreeValue: 'Web Development ï¿½ UI/UX',
     summary:
       'Business digitalization website presenting workflow automation and operational efficiency.',
     content:
@@ -795,7 +795,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Australia',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'E-Commerce • UI/UX',
+    metaThreeValue: 'E-Commerce ï¿½ UI/UX',
     summary:
       'Modern e-commerce experience for modular storage solutions with clear product categorization.',
     content:
@@ -813,7 +813,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development • Branding',
+    metaThreeValue: 'Web Development ï¿½ Branding',
     summary:
       'Executive-grade strategic growth advisory website built for credibility and lead conversion.',
     content:
@@ -831,7 +831,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'AI Platform • Web & Mobile',
+    metaThreeValue: 'AI Platform ï¿½ Web & Mobile',
     summary:
       'AI-powered fitness coaching platform transforming personal training with smart technology.',
     content:
@@ -849,7 +849,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'India',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Fast Website Delivery • SEO',
+    metaThreeValue: 'Fast Website Delivery ï¿½ SEO',
     summary:
       'Fast website delivery building a strong online presence and lead funnel for Konduskar Kia.',
     content:
@@ -867,7 +867,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Platform • UI/UX',
+    metaThreeValue: 'Web Platform ï¿½ UI/UX',
     summary:
       'Connected students and tutors through a streamlined, responsive EdTech web platform.',
     content:
@@ -885,7 +885,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'Global',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'CMS • SEO • Blog Platform',
+    metaThreeValue: 'CMS ï¿½ SEO ï¿½ Blog Platform',
     summary:
       'SEO-optimized travel blog and editorial publishing platform for EcosTravel.',
     content:
@@ -903,7 +903,7 @@ export const INITIAL_CASE_STUDIES = [
     metaTwoLabel: 'REGION',
     metaTwoValue: 'United States',
     metaThreeLabel: 'SERVICES',
-    metaThreeValue: 'Web Development • SEO',
+    metaThreeValue: 'Web Development ï¿½ SEO',
     summary:
       'Modern healthcare web platform for RoverDent focused on patient trust and appointment bookings.',
     content:
@@ -5763,7 +5763,7 @@ export const INITIAL_PAGES = [
   {
     title: 'Rapid Recovery Clinic ï¿½ Local Growth Campaign',
     slug: 'rapid-recovery-clinic',
-    caseStudyLayout: 'layout_1',
+    caseStudyLayout: 'layout_2',
     pageType: 'standard',
     isHomepage: false,
     order: 18,
@@ -5975,7 +5975,7 @@ export const INITIAL_PAGES = [
   {
     title: 'Steadfast Golf',
     slug: 'steadfast-golf',
-    caseStudyLayout: 'layout_1',
+    caseStudyLayout: 'layout_2',
     pageType: 'standard',
     isHomepage: false,
     order: 19,
@@ -6703,7 +6703,7 @@ export const INITIAL_PAGES = [
   {
     title: 'Jockey',
     slug: 'jockey-australia-e-commerce-website-revamp-mothers-day-campaign',
-    caseStudyLayout: 'layout_1',
+    caseStudyLayout: 'layout_2',
     pageType: 'standard',
     isHomepage: false,
     order: 22,
@@ -7145,7 +7145,7 @@ export const INITIAL_PAGES = [
   {
     title: 'Fred.ai',
     slug: 'fred-ai-ai-strategy-automation-website',
-    caseStudyLayout: 'layout_1',
+    caseStudyLayout: 'layout_2',
     pageType: 'standard',
     isHomepage: false,
     order: 24,
@@ -7460,7 +7460,7 @@ export const INITIAL_PAGES = [
   {
     "title": "NAMA",
     "slug": "elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences",
-    "caseStudyLayout": "layout_1",
+    "caseStudyLayout": "layout_2",
     "pageType": "standard",
     "isHomepage": false,
     "order": 26,
@@ -7699,7 +7699,7 @@ export const INITIAL_PAGES = [
   {
     "title": "AGE Defy",
     "slug": "building-a-premium-e-commerce-experience-for-a-modern-wellness-brand",
-    "caseStudyLayout": "layout_1",
+    "caseStudyLayout": "layout_2",
     "pageType": "standard",
     "isHomepage": false,
     "order": 28,
@@ -7928,7 +7928,7 @@ export const INITIAL_PAGES = [
   {
     "title": "Itinerary Insiders",
     "slug": "itinerary-insiders-travel-planning-itinerary-website",
-    "caseStudyLayout": "layout_1",
+    "caseStudyLayout": "layout_2",
     "pageType": "standard",
     "isHomepage": false,
     "order": 30,
@@ -8157,7 +8157,7 @@ export const INITIAL_PAGES = [
   {
     "title": "Ezyrack",
     "slug": "building-a-modern-e-commerce-experience-for-modular-storage-solutions",
-    "caseStudyLayout": "layout_1",
+    "caseStudyLayout": "layout_2",
     "pageType": "standard",
     "isHomepage": false,
     "order": 32,
@@ -8341,7 +8341,7 @@ export const INITIAL_PAGES = [
   {
     "title": "AI Fitness Coaching Platform",
     "slug": "ai-fitness-coaching-platform-transforming-personal-training-with-smart-technology",
-    "caseStudyLayout": "layout_1",
+    "caseStudyLayout": "layout_2",
     "pageType": "standard",
     "isHomepage": false,
     "order": 34,
@@ -8570,7 +8570,7 @@ export const INITIAL_PAGES = [
   {
     "title": "Top Tutors Connect",
     "slug": "top-tutors-connect",
-    "caseStudyLayout": "layout_1",
+    "caseStudyLayout": "layout_2",
     "pageType": "standard",
     "isHomepage": false,
     "order": 36,
@@ -8945,7 +8945,7 @@ export const INITIAL_PAGES = [
   {
     "title": "RoverDent",
     "slug": "roverdent",
-    "caseStudyLayout": "layout_1",
+    "caseStudyLayout": "layout_2",
     "pageType": "standard",
     "isHomepage": false,
     "order": 38,
