@@ -30,6 +30,11 @@
       "enum": ["homepage", "about", "contact", "service", "standard"],
       "default": "standard"
     },
+    "caseStudyLayout": {
+      "type": "enumeration",
+      "enum": ["layout_1", "layout_2"],
+      "default": "layout_1"
+    },
     "summary": {
       "type": "text"
     },
