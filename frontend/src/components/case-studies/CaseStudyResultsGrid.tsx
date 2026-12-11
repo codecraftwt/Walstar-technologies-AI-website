@@ -21,7 +21,7 @@ export function CaseStudyResultsGrid({
   if (!results || results.length === 0) return null;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-14 sm:py-20">
+    <section className="w-full bg-[#f5f6f8] py-10">
       <div className="section-container-80">
         <header className="mb-10 max-w-2xl">
           <span className="section-pill">{cleanPill(pill)}</span>

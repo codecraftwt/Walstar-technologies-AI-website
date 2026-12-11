@@ -7,7 +7,7 @@ export function CaseStudyMetaBar({ items }: { items: CaseStudyMetaItem[] }) {
   if (!items || items.length === 0) return null;
 
   return (
-    <section className="w-full bg-[#f5f6f8] pb-12 sm:pb-16">
+    <section className="w-full bg-[#f5f6f8] pb-6">
       <div className="section-container-80">
         <div className="grid grid-cols-1 divide-y divide-[#e3e8f2] overflow-hidden rounded-2xl border border-[#dce4f0] bg-white shadow-[0_8px_24px_rgba(0,25,48,0.04)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {items.map((item, idx) => (

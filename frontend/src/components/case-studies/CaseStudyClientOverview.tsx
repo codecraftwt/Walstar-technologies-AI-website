@@ -1,4 +1,4 @@
-﻿import { cleanPill, renderHeadingParts } from '@/components/common/SectionPrimitives';
+import { cleanPill, renderHeadingParts } from '@/components/common/SectionPrimitives';
 import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
 
 export interface CaseStudyOverviewCard {
@@ -30,7 +30,7 @@ export function CaseStudyClientOverview({
           : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-14 sm:py-20">
+    <section className="w-full bg-[#f5f6f8] py-10">
       <div className="section-container-80">
         <header className="mb-12 flex flex-col items-center text-center">
           <span className="section-pill">{cleanPill(pill)}</span>
@@ -53,7 +53,7 @@ export function CaseStudyClientOverview({
 
               {/* Big serial number watermark on hover */}
               <span
-                className="pointer-events-none absolute -bottom-5 right-4 select-none font-['Georgia',serif] lining-nums tabular-nums text-[148px] font-bold leading-none text-[#41A3FF]/0 transition-all duration-500 group-hover:-translate-y-2 group-hover:text-[#41A3FF]/[0.09]"
+                className="pointer-events-none absolute -bottom-5 right-4 select-none font-['Georgia',serif] lining-nums tabular-nums text-[148px] font-bold leading-none text-[#41A3FF]/0 transition-all duration-500 group-hover:-translate-y-2 group-hover:text-[#41A3FF]/[0.18]"
                 aria-hidden="true"
               >
                 0{idx + 1}

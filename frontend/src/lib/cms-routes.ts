@@ -55,7 +55,16 @@ export function resolveCmsRoute(
   page?: NavPageRef | null
 ): string {
   const cleanRoute = route?.trim();
-  if (cleanRoute) return cleanRoute;
+  if (cleanRoute) {
+    if (
+      cleanRoute.startsWith('/') ||
+      cleanRoute.startsWith('#') ||
+      /^(https?:|mailto:|tel:)/i.test(cleanRoute)
+    ) {
+      return cleanRoute;
+    }
+    return `/${cleanRoute}`;
+  }
   if (page?.isHomepage || page?.slug === 'home') return '/';
   if (page?.slug) return `/${encodeURIComponent(page.slug)}`;
   return '#';

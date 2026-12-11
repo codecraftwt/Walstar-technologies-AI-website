@@ -1,3 +1,6 @@
+'use client';
+
+import { useEffect, useState } from 'react';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { LetsTalkSection } from '@/components/common/LetsTalkSection';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
@@ -62,6 +65,44 @@ export function CaseStudyEditorialLayout({
   capabilitiesList,
   ctaSection,
 }: CaseStudyEditorialProps) {
+  const [activeSection, setActiveSection] = useState<string>('overview');
+
+  useEffect(() => {
+    const sectionIds = [
+      'overview',
+      'challenges',
+      'solution',
+      ...(results.length > 0 ? ['results'] : []),
+      'capabilities',
+    ];
+
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible?.target?.id) {
+          setActiveSection(visible.target.id);
+        }
+      },
+      { rootMargin: '-20% 0px -65% 0px', threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [results.length]);
+
+  const indexLinkClass = (id: string) =>
+    `block transition-colors ${
+      activeSection === id
+        ? 'font-semibold text-[#E96D01]'
+        : 'text-[#3d4659] hover:text-[#41A3FF]'
+    }`;
+
   return (
     <div className="min-h-screen bg-white text-[#0b1d36]">
       <WalstarTopbar siteSetting={data.siteSetting} />
@@ -76,67 +117,67 @@ export function CaseStudyEditorialLayout({
         pageType="case-studies"
       />
 
-      <section className="w-full bg-[#f5f6f8] pt-8">
+      <section className="w-full bg-[#f5f6f8] pt-10">
         <div className="section-container-80 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {meta.map((m, idx) => (
             <div
               key={idx}
-              className="rounded-xl border border-[#e3e8f2] bg-white px-5 py-4 shadow-[0_2px_10px_rgba(0,25,48,0.03)]"
+              className="rounded-xl border border-[#cbd5e1] bg-white px-5 py-4 shadow-[0_2px_10px_rgba(0,25,48,0.03)]"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#41A3FF]">
+              <p className="text-[14px] font-semibold uppercase tracking-wider text-[#41A3FF]">
                 {m.label}
               </p>
-              <p className="mt-1 text-sm font-medium text-[#0b1d36]">{m.value}</p>
+              <p className="mt-1 text-[13px] font-medium text-[#0b1d36]">{m.value}</p>
             </div>
           ))}
         </div>
       </section>
 
       {/* 2-Column Editorial Body */}
-      <section className="w-full bg-white py-14 sm:py-20">
-        <div className="section-container-80 grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <section className="w-full bg-[#f5f6f8] pt-10 pb-6">
+        <div className="section-container-80 grid grid-cols-1 gap-8 md:grid-cols-12 lg:gap-10">
           {/* Left Sticky Sidebar */}
-          <aside className="space-y-5 lg:col-span-3">
-            <div className="rounded-2xl border border-[#e3e8f2] bg-[#f8fafd] p-5">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#41A3FF]">
+          <aside className="space-y-10 md:sticky md:top-24 md:col-span-4 md:self-start lg:col-span-3">
+            <div className="rounded-2xl border border-[#cbd5e1] bg-[#f8fafd] p-5">
+              <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-[#41A3FF]">
                 CASE STUDY INDEX
               </p>
-              <ul className="mt-3 space-y-2.5 text-xs font-medium text-[#3d4659]">
+              <ul className="mt-3 space-y-2.5 text-[14px] font-medium">
                 <li>
-                  <a href="#overview" className="block transition-colors hover:text-[#41A3FF]">
+                  <a href="#overview" className={indexLinkClass('overview')}>
                     1. Client Overview
                   </a>
                 </li>
                 <li>
-                  <a href="#challenges" className="block transition-colors hover:text-[#41A3FF]">
+                  <a href="#challenges" className={indexLinkClass('challenges')}>
                     2. Business & Technical Challenges
                   </a>
                 </li>
                 <li>
-                  <a href="#solution" className="block transition-colors hover:text-[#41A3FF]">
+                  <a href="#solution" className={indexLinkClass('solution')}>
                     3. Solution &amp; Technologies
                   </a>
                 </li>
                 {results.length > 0 ? (
                   <li>
-                    <a href="#results" className="block transition-colors hover:text-[#41A3FF]">
+                    <a href="#results" className={indexLinkClass('results')}>
                       4. Results
                     </a>
                   </li>
                 ) : null}
                 <li>
-                  <a href="#capabilities" className="block transition-colors hover:text-[#41A3FF]">
+                  <a href="#capabilities" className={indexLinkClass('capabilities')}>
                     {results.length > 0 ? '5.' : '4.'} Key Capabilities &amp; Outcomes
                   </a>
                 </li>
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-[#e3e8f2] bg-white p-5 shadow-[0_4px_16px_rgba(0,25,48,0.03)]">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#5d6478]">
+            <div className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_4px_16px_rgba(0,25,48,0.03)]">
+              <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-[#5d6478]">
                 {sidebarTitle}
               </p>
-              <ul className="mt-3 space-y-2 text-xs text-[#3d4659]">
+              <ul className="mt-3 space-y-2 text-[14px] text-[#3d4659]">
                 {sidebarItems.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E96D01]" />
@@ -148,7 +189,7 @@ export function CaseStudyEditorialLayout({
           </aside>
 
           {/* Right Main Content */}
-          <div className="space-y-16 lg:col-span-9">
+          <div className="space-y-10 md:col-span-8 lg:col-span-9">
             {/* Overview */}
             <div id="overview">
               <span className="section-pill">CLIENT OVERVIEW</span>
@@ -166,15 +207,15 @@ export function CaseStudyEditorialLayout({
             </div>
 
             {/* Challenges */}
-            <div id="challenges" className="border-t border-[#e3e8f2] pt-12">
+            <div id="challenges" className="border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">CHALLENGES</span>
               <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {challengesHeading}
               </h2>
 
-              <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
-                <div>
-                  <h3 className="border-b border-[#e3e8f2] pb-2.5 text-sm font-semibold text-[#0b1d36]">
+              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+                <div className="group rounded-2xl border border-[#cbd5e1] bg-white p-6 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E96D01]/40 hover:shadow-[0_14px_30px_rgba(0,25,48,0.07)]">
+                  <h3 className="border-b border-[#cbd5e1] pb-2.5 text-sm font-semibold text-[#0b1d36] transition-colors duration-300 group-hover:text-[#E96D01]">
                     Business Challenges
                   </h3>
                   <ul className="mt-4 space-y-3 text-sm text-[#4c5468]">
@@ -186,8 +227,8 @@ export function CaseStudyEditorialLayout({
                     ))}
                   </ul>
                 </div>
-                <div>
-                  <h3 className="border-b border-[#e3e8f2] pb-2.5 text-sm font-semibold text-[#0b1d36]">
+                <div className="group rounded-2xl border border-[#cbd5e1] bg-white p-6 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:shadow-[0_14px_30px_rgba(0,25,48,0.07)]">
+                  <h3 className="border-b border-[#cbd5e1] pb-2.5 text-sm font-semibold text-[#0b1d36] transition-colors duration-300 group-hover:text-[#41A3FF]">
                     Technical Challenges
                   </h3>
                   <ul className="mt-4 space-y-3 text-sm text-[#4c5468]">
@@ -203,23 +244,25 @@ export function CaseStudyEditorialLayout({
             </div>
 
             {/* Solution */}
-            <div id="solution" className="border-t border-[#e3e8f2] pt-12">
+            <div id="solution" className="border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">SOLUTION &amp; TECHNOLOGIES</span>
               <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {solutionHeading}
               </h2>
 
-              <div className="mt-6 divide-y divide-[#e3e8f2] border-y border-[#e3e8f2]">
+              <div className="mt-6 space-y-3">
                 {solutionSteps.map((step, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 gap-3 py-5 sm:grid-cols-12 sm:items-center"
+                    className="group grid grid-cols-1 gap-3 rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:shadow-[0_14px_30px_rgba(0,25,48,0.07)] sm:grid-cols-12 sm:items-center"
                   >
                     <div className="flex items-center gap-3 sm:col-span-5">
-                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#41A3FF]">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#edf6ff] text-xs font-bold text-[#41A3FF] transition-colors duration-300 group-hover:bg-[#41A3FF] group-hover:text-white">
                         {step.number}
                       </span>
-                      <h3 className="text-sm font-semibold text-[#0b1d36]">{step.title}</h3>
+                      <h3 className="text-sm font-semibold text-[#0b1d36] transition-colors duration-300 group-hover:text-[#41A3FF]">
+                        {step.title}
+                      </h3>
                     </div>
                     <p className="text-sm leading-relaxed text-[#5d6478] sm:col-span-7">
                       {step.description}
@@ -231,7 +274,7 @@ export function CaseStudyEditorialLayout({
 
             {/* Results (when provided) */}
             {results.length > 0 ? (
-              <div id="results" className="border-t border-[#e3e8f2] pt-12">
+              <div id="results" className="border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">RESULTS</span>
                 <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                   Measurable Impact &amp; Performance
@@ -263,7 +306,7 @@ export function CaseStudyEditorialLayout({
             ) : null}
 
             {/* Key Capabilities */}
-            <div id="capabilities" className="border-t border-[#e3e8f2] pt-12">
+            <div id="capabilities" className="border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">KEY CAPABILITIES</span>
               <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {capabilitiesHeading}
@@ -279,7 +322,7 @@ export function CaseStudyEditorialLayout({
                 {capabilitiesList.map((cap, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-3 rounded-xl border border-[#e3e8f2] bg-white px-4 py-3 text-sm font-medium text-[#0b1d36]"
+                    className="flex items-center gap-3 rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-medium text-[#0b1d36]"
                   >
                     <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#edf6ff] text-xs font-bold text-[#41A3FF]">
                       ✓

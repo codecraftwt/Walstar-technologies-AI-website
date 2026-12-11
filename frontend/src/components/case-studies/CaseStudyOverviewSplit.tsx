@@ -106,7 +106,7 @@ export function CaseStudyOverviewSplit({
   const host = getHost(websiteUrl);
 
   return (
-    <section className="relative w-full overflow-hidden bg-[#f5f6f8] pb-16 pt-10 sm:pb-24 sm:pt-14">
+    <section className="relative w-full overflow-hidden bg-[#f5f6f8] py-6 pb-10">
       {/* Decorative background */}
       <div
         className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[#41A3FF]/10 blur-3xl"

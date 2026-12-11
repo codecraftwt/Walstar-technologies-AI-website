@@ -15,7 +15,7 @@ export function CaseStudyDeliverablesBento({
   items: string[];
 }) {
   return (
-    <section className="w-full bg-[#f5f6f8] py-14 sm:py-20">
+    <section className="w-full bg-[#f5f6f8] py-10">
       <div className="section-container-80">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">

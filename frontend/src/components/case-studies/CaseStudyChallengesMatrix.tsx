@@ -18,7 +18,7 @@ export function CaseStudyChallengesMatrix({
   columns: ChallengeColumn[];
 }) {
   return (
-    <section className="w-full bg-white py-14 sm:py-20">
+    <section className="w-full py-10">
       <div className="section-container-80">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
