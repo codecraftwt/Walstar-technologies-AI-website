@@ -30,14 +30,23 @@ const CS_CTA: SvcCtaSection = {
 
 export function TerraBellaFlowersScreen({
   data,
+  page,
 }: {
   data: LandingPayload;
   page?: PageItem | null;
 }) {
+  const strapiHero = page?.sections?.find(
+    (s): s is HeroSection => s.__component === 'sections.hero'
+  );
+  const heroSection: HeroSection = {
+    ...CS_HERO,
+    ...(strapiHero?.backgroundImage ? { backgroundImage: strapiHero.backgroundImage } : {}),
+  };
+
   return (
     <CaseStudyEditorialLayout
       data={data}
-      heroSection={CS_HERO}
+      heroSection={heroSection}
       meta={[
         { label: 'INDUSTRY', value: 'eCommerce — Floral & Gifting' },
         { label: 'REGION', value: 'Global' },

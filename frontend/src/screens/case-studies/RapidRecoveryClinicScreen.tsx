@@ -39,16 +39,25 @@ const CS_CTA: SvcCtaSection = {
 
 export function RapidRecoveryClinicScreen({
   data,
+  page,
 }: {
   data: LandingPayload;
   page?: PageItem | null;
 }) {
+  const strapiHero = page?.sections?.find(
+    (s): s is HeroSection => s.__component === 'sections.hero'
+  );
+  const heroSection: HeroSection = {
+    ...CS1_HERO,
+    ...(strapiHero?.backgroundImage ? { backgroundImage: strapiHero.backgroundImage } : {}),
+  };
+
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-[#11142d]">
       <WalstarTopbar siteSetting={data.siteSetting} />
 
       <HeroBlock
-        section={CS1_HERO}
+        section={heroSection}
         navbar={data.navbar}
         siteSetting={data.siteSetting}
         services={data.services}

@@ -5611,6 +5611,33 @@ export const INITIAL_PAGES = [
     ],
   },
   {
+    title: 'Case Studies',
+    slug: 'case-studies',
+    pageType: 'standard',
+    isHomepage: false,
+    order: 20,
+    seo: {
+      metaTitle: 'Case Studies | Walstar Technologies',
+      metaDescription:
+        'Explore how Walstar Technologies helps businesses scale through software engineering, AI automation, and digital growth.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'CASE STUDIES',
+        headlinePrefix: 'Proven Results Across\n',
+        headlineSerif: 'Real Client Engagements',
+        headlineSuffix: '',
+        description: '',
+        primaryCtaLabel: '',
+        primaryCtaHref: '',
+        secondaryCtaLabel: '',
+        secondaryCtaHref: '',
+      },
+    ],
+  },
+  {
     title: 'Steadfast Golf',
     slug: 'steadfast-golf',
     caseStudyLayout: 'layout_1',
