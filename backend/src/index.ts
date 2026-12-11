@@ -1,6 +1,7 @@
 import type { Core } from '@strapi/strapi';
 import { clearResponseCache } from './utils/response-cache';
 import { PAGE_POPULATE } from './utils/page-populate';
+import { backfillPageCategories } from './utils/page-category';
 import {
   INITIAL_CASE_STUDIES,
   INITIAL_FOOTER,
@@ -827,6 +828,7 @@ export default {
       await ensurePublicPermissions(strapi);
       await seedSingleTypes(strapi);
       await seedCollections(strapi);
+      await backfillPageCategories(strapi);
       await ensureTickerAndWhyChooseIcons(strapi);
       await ensureServiceMedia(strapi);
       await ensureContactMedia(strapi);

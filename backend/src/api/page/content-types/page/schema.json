@@ -30,6 +30,19 @@
       "enum": ["homepage", "about", "contact", "service", "standard"],
       "default": "standard"
     },
+    "pageCategory": {
+      "type": "enumeration",
+      "enum": [
+        "Services",
+        "Case Studies",
+        "Industries",
+        "Products",
+        "Company",
+        "Platform Migrations",
+        "Other"
+      ],
+      "default": "Other"
+    },
     "caseStudyLayout": {
       "type": "enumeration",
       "enum": ["layout_1", "layout_2"],
