@@ -101,6 +101,48 @@ const CS_APPROACH: SvcApproachGridSection = {
   ],
 };
 
+const CS_SERVICES_DELIVERED: SvcCapabilitiesSection = {
+  __component: 'sections.svc-capabilities',
+  gridColumns: 'cols_3',
+  pill: 'SERVICES WE DELIVERED',
+  headingPrefix: 'Our ',
+  headingSerif: 'Services',
+  showCardCta: false,
+  capabilityItems: [
+    {
+      icon: 'layout',
+      title: 'Framer Website Development',
+      description: 'Development of a modern, responsive website using Framer.',
+    },
+    {
+      icon: 'palette',
+      title: 'UI/UX Design',
+      description:
+        'User interface and experience design focused on usability and clear navigation.',
+    },
+    {
+      icon: 'target',
+      title: 'Brand Positioning',
+      description: 'Establishing a clear digital brand identity and positioning for FRED.ai.',
+    },
+    {
+      icon: 'search',
+      title: 'SEO Optimization',
+      description: 'Search engine optimization to improve website visibility.',
+    },
+    {
+      icon: 'layers',
+      title: 'CMS Implementation',
+      description: 'Implementation of a content management structure for website content.',
+    },
+    {
+      icon: 'gauge',
+      title: 'Performance Optimization',
+      description: 'Website performance optimization for a faster browsing experience.',
+    },
+  ],
+};
+
 const CS_CTA: SvcCtaSection = {
   __component: 'sections.svc-cta',
   pill: "LET'S TALK",
@@ -131,6 +173,7 @@ export function FredAiScreen({
         intro: CS_INTRO,
         meta: CS_META,
         capabilities: CS_CAPABILITIES,
+        outcomes: CS_SERVICES_DELIVERED,
         process: CS_PROCESS,
         approach: CS_APPROACH,
         cta: CS_CTA,

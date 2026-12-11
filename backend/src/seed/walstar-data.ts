@@ -1,4 +1,4 @@
-﻿export const INITIAL_SITE_SETTING = {
+export const INITIAL_SITE_SETTING = {
   siteName: 'Walstar Technologies',
   logoAccentText: 'TECHNOLOGIES',
   footerLogoAccentText: 'TECHNOLOGIES PVT. LTD.',
@@ -18,9 +18,9 @@
     { label: 'About Us', href: '/about-us', hasDropdown: false },
     { label: 'Contact', href: '/contact', hasDropdown: false },
   ],
-  headerCtaLabel: 'Book a strategy call ↗',
+  headerCtaLabel: 'Book a strategy call ?',
   headerCtaHref: '/contact',
-  tagline: 'AI-Powered Innovation • Digital Solutions • Business Growth',
+  tagline: 'AI-Powered Innovation � Digital Solutions � Business Growth',
   heroTitle: 'AI-Powered Software, Apps & Websites That Grow Your Business',
   heroSubtitle:
     'Walstar Technologies helps startups, SMEs, and enterprises build intelligent AI solutions, scalable software, high-performance websites, and digital experiences that turn business ideas into measurable results.',
@@ -29,11 +29,11 @@
     'Results-driven digital agency building secure, scalable solutions for global businesses.',
   footerNewsletterTitle: 'Have Project in mind?',
   footerNewsletterSubtitle: "Let's create something great",
-  footerNewsletterButtonLabel: 'Free Consultation ↗',
+  footerNewsletterButtonLabel: 'Free Consultation ?',
   footerBigPrefix: 'Build',
   footerBigSerif: 'AI Products',
   footerBigSuffix: 'that actually Ships.',
-  footerCtaLabel: 'Contact Now ↗',
+  footerCtaLabel: 'Contact Now ?',
   footerCtaHref: '/contact',
   footerPrimaryLinks: [
     { label: 'Home', href: '/', hasDropdown: false },
@@ -51,7 +51,7 @@
     '2103/47 E, Rukmini Nagar, Front of Datta Mandir Kolhapur, Maharashtra 416005',
   officePhones: '+91 9665764568\n+44 787 791 0843\n+18178109184',
   copyrightText:
-    'Copyright © 2026 All Rights Reserved, Terms of Use and Privacy Policy',
+    'Copyright � 2026 All Rights Reserved, Terms of Use and Privacy Policy',
 };
 
 const SHARED_PARTNER_LOGOS = [
@@ -60,7 +60,7 @@ const SHARED_PARTNER_LOGOS = [
     image: { url: '/images/partners/bigcommerce.png', alternativeText: 'BIGCOMMERCE' },
   },
   {
-    name: '◆ shopify partner',
+    name: '? shopify partner',
     image: { url: '/images/partners/shopify.png', alternativeText: 'Shopify Partner' },
   },
   {
@@ -72,11 +72,11 @@ const SHARED_PARTNER_LOGOS = [
     image: { url: '/images/partners/razorpay.png', alternativeText: 'Razorpay' },
   },
   {
-    name: '◉ Certified',
+    name: '? Certified',
     image: { url: '/images/partners/certified.png', alternativeText: 'Certified' },
   },
   {
-    name: '■ Clutch',
+    name: '� Clutch',
     image: { url: '/images/partners/clutch.png', alternativeText: 'Clutch' },
   },
 ];
@@ -86,9 +86,9 @@ const SHARED_TRUSTED_LOGOS = [
   { name: 'Meridian' },
   { name: 'LEXOPULUS' },
   { name: 'CENTURY' },
-  { name: '—' },
+  { name: '�' },
   { name: 'GLN' },
-  { name: '▲ HOT' },
+  { name: '? HOT' },
   { name: 'WebWorks' },
 ];
 
@@ -138,7 +138,7 @@ const SHARED_CTA_BAND = {
   pill: 'CTA',
   heading: 'Still have a question?',
   subheading: 'Our team is happy to help.',
-  buttonLabel: 'Talk to Our Team ↗',
+  buttonLabel: 'Talk to Our Team ?',
   buttonHref: '#',
 };
 
@@ -156,8 +156,8 @@ const CONTACT_INTEREST_OPTIONS = [
 
 const CONTACT_BUDGET_OPTIONS = [
   'Under $5,000',
-  '$5,000 – $15,000',
-  '$15,000 – $50,000',
+  '$5,000 � $15,000',
+  '$15,000 � $50,000',
   '$50,000+',
   'Not sure yet',
 ].map((label) => ({ label }));
@@ -204,7 +204,7 @@ const SHARED_GLOBAL_OFFICES = {
   ],
   offices: [
     {
-      regionLabel: 'India · HQ',
+      regionLabel: 'India � HQ',
       title: 'SHIVAJI PARK',
       cityRegion: 'Kolhapur, Maharashtra',
       address:
@@ -271,7 +271,7 @@ export const INITIAL_SERVICES = [
     isWide: true,
     description:
       'Build AI-powered applications, intelligent agents, chatbots, and automated workflows that reduce repetitive work and improve business efficiency.',
-    icon: '✦',
+    icon: '?',
     image: {
       url: 'https://res.cloudinary.com/dwwykeft2/image/upload/v1794897929/Collaborative_AI_in_a_Modern_Office_1_59e5ed1401.png',
       alternativeText: 'AI Solutions & Business Automation',
@@ -287,7 +287,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Get discovered, attract the right visitors, and turn measurable campaign performance into qualified leads.',
-    icon: '◀',
+    icon: '?',
     themeVariant: 'b' as const,
     order: 2,
   },
@@ -299,7 +299,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Make complex operations feel simple with custom ERP, CRM, inventory, and connected business systems.',
-    icon: '▣',
+    icon: '?',
     themeVariant: 'c' as const,
     order: 3,
   },
@@ -311,7 +311,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Launch fast, secure websites and scalable SaaS products, with visibility and performance built in from day one.',
-    icon: '◉',
+    icon: '?',
     themeVariant: 'd' as const,
     order: 4,
   },
@@ -323,7 +323,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Reach customers wherever they are with intuitive Android and iOS apps, dependable integrations, and a scalable foundation.',
-    icon: '📱',
+    icon: '??',
     themeVariant: 'a' as const,
     order: 5,
   },
@@ -335,7 +335,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Create smooth digital shopping experiences with B2B portals and the payment, shipping, and inventory tools you need.',
-    icon: '🛍',
+    icon: '??',
     themeVariant: 'b' as const,
     order: 6,
   },
@@ -347,7 +347,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Ship with confidence using secure cloud foundations and smarter deployments that keep applications fast, stable.',
-    icon: '☁',
+    icon: '?',
     themeVariant: 'c' as const,
     order: 7,
   },
@@ -359,7 +359,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Protect your systems and keep applications healthy, secure, and reliable with responsive ongoing technical support.',
-    icon: '🛡',
+    icon: '??',
     themeVariant: 'd' as const,
     order: 8,
   },
@@ -371,7 +371,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Turn user research and testing into clear, on-brand experiences designed to earn sign-ups, sales.',
-    icon: '✏',
+    icon: '?',
     themeVariant: 'a' as const,
     order: 9,
   },
@@ -384,7 +384,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Extend your team without the hiring burden. Work with us as a confidential delivery partner, or add dedicated developers to your own workflow.',
-    icon: '👥',
+    icon: '??',
     themeVariant: 'b' as const,
     order: 10,
   },
@@ -396,7 +396,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Enhance your Amazon product listings with compelling A+ Content, engaging Brand Stories, and professional Brand Stores that build trust, showcase your brand, and drive more conversions.',
-    icon: '🛍',
+    icon: '??',
     themeVariant: 'a' as const,
     order: 11,
   },
@@ -518,7 +518,7 @@ export const INITIAL_PRODUCTS = [
   {
     name: 'Team Trackify',
     slug: 'team-trackify',
-    tagline: 'Team Trackify – Manage Your Workforce',
+    tagline: 'Team Trackify � Manage Your Workforce',
     description:
       'Real-time workforce tracking, verified visit proof, and complete operational control all from one intelligent platform.',
     isFeatured: false,
@@ -645,9 +645,9 @@ export const INITIAL_PAGES = [
         headlineSuffix: '',
         description:
           'Your Technology Partner for AI-Powered Software Development & Digital Growth.\nWalstar Technologies helps startups, SMEs, and enterprises build intelligent AI\nsolutions, scalable software, high-performance websites, and digital experiences\nthat turn business ideas into measurable results.',
-        primaryCtaLabel: 'Get a Free Consultation ↗',
+        primaryCtaLabel: 'Get a Free Consultation ?',
         primaryCtaHref: '#',
-        secondaryCtaLabel: 'View Our Work ↗',
+        secondaryCtaLabel: 'View Our Work ?',
         secondaryCtaHref: '#',
       },
       {
@@ -700,7 +700,7 @@ export const INITIAL_PAGES = [
         overlapBannerTitle: "Have a Project in Mind? Let's Build It Together.",
         overlapBannerDescription:
           "Whether you're planning an AI solution, developing custom business software, modernizing an existing application, or improving your digital growth, Walstar Technologies can help you explore the right approach. Tell us what you want to achieve. We'll discuss your requirements and the next steps.",
-        overlapBannerCtaLabel: 'Discuss Your Project ↗',
+        overlapBannerCtaLabel: 'Discuss Your Project ?',
         overlapBannerCtaHref: '/contact',
       },
       {
@@ -743,7 +743,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Business Results.',
         subtitle:
           'Selected technology projects built where clean engineering meets measurable business impact, reliability and data-led performance.',
-        ctaLabel: 'View All Case Studies ↗',
+        ctaLabel: 'View All Case Studies ?',
         ctaHref: '#',
         showAllCaseStudies: true,
         ctaBannerTitle: "Let's Turn Your Idea Into Something Exceptional.",
@@ -851,16 +851,16 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero' as const,
         variant: 'compact' as const,
-        chip: '● About Us',
+        chip: '? About Us',
         headlinePrefix: 'Building Digital',
         headlineSerif: 'Experiences',
         headlineSuffix: '\nThat Move Business Forward.',
       },
       {
         __component: 'sections.who-we-are' as const,
-        pill: '● Who we are',
+        pill: '? Who we are',
         headingPrefix: 'A trusted partner for\n',
-        headingSerif: 'what’s next',
+        headingSerif: 'what�s next',
         description: [
           'Founded with a mission to transform digital experiences, Walstar Technologies has grown into a trusted IT partner for startups, SMEs, and enterprises worldwide.',
           'We focus on performance, security, scalability, and user-centric design to maximize engagement and conversions.',
@@ -870,7 +870,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.journey-stats' as const,
-        pill: '● The Walstar Way',
+        pill: '? The Walstar Way',
         headingPrefix: 'From first idea to\n',
         headingSerif: 'lasting impact',
         description:
@@ -902,12 +902,12 @@ export const INITIAL_PAGES = [
           { value: '9+', label: 'Years of\nexperience' },
           { value: '1K+', label: 'Projects\ndelivered' },
           { value: '5+', label: 'Global\noffices' },
-          { value: '∞', label: 'Ideas\nin motion' },
+          { value: '8', label: 'Ideas\nin motion' },
         ],
       },
       {
         __component: 'sections.solutions-grid' as const,
-        pill: '● What we do',
+        pill: '? What we do',
         headingPrefix: 'Digital solutions',
         headingSerif: 'Scale',
         subtitle:
@@ -980,7 +980,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.why-choose' as const,
-        pill: '● Why choose Walstar',
+        pill: '? Why choose Walstar',
         headingPrefix: 'Built different. ',
         headingSerif: 'Built\nfor impact.',
         reasons: [
@@ -988,7 +988,7 @@ export const INITIAL_PAGES = [
             iconImage: { url: '/images/why-choose/web-app-solutions.png', alternativeText: 'Customized Web And App Solutions' },
             title: 'Customized Web And App Solutions',
             description:
-              'We don’t believe in templates. Every website and application is built from scratch based on business objectives and user behavior.',
+              'We don�t believe in templates. Every website and application is built from scratch based on business objectives and user behavior.',
           },
           {
             iconImage: { url: '/images/why-choose/industry-experience.png',             alternativeText: '9+ Years Of Industry Experience' },
@@ -1036,28 +1036,28 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.vision-mission' as const,
-        pill: '● Our Purpose',
+        pill: '? Our Purpose',
         headingPrefix: 'Shaping the',
         headingSerif: 'future',
         headingSuffix: '\ntogether',
-        visionIcon: '◎',
+        visionIcon: '?',
         visionTitle: 'Our Vision',
         visionDescription:
           'To become a trusted global technology partner by delivering innovative digital solutions that shape the future of businesses.',
-        visionCtaLabel: 'Work With Us ↗',
+        visionCtaLabel: 'Work With Us ?',
         visionCtaHref: '/contact',
-        missionIcon: '◎',
+        missionIcon: '?',
         missionTitle: 'Our Mission',
         missionDescription:
           'Our mission is to empower businesses with reliable, scalable technology solutions. We combine creativity, innovation, and expertise to build digital experiences that help clients grow.',
       },
       {
         __component: 'sections.team-showcase' as const,
-        pill: '● Our Leadership',
+        pill: '? Our Leadership',
         headingPrefix: 'We do things that\n',
         headingSerif: 'matter',
         executiveLabel: 'Executive Team',
-        executiveQuote: '“Quality Is Not Optional. It Is Our Foundation.”',
+        executiveQuote: '�Quality Is Not Optional. It Is Our Foundation.�',
         executiveQuoteAuthor: '-Walstar Technologies',
         executives: [
           {
@@ -1107,9 +1107,9 @@ export const INITIAL_PAGES = [
             linkedinUrl: 'https://www.linkedin.com/in/uxbystefan/',
           },
           {
-            name: 'Aslan-Gabriel Morán',
+            name: 'Aslan-Gabriel Mor�n',
             role: 'Regional Sales Manager (USA)',
-            linkedinUrl: 'https://www.linkedin.com/in/aslan-gabriel-morán-a49aaa232',
+            linkedinUrl: 'https://www.linkedin.com/in/aslan-gabriel-mor�n-a49aaa232',
           },
           {
             name: 'Amber Nicole Clement',
@@ -1150,7 +1150,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.global-offices' as const,
-        pill: '●Global Reach',
+        pill: '?Global Reach',
         headingPrefix: 'Our global',
         headingSerif: 'offices',
         showWorldMap: true,
@@ -1190,7 +1190,7 @@ export const INITIAL_PAGES = [
         ],
         offices: [
           {
-            regionLabel: 'India · HQ',
+            regionLabel: 'India � HQ',
             title: 'SHIVAJI PARK',
             cityRegion: 'Kolhapur, Maharashtra',
             address:
@@ -1254,7 +1254,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ↗',
+        buttonLabel: 'Connect With Us ?',
         buttonHref: '/contact',
       },
     ],
@@ -1290,7 +1290,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'great',
         headingSuffix: 'together',
         subtitle:
-          'Have an idea, project, or challenge in mind? Let’s connect and turn it into something impactful.',
+          'Have an idea, project, or challenge in mind? Let�s connect and turn it into something impactful.',
         options: CONTACT_INTEREST_OPTIONS,
       },
       {
@@ -1309,7 +1309,7 @@ export const INITIAL_PAGES = [
         formTitle: "Let's Get Started",
         formSubtitle:
           'Receive a free consultation for your project to discuss ideas, solutions, and next steps.',
-        formButtonLabel: 'Send Message ↗',
+        formButtonLabel: 'Send Message ?',
         formSource: 'contact-page',
         budgetOptions: CONTACT_BUDGET_OPTIONS,
         serviceOptions: CONTACT_INTEREST_OPTIONS,
@@ -1320,7 +1320,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ↗',
+        buttonLabel: 'Connect With Us ?',
         buttonHref: '#',
       },
     ],
@@ -1364,7 +1364,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ↗',
+        buttonLabel: 'Connect With Us ?',
         buttonHref: '/contact',
       },
     ],
@@ -1388,14 +1388,14 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero' as const,
         variant: 'compact' as const,
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: '',
         headlineSerif: 'AI',
         headlineSuffix: 'Solutions &\nBusiness Automation',
         },
       {
         __component: 'sections.svc-intro' as const,
-        pill: '● AI Solutions & Business Automation',
+        pill: '? AI Solutions & Business Automation',
         headingPrefix: 'AI Agents and Automation that cut\n',
         headingSerif: 'Manual Work',
         headingSuffix: 'and bring in\nmore Leads',
@@ -1405,12 +1405,12 @@ export const INITIAL_PAGES = [
           url: 'https://res.cloudinary.com/dwwykeft2/image/upload/v1794897929/Collaborative_AI_in_a_Modern_Office_1_59e5ed1401.png',
           alternativeText: 'AI Solutions & Business Automation',
         },
-        ctaLabel: 'Get a Free AI Consultation ↗',
+        ctaLabel: 'Get a Free AI Consultation ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-challenges' as const,
-        pill: '● AI Solutions & Business Automation',
+        pill: '? AI Solutions & Business Automation',
         headingPrefix: 'Turn everyday Business challenges\ninto',
         headingSerif: 'Intelligent Solutions',
         description1:
@@ -1419,22 +1419,22 @@ export const INITIAL_PAGES = [
           "Walstar designs and builds AI solutions that connect to your website, CRM, WhatsApp and internal tools. We don't sell AI as a buzzword. We start with a business problem, such as missed leads or hours of manual data entry, and build the smallest solution that solves it. Because we also build and run our own AI products, we know what works in real businesses and what only works in a demo.",
         challengeItems: [
           {
-            icon: '◷',
+            icon: '?',
             title: 'Slow replies',
             description: 'Leads go cold while they wait for an answer.',
           },
           {
-            icon: '⚙',
+            icon: '?',
             title: 'Repeated manual tasks',
             description: 'Hours lost to data entry and routine follow-ups.',
           },
           {
-            icon: '✲',
+            icon: '?',
             title: 'Scattered data',
             description: 'Information spread across tools and teams.',
           },
           {
-            icon: '☻',
+            icon: '?',
             title: 'Processes that depend on one person',
             description: 'Work stops when that person is unavailable.',
           },
@@ -1442,7 +1442,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-capabilities' as const,
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'What we',
         headingSerif: 'Build',
         showCardCta: false,
@@ -1524,40 +1524,40 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits' as const,
-        pill: '● Benefits',
+        pill: '? Benefits',
         headingPrefix: 'What an AI Automation do',
         headingSerif: '\nfor Your Business?',
         benefitItems: [
           {
-            icon: '◷',
+            icon: '?',
             title: 'Save Time on Repetitive Tasks',
             description:
               'Automate routine activities and reduce the need for manual intervention across everyday workflows.',
             isDark: false,
           },
           {
-            icon: '☺',
+            icon: '?',
             title: 'Improve Customer Engagement',
             description:
               'Automate routine activities and reduce the need for manual intervention across everyday workflows.',
             isDark: true,
           },
           {
-            icon: '◎',
+            icon: '?',
             title: 'Streamline Business Operations',
             description:
               'Connect systems, reduce unnecessary handoffs, and make business processes more consistent.',
             isDark: false,
           },
           {
-            icon: '◍',
+            icon: '?',
             title: 'Make Better-Informed Decisions',
             description:
               'Use available business data to identify patterns, generate insights, and support decision-making.',
             isDark: false,
           },
           {
-            icon: '▣',
+            icon: '?',
             title: 'Scale With Greater Efficiency',
             description:
               'Build automation workflows that can adapt as your business, customer base, and operational needs grow.',
@@ -1567,7 +1567,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process' as const,
-        pill: '● How we work',
+        pill: '? How we work',
         headingPrefix: 'Our AI Development &',
         headingSerif: '\nAutomation Process',
         steps: [
@@ -1605,7 +1605,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach' as const,
-        pill: '● Our Approach',
+        pill: '? Our Approach',
         headingPrefix: 'AI Solutions Built Around',
         headingSerif: '\nYour Business',
         description1:
@@ -1623,14 +1623,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta' as const,
-        pill: "● Let's Talk",
+        pill: "? Let's Talk",
         headingPrefix: 'Ready to Make Your',
         headingSerif: 'Business Smarter?',
         description1:
           'Discover how AI solutions and business automation can help simplify your operations, improve customer experiences, and unlock new opportunities for growth.',
         description2:
           "Let's discuss your goals and find the right solution for your business.",
-        btn1Label: 'Discuss Your AI Project ↗',
+        btn1Label: 'Discuss Your AI Project ?',
         btn1Href: '#',
       },
       {
@@ -1638,7 +1638,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ↗',
+        buttonLabel: 'Connect With Us ?',
         buttonHref: '/contact',
       },
     ],
@@ -1662,7 +1662,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero' as const,
         variant: 'compact' as const,
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'Custom Software Built',
         headlineSerif: 'for Your Business',
         headlineSuffix: '',
@@ -1670,7 +1670,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro' as const,
-        pill: '● Designed to Scale',
+        pill: '? Designed to Scale',
         headingPrefix: 'Build ',
         headingSerif: 'Custom Software',
         headingSuffix: ' That\nWorks the Way Your Business\nWorks',
@@ -1680,12 +1680,12 @@ export const INITIAL_PAGES = [
           url: '/images/placeholder.png',
           alternativeText: 'Custom Software Built for Your Business',
         },
-        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaLabel: 'Discuss Your Software Project ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities' as const,
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'Custom Software Solutions for\nBetter',
         headingSerif: 'Business Management',
         headingSuffix: '',
@@ -1765,14 +1765,14 @@ export const INITIAL_PAGES = [
             title: 'Ready To Build Software Around Your Business?',
             description: '',
             isDark: false,
-            ctaLabel: 'Discuss Your Project ↗',
+            ctaLabel: 'Discuss Your Project ?',
             ctaHref: '#',
           },
         ],
       },
       {
         __component: 'sections.svc-benefits' as const,
-        pill: '● Benefits',
+        pill: '? Benefits',
         headingPrefix: 'How Custom Software\n',
         headingSerif: 'Helps Your Business',
         benefitItems: [
@@ -1836,7 +1836,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process' as const,
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our Custom Software\n',
         headingSerif: 'Development Process',
         steps: [
@@ -1886,7 +1886,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '● Our Approach',
+        pill: '? Our Approach',
         headingPrefix: 'Software Designed Around\n',
         headingSerif: 'Your Business Requirements',
         description:
@@ -1903,12 +1903,12 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta' as const,
-        pill: "● Let's Talk",
+        pill: "? Let's Talk",
         headingPrefix: 'Ready to Build Software\n',
         headingSerif: 'Around Your Business?',
         description1:
           'Let\'s discuss your business challenges, understand your requirements, and explore\nhow custom software can simplify your operations and support your growth.',
-        btn1Label: 'Discuss Your Software Project ↗',
+        btn1Label: 'Discuss Your Software Project ?',
         btn1Href: '#',
       },
       {
@@ -1916,7 +1916,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ↗',
+        buttonLabel: 'Connect With Us ?',
         buttonHref: '#',
       },
     ],
@@ -1950,7 +1950,7 @@ export const INITIAL_PAGES = [
           '',
           'Add, reorder, or customize sections inside Strapi Content Manager -> Page, publish your changes, and Next.js automatically renders the updated layout.',
         ].join('\n'),
-        ctaLabel: 'Back to Homepage ↗',
+        ctaLabel: 'Back to Homepage ?',
         ctaHref: '/',
       },
       {
@@ -1976,7 +1976,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'Digital Marketing &',
         headlineSerif: 'Performance Growth',
         headlineSuffix: '',
@@ -1984,7 +1984,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● Growth & Visibility',
+        pill: '? Growth & Visibility',
         headingPrefix: 'SEO, AI Search Visibility &',
         headingSerif: 'Performance Marketing',
         headingSuffix: '',
@@ -1994,12 +1994,12 @@ export const INITIAL_PAGES = [
           url: '/images/services/digital-marketing.png',
           alternativeText: 'Marketing team reviewing performance dashboards',
         },
-        ctaLabel: 'Free AI & SEO Audit ↗',
+        ctaLabel: 'Free AI & SEO Audit ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● What we do',
+        pill: '? What we do',
         headingPrefix: 'Digital Strategies Designed to\n',
         headingSerif: 'Drive Business Growth',
         headingSuffix: '',
@@ -2106,14 +2106,14 @@ export const INITIAL_PAGES = [
             description:
               "Let's grow your online presence and generate more qualified leads.",
             isDark: false,
-            ctaLabel: 'Get Started ↗',
+            ctaLabel: 'Get Started ?',
             ctaHref: '#',
           },
         ],
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Benefits',
+        pill: '? Benefits',
         headingPrefix: 'How Digital Marketing Helps\nYour Business ',
         headingSerif: 'Grow',
         benefitItems: [
@@ -2156,7 +2156,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● How we work',
+        pill: '? How we work',
         headingPrefix: 'Our Digital Marketing\n',
         headingSerif: 'Process',
         steps: [
@@ -2194,7 +2194,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach',
-        pill: '● Your goals first',
+        pill: '? Your goals first',
         headingPrefix: 'Digital Growth Strategies\nTailored to ',
         headingSerif: 'Your Business',
         description1:
@@ -2212,12 +2212,12 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Ready to Turn Your Digital\nPresence Into ',
         headingSerif: 'Business Growth?',
         description1:
           "Let's identify the right opportunities to improve your online visibility, reach your\ntarget audience, and generate more meaningful business inquiries.",
-        btn1Label: 'Discuss Your Growth Strategy ↗',
+        btn1Label: 'Discuss Your Growth Strategy ?',
         btn1Href: '#',
       },
       {
@@ -2243,7 +2243,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'Web & SaaS\n',
         headlineSerif: 'Product Development',
         headlineSuffix: '',
@@ -2251,7 +2251,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● Web & SaaS',
+        pill: '? Web & SaaS',
         headingPrefix: 'Build Powerful Web Experiences\n and ',
         headingSerif: 'Scalable SaaS Products',
         headingSuffix: '',
@@ -2261,12 +2261,12 @@ export const INITIAL_PAGES = [
           url: '/images/services/web-saas.png',
           alternativeText: 'Team working with web application dashboards',
         },
-        ctaLabel: 'Discuss Your Web Project ↗',
+        ctaLabel: 'Discuss Your Web Project ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'Web & SaaS Solutions\n Designed for ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -2351,7 +2351,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Benefits',
+        pill: '? Benefits',
         headingPrefix: 'How Web & SaaS Development\n Helps Your ',
         headingSerif: 'Business Grow',
         benefitItems: [
@@ -2394,7 +2394,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our Web & SaaS Product\n',
         headingSerif: 'Development Process',
         steps: [
@@ -2438,7 +2438,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '● Our Approach',
+        pill: '? Our Approach',
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Flexibility & Growth',
         description:
@@ -2455,14 +2455,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Have an Idea for Your\n Next ',
         headingSerif: 'Digital Product?',
         description1:
           "Whether you're planning a new website, launching a SaaS startup, or improving an existing web application,\n Walstar Technologies can help turn your idea into a functional digital product.\n Let's discuss your vision, explore the possibilities, and plan the right development approach for your business.",
-        btn1Label: 'Discuss Your Project ↗',
+        btn1Label: 'Discuss Your Project ?',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ↗',
+        btn2Label: 'Contact Our Team ?',
         btn2Href: '#',
       },
       {
@@ -2488,7 +2488,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'Mobile App\n',
         headlineSerif: 'Development',
         headlineSuffix: '',
@@ -2496,7 +2496,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● Mobile App Development',
+        pill: '? Mobile App Development',
         headingPrefix: 'Build Powerful Mobile Apps That\n Connect ',
         headingSerif: 'Your Business With\n',
         headingSuffix: 'Customers',
@@ -2506,12 +2506,12 @@ export const INITIAL_PAGES = [
           url: '/images/services/mobile-app.png',
           alternativeText: 'Person holding a smartphone showing app analytics',
         },
-        ctaLabel: 'Discuss Your App Project ↗',
+        ctaLabel: 'Discuss Your App Project ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'Mobile App Solutions Designed\n Around ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -2606,7 +2606,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Benefits',
+        pill: '? Benefits',
         headingPrefix: 'Our Mobile App\n',
         headingSerif: 'Development Process',
         benefitItems: [
@@ -2649,7 +2649,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our Mobile App\n',
         headingSerif: 'Development Process',
         steps: [
@@ -2699,11 +2699,11 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '● Our Approach',
+        pill: '? Our Approach',
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Usability & Scalability',
         description:
-          'A successful mobile application needs more than attractive screens. It should\n provide a reliable experience, work smoothly across supported devices, and\n adapt as your business grows.\n\nWe select the development technologies and architecture based on the\n application’s functionality, target platforms, and long-term requirements.',
+          'A successful mobile application needs more than attractive screens. It should\n provide a reliable experience, work smoothly across supported devices, and\n adapt as your business grows.\n\nWe select the development technologies and architecture based on the\n application�s functionality, target platforms, and long-term requirements.',
         cards: [
           { icon: 'layout-grid', title: 'Intuitive and user-friendly interfaces' },
           { icon: 'responsive-devices', title: 'Responsive experiences across supported devices' },
@@ -2717,14 +2717,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Mobile App?',
         description1:
           "Let's turn your idea into a mobile experience that helps your business connect\n with customers, simplify operations, and create new opportunities for growth.",
-        btn1Label: 'Discuss Your Project ↗',
+        btn1Label: 'Discuss Your Project ?',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ↗',
+        btn2Label: 'Contact Our Team ?',
         btn2Href: '#',
       },
       {
@@ -2750,7 +2750,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'ECommerce &\n',
         headlineSerif: 'Shopify Solutions',
         headlineSuffix: '',
@@ -2758,7 +2758,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● ECommerce Solutions',
+        pill: '? ECommerce Solutions',
         headingPrefix: 'Build an Online Store\nReady for ',
         headingSerif: "What's Next",
         headingSuffix: '',
@@ -2768,12 +2768,12 @@ export const INITIAL_PAGES = [
           url: '/images/case-studies/jockey-australia.jpg',
           alternativeText: 'Online store and eCommerce shopping experience',
         },
-        ctaLabel: 'Discuss Your Store ↗',
+        ctaLabel: 'Discuss Your Store ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'E-Commerce Solutions Designed\nAround ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -2858,7 +2858,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Solutions',
+        pill: '? Solutions',
         headingPrefix: 'eCommerce Solutions\n',
         headingSerif: 'We Build',
         benefitItems: [
@@ -2914,7 +2914,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our eCommerce\n',
         headingSerif: 'Development Process',
         steps: [
@@ -2964,7 +2964,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '● Our Approach',
+        pill: '? Our Approach',
         headingPrefix: 'Built for Seamless Shopping &\nReliable ',
         headingSerif: 'Store Management',
         description:
@@ -2984,14 +2984,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Ready to Take Your\n',
         headingSerif: 'Business Online?',
         description1:
           "Whether you're launching a new Shopify store or upgrading an existing eCommerce platform,\nlet's discuss how we can build a seamless online shopping experience for your customers.",
-        btn1Label: 'Discuss Your Store ↗',
+        btn1Label: 'Discuss Your Store ?',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ↗',
+        btn2Label: 'Contact Our Team ?',
         btn2Href: '#',
       },
       {
@@ -3017,7 +3017,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'Amazon EBC &\n',
         headlineSerif: 'Brand Content',
         headlineSuffix: '',
@@ -3025,7 +3025,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● Amazon Brand & Marketplace',
+        pill: '? Amazon Brand & Marketplace',
         headingPrefix: 'Helping Brands Build a\n',
         headingSerif: 'Stronger Presence',
         headingSuffix: ' on Amazon',
@@ -3035,12 +3035,12 @@ export const INITIAL_PAGES = [
           url: '/images/case-studies/jockey-australia.jpg',
           alternativeText: 'Amazon EBC and Brand Store creative design',
         },
-        ctaLabel: 'Discuss Your Project ↗',
+        ctaLabel: 'Discuss Your Project ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'Amazon Marketplace Solutions\nDesigned ',
         headingSerif: 'Around Your Brand',
         headingSuffix: '',
@@ -3125,7 +3125,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Solutions',
+        pill: '? Solutions',
         headingPrefix: 'Amazon Brand Store\nSolutions ',
         headingSerif: 'We Build',
         benefitItems: [
@@ -3181,7 +3181,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our Amazon Marketplace\n',
         headingSerif: 'Development Process',
         steps: [
@@ -3231,7 +3231,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '● Our Approach',
+        pill: '? Our Approach',
         headingPrefix: 'Built for Seamless Shopping &\nReliable ',
         headingSerif: 'Store Management',
         description:
@@ -3251,14 +3251,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Ready to Strengthen Your\n',
         headingSerif: 'Amazon Brand Presence?',
         description1:
           "Whether you're launching new A+ Content, building an Amazon Brand Store, or refreshing your\nproduct catalog, let's discuss how we can elevate your brand on Amazon.",
-        btn1Label: 'Discuss Your Project ↗',
+        btn1Label: 'Discuss Your Project ?',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ↗',
+        btn2Label: 'Contact Our Team ?',
         btn2Href: '#',
       },
       {
@@ -3284,7 +3284,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'Cloud, DevOps &\n',
         headlineSerif: 'Platform Engineering',
         headlineSuffix: '',
@@ -3292,7 +3292,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● Cloud & DevOps Engineering',
+        pill: '? Cloud & DevOps Engineering',
         headingPrefix: 'Powering Your Applications with\nReliable ',
         headingSerif: 'Cloud Infrastructure',
         headingSuffix: '',
@@ -3302,12 +3302,12 @@ export const INITIAL_PAGES = [
           url: '/images/contact-keyboard.jpg',
           alternativeText: 'Cloud infrastructure and DevOps engineering',
         },
-        ctaLabel: 'Discuss Your Cloud Project ↗',
+        ctaLabel: 'Discuss Your Cloud Project ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'Reliable Cloud Infrastructure for\n',
         headingSerif: 'Growing Businesses',
         headingSuffix: '',
@@ -3404,7 +3404,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Solutions',
+        pill: '? Solutions',
         headingPrefix: 'Cloud & DevOps\nSolutions We Help\n',
         headingSerif: 'Businesses Implement',
         benefitItems: [
@@ -3460,7 +3460,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our Cloud & DevOps\n',
         headingSerif: 'Implementation Process',
         steps: [
@@ -3510,7 +3510,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '● Technologies',
+        pill: '? Technologies',
         headingPrefix: 'Technologies & Platforms\n',
         headingSerif: 'We Work With',
         description:
@@ -3542,14 +3542,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Ready to Improve Your\n',
         headingSerif: 'Cloud Infrastructure?',
         description1:
           "Whether you're migrating to the cloud, automating deployments, or improving platform reliability,\nlet's discuss how we can build a scalable cloud foundation for your business.",
-        btn1Label: 'Discuss Your Project ↗',
+        btn1Label: 'Discuss Your Project ?',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ↗',
+        btn2Label: 'Contact Our Team ?',
         btn2Href: '#',
       },
       {
@@ -3575,7 +3575,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'Cybersecurity &\n',
         headlineSerif: 'Managed IT Services',
         headlineSuffix: '',
@@ -3583,7 +3583,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● Cybersecurity & Managed IT',
+        pill: '? Cybersecurity & Managed IT',
         headingPrefix: 'Keep Your Business Technology\nSecure, ',
         headingSerif: 'Supported & Running',
         headingSuffix: '',
@@ -3593,12 +3593,12 @@ export const INITIAL_PAGES = [
           url: '/images/contact-hero-building.jpg',
           alternativeText: 'Cybersecurity and managed IT operations',
         },
-        ctaLabel: 'Discuss Your IT Needs ↗',
+        ctaLabel: 'Discuss Your IT Needs ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'Our Cybersecurity &\n',
         headingSerif: 'Managed IT Services',
         headingSuffix: '',
@@ -3646,7 +3646,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Solutions',
+        pill: '? Solutions',
         headingPrefix: 'Cybersecurity & IT\nSolutions We Help\n',
         headingSerif: 'Businesses Implement',
         benefitItems: [
@@ -3686,7 +3686,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our IT Security &\n',
         headingSerif: 'Support Process',
         steps: [
@@ -3736,7 +3736,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '● Technologies',
+        pill: '? Technologies',
         headingPrefix: 'Technologies &\n',
         headingSerif: 'IT Solutions',
         description:
@@ -3761,14 +3761,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Give Your Business a More\n',
         headingSerif: 'Secure IT Foundation',
         description1:
           "Whether you're looking to strengthen data protection, automate backups, or get dependable IT support,\nlet's discuss how we can keep your systems secure and running smoothly.",
-        btn1Label: 'Discuss IT Security ↗',
+        btn1Label: 'Discuss IT Security ?',
         btn1Href: '#',
-        btn2Label: 'Schedule a Consultation ↗',
+        btn2Label: 'Schedule a Consultation ?',
         btn2Href: '#',
       },
       {
@@ -3794,7 +3794,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'UI/UX &\n',
         headlineSerif: 'Product Design',
         headlineSuffix: '',
@@ -3802,7 +3802,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● UI/UX & Product Design',
+        pill: '? UI/UX & Product Design',
         headingPrefix: 'Great Products Begin\nwith ',
         headingSerif: 'Great Experiences',
         headingSuffix: '',
@@ -3812,12 +3812,12 @@ export const INITIAL_PAGES = [
           url: '/images/case-studies/patient-financing.jpg',
           alternativeText: 'UI/UX and digital product design',
         },
-        ctaLabel: 'Discuss Your Design Project ↗',
+        ctaLabel: 'Discuss Your Design Project ?',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Capabilities',
+        pill: '? Capabilities',
         headingPrefix: 'Design Experiences That\n',
         headingSerif: 'Make a Difference',
         headingSuffix: '',
@@ -3914,7 +3914,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Solutions',
+        pill: '? Solutions',
         headingPrefix: 'Digital Experiences\n',
         headingSerif: 'We Design',
         benefitItems: [
@@ -3978,7 +3978,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● Process',
+        pill: '? Process',
         headingPrefix: 'Our UI/UX &\n',
         headingSerif: 'Product Design Process',
         steps: [
@@ -4028,14 +4028,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '● Let’s talk',
+        pill: '? Let�s talk',
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Digital Product?',
         description1:
           "Whether you're designing a new product from scratch or improving an existing interface,\nlet's discuss how thoughtful UI/UX design can elevate your user experience.",
-        btn1Label: 'Discuss Your Design Project ↗',
+        btn1Label: 'Discuss Your Design Project ?',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ↗',
+        btn2Label: 'Contact Our Team ?',
         btn2Href: '#',
       },
       {
@@ -4061,7 +4061,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '● Services',
+        chip: '? Services',
         headlinePrefix: 'White-Label Development\n& ',
         headlineSerif: 'Dedicated Teams',
         headlineSuffix: '',
@@ -4069,18 +4069,18 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '● Dedicated Engineering Partner',
+        pill: '? Dedicated Engineering Partner',
         headingPrefix: 'Your Technology Partner Behind\nevery ',
         headingSerif: 'Successful Project',
         headingSuffix: '',
         description:
           'Scale your delivery capacity without overhead. Our white-label engineering teams work seamlessly under your brand, processes, and quality standards.',
-        ctaLabel: 'Explore Partnership Models ↗',
+        ctaLabel: 'Explore Partnership Models ?',
         ctaHref: '#flexibility',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '● Our Capabilities',
+        pill: '? Our Capabilities',
         headingPrefix: 'Extend Your Development Capabilities\nwith the ',
         headingSerif: 'Right Technology Partner',
         headingSuffix: '',
@@ -4115,7 +4115,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-flexibility',
-        pill: '● Engagement Models',
+        pill: '? Engagement Models',
         headingPrefix: 'Flexible Engagement\nModels for ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -4146,7 +4146,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '● Who We Help',
+        pill: '? Who We Help',
         headingPrefix: 'Who Can Benefit from\nOur ',
         headingSerif: 'Development Partnerships?',
         headingSuffix: '',
@@ -4175,7 +4175,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '● How We Work',
+        pill: '? How We Work',
         headingPrefix: 'Our Partnership &\n',
         headingSerif: 'Development Process',
         headingSuffix: '',
@@ -4210,7 +4210,7 @@ export const INITIAL_PAGES = [
         headingSuffix: '',
         description:
           'Let us help you deliver high-quality digital products on time and under your brand.',
-        primaryCtaLabel: 'Book a Strategy Call ↗',
+        primaryCtaLabel: 'Book a Strategy Call ?',
         primaryCtaHref: '/contact',
       },
     ],
@@ -4246,8 +4246,8 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Bringing India Closer to NRIs,\n',
         headingSerif: 'Wherever They Are',
         description:
-          'Living thousands of kilometres away from home shouldn’t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+          'Living thousands of kilometres away from home shouldn�t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
+        ctaLabel: 'Discuss Your Software Project ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4256,7 +4256,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'What Is ',
         headingSerif: 'NRI Circle?',
         description:
-          'Living thousands of kilometres away from home shouldn’t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
+          'Living thousands of kilometres away from home shouldn�t mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -4340,9 +4340,9 @@ export const INITIAL_PAGES = [
         description:
           'NRI Circle goes beyond a marketplace or directory. It combines technology, verified local execution and human coordination into one complete support ecosystem. No more searching for vendors, making endless calls or depending on family members to coordinate everything.',
         cards: [
-          { icon: '✓', title: 'Verified & transparent services' },
-          { icon: '⚡', title: 'Faster response' },
-          { icon: '⊞', title: 'Centralized service management' },
+          { icon: '?', title: 'Verified & transparent services' },
+          { icon: '?', title: 'Faster response' },
+          { icon: '?', title: 'Centralized service management' },
         ],
       },
       {
@@ -4352,9 +4352,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'From Anywhere?',
         description1:
           "Whether it's a parent's check-up or a property inspection, NRI Circle gets it done with proof.",
-        btn1Label: 'Connect Us ↗',
+        btn1Label: 'Connect Us ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+        btn2Label: 'Get a free consultation ?',
         btn2Href: '/contact',
       },
     ],
@@ -4374,7 +4374,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Talk2Site • Autonomous AI Sales Agent',
+        chip: 'Talk2Site � Autonomous AI Sales Agent',
         headlinePrefix: 'Turn Website Traffic Into',
         headlineSerif: 'Revenue',
         headlineSuffix: 'With an Autonomous AI Sales Agent',
@@ -4390,8 +4390,8 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Autonomous AI Sales Agent For\n',
         headingSerif: 'Websites & E-Commerce',
         description:
-          'Talk2Site crawls your live website and product catalog, qualifies visitor intent across 5 behavioral stages, and books verified calendar demos 24/7—deployed with a single embed snippet.\nEngineered by Walstar Technologies with Dual-Tier Agentic RAG (< 1.0s response SLA) and 700+ webhook integrations, it turns passive traffic into qualified pipeline.',
-        ctaLabel: 'Request Custom Enterprise Setup ↗',
+          'Talk2Site crawls your live website and product catalog, qualifies visitor intent across 5 behavioral stages, and books verified calendar demos 24/7�deployed with a single embed snippet.\nEngineered by Walstar Technologies with Dual-Tier Agentic RAG (< 1.0s response SLA) and 700+ webhook integrations, it turns passive traffic into qualified pipeline.',
+        ctaLabel: 'Request Custom Enterprise Setup ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4400,7 +4400,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'What Makes Talk2Site ',
         headingSerif: 'Different?',
         description:
-          'Unlike legacy rule-based bots, Talk2Site combines Live Catalog Intelligence (Shopify & WooCommerce product cards with pricing, stock badges, and 1-click checkout) with a 5-Stage Autonomous Qualification Funnel (0–10 Intent Score).\nTier-1 Fast-Path answers FAQs in < 800ms, while Tier-2 Agentic Engine orchestrates vector catalog search, Google Calendar slot booking, and CRM webhooks.',
+          'Unlike legacy rule-based bots, Talk2Site combines Live Catalog Intelligence (Shopify & WooCommerce product cards with pricing, stock badges, and 1-click checkout) with a 5-Stage Autonomous Qualification Funnel (0�10 Intent Score).\nTier-1 Fast-Path answers FAQs in < 800ms, while Tier-2 Agentic Engine orchestrates vector catalog search, Google Calendar slot booking, and CRM webhooks.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -4413,58 +4413,58 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '🛍',
+            icon: '??',
             title: 'Shopify & WooCommerce Live Sync',
             description:
               'Real-time product recommendations, pricing sync, stock indicators, and 1-click checkout permalinks inside the chat window.',
           },
           {
-            icon: '🔗',
+            icon: '??',
             title: 'Universal Webhooks (700+ Apps)',
             description:
               'Signed HMAC-SHA256 event payloads dispatched instantly to Zapier, Make, HubSpot, Salesforce, Zoho, and custom REST endpoints.',
           },
           {
-            icon: '⚡',
+            icon: '?',
             title: 'Proactive Behavior Triggers',
             description:
               'Engage high-intent visitors automatically using exit-intent modals, scroll-depth triggers, time-on-page rules, and branded greeting bubbles.',
           },
           {
-            icon: '📅',
+            icon: '??',
             title: 'Verified Google Calendar Booking',
             description:
               'Displays real-time availability and schedules demos directly inside chat with instant calendar invites.',
           },
           {
-            icon: '🧠',
+            icon: '??',
             title: 'Smart Lead Enrichment & AI Summaries',
             description:
               'Generates concise conversation summaries, buyer intent scores, and next-step action items for your sales reps.',
           },
           {
-            icon: '🔍',
+            icon: '??',
             title: 'Website Intelligence & SEO Audits',
             description:
               'Monitors page crawl latency, flags broken links, and uncovers unanswered visitor questions to improve site content.',
           },
           {
-            icon: '✉',
+            icon: '?',
             title: 'Automated SMTP Email Workflows',
             description:
               'Sends instant lead notifications to your team and branded follow-up confirmations to prospects via your own SMTP server.',
           },
           {
-            icon: '📊',
+            icon: '??',
             title: 'GA4 Analytics Integration',
             description:
               'Connects Google Analytics 4 traffic and conversion events directly to chat interactions for clear ROI tracking.',
           },
           {
-            icon: '🛡',
+            icon: '??',
             title: 'Enterprise Data Isolation & Security',
             description:
-              'Strict tenant isolation ensures responses are grounded exclusively in your approved URLs and documents—never public hallucinations.',
+              'Strict tenant isolation ensures responses are grounded exclusively in your approved URLs and documents�never public hallucinations.',
           },
         ],
       },
@@ -4490,13 +4490,13 @@ export const INITIAL_PAGES = [
             number: '03',
             title: 'Embed One\nSnippet',
             description:
-              'Paste a single lightweight script tag into your site header—zero coding required.',
+              'Paste a single lightweight script tag into your site header�zero coding required.',
           },
           {
             number: '04',
             title: 'Qualify &\nBook 24/7',
             description:
-              'Activate proactive greeting bubbles, 0–10 intent scoring, lead summaries, and Google Calendar bookings.',
+              'Activate proactive greeting bubbles, 0�10 intent scoring, lead summaries, and Google Calendar bookings.',
           },
         ],
       },
@@ -4508,11 +4508,11 @@ export const INITIAL_PAGES = [
         description:
           'Delivers 3.2x higher CTR on live interactive product cards, +48% lead volume via 5-stage qualification, and < 1.0s response SLA powered by Dual-Tier Agentic RAG.',
         cards: [
-          { icon: '🤖', title: 'AI-powered website chatbot' },
-          { icon: '🎯', title: 'Lead generation and qualification' },
-          { icon: '💬', title: 'Automated conversations' },
-          { icon: '📅', title: 'Meeting booking' },
-          { icon: '🕒', title: '24/7 availability' },
+          { icon: '??', title: 'AI-powered website chatbot' },
+          { icon: '??', title: 'Lead generation and qualification' },
+          { icon: '??', title: 'Automated conversations' },
+          { icon: '??', title: 'Meeting booking' },
+          { icon: '??', title: '24/7 availability' },
         ],
       },
       {
@@ -4522,9 +4522,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Done-For-You AI Setup?',
         description1:
           'As the engineering team behind Talk2Site, Walstar Technologies helps enterprises design custom agentic workflows, bespoke ERP/CRM integrations, and high-converting storefront deployments.',
-        btn1Label: 'Launch Free on Talk2Site.com ↗',
+        btn1Label: 'Launch Free on Talk2Site.com ?',
         btn1Href: 'https://talk2site.com',
-        btn2Label: 'Book Enterprise Consultation ↗',
+        btn2Label: 'Book Enterprise Consultation ?',
         btn2Href: '/contact',
       },
     ],
@@ -4544,7 +4544,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'PanchayatPro • Digital Panchayat & Village Operations',
+        chip: 'PanchayatPro � Digital Panchayat & Village Operations',
         headlinePrefix: 'Smart Digital Management For',
         headlineSerif: 'Modern Village &',
         headlineSuffix: 'Panchayat Operations',
@@ -4561,7 +4561,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Village Administration',
         description:
           'Streamline record-keeping, tax collection workflows, certificate/request tracking, and community coordination in a simple Marathi-friendly web and mobile platform.\nDesigned to reduce manual paperwork, save time, and bring clarity to everyday local operations.',
-        ctaLabel: 'Request a Demo ↗',
+        ctaLabel: 'Request a Demo ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4570,7 +4570,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'What Is ',
         headingSerif: 'PanchayatPro?',
         description:
-          'PanchayatPro is a digital village and Gram Panchayat administration platform built by Walstar Technologies in Kolhapur, Maharashtra.\nWith a native Marathi interface (मराठी भाषेतील इंटरफेस), Property Tax & Namuna 8, 9, 10 registers, and online payment support (Cash, UPI, Net Banking), staff can work confidently without heavy technical training.',
+          'PanchayatPro is a digital village and Gram Panchayat administration platform built by Walstar Technologies in Kolhapur, Maharashtra.\nWith a native Marathi interface (????? ??????? ???????), Property Tax & Namuna 8, 9, 10 registers, and online payment support (Cash, UPI, Net Banking), staff can work confidently without heavy technical training.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -4583,37 +4583,37 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '🏛',
+            icon: '??',
             title: 'Property Tax & Namuna 8, 9, 10',
             description:
               'Track property records, tax dues, and standard registers/forms (Namuna 8, 9, 10) in an organized digital format.',
           },
           {
-            icon: '📜',
+            icon: '??',
             title: 'Certificate & Record Workflows',
             description:
               'Manage birth, death, marriage, and residence record requests and documentation smoothly without scattered registers.',
           },
           {
-            icon: '💳',
+            icon: '??',
             title: 'Online & Offline Payment Support',
             description:
               'Support convenient payment collection including Cash, UPI, and Net Banking options.',
           },
           {
-            icon: '🌐',
+            icon: '??',
             title: 'Marathi-First Usability',
             description:
               'Intuitive Marathi interface built so staff and operators can work confidently without heavy technical training.',
           },
           {
-            icon: '📁',
+            icon: '??',
             title: 'Paperless & Time-Saving Ops',
             description:
               'Reduce physical register handling, speed up lookups, and minimize repetitive manual work.',
           },
           {
-            icon: '📱',
+            icon: '??',
             title: 'Web & Mobile Accessibility',
             description:
               'Access records and updates from the web portal and mobile app during working hours.',
@@ -4660,10 +4660,10 @@ export const INITIAL_PAGES = [
         description:
           'PanchayatPro is a privately developed software application by Walstar Technologies that lowers paper overhead, speeds up lookups, and keeps records access-controlled.',
         cards: [
-          { icon: '🛡', title: 'Data security & privacy' },
-          { icon: '💰', title: 'Cost-effective paperless solution' },
-          { icon: '⚡', title: 'Faster turnaround & lookups' },
-          { icon: '📊', title: 'Custom administrative reporting' },
+          { icon: '??', title: 'Data security & privacy' },
+          { icon: '??', title: 'Cost-effective paperless solution' },
+          { icon: '?', title: 'Faster turnaround & lookups' },
+          { icon: '??', title: 'Custom administrative reporting' },
         ],
       },
       {
@@ -4673,9 +4673,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Walstar Technologies',
         description1:
           'Connect with Walstar Technologies in Kolhapur for a live walkthrough, custom reporting requirements, and guided onboarding.',
-        btn1Label: 'Visit PanchayatPro.in ↗',
+        btn1Label: 'Visit PanchayatPro.in ?',
         btn1Href: 'https://panchayatpro.in/',
-        btn2Label: 'Book Demo With Walstar ↗',
+        btn2Label: 'Book Demo With Walstar ?',
         btn2Href: '/contact',
       },
     ],
@@ -4695,7 +4695,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'SmartApti • Multi-Tenant Aptitude Assessment SaaS',
+        chip: 'SmartApti � Multi-Tenant Aptitude Assessment SaaS',
         headlinePrefix: 'Create, Manage & Analyze',
         headlineSerif: 'Aptitude Exams',
         headlineSuffix: 'In Minutes',
@@ -4711,8 +4711,8 @@ export const INITIAL_PAGES = [
         headingPrefix: 'White-Labeled Exam Workspaces\n',
         headingSerif: 'At 50,000+ Candidate Scale',
         description:
-          'SmartApti gives institutions, coaching academies, and hiring teams their own white-labeled workspace ({workspace}.smartapti.com), question bank, built-in proctoring, and instant analytics—without managing any exam infrastructure.\nEngineered with under 80KB JS footprint and graceful 3G low-bandwidth support so candidates never drop off.',
-        ctaLabel: 'Book Institutional Demo ↗',
+          'SmartApti gives institutions, coaching academies, and hiring teams their own white-labeled workspace ({workspace}.smartapti.com), question bank, built-in proctoring, and instant analytics�without managing any exam infrastructure.\nEngineered with under 80KB JS footprint and graceful 3G low-bandwidth support so candidates never drop off.',
+        ctaLabel: 'Book Institutional Demo ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4721,7 +4721,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Why Institutions Choose ',
         headingSerif: 'SmartApti?',
         description:
-          'Every institution gets an isolated workspace, custom subdomain, logo, and accent color with row-level database isolation and audit trails.\nProctoring is native to the exam surface—combining full-screen lockdown, copy/paste/right-click restriction, tab-switch tracking, periodic webcam snapshots, and revocable unique exam codes.',
+          'Every institution gets an isolated workspace, custom subdomain, logo, and accent color with row-level database isolation and audit trails.\nProctoring is native to the exam surface�combining full-screen lockdown, copy/paste/right-click restriction, tab-switch tracking, periodic webcam snapshots, and revocable unique exam codes.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -4730,41 +4730,41 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Built for Administrators,\n',
         headingSerif: 'Evaluators & Candidates',
         description:
-          'Everything an institution needs—without stitching spreadsheets together.',
+          'Everything an institution needs�without stitching spreadsheets together.',
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '🏢',
+            icon: '??',
             title: 'True Multi-Tenant Isolation',
             description:
               'Dedicated white-labeled subdomain ({workspace}.smartapti.com), custom branding, and row-level database isolation.',
           },
           {
-            icon: '🧠',
+            icon: '??',
             title: 'Question Bank & AI Generation',
             description:
               'Organize, tag, version, and reuse questions across drives, or generate topic- and difficulty-aligned questions with AI.',
           },
           {
-            icon: '🛡',
+            icon: '??',
             title: 'Anti-Cheating & Webcam Proctoring',
             description:
               'Full-screen lock, copy/paste/right-click block, tab-switch detection, periodic webcam snapshots, and unique exam codes.',
           },
           {
-            icon: '⚡',
+            icon: '?',
             title: 'Low-Bandwidth 3G Ready',
             description:
               'Under 80KB JS footprint with graceful 3G support, 5-minute timer warnings, keyboard navigation, and multi-device access.',
           },
           {
-            icon: '📊',
+            icon: '??',
             title: 'Real-Time Analytics & Exports',
             description:
               'Track completion rates, pass trends, score distributions, and item difficulty with one-click CSV, Excel, and PDF exports.',
           },
           {
-            icon: '🔔',
+            icon: '??',
             title: 'Custom Rules & Notifications',
             description:
               'Configure timers, negative marking, shuffling, cut-offs, and automated email/in-app alerts for invites and results.',
@@ -4811,9 +4811,9 @@ export const INITIAL_PAGES = [
         description:
           'Built to handle 50,000+ candidates with under 10-minute setup and a 4-hour paid support SLA.',
         cards: [
-          { icon: '⚡', title: '50,000+ candidate scale' },
-          { icon: '⏱', title: 'Under 10-minute workspace setup' },
-          { icon: '🛡', title: '4-hour paid support SLA' },
+          { icon: '?', title: '50,000+ candidate scale' },
+          { icon: '?', title: 'Under 10-minute workspace setup' },
+          { icon: '??', title: '4-hour paid support SLA' },
         ],
       },
       {
@@ -4823,9 +4823,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Managed Exam Operations?',
         description1:
           'Built and supported by Walstar Technologies, SmartApti can be adopted as a ready-to-use SaaS workspace or paired with custom integrations and dedicated onboarding.',
-        btn1Label: 'Start Free on SmartApti.com ↗',
+        btn1Label: 'Start Free on SmartApti.com ?',
         btn1Href: 'https://smartapti.com',
-        btn2Label: 'Talk to Walstar Technologies ↗',
+        btn2Label: 'Talk to Walstar Technologies ?',
         btn2Href: '/contact',
       },
     ],
@@ -4862,7 +4862,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'For Better Patient Care',
         description:
           'Multispecialty Hospital Management System is a unified cloud-based healthcare platform for clinics and multispecialty hospitals that connects patient care, appointments, diagnostics, pharmacy, billing, and analytics.\nBy bringing every department onto a single real-time system, healthcare teams reduce manual errors and focus more time on patients.',
-        ctaLabel: 'Discuss Your Software Project ↗',
+        ctaLabel: 'Discuss Your Software Project ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4884,31 +4884,31 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '🩺',
+            icon: '??',
             title: 'Electronic Medical Records (EMR)',
             description:
               'Maintains centralized, accurate patient records for faster, informed treatment decisions.',
           },
           {
-            icon: '📅',
+            icon: '??',
             title: 'Appointment & Patient Flow',
             description:
               'Simplifies scheduling, reduces waiting times, and coordinates clinic or hospital visits.',
           },
           {
-            icon: '💳',
+            icon: '??',
             title: 'Billing & Insurance Processing',
             description:
               'Automates billing operations and supports insurance claim workflows with higher accuracy.',
           },
           {
-            icon: '🧪',
+            icon: '??',
             title: 'Lab & Pharmacy Integration',
             description:
               'Connects diagnostic labs and pharmacy operations with clinical workflows for smoother coordination.',
           },
           {
-            icon: '📊',
+            icon: '??',
             title: 'Real-Time Analytics & Cloud Access',
             description:
               'Offers reporting dashboards and scalable cloud access from authorized locations.',
@@ -4955,9 +4955,9 @@ export const INITIAL_PAGES = [
         description:
           'Reduces manual errors, improves inter-departmental coordination, and supports faster, more reliable patient care across your entire healthcare facility.',
         cards: [
-          { icon: '✓', title: 'Fewer manual & billing errors' },
-          { icon: '🔗', title: 'Seamless inter-department sync' },
-          { icon: '☁', title: 'Scalable cloud access anywhere' },
+          { icon: '?', title: 'Fewer manual & billing errors' },
+          { icon: '??', title: 'Seamless inter-department sync' },
+          { icon: '?', title: 'Scalable cloud access anywhere' },
         ],
       },
       {
@@ -4967,9 +4967,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Hospital Operations?',
         description1:
           'Unify EMR, appointments, labs, pharmacy, and billing in one cloud platform.',
-        btn1Label: 'Connect Us ↗',
+        btn1Label: 'Connect Us ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+        btn2Label: 'Get a free consultation ?',
         btn2Href: '/contact',
       },
     ],
@@ -4989,8 +4989,8 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'SwiftReach • Doorstep Vehicle Care in Kolhapur',
-        headlinePrefix: 'Sparkling Clean, Every Time —',
+        chip: 'SwiftReach � Doorstep Vehicle Care in Kolhapur',
+        headlinePrefix: 'Sparkling Clean, Every Time �',
         headlineSerif: 'Your Ride,',
         headlineSuffix: 'Our Priority',
         description: '',
@@ -5005,8 +5005,8 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Skip Washing Queues &\n',
         headingSerif: 'Save Weekend Hours',
         description:
-          'Get reliable doorstep two-wheeler and four-wheeler washing, interior vacuuming, and care right at your home, office, or preferred spot in Kolhapur.\nBuilt and operated by Walstar Technologies / SwiftReach Services with transparent monthly subscription plans starting at ₹400/month.',
-        ctaLabel: 'Book Your Doorstep Wash ↗',
+          'Get reliable doorstep two-wheeler and four-wheeler washing, interior vacuuming, and care right at your home, office, or preferred spot in Kolhapur.\nBuilt and operated by Walstar Technologies / SwiftReach Services with transparent monthly subscription plans starting at ?400/month.',
+        ctaLabel: 'Book Your Doorstep Wash ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5015,7 +5015,7 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Where Does ',
         headingSerif: 'SwiftReach Serve?',
         description:
-          'Serving key neighborhoods across Kolhapur including Rukmini Nagar / Shivaji Park, Shahupuri, Tarabai Park, Laxmipuri, Rajarampuri, Udyamnagar, and Gandhinagar.\nChoose from Two-Wheeler Basic (₹400/mo), Two-Wheeler Premium (₹600/mo), Four-Wheeler Basic (₹800/mo), or Four-Wheeler Premium (₹1,000/mo) plans.',
+          'Serving key neighborhoods across Kolhapur including Rukmini Nagar / Shivaji Park, Shahupuri, Tarabai Park, Laxmipuri, Rajarampuri, Udyamnagar, and Gandhinagar.\nChoose from Two-Wheeler Basic (?400/mo), Two-Wheeler Premium (?600/mo), Four-Wheeler Basic (?800/mo), or Four-Wheeler Premium (?1,000/mo) plans.',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -5028,28 +5028,28 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '🧽',
+            icon: '??',
             title: 'Exterior Hand Wash',
             description:
               'Careful manual washing using microfiber mitts and pH-neutral shampoos to protect paintwork and gloss without harsh abrasion.',
           },
           {
-            icon: '🧹',
+            icon: '??',
             title: 'Interior Vacuuming',
             description:
               'Thorough vacuuming of seats, floor mats, footwells, and hard-to-reach cabin corners for a fresh interior.',
           },
           {
-            icon: '🛞',
+            icon: '??',
             title: 'Tyre & Rim Detailing',
             description:
               'Focused cleaning of tyres, alloys, and wheel arches to remove road grime, mud, and brake dust.',
           },
           {
-            icon: '📍',
+            icon: '??',
             title: 'Doorstep Service',
             description:
-              'Convenient on-location service at your home, office, or apartment complex across Kolhapur—no driving to wash bays required.',
+              'Convenient on-location service at your home, office, or apartment complex across Kolhapur�no driving to wash bays required.',
           },
         ],
       },
@@ -5093,10 +5093,10 @@ export const INITIAL_PAGES = [
         description:
           'Reliable, on-time doorstep slots with quality cleaning agents, flexible monthly plans, and mindful water usage.',
         cards: [
-          { icon: '🕒', title: 'Scheduled on-time washes' },
-          { icon: '✨', title: 'Premium pH-neutral products' },
-          { icon: '💳', title: 'Flexible monthly plans' },
-          { icon: '💧', title: 'Sustainable water practices' },
+          { icon: '??', title: 'Scheduled on-time washes' },
+          { icon: '?', title: 'Premium pH-neutral products' },
+          { icon: '??', title: 'Flexible monthly plans' },
+          { icon: '??', title: 'Sustainable water practices' },
         ],
       },
       {
@@ -5106,9 +5106,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Wash Today',
         description1:
           'Available on Google Play & App Store across Kolhapur. Call +91 96234 48771 or connect with our team.',
-        btn1Label: 'Book Now / Get Started ↗',
+        btn1Label: 'Book Now / Get Started ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+        btn2Label: 'Get a free consultation ?',
         btn2Href: '/contact',
       },
     ],
@@ -5128,7 +5128,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Chat WalstarGroup • WhatsApp Marketing & AI Automation SaaS',
+        chip: 'Chat WalstarGroup � WhatsApp Marketing & AI Automation SaaS',
         headlinePrefix: 'Turn WhatsApp Conversations',
         headlineSerif: 'Into Business Growth',
         headlineSuffix: 'With AI Automation',
@@ -5144,8 +5144,8 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Smarter Conversations.\n',
         headingSerif: 'Stronger Relationships.',
         description:
-          'Manage customer conversations, launch targeted WhatsApp campaigns, build AI-powered bot flows, and automate follow-ups from one unified workspace—trusted by 2,400+ teams messaging smarter every day.\nEverything businesses need for WhatsApp marketing, automated support, and CRM-connected engagement in one platform.',
-        ctaLabel: 'Request Custom Setup ↗',
+          'Manage customer conversations, launch targeted WhatsApp campaigns, build AI-powered bot flows, and automate follow-ups from one unified workspace�trusted by 2,400+ teams messaging smarter every day.\nEverything businesses need for WhatsApp marketing, automated support, and CRM-connected engagement in one platform.',
+        ctaLabel: 'Request Custom Setup ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5167,49 +5167,49 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '📣',
+            icon: '??',
             title: 'Campaign Management',
             description:
               'Create targeted WhatsApp campaigns that feel personal, reaching the right audience segments with timely messages.',
           },
           {
-            icon: '🤖',
+            icon: '??',
             title: 'AI Bot & Flowise Integration',
             description:
               'Connect AI-powered chatbot capabilities (including Flowise AI) and visual bot flows to answer queries 24/7.',
           },
           {
-            icon: '💬',
+            icon: '??',
             title: 'Familiar WhatsApp Team Inbox',
             description:
               'Native-style shared chat interface where multiple agents collaborate with custom contact attributes.',
           },
           {
-            icon: '📝',
+            icon: '??',
             title: 'In-App Template Management',
             description:
               'Create and manage WhatsApp message templates directly inside the platform without bouncing between tools.',
           },
           {
-            icon: '📱',
+            icon: '??',
             title: 'Multiple Phone Numbers',
             description:
               'Manage multiple phone numbers under the same WhatsApp Business Account with embedded signup.',
           },
           {
-            icon: '🔗',
+            icon: '??',
             title: 'API & Webhook Access',
             description:
               'Connect external CRMs, ERPs, and business tools via APIs and webhooks to sync customer data and trigger actions.',
           },
           {
-            icon: '👥',
+            icon: '??',
             title: 'Custom Fields & Import/Export',
             description:
               'Store custom contact attributes for personalized outreach and easily import/export segmented contact lists.',
           },
           {
-            icon: '💳',
+            icon: '??',
             title: 'Subscription & Billing System',
             description:
               'Streamline recurring plans and automated subscription billing (with Stripe integration) and brand color systems.',
@@ -5256,9 +5256,9 @@ export const INITIAL_PAGES = [
         description:
           'Trusted by 2,400+ teams messaging smarter every day on WhatsApp with instant reach, higher conversions, and 24/7 automated support.',
         cards: [
-          { icon: '⚡', title: 'Instant, personal WhatsApp reach' },
-          { icon: '🎯', title: 'Higher lead & sales conversions' },
-          { icon: '🤖', title: '24/7 automated customer support' },
+          { icon: '?', title: 'Instant, personal WhatsApp reach' },
+          { icon: '??', title: 'Higher lead & sales conversions' },
+          { icon: '??', title: '24/7 automated customer support' },
         ],
       },
       {
@@ -5268,9 +5268,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Dedicated WhatsApp Setup?',
         description1:
           'Built by Walstar Technologies, Chat WalstarGroup can be launched directly as a SaaS workspace or customized with bespoke CRM integrations and tailored bot workflows.',
-        btn1Label: 'Launch Chat WalstarGroup ↗',
+        btn1Label: 'Launch Chat WalstarGroup ?',
         btn1Href: 'https://chat.walstargroup.com/',
-        btn2Label: 'Talk to Walstar Technologies ↗',
+        btn2Label: 'Talk to Walstar Technologies ?',
         btn2Href: '/contact',
       },
     ],
@@ -5290,7 +5290,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: 'Team Trackify • TrackEveryMove. ProveEveryVisit.',
+        chip: 'Team Trackify � TrackEveryMove. ProveEveryVisit.',
         headlinePrefix: 'Manage Your Field Workforce',
         headlineSerif: 'With Real-Time Location',
         headlineSuffix: '& Verified Visit Proof',
@@ -5307,7 +5307,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Verified Field Accountability',
         description:
           'Replace manual paper logs and unverified check-ins with live GPS tracking, timestamped photo and location visit proof, attendance insights, and mobile apps for iOS and Android.\nBuilt for teams from 10 to 10,000+ users, Team Trackify eliminates blind spots in daily field reporting and customer visits.',
-        ctaLabel: 'Book a Live Demo ↗',
+        ctaLabel: 'Book a Live Demo ?',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5329,37 +5329,37 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '💼',
+            icon: '??',
             title: 'Field Sales Teams',
             description:
               'Track active field movement, monitor client meetings, and collect faster, more accurate visit reporting.',
           },
           {
-            icon: '💳',
+            icon: '??',
             title: 'Collection Agents',
             description:
               'Capture reliable location proof for every payment or recovery visit made in the field.',
           },
           {
-            icon: '🔧',
+            icon: '??',
             title: 'Service Engineers',
             description:
               'Coordinate on-site service visits, track technician progress, and streamline task execution on the go.',
           },
           {
-            icon: '📣',
+            icon: '??',
             title: 'Marketing Executives',
             description:
               'Map territory coverage, review field activity, and evaluate ground-level campaign execution.',
           },
           {
-            icon: '📋',
+            icon: '??',
             title: 'Survey & Inspection Teams',
             description:
               'Record location-tagged site checks and inspections with clear verification trails.',
           },
           {
-            icon: '🚚',
+            icon: '??',
             title: 'Delivery & Logistics',
             description:
               'Monitor on-ground movement and support timely, accountable local deliveries.',
@@ -5406,9 +5406,9 @@ export const INITIAL_PAGES = [
         description:
           'Trusted by 500+ businesses with iOS & Android mobile apps, cloud backups, and architecture built to scale from 10 to 10,000+ users.',
         cards: [
-          { icon: '📍', title: 'Real-time GPS & visit accuracy' },
-          { icon: '🛡', title: 'Secure & reliable cloud backups' },
-          { icon: '📈', title: 'Scalable from 10 to 10,000+ users' },
+          { icon: '??', title: 'Real-time GPS & visit accuracy' },
+          { icon: '??', title: 'Secure & reliable cloud backups' },
+          { icon: '??', title: 'Scalable from 10 to 10,000+ users' },
         ],
       },
       {
@@ -5418,15 +5418,15 @@ export const INITIAL_PAGES = [
         headingSerif: 'Prove Every Visit?',
         description1:
           'Launch Team Trackify on iOS and Android or connect with Walstar Technologies for custom workflows, ERP/CRM integrations, and enterprise rollout.',
-        btn1Label: 'Get Started on TeamTrackify.com ↗',
+        btn1Label: 'Get Started on TeamTrackify.com ?',
         btn1Href: 'https://www.teamtrackify.com/',
-        btn2Label: 'Book a Live Demo ↗',
+        btn2Label: 'Book a Live Demo ?',
         btn2Href: '/contact',
       },
     ],
   },
   {
-    title: 'Rapid Recovery Clinic – Local Growth Campaign',
+    title: 'Rapid Recovery Clinic � Local Growth Campaign',
     slug: 'rapid-recovery-clinic',
     caseStudyLayout: 'layout_1',
     pageType: 'standard',
@@ -5459,12 +5459,12 @@ export const INITIAL_PAGES = [
         headingSuffix: 'Clinic in Australia',
         description:
           'Most businesses lose time and leads to the same problems: slow replies, repeated manual tasks, scattered data and processes that depend on one person. AI can fix much of this, but only when it is built around how your business actually runs.',
-        ctaLabel: 'Visit the website ↗',
+        ctaLabel: 'Visit the website ?',
         ctaHref: '#footer-consultation',
         metaItems: [
-          { title: 'INDUSTRY', description: 'Medical — Physiotherapy & Recovery' },
+          { title: 'INDUSTRY', description: 'Medical � Physiotherapy & Recovery' },
           { title: 'REGION', description: 'Australia' },
-          { title: 'SERVICES', description: 'SEO • Local SEO • GMB • Blog Writing' },
+          { title: 'SERVICES', description: 'SEO � Local SEO � GMB � Blog Writing' },
           { title: 'CLIENT SINCE', description: '3 Months' },
         ],
         clientOverviewPill: 'OVERVIEW',
@@ -5497,13 +5497,13 @@ export const INITIAL_PAGES = [
             icon: 'briefcase',
             title: 'Business Challenges',
             description:
-              '• Low visibility in Google Maps and local search results\n• Difficulty attracting nearby patients to the clinics\n• Strong competition from established local clinics\n• Limited inbound leads from organic traffic',
+              '� Low visibility in Google Maps and local search results\n� Difficulty attracting nearby patients to the clinics\n� Strong competition from established local clinics\n� Limited inbound leads from organic traffic',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
             description:
-              '• Poorly optimized Google Business Profile\n• Inconsistent NAP (Name, Address, Phone) across the web\n• Weak local SEO signals — reviews and citations\n• Service pages not optimized for local search intent',
+              '� Poorly optimized Google Business Profile\n� Inconsistent NAP (Name, Address, Phone) across the web\n� Weak local SEO signals � reviews and citations\n� Service pages not optimized for local search intent',
           },
         ],
       },
@@ -5559,14 +5559,14 @@ export const INITIAL_PAGES = [
         description:
           "Rapid Recovery Clinic's SEO strategy focuses on strengthening local search visibility, improving rankings for treatment and pain-related searches, increasing qualified organic traffic, and building a stronger digital presence across its Healesville, Seville, and Ferntree Gully clinics.",
         cards: [
-          { icon: '✓', title: 'Local SEO and organic traffic growth' },
-          { icon: '✓', title: 'Location-based keyword visibility improvement' },
-          { icon: '✓', title: 'Keyword research and search-intent optimization' },
-          { icon: '✓', title: 'Technical SEO and on-page optimization' },
-          { icon: '✓', title: 'Service and treatment page optimization' },
-          { icon: '✓', title: 'Educational content and blog strategy' },
-          { icon: '✓', title: 'Local landing page optimization' },
-          { icon: '✓', title: 'Topical authority development' },
+          { icon: '?', title: 'Local SEO and organic traffic growth' },
+          { icon: '?', title: 'Location-based keyword visibility improvement' },
+          { icon: '?', title: 'Keyword research and search-intent optimization' },
+          { icon: '?', title: 'Technical SEO and on-page optimization' },
+          { icon: '?', title: 'Service and treatment page optimization' },
+          { icon: '?', title: 'Educational content and blog strategy' },
+          { icon: '?', title: 'Local landing page optimization' },
+          { icon: '?', title: 'Topical authority development' },
         ],
       },
       {
@@ -5576,9 +5576,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us ↗',
+        btn1Label: 'Connect Us ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'More case studies ↗',
+        btn2Label: 'More case studies ?',
         btn2Href: '/#cases',
       },
     ],
@@ -5670,14 +5670,14 @@ export const INITIAL_PAGES = [
         headingSerif: 'Cited AI Search Source',
         headingSuffix: '',
         description:
-          'Steadfast Golf is an eCommerce brand specializing in custom and carbon fiber golf shafts, helping golfers fit their driver, iron, and wedge shafts to their exact swing profile.\nGolf equipment shoppers research heavily before buying—comparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
-        ctaLabel: 'Visit the website ↗',
+          'Steadfast Golf is an eCommerce brand specializing in custom and carbon fiber golf shafts, helping golfers fit their driver, iron, and wedge shafts to their exact swing profile.\nGolf equipment shoppers research heavily before buying�comparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
+        ctaLabel: 'Visit the website ?',
         ctaHref: '#footer-consultation',
         metaItems: [
-          { title: 'INDUSTRY', description: 'eCommerce — Custom Golf Shafts & Equipment' },
+          { title: 'INDUSTRY', description: 'eCommerce � Custom Golf Shafts & Equipment' },
           { title: 'REGION', description: 'United States' },
-          { title: 'SERVICES', description: 'SEO • Meta Ads • Google Ads' },
-          { title: 'CLIENT SINCE', description: 'January 2026 — starting from zero organic & AI presence' },
+          { title: 'SERVICES', description: 'SEO � Meta Ads � Google Ads' },
+          { title: 'CLIENT SINCE', description: 'January 2026 � starting from zero organic & AI presence' },
         ],
         clientOverviewPill: 'OVERVIEW',
         clientOverviewHeadingPrefix: 'Client ',
@@ -5693,7 +5693,7 @@ export const INITIAL_PAGES = [
             icon: 'globe',
             title: 'AI & Search-Driven Buyer Research',
             description:
-              'Golf equipment shoppers research heavily before buying—comparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
+              'Golf equipment shoppers research heavily before buying�comparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
           },
         ],
       },
@@ -5708,13 +5708,13 @@ export const INITIAL_PAGES = [
           {
             icon: 'briefcase',
             title: 'Business Challenges',
-            description: '• Build SEO & Organic Traffic\n• Establish AI Search Presence',
+            description: '� Build SEO & Organic Traffic\n� Establish AI Search Presence',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
             description:
-              '• Cut Meta Ads CPA:  → \n• Stand Up a Profitable Google Ads Funnel',
+              '� Cut Meta Ads CPA:  ? \n� Stand Up a Profitable Google Ads Funnel',
           },
         ],
       },
@@ -5738,7 +5738,7 @@ export const INITIAL_PAGES = [
           },
           {
             number: '03',
-            title: 'Ahrefs — Site Explorer\n& Brand Radar',
+            title: 'Ahrefs � Site Explorer\n& Brand Radar',
             description:
               'Analyzed organic visibility, backlinks, competitors, and brand mentions across search and AI-driven platforms.',
           },
@@ -5770,14 +5770,14 @@ export const INITIAL_PAGES = [
         description:
           'Steadfast Golf progressed from zero organic and AI presence in January 2026 to a cited source across Google AI Overviews and leading LLMs, while cutting Meta Ads CPA from  to .',
         cards: [
-          { icon: '✓', title: 'Build SEO & Organic Traffic' },
-          { icon: '✓', title: 'Establish AI Search Presence' },
-          { icon: '✓', title: 'Cut Meta Ads CPA:  → ' },
-          { icon: '✓', title: 'Stand Up a Profitable Google Ads Funnel' },
-          { icon: '✓', title: 'Content & Topical Authority' },
-          { icon: '✓', title: 'Answer Engine Optimization' },
-          { icon: '✓', title: 'Schema / Structured Data Markup' },
-          { icon: '✓', title: 'AI Overview & LLM Citation Tracking' },
+          { icon: '?', title: 'Build SEO & Organic Traffic' },
+          { icon: '?', title: 'Establish AI Search Presence' },
+          { icon: '?', title: 'Cut Meta Ads CPA:  ? ' },
+          { icon: '?', title: 'Stand Up a Profitable Google Ads Funnel' },
+          { icon: '?', title: 'Content & Topical Authority' },
+          { icon: '?', title: 'Answer Engine Optimization' },
+          { icon: '?', title: 'Schema / Structured Data Markup' },
+          { icon: '?', title: 'AI Overview & LLM Citation Tracking' },
         ],
       },
       {
@@ -5787,9 +5787,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Ready to grow your organic, AI search, and paid acquisition performance? Let our team craft a tailored strategy.',
-        btn1Label: 'Connect Us ↗',
+        btn1Label: 'Connect Us ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+        btn2Label: 'Get a free consultation ?',
         btn2Href: '/contact',
       },
     ],
@@ -5831,14 +5831,14 @@ export const INITIAL_PAGES = [
       headingSerif: 'Flowers',
       headingSuffix: '',
       description:
-        'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.\n\nThe business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine’s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
-      ctaLabel: 'Visit the website ↗',
+        'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.\n\nThe business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine�s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
+      ctaLabel: 'Visit the website ?',
       ctaHref: '#footer-consultation',
 
       metaItems: [
         {
           title: 'INDUSTRY',
-          description: 'eCommerce — Floral & Gifting',
+          description: 'eCommerce � Floral & Gifting',
         },
         {
           title: 'REGION',
@@ -5869,7 +5869,7 @@ export const INITIAL_PAGES = [
           icon: 'chart-no-axes-combined',
           title: 'Advertising-Driven Business',
           description:
-            'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine’s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
+            'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine�s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
         },
       ],
     },
@@ -5893,7 +5893,7 @@ export const INITIAL_PAGES = [
           icon: 'triangle-alert',
           title: 'Technical Challenges',
           description:
-            'Inconsistent ROAS\nReturn on ad spend fluctuated sharply from week to week, making budget planning difficult.\n\nRising Cost per Acquisition\nCPA crept upward as competition for floral & gifting keywords intensified.\n\nNo Structured Funnel\nCampaigns targeted all users the same way, with no clear path from awareness to purchase.\n\nLimited Scalability\nWithout a repeatable structure, the account couldn’t scale spend without eroding efficiency.',
+            'Inconsistent ROAS\nReturn on ad spend fluctuated sharply from week to week, making budget planning difficult.\n\nRising Cost per Acquisition\nCPA crept upward as competition for floral & gifting keywords intensified.\n\nNo Structured Funnel\nCampaigns targeted all users the same way, with no clear path from awareness to purchase.\n\nLimited Scalability\nWithout a repeatable structure, the account couldn�t scale spend without eroding efficiency.',
         },
       ],
     },
@@ -5932,7 +5932,7 @@ export const INITIAL_PAGES = [
       headingPrefix: 'Driving Growth Through ',
       headingSerif: 'Performance',
       description:
-        'By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers’ campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.',
+        'By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers� campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.',
 
       cards: [
         {
@@ -5955,25 +5955,25 @@ export const INITIAL_PAGES = [
         },
         {
           icon: 'dollar-sign',
-          title: '$224 — Ad Spend',
+          title: '$224 � Ad Spend',
           description:
             'Total advertising spend.',
         },
         {
           icon: 'trending-up',
-          title: '5,378.80% — Actual ROAS',
+          title: '5,378.80% � Actual ROAS',
           description:
             'Achieved actual return on ad spend.',
         },
         {
           icon: 'shopping-cart',
-          title: '71 — Purchases / Sales',
+          title: '71 � Purchases / Sales',
           description:
             'Total purchases and sales generated.',
         },
         {
           icon: 'wallet',
-          title: '$12K — Conversion Value',
+          title: '$12K � Conversion Value',
           description:
             'Total conversion value generated.',
         },
@@ -6017,9 +6017,9 @@ export const INITIAL_PAGES = [
       headingSerif: 'Digital Future',
       description1:
         'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-      btn1Label: 'Connect Us ↗',
+      btn1Label: 'Connect Us ?',
       btn1Href: '#footer-consultation',
-      btn2Label: 'Get a free consultation ↗',
+      btn2Label: 'Get a free consultation ?',
       btn2Href: '/contact',
     },
   ],
@@ -6059,10 +6059,10 @@ export const INITIAL_PAGES = [
         headingSuffix: '',
         description:
           'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.',
-        ctaLabel: 'Visit the website ↗',
+        ctaLabel: 'Visit the website ?',
         ctaHref: '#footer-consultation',
         metaItems: [
-          { title: 'INDUSTRY', description: 'eCommerce — Floral & Gifting' },
+          { title: 'INDUSTRY', description: 'eCommerce � Floral & Gifting' },
           { title: 'REGION', description: 'Global' },
           { title: 'SERVICES', description: 'Google Ads Strategy & Management' },
           { title: 'CLIENT SINCE', description: '1 Year' },
@@ -6081,7 +6081,7 @@ export const INITIAL_PAGES = [
             icon: 'globe',
             title: 'Paid Advertising & Peak Season Demand',
             description:
-              'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine’s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
+              'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentine�s Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
           },
         ],
       },
@@ -6097,13 +6097,13 @@ export const INITIAL_PAGES = [
             icon: 'briefcase',
             title: 'Business Challenges',
             description:
-              '• Build a scalable ad funnel: Structured campaigns and ad groups that could grow with demand.\n• Align ads with user intent: Matched messaging and offers to each stage of the buyer journey.\n• Continuous testing: Ongoing experimentation across creatives and audience segments.\n• Data-driven optimization: Weekly performance reviews guided every budget and bid decision.',
+              '� Build a scalable ad funnel: Structured campaigns and ad groups that could grow with demand.\n� Align ads with user intent: Matched messaging and offers to each stage of the buyer journey.\n� Continuous testing: Ongoing experimentation across creatives and audience segments.\n� Data-driven optimization: Weekly performance reviews guided every budget and bid decision.',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
             description:
-              '• Inconsistent ROAS: Return on ad spend fluctuated sharply from week to week, making budget planning difficult.\n• Rising Cost per Acquisition: CPA crept upward as competition for floral & gifting keywords intensified.\n• No Structured Funnel: Campaigns targeted all users the same way, with no clear path from awareness to purchase.\n• Limited Scalability: Without a repeatable structure, the account couldn’t scale spend without eroding efficiency.',
+              '� Inconsistent ROAS: Return on ad spend fluctuated sharply from week to week, making budget planning difficult.\n� Rising Cost per Acquisition: CPA crept upward as competition for floral & gifting keywords intensified.\n� No Structured Funnel: Campaigns targeted all users the same way, with no clear path from awareness to purchase.\n� Limited Scalability: Without a repeatable structure, the account couldn�t scale spend without eroding efficiency.',
           },
         ],
       },
@@ -6159,11 +6159,11 @@ export const INITIAL_PAGES = [
         description:
           'Terra Bella Flowers transitioned from fluctuating weekly ad performance to a repeatable, full-funnel Google Ads engine that scales efficiently through peak gifting seasons.',
         cards: [
-          { icon: '✓', title: 'Significant increase in purchase volume & sales' },
-          { icon: '✓', title: 'Improved conversion value, last 6 months vs. previous' },
-          { icon: '✓', title: 'Higher ROAS driven by structured funnel targeting' },
-          { icon: '✓', title: 'Reduced cost per acquisition (CPA)' },
-          { icon: '✓', title: 'More consistent, scalable performance month over month' },
+          { icon: '?', title: 'Significant increase in purchase volume & sales' },
+          { icon: '?', title: 'Improved conversion value, last 6 months vs. previous' },
+          { icon: '?', title: 'Higher ROAS driven by structured funnel targeting' },
+          { icon: '?', title: 'Reduced cost per acquisition (CPA)' },
+          { icon: '?', title: 'More consistent, scalable performance month over month' },
         ],
       },
       {
@@ -6173,9 +6173,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Ready to scale your paid acquisition and achieve consistent ROAS? Let our team craft a tailored strategy.',
-        btn1Label: 'Connect Us ↗',
+        btn1Label: 'Connect Us ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+        btn2Label: 'Get a free consultation ?',
         btn2Href: '/contact',
       },
     ],
@@ -6189,7 +6189,8 @@ export const INITIAL_PAGES = [
     order: 21,
     seo: {
       metaTitle: 'Mirai Clinical Organic Growth Case Study | Walstar Technologies',
-      metaDescription: 'Mirai Clinical’s SEO + AEO strategy helped create a stronger organic presence, drive consistent blog traffic, improve non-branded search visibility, and establish a scalable foundation for continued digital growth.',
+      metaDescription:
+        'Mirai Clinical�s SEO + AEO strategy helped strengthen organic search visibility, increase non-branded traffic, improve Google rankings, and build long-term digital authority through educational content and technical optimization.',
     },
     sections: [
       {
@@ -6199,7 +6200,7 @@ export const INITIAL_PAGES = [
         headlinePrefix: 'Mirai Clinical Organic Growth\n',
         headlineSerif: 'Case Study',
         headlineSuffix: '',
-        description: '',
+        description: 'eCommerce � Skincare & Wellness',
         primaryCtaLabel: '',
         primaryCtaHref: '',
         secondaryCtaLabel: '',
@@ -6208,32 +6209,38 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.svc-intro',
         pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Mirai Clinical Organic Growth',
+        headingPrefix: 'Mirai Clinical Organic Growth',
+        headingSerif: '',
         headingSuffix: '',
-        description: 'Mirai Clinical’s SEO + AEO strategy helped create a stronger organic presence, drive consistent blog traffic, improve non-branded search visibility, and establish a scalable foundation for continued digital growth.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
+        description:
+          'Aging is a privilege that not everyone gets to experience. Mirai Clinical (mr � ai) celebrates it by helping you feel fresh and confident.',
+        ctaLabel: 'Visit the website ?',
+        ctaHref: 'https://miraiclinical.com/',
         metaItems: [
-          { title: 'INDUSTRY', description: 'Skincare & Wellness' },
-          { title: 'REGION', description: 'United States' },
-          { title: 'SERVICES', description: 'SEO • Organic Growth • Content' },
-          { title: 'STATUS', description: 'Delivered' },
+          { title: 'PROJECT NAME', description: 'Mirai Clinical Organic Growth' },
+          { title: 'REGION', description: 'Global' },
+          { title: 'INDUSTRY', description: 'eCommerce (Skincare & Wellness)' },
+          {
+            title: 'PLATFORM USED',
+            description:
+              'Ahrefs, Google Search Console, Google Analytics, Surfer SEO, Shopify, AEO Content Structuring',
+          },
         ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
+        clientOverviewPill: 'CLIENT OVERVIEW',
+        clientOverviewHeadingPrefix: 'About ',
+        clientOverviewHeadingSerif: 'Mirai Clinical',
         clientOverviewCards: [
           {
             icon: 'heart',
-            title: 'Mirai Clinical Organic Growth',
-            description: 'Mirai Clinical’s SEO + AEO strategy helped create a stronger organic presence, drive consistent blog traffic, improve non-branded search visibility, and establish a scalable foundation for continued digital growth.',
+            title: 'Japanese-Inspired Skincare & Wellness',
+            description:
+              'Mirai Clinical is a Japanese-inspired skincare and wellness brand focused on natural solutions for aging concerns, especially body odor (nonenal).',
           },
           {
             icon: 'globe',
-            title: 'SEO • Organic Growth • Content',
+            title: 'Premium Products & Educational Content',
             description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
+              'The brand combines premium products with educational content, making SEO and content marketing key growth channels.',
           },
         ],
       },
@@ -6241,52 +6248,107 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-capabilities',
         gridColumns: 'cols_2',
         pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
+        headingPrefix: 'The Challenges Behind ',
+        headingSerif: 'Organic Growth',
         showCardCta: false,
         capabilityItems: [
           {
             icon: 'briefcase',
             title: 'Business Challenges',
-            description: '• Mirai Clinical Organic Growth Case Study | Walstar Technologies Skip to content We Do Things That Matters Mirai Clinical Organic Growth eCommerce · Skincare & Wellness Mirai Clinical Organic Growth Aging is a privilege that not everyone gets to experience. ...\n• Heavy reliance on paid traffic\n• Low organic customer acquisition',
+            description:
+              'Low visibility for non-branded skincare keywords\nHeavy reliance on paid traffic\nLow organic customer acquisition\nLimited authority in competitive skincare niches\nNeed to build customer trust through educational content\nIncrease organic visibility and qualified website traffic',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
-            description: '• Limited authority in competitive skincare niches\n• Need to build customer trust through educational content\n• Increase organic visibility and qualified website traffic',
+            description:
+              'Poor rankings for relevant non-branded keywords\nLimited topical coverage across key skincare categories\nOn-page SEO optimization gaps\nWeak internal linking and website content structure\nTechnical SEO and crawlability improvements required\nLimited search-engine accessibility and indexation opportunities',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
+        pill: 'OUR SOLUTION',
+        headingPrefix: 'A Combined ',
+        headingSerif: 'SEO + AEO Strategy',
         steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Prev Jockey Terra Bella Flowers Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Reques...' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Structured intuitive user journeys and clean information architecture.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Crafted a cohesive visual identity and responsive interface aligned with Mirai Clinical Organic Growth.' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Built a high-performance, scalable solution using modern web best practices.' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Optimized metadata, semantic structure, and asset loading for strong search visibility.' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
+          { number: '01', title: 'Keyword Mapping', description: 'Keyword mapping for blogs + product pages.' },
+          { number: '02', title: 'Intent Content', description: 'SEO blog content targeting search intent.' },
+          { number: '03', title: 'AI Optimization', description: 'Optimization for featured snippets & AI answers.' },
+          { number: '04', title: 'Conversational Content', description: 'FAQ-style and conversational content structure.' },
+          { number: '05', title: 'Internal Linking', description: 'Improved internal linking for authority flow.' },
+          { number: '06', title: 'Local SEO', description: 'Optimization for location-based searches and clinic visibility.' },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'RESULTS',
+        headingPrefix: 'Driving Measurable ',
+        headingSerif: 'Organic Growth',
+        description:
+          "The SEO + AEO strategy strengthened Mirai Clinical's organic search presence through improved keyword targeting, educational content optimization, and increased visibility across search engines.",
+        cards: [
+          {
+            icon: 'trending-up',
+            title: 'Strong Organic Traffic Growth',
+            description:
+              'Organic traffic showed a sustained upward trend over 12 months, helping Mirai Clinical attract more visitors through organic search.',
+          },
+          {
+            icon: 'search',
+            title: 'Page 1 Rankings',
+            description:
+              "Multiple educational blogs achieved Google Page 1 rankings, increasing the brand's visibility across competitive search queries.",
+          },
+          {
+            icon: 'globe',
+            title: 'Increased Non-Branded Visibility',
+            description:
+              "Improved keyword targeting and content optimization expanded Mirai Clinical's presence across non-branded skincare searches.",
+          },
+          {
+            icon: 'book-open',
+            title: 'Consistent Blog Traffic',
+            description: 'Strategically optimized blog content continues to generate steady inbound traffic.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_2',
+        pill: 'PROJECT OUTCOMES',
+        headingPrefix: 'Business Impact & ',
+        headingSerif: 'Technical Outcomes',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: 'chart-no-axes-combined',
+            title: 'Business Impact',
+            description:
+              'Strong organic traffic growth over 12 months\nIncreased visibility for non-branded skincare searches\nMore keywords achieving Google Page 1 rankings\nConsistent organic traffic from educational blog content\nImproved brand visibility across search and AI-powered answers\nReduced dependency on paid traffic through sustainable organic growth',
+          },
+          {
+            icon: 'settings',
+            title: 'Technical Outcomes',
+            description:
+              'Expanded keyword and topical coverage across skincare queries\nOptimized blog content for SEO and AEO\nImproved internal linking and content structure\nStrengthened on-page SEO across targeted pages\nImproved crawlability, indexing, and search visibility\nBuilt content structured for better AI search visibility',
+          },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
         pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
+        headingPrefix: 'Organic Growth Through Search & ',
+        headingSerif: 'Answer Engine Optimization',
         description:
-          'The Mirai Clinical Organic Growth engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
+          'Mirai Clinical is a skincare and wellness brand that partnered with Walstar Technologies to strengthen its organic search visibility, increase non-branded traffic, and build long-term digital authority through a strategic SEO + AEO approach.',
         cards: [
-          { icon: '✓', title: 'Mirai Clinical Organic Growth Case Study | Walstar Technologies Skip to content We Do Things That Matters Mirai Clinical Organic Growth eCommerce · Skincare & Wellness Mirai Clinical Organic Growth...' },
-          { icon: '✓', title: 'Heavy reliance on paid traffic' },
-          { icon: '✓', title: 'Low organic customer acquisition' },
-          { icon: '✓', title: 'Limited authority in competitive skincare niches' },
-          { icon: '✓', title: 'Need to build customer trust through educational content' },
-          { icon: '✓', title: 'Increase organic visibility and qualified website traffic' },
-          { icon: '✓', title: 'Technical Challenges' },
-          { icon: '✓', title: 'Keyword mapping' },
+          { icon: 'trending-up', title: 'Organic Traffic Growth & SEO Optimization' },
+          { icon: 'search', title: 'Non-Branded Keyword Visibility Improvement' },
+          { icon: 'target', title: 'Keyword Research & Search-Intent Optimization' },
+          { icon: 'settings', title: 'Technical SEO & On-Page Optimization' },
+          { icon: 'book-open', title: 'Educational Content & Blog Strategy' },
+          { icon: 'award', title: 'Topical Authority Development' },
         ],
       },
       {
@@ -6295,10 +6357,10 @@ export const INITIAL_PAGES = [
         headingPrefix: "Let's Build Your ",
         headingSerif: 'Digital Future',
         description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
+          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
+        btn1Label: 'Connect Us ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+        btn2Label: 'Get a free consultation ?',
         btn2Href: '/contact',
       },
     ],
@@ -6311,8 +6373,9 @@ export const INITIAL_PAGES = [
     isHomepage: false,
     order: 22,
     seo: {
-      metaTitle: 'Jockey Case Study | Walstar Technologies',
-      metaDescription: 'Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
+      metaTitle: 'Jockey E-commerce Website Case Study | Walstar Technologies',
+      metaDescription:
+        "Explore how Walstar Technologies helped Jockey Australia migrate from Magento to Shopify, preserve SEO rankings, improve website performance, and deliver a mobile-first e-commerce experience for its Mother's Day campaign.",
     },
     sections: [
       {
@@ -6322,7 +6385,7 @@ export const INITIAL_PAGES = [
         headlinePrefix: 'Jockey\n',
         headlineSerif: 'Case Study',
         headlineSuffix: '',
-        description: '',
+        description: "Jockey Australia. E-commerce Website Revamp & Mother's Day Campaign",
         primaryCtaLabel: '',
         primaryCtaHref: '',
         secondaryCtaLabel: '',
@@ -6331,32 +6394,46 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.svc-intro',
         pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Jockey',
+        headingPrefix: 'Jockey Australia ',
+        headingSerif: 'E-commerce Revamp',
         headingSuffix: '',
-        description: 'Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
+        description:
+          'Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.',
+        ctaLabel: 'Visit the website ?',
+        ctaHref: '',
         metaItems: [
-          { title: 'INDUSTRY', description: 'Apparel & Retail' },
-          { title: 'REGION', description: 'Australia' },
-          { title: 'SERVICES', description: 'E-Commerce Revamp • Campaign • UI/UX' },
-          { title: 'STATUS', description: 'Delivered' },
+          { title: 'PLATFORM USED', description: 'Shopify, Fix Web Issue & Website Optimization Platform' },
+          { title: 'REGION', description: 'Australia & New Zealand' },
+          { title: 'INDUSTRY', description: 'Fashion & Apparel / Innerwear & Lifestyle' },
+          { title: 'CLIENT SINCE', description: '2024' },
         ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
+        clientOverviewPill: 'CLIENT OVERVIEW',
+        clientOverviewHeadingPrefix: 'About ',
+        clientOverviewHeadingSerif: 'Jockey Australia',
         clientOverviewCards: [
           {
             icon: 'heart',
-            title: 'Jockey',
-            description: 'Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
+            title: 'Premium Innerwear & Lifestyle Brand',
+            description:
+              'Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.',
           },
           {
             icon: 'globe',
-            title: 'E-Commerce Revamp • Campaign • UI/UX',
+            title: 'Magento to Shopify Migration',
             description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
+              'As part of its digital transformation strategy, Jockey Australia migrated its existing Magento website to Shopify to create a faster, more scalable, and mobile-first e-commerce experience without losing existing SEO rankings and search visibility.',
+          },
+          {
+            icon: 'settings',
+            title: 'Fix Web Issue Integration',
+            description:
+              "To support the migration and improve website performance during the revamp and Mother's Day campaign launch, the brand utilized Fix Web Issue, a website optimization and performance platform developed by Walstar Technologies.",
+          },
+          {
+            icon: 'target',
+            title: 'Project Objective',
+            description:
+              'The project focused on preserving SEO rankings during the Magento-to-Shopify migration while improving website performance, responsiveness, user experience, and campaign scalability across all devices.',
           },
         ],
       },
@@ -6364,53 +6441,114 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-capabilities',
         gridColumns: 'cols_2',
         pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
+        headingPrefix: 'The Challenges Behind ',
+        headingSerif: 'The Revamp',
         showCardCta: false,
         capabilityItems: [
           {
             icon: 'briefcase',
             title: 'Business Challenges',
-            description: '• Jockey E-commerce Website Case Study | Walstar Technologies Skip to content We Do Things That Matters Jockey Fashion & Apparel / Innerwear & Lifestyle Jockey Australia. E-commerce Website Revamp & Mother’s Day Campaign Jockey Australia is a globally recogni...\n• Improve customer engagement and shopping experience\n• Increase campaign visibility and seasonal conversions',
+            description:
+              "Migrate from Magento to Shopify smoothly without impacting SEO rankings\nImprove customer engagement and shopping experience\nIncrease campaign visibility and seasonal conversions\nDeliver a premium mobile-first experience\nImprove product discoverability and navigation\nSupport scalable campaign launches and promotional activities\nCreate an emotionally engaging Mother's Day campaign landing experience aligned with the brand's premium identity",
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
-            description: '• Deliver a premium mobile-first experience\n• Improve product discoverability and navigation\n• Support scalable campaign launches and promotional activities',
+            description:
+              'Slow mobile loading speed\nInconsistent responsiveness across devices\nSEO migration and ranking preservation during Magento-to-Shopify transition\nPoor collection organization and navigation flow\nPerformance bottlenecks affecting engagement\nComplex management of campaigns and collections in the previous Magento setup\nBuild a scalable Shopify solution while maintaining existing search rankings and improving speed, usability, and digital performance',
           },
         ],
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Prev Patient Capital Mirai Clinical Organic Growth Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us S...' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Business Name' },
-          { number: '03', title: 'Design &\nBranding', description: 'Crafted a cohesive visual identity and responsive interface aligned with Jockey.' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Built a high-performance, scalable solution using modern web best practices.' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Optimized metadata, semantic structure, and asset loading for strong search visibility.' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_2',
+        pill: 'RESULTS',
+        headingPrefix: 'Delivering Measurable ',
+        headingSerif: 'Results',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: 'trending-up',
+            title: 'Business Impact',
+            description:
+              'Successful migration from Magento to Shopify without losing SEO rankings\nImproved mobile shopping experience\nBetter campaign engagement and visibility\nEnhanced customer browsing experience\nStronger premium digital presentation\nImproved product discoverability',
+          },
+          {
+            icon: 'settings',
+            title: 'Technical Outcomes',
+            description:
+              'Faster website performance\nImproved responsiveness across devices\nPreserved search engine rankings after migration\nEnhanced SEO structure and indexing\nOptimized Core Web Vitals\nBetter scalability for future campaigns\nResolution of multiple technical website issues',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'ABOUT THE PLATFORM',
+        headingPrefix: 'About ',
+        headingSerif: 'Fix Web Issue',
+        headingSuffix: '',
+        description:
+          'Fix Web Issue is a website optimization and performance platform developed by Walstar Technologies to help businesses improve website speed, SEO performance, responsiveness, and user experience during website revamps and platform migrations, including Magento-to-Shopify migrations without affecting existing SEO rankings.',
+        ctaLabel: '',
+        ctaHref: '',
+        metaItems: [],
+        clientOverviewPill: 'PLATFORM OVERVIEW',
+        clientOverviewHeadingPrefix: 'Built for ',
+        clientOverviewHeadingSerif: 'Website Performance',
+        clientOverviewCards: [
+          {
+            icon: 'activity',
+            title: 'Technical Issue Identification',
+            description:
+              'The platform helps identify technical website issues that affect speed, performance, usability, and search visibility.',
+          },
+          {
+            icon: 'gauge',
+            title: 'Core Web Vitals Optimization',
+            description:
+              'Supports Core Web Vitals improvements and helps deliver faster, more responsive website experiences.',
+          },
+          {
+            icon: 'smartphone',
+            title: 'Mobile Performance',
+            description: 'Improves mobile performance and responsiveness across different devices.',
+          },
+          {
+            icon: 'search',
+            title: 'SEO Visibility Preservation',
+            description:
+              'Helps preserve SEO visibility during website migrations and supports technical SEO improvements.',
+          },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
         pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
+        headingPrefix: 'What Fix Web Issue ',
         headingSerif: 'Delivers',
         description:
-          'The Jockey engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
+          'Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
         cards: [
-          { icon: '✓', title: 'Jockey E-commerce Website Case Study | Walstar Technologies Skip to content We Do Things That Matters Jockey Fashion & Apparel / Innerwear & Lifestyle Jockey Australia. E-commerce Website Revamp & ...' },
-          { icon: '✓', title: 'Improve customer engagement and shopping experience' },
-          { icon: '✓', title: 'Increase campaign visibility and seasonal conversions' },
-          { icon: '✓', title: 'Deliver a premium mobile-first experience' },
-          { icon: '✓', title: 'Improve product discoverability and navigation' },
-          { icon: '✓', title: 'Support scalable campaign launches and promotional activities' },
-          { icon: '✓', title: 'Technical Challenges' },
-          { icon: '✓', title: 'Optimize Your Website Performance with Fix Web Issue' },
+          { icon: 'gauge', title: 'Website Speed Optimization' },
+          { icon: 'activity', title: 'Core Web Vitals Improvement' },
+          { icon: 'smartphone', title: 'Mobile Responsiveness Enhancement' },
+          { icon: 'search', title: 'Technical SEO Optimization' },
+          { icon: 'monitor', title: 'Frontend Performance Monitoring' },
+          { icon: 'target', title: 'Landing Page and Campaign Optimization' },
+          { icon: 'settings', title: 'Ongoing Website Issue Resolution' },
         ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: 'FIX WEB ISSUE',
+        headingPrefix: 'Optimize Your Website ',
+        headingSerif: 'Performance',
+        description1:
+          'Identify technical issues, improve Core Web Vitals, boost SEO performance, and create faster digital experiences with Fix Web Issue. Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
+        btn1Label: 'Start Optimizing Your Website Today ?',
+        btn1Href: '/contact',
+        btn2Label: '',
+        btn2Href: '',
       },
       {
         __component: 'sections.svc-cta',
@@ -6418,11 +6556,11 @@ export const INITIAL_PAGES = [
         headingPrefix: "Let's Build Your ",
         headingSerif: 'Digital Future',
         description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
+        btn1Label: 'Connect Us ?',
+        btn1Href: '/contact',
+        btn2Label: '',
+        btn2Href: '',
       },
     ],
   },
@@ -6435,7 +6573,8 @@ export const INITIAL_PAGES = [
     order: 23,
     seo: {
       metaTitle: 'Patient Capital Case Study | Walstar Technologies',
-      metaDescription: 'Prev Fred.ai Jockey Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote Fi...',
+      metaDescription:
+        'Explore how Walstar Technologies developed a high-conversion patient financing website for LH Patient Capital, presenting its ophthalmology-focused financing platform, business benefits, and demo-request journey.',
     },
     sections: [
       {
@@ -6445,7 +6584,8 @@ export const INITIAL_PAGES = [
         headlinePrefix: 'Patient Capital\n',
         headlineSerif: 'Case Study',
         headlineSuffix: '',
-        description: '',
+        description:
+          'Building a High-Conversion Patient Financing Website for Ophthalmology',
         primaryCtaLabel: '',
         primaryCtaHref: '',
         secondaryCtaLabel: '',
@@ -6453,33 +6593,35 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
+        pill: 'CLIENT OVERVIEW',
         headingPrefix: 'Digital Solution for\n',
         headingSerif: 'Patient Capital',
         headingSuffix: '',
-        description: 'Prev Fred.ai Jockey Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote Fi...',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
+        description:
+          'LH Patient Capital is a purpose-built digital platform for improving patient access, approvals, and practice revenue. The website communicates a clear value proposition: helping ophthalmology practices convert more patients into treated patients while improving approval rates, reducing financing friction, and keeping more revenue within the practice.',
+        ctaLabel: '',
+        ctaHref: '',
         metaItems: [
-          { title: 'INDUSTRY', description: 'Healthcare & FinTech' },
+          { title: 'CLIENT', description: 'LCG (Leon Capital Group)' },
           { title: 'REGION', description: 'United States' },
-          { title: 'SERVICES', description: 'Web Development • Conversion Optimization' },
-          { title: 'STATUS', description: 'Delivered' },
+          {
+            title: 'INDUSTRY',
+            description: 'Healthcare / Patient Financing / Ophthalmology',
+          },
+          {
+            title: 'PROJECT TYPE',
+            description: 'B2B SaaS / Financial Services Website',
+          },
         ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
+        clientOverviewPill: 'CLIENT OVERVIEW',
+        clientOverviewHeadingPrefix: 'About ',
+        clientOverviewHeadingSerif: 'Patient Capital',
         clientOverviewCards: [
           {
             icon: 'heart',
-            title: 'Patient Capital',
-            description: 'Prev Fred.ai Jockey Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote Fi...',
-          },
-          {
-            icon: 'globe',
-            title: 'Web Development • Conversion Optimization',
+            title: 'LH Patient Capital',
             description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
+              'LH Patient Capital is a patient financing platform built specifically for ophthalmology practices. The website presents the platform, its advantages, proof points, case study content, team credibility, FAQs, and a strong demo-request journey.',
           },
         ],
       },
@@ -6487,52 +6629,168 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-capabilities',
         gridColumns: 'cols_2',
         pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
+        headingPrefix: 'The Challenges Behind ',
+        headingSerif: 'Conversion',
         showCardCta: false,
         capabilityItems: [
           {
             icon: 'briefcase',
             title: 'Business Challenges',
-            description: '• Patient Capital - Walstar Technologies Skip to content We Do Things That Matters Patient Capital Healthcare / Patient Financing / Ophthalmology Building a High-Conversion Patient Financing Website for Ophthalmology LH Patient Capital — A purpose-built digit...\n• The messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.\n• The site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.',
+            description:
+              'The website needed to explain a specialized financial product to both ophthalmology operators and business decision-makers in a concise way.\nThe messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.\nThe site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.\nMultiple proof points and calls-to-action needed to be organized without making the experience feel crowded.\nThe website needed to work seamlessly across desktop and mobile devices while remaining easy to update.',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
-            description: '• Multiple proof points and calls-to-action needed to be organized without making the experience feel crowded.\n• The website needed to work seamlessly across desktop and mobile devices while remaining easy to update.\n• Structuring complex product information into a simple, scannable user journey.',
+            description:
+              'Structuring complex product information into a simple, scannable user journey.\nCreating consistent responsive layouts across content sections, metrics, cards, navigation, and calls-to-action.\nMaintaining visual consistency while presenting multiple quantitative proof points such as approval rates, $0-down options, and longer payment terms.\nBuilding a flexible page structure that allows the client to update content and expand the platform story over time.',
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
+        pill: 'OUR SOLUTION',
+        headingPrefix: 'A Conversion-Focused ',
+        headingSerif: 'Digital Experience',
         steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Business Name' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '03', title: 'Design &\nBranding', description: 'Project details' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Built a high-performance, scalable solution using modern web best practices.' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Optimized metadata, semantic structure, and asset loading for strong search visibility.' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
+          {
+            number: '01',
+            title: 'Design &\nCustomization',
+            description:
+              'The interface uses a modern B2B healthcare/fintech presentation with strong headlines, benefit-led sections, metric-driven content blocks, and clear calls-to-action. Responsive implementation ensures the same messaging hierarchy remains effective across desktop and mobile.',
+          },
+          {
+            number: '02',
+            title: 'Conversion-Focused\nExperience',
+            description:
+              'The website consistently reinforces the primary business outcome � converting more patients and capturing more revenue. Key proof points are surfaced early, while the platform, case study, advantage, team, and FAQ sections provide supporting information for users who need more confidence before requesting a demo.',
+          },
+          {
+            number: '03',
+            title: 'Flexibility &\nScalability',
+            description:
+              'The content architecture is organized into reusable sections that can support future product updates, additional case studies, testimonials, resources, and conversion campaigns without requiring a complete redesign.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'TECHNOLOGIES & TOOLS',
+        headingPrefix: 'Technology ',
+        headingSerif: 'Stack',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: 'globe',
+            title: 'WordPress',
+            description:
+              'Flexible CMS foundation for managing and expanding the website.',
+          },
+          {
+            icon: 'layout',
+            title: 'Elementor',
+            description:
+              'Responsive page construction and visual content management.',
+          },
+          {
+            icon: 'code',
+            title: 'HTML / CSS / JavaScript',
+            description:
+              'Custom front-end enhancements and styling where required.',
+          },
         ],
       },
       {
         __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
+        pill: 'RESULTS',
+        headingPrefix: 'Creating a Stronger ',
+        headingSerif: 'Conversion Journey',
         description:
-          'The Patient Capital engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
+          'The Patient Capital website brings together focused product positioning, strategic conversion pathways, business proof points, and responsive design to create a scalable digital experience for ophthalmology practices.',
         cards: [
-          { icon: '✓', title: 'Patient Capital - Walstar Technologies Skip to content We Do Things That Matters Patient Capital Healthcare / Patient Financing / Ophthalmology Building a High-Conversion Patient Financing Website ...' },
-          { icon: '✓', title: 'The messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.' },
-          { icon: '✓', title: 'The site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.' },
-          { icon: '✓', title: 'Multiple proof points and calls-to-action needed to be organized without making the experience feel crowded.' },
-          { icon: '✓', title: 'The website needed to work seamlessly across desktop and mobile devices while remaining easy to update.' },
-          { icon: '✓', title: 'Structuring complex product information into a simple, scannable user journey.' },
-          { icon: '✓', title: 'Technical Challenges' },
-          { icon: '✓', title: 'Design & Customization' },
+          {
+            icon: 'target',
+            title: 'Clearer Product Positioning',
+            description:
+              'The website presents patient financing in a focused, ophthalmology-specific context.',
+          },
+          {
+            icon: 'trending-up',
+            title: 'Stronger Conversion Journey',
+            description:
+              'Strategic calls-to-action guide qualified visitors toward requesting a demo.',
+          },
+          {
+            icon: 'award',
+            title: 'Credibility Through Proof',
+            description:
+              'Business metrics, operator experience, case study results, and team credentials are integrated into the experience.',
+          },
+          {
+            icon: 'smartphone',
+            title: 'Responsive Experience',
+            description:
+              'The site is structured for consistent usability across desktop and mobile screens.',
+          },
+          {
+            icon: 'layers',
+            title: 'Scalable Foundation',
+            description:
+              'The modular content structure can accommodate future product, marketing, and proof-point expansion.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_2',
+        pill: 'KEY WEBSITE HIGHLIGHTS',
+        headingPrefix: 'Patient Financing ',
+        headingSerif: 'Advantages',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: 'check-circle',
+            title: 'High Approval Rate',
+            description: 'Approximately 95% approval messaging.',
+          },
+          {
+            icon: 'wallet',
+            title: '$0 Down Options',
+            description: '$0 down for qualified applicants.',
+          },
+          {
+            icon: 'percent',
+            title: 'No-Interest Options',
+            description: 'No-interest financing options.',
+          },
+          {
+            icon: 'trending-down',
+            title: 'Lower Merchant Fees',
+            description: 'Lower merchant fees presented as a platform advantage.',
+          },
+          {
+            icon: 'zap',
+            title: 'Fast Application & Instant Decisions',
+            description: 'Fast application and instant decision positioning.',
+          },
+          {
+            icon: 'calendar-clock',
+            title: 'Extended Payment Terms',
+            description: 'Payment terms of up to five years.',
+          },
+          {
+            icon: 'eye',
+            title: 'Ophthalmology-Specific Positioning',
+            description:
+              'Patient financing positioning specifically focused on ophthalmology practices.',
+          },
+          {
+            icon: 'mouse-pointer-click',
+            title: 'Demo-Focused Conversion Path',
+            description:
+              'A demo-focused journey guides qualified visitors toward requesting a demo.',
+          },
         ],
       },
       {
@@ -6541,11 +6799,11 @@ export const INITIAL_PAGES = [
         headingPrefix: "Let's Build Your ",
         headingSerif: 'Digital Future',
         description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
+        btn1Label: 'Connect Us',
+        btn1Href: '/contact',
+        btn2Label: '',
+        btn2Href: '',
       },
     ],
   },
@@ -6581,12 +6839,12 @@ export const INITIAL_PAGES = [
         headingSerif: 'Fred.ai',
         headingSuffix: '',
         description: 'Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.',
-        ctaLabel: 'Visit the website ↗',
+        ctaLabel: 'Visit the website ?',
         ctaHref: '#footer-consultation',
         metaItems: [
           { title: 'INDUSTRY', description: 'AI & Automation' },
           { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Design • AI Strategy • Development' },
+          { title: 'SERVICES', description: 'Web Design � AI Strategy � Development' },
           { title: 'STATUS', description: 'Delivered' },
         ],
         clientOverviewPill: 'OVERVIEW',
@@ -6600,7 +6858,7 @@ export const INITIAL_PAGES = [
           },
           {
             icon: 'globe',
-            title: 'Web Design • AI Strategy • Development',
+            title: 'Web Design � AI Strategy � Development',
             description:
               'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
           },
@@ -6617,12 +6875,12 @@ export const INITIAL_PAGES = [
           {
             icon: 'briefcase',
             title: 'Business Challenges',
-            description: '• Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai – AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n• Brand Positioning\n• SEO Optimization',
+            description: '� Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai � AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n� Brand Positioning\n� SEO Optimization',
           },
           {
             icon: 'settings',
             title: 'Technical Challenges',
-            description: '• CMS Implementation\n• Performance Optimization\n• Simplify complex AI concepts for non-technical business owners.',
+            description: '� CMS Implementation\n� Performance Optimization\n� Simplify complex AI concepts for non-technical business owners.',
           },
         ],
       },
@@ -6648,14 +6906,55 @@ export const INITIAL_PAGES = [
         description:
           'The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '✓', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai – AI Integration & Automation Platform FRED.ai is an AI strate...' },
-          { icon: '✓', title: 'Brand Positioning' },
-          { icon: '✓', title: 'SEO Optimization' },
-          { icon: '✓', title: 'CMS Implementation' },
-          { icon: '✓', title: 'Performance Optimization' },
-          { icon: '✓', title: 'Simplify complex AI concepts for non-technical business owners.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
+          { icon: '?', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai � AI Integration & Automation Platform FRED.ai is an AI strate...' },
+          { icon: '?', title: 'Brand Positioning' },
+          { icon: '?', title: 'SEO Optimization' },
+          { icon: '?', title: 'CMS Implementation' },
+          { icon: '?', title: 'Performance Optimization' },
+          { icon: '?', title: 'Simplify complex AI concepts for non-technical business owners.' },
+          { icon: '?', title: 'Client Overview' },
+          { icon: '?', title: 'Business Challenges' },
+        ],
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        gridColumns: 'cols_3',
+        pill: 'SERVICES WE DELIVERED',
+        headingPrefix: 'Our ',
+        headingSerif: 'Services',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            icon: 'layout',
+            title: 'Framer Website Development',
+            description: 'Development of a modern, responsive website using Framer.',
+          },
+          {
+            icon: 'palette',
+            title: 'UI/UX Design',
+            description:
+              'User interface and experience design focused on usability and clear navigation.',
+          },
+          {
+            icon: 'target',
+            title: 'Brand Positioning',
+            description: 'Establishing a clear digital brand identity and positioning for FRED.ai.',
+          },
+          {
+            icon: 'search',
+            title: 'SEO Optimization',
+            description: 'Search engine optimization to improve website visibility.',
+          },
+          {
+            icon: 'layers',
+            title: 'CMS Implementation',
+            description: 'Implementation of a content management structure for website content.',
+          },
+          {
+            icon: 'gauge',
+            title: 'Performance Optimization',
+            description: 'Website performance optimization for a faster browsing experience.',
+          },
         ],
       },
       {
@@ -6665,1734 +6964,1851 @@ export const INITIAL_PAGES = [
         headingSerif: 'Digital Future',
         description1:
           'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
+        btn1Label: 'Connect Us ?',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
+        btn2Label: 'Get a free consultation ?',
         btn2Href: '/contact',
       },
     ],
   },
   {
-    title: 'AlcoEaze',
-    slug: 'building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 25,
-    seo: {
-      metaTitle: 'AlcoEaze Case Study | Walstar Technologies',
-      metaDescription: 'Building scalable e-commerce experiences optimized for customer acquisition and retention.',
+    "title": "AlcoEaze",
+    "slug": "building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 25,
+    "seo": {
+      "metaTitle": "AlcoEaze Case Study | Walstar Technologies",
+      "metaDescription": "Building scalable e-commerce experiences optimized for customer acquisition and retention."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'AlcoEaze\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "AlcoEaze",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'AlcoEaze',
-        headingSuffix: '',
-        description: 'Building scalable e-commerce experiences optimized for customer acquisition and retention.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Health & Wellness' },
-          { title: 'REGION', description: 'United States' },
-          { title: 'SERVICES', description: 'Shopify • CRO • E-Commerce' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "AlcoEaze",
+        "headingSuffix": "",
+        "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'AlcoEaze',
-            description: 'Building scalable e-commerce experiences optimized for customer acquisition and retention.',
+            "title": "INDUSTRY",
+            "description": "Health & Wellness"
           },
           {
-            icon: 'globe',
-            title: 'Shopify • CRO • E-Commerce',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• AlcoEaze - Walstar Technologies Skip to content We Do Things That Matter AlcoEaze E-Commerce Growth & Consumer Wellness AlcoEaze: Creating a Premium Shopify Experience We partnered with AlcoEaze to build a conversion-focused Shopify store that effectively c...\n• Conversion Rate Optimization (CRO)\n• Mobile-First Responsive Development',
+            "title": "REGION",
+            "description": "United States"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Speed & Performance Optimization\n• Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.\n• As a health and wellness product, the website needed to establish credibility through ingredient transparency, scientific positioning, and customer-focused messaging.',
+            "title": "SERVICES",
+            "description": "Shopify – CRO – E-Commerce"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "AlcoEaze",
+            "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Shopify – CRO – E-Commerce",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Designing intuitive customer journeys that improve engagement and increase sales.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Implementing technical SEO and speed improvements to support long-term growth.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev NAMA Fred.ai Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote Firs...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_2",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back",
+        "headingSerif": "Growth",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "briefcase",
+            "title": "Business Challenges",
+            "description": "Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The AlcoEaze engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'AlcoEaze - Walstar Technologies Skip to content We Do Things That Matter AlcoEaze E-Commerce Growth & Consumer Wellness AlcoEaze: Creating a Premium Shopify Experience We partnered with AlcoEaze to...' },
-          { icon: '✓', title: 'Conversion Rate Optimization (CRO)' },
-          { icon: '✓', title: 'Mobile-First Responsive Development' },
-          { icon: '✓', title: 'Speed & Performance Optimization' },
-          { icon: '✓', title: 'Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.' },
-          { icon: '✓', title: 'As a health and wellness product, the website needed to establish credibility through ingredient transparency, scientific positioning, and customer-focused messaging.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Custom Shopify Store Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Conversion Rate Optimization (CRO)",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "Mobile-First Responsive Development",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Speed & Performance Optimization",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+        "__component": "sections.svc-approach-grid",
+        "pill": "RESULTS",
+        "headingPrefix": "The",
+        "headingSerif": "Impact",
+        "description": "Project outcomes described in the published case study.",
+        "cards": [
+          {
+            "icon": "award",
+            "title": "Strong Brand Positioning",
+            "description": "Established a modern wellness brand presence through product storytelling and premium visual design."
+          },
+          {
+            "icon": "shopping-cart",
+            "title": "Improved Conversion Experience",
+            "description": "Optimized product pages and subscription flows to create a smoother purchasing journey."
+          },
+          {
+            "icon": "gauge",
+            "title": "High-Performance Shopify Store",
+            "description": "Delivered a fast, responsive, mobile-optimized shopping experience."
+          },
+          {
+            "icon": "layers",
+            "title": "Scalable E-Commerce Foundation",
+            "description": "Built a flexible Shopify platform to support future product launches and marketing campaigns."
+          }
+        ]
       },
-    ],
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'NAMA',
-    slug: 'elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences',
-    caseStudyLayout: 'layout_1',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 26,
-    seo: {
-      metaTitle: 'NAMA Case Study | Walstar Technologies',
-      metaDescription: 'Building scalable, high-performance websites with modern design systems and flexible content management.',
+    "title": "NAMA",
+    "slug": "elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences",
+    "caseStudyLayout": "layout_1",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 26,
+    "seo": {
+      "metaTitle": "NAMA Case Study | Walstar Technologies",
+      "metaDescription": "Building scalable, high-performance websites with modern design systems and flexible content management."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'NAMA\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "NAMA",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'NAMA',
-        headingSuffix: '',
-        description: 'Building scalable, high-performance websites with modern design systems and flexible content management.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Activewear & Fashion' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Shopify • UI/UX • E-Commerce' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "NAMA",
+        "headingSuffix": "",
+        "description": "Building scalable, high-performance websites with modern design systems and flexible content management.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'NAMA',
-            description: 'Building scalable, high-performance websites with modern design systems and flexible content management.',
+            "title": "INDUSTRY",
+            "description": "Activewear & Fashion"
           },
           {
-            icon: 'globe',
-            title: 'Shopify • UI/UX • E-Commerce',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• NAMA - Walstar Technologies Skip to content Brand Growth & E-Commerce Optimization NAMA Brand Growth & E-Commerce Optimization NAMA: Creating A High-Converting Digital Storefront For Modern Activewear NAMA is a premium activewear and lifestyle apparel brand...\n• UX/UI Design Optimization\n• E-Commerce Conversion Optimization',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Product Catalog Architecture\n• Mobile Experience Enhancement\n• SEO & Organic Growth Strategy',
+            "title": "SERVICES",
+            "description": "Shopify – UI/UX – E-Commerce"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "NAMA",
+            "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Shopify – UI/UX – E-Commerce",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Designing user-centered interfaces and creating interactive design prototypes.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Implementing technical SEO and performance tracking for continuous optimization and growth.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev Ever by X AlcoEaze Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quot...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Shopify Store Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "UX/UI Design Optimization",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "E-Commerce Conversion Optimization",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Product Catalog Architecture",
+            "description": ""
+          },
+          {
+            "icon": "layers",
+            "title": "Mobile Experience Enhancement",
+            "description": ""
+          },
+          {
+            "icon": "gauge",
+            "title": "SEO & Organic Growth Strategy",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The NAMA engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'NAMA - Walstar Technologies Skip to content Brand Growth & E-Commerce Optimization NAMA Brand Growth & E-Commerce Optimization NAMA: Creating A High-Converting Digital Storefront For Modern Activew...' },
-          { icon: '✓', title: 'UX/UI Design Optimization' },
-          { icon: '✓', title: 'E-Commerce Conversion Optimization' },
-          { icon: '✓', title: 'Product Catalog Architecture' },
-          { icon: '✓', title: 'Mobile Experience Enhancement' },
-          { icon: '✓', title: 'SEO & Organic Growth Strategy' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'Ever by X',
-    slug: 'building-a-luxury-shopify-experience-for-a-global-fashion-brand',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 27,
-    seo: {
-      metaTitle: 'Ever by X Case Study | Walstar Technologies',
-      metaDescription: 'Building scalable and high-performing e-commerce stores optimized for fashion brands.',
+    "title": "Ever by X",
+    "slug": "building-a-luxury-shopify-experience-for-a-global-fashion-brand",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 27,
+    "seo": {
+      "metaTitle": "Ever by X Case Study | Walstar Technologies",
+      "metaDescription": "Building scalable and high-performing e-commerce stores optimized for fashion brands."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Ever by X\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Ever by X",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Ever by X',
-        headingSuffix: '',
-        description: 'Building scalable and high-performing e-commerce stores optimized for fashion brands.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Luxury Fashion' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Shopify Plus • Custom Theme • UI/UX' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "Ever by X",
+        "headingSuffix": "",
+        "description": "Building scalable and high-performing e-commerce stores optimized for fashion brands.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'Ever by X',
-            description: 'Building scalable and high-performing e-commerce stores optimized for fashion brands.',
+            "title": "INDUSTRY",
+            "description": "Luxury Fashion"
           },
           {
-            icon: 'globe',
-            title: 'Shopify Plus • Custom Theme • UI/UX',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Ever by X - Walstar Technologies Skip to content Fashion E-Commerce & Premium Brand Growth Ever by X Fashion E-Commerce & Premium Brand Growth Ever by X: Creating a High-Converting Shopify Store for a Luxury Multiwear Fashion Brand Ever by X approached us w...\n• Mobile-First Responsive Design\n• Shopify App Integration',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Speed & Performance Optimization\n• The brand\'s multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors.\n• The website needed to reflect the premium quality of the products while maintaining a clean and sophisticated shopping experience.',
+            "title": "SERVICES",
+            "description": "Shopify Plus – Custom Theme – UI/UX"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "Ever by X",
+            "description": "Building scalable and high-performing e-commerce stores optimized for fashion brands."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Shopify Plus – Custom Theme – UI/UX",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Designing elegant customer journeys focused on engagement and conversions.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Improving search visibility, user experience, and store performance.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev AGE Defy NAMA Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote Fir...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_2",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back",
+        "headingSerif": "Growth",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "briefcase",
+            "title": "Business Challenges",
+            "description": "The brand's multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Ever by X engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Ever by X - Walstar Technologies Skip to content Fashion E-Commerce & Premium Brand Growth Ever by X Fashion E-Commerce & Premium Brand Growth Ever by X: Creating a High-Converting Shopify Store fo...' },
-          { icon: '✓', title: 'Mobile-First Responsive Design' },
-          { icon: '✓', title: 'Shopify App Integration' },
-          { icon: '✓', title: 'Speed & Performance Optimization' },
-          { icon: '✓', title: 'The brand\'s multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors.' },
-          { icon: '✓', title: 'The website needed to reflect the premium quality of the products while maintaining a clean and sophisticated shopping experience.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Shopify Store Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Mobile-First Responsive Design",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "Shopify App Integration",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Speed & Performance Optimization",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'AGE Defy',
-    slug: 'building-a-premium-e-commerce-experience-for-a-modern-wellness-brand',
-    caseStudyLayout: 'layout_1',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 28,
-    seo: {
-      metaTitle: 'AGE Defy Case Study | Walstar Technologies',
-      metaDescription: 'Building scalable e-commerce stores designed to maximize sales, performance, and customer experience.',
+    "title": "AGE Defy",
+    "slug": "building-a-premium-e-commerce-experience-for-a-modern-wellness-brand",
+    "caseStudyLayout": "layout_1",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 28,
+    "seo": {
+      "metaTitle": "AGE Defy Case Study | Walstar Technologies",
+      "metaDescription": "Building scalable e-commerce stores designed to maximize sales, performance, and customer experience."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'AGE Defy\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "AGE Defy",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'AGE Defy',
-        headingSuffix: '',
-        description: 'Building scalable e-commerce stores designed to maximize sales, performance, and customer experience.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Wellness & Longevity' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Shopify • E-Commerce • Branding' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "AGE Defy",
+        "headingSuffix": "",
+        "description": "Premium Shopify store development for Shop Defy, with a focus on product presentation, conversion, and a streamlined shopping experience.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'AGE Defy',
-            description: 'Building scalable e-commerce stores designed to maximize sales, performance, and customer experience.',
+            "title": "INDUSTRY",
+            "description": "Wellness & Longevity"
           },
           {
-            icon: 'globe',
-            title: 'Shopify • E-Commerce • Branding',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• AGE Defy - Walstar Technologies Skip to content We Do Things That Matter AGE Defy E-Commerce Growth & Brand Transformation Premium Shopify Store Development for Shop Defy We partnered with Shop Defy to create a modern Shopify store that delivers a seamless ...\n• Product Page Design & Optimization\n• Conversion Rate Optimization',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Third-Party App Integration\n• The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers.\n• The client wanted a clean and premium design that would highlight product quality while simplifying the customer decision-making process.',
+            "title": "SERVICES",
+            "description": "Shopify – E-Commerce – Branding"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "AGE Defy",
+            "description": "Building scalable e-commerce stores designed to maximize sales, performance, and customer experience."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Shopify – E-Commerce – Branding",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Designing intuitive user experiences that improve customer engagement and purchasing behavior.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Improving visibility, loading speeds, and overall store performance to support long-term growth.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev Macwell Ever by X Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_2",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back",
+        "headingSerif": "Growth",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "briefcase",
+            "title": "Business Challenges",
+            "description": "The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The AGE Defy engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'AGE Defy - Walstar Technologies Skip to content We Do Things That Matter AGE Defy E-Commerce Growth & Brand Transformation Premium Shopify Store Development for Shop Defy We partnered with Shop Def...' },
-          { icon: '✓', title: 'Product Page Design & Optimization' },
-          { icon: '✓', title: 'Conversion Rate Optimization' },
-          { icon: '✓', title: 'Third-Party App Integration' },
-          { icon: '✓', title: 'The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers.' },
-          { icon: '✓', title: 'The client wanted a clean and premium design that would highlight product quality while simplifying the customer decision-making process.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Shopify Store Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Product Page Design & Optimization",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "Conversion Rate Optimization",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Third-Party App Integration",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'Macwell',
-    slug: 'building-a-premium-brand-presence-for-a-global-creative-agency',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 29,
-    seo: {
-      metaTitle: 'Macwell Case Study | Walstar Technologies',
-      metaDescription: 'Building scalable, high-performance websites with advanced CMS functionality and responsive design.',
+    "title": "Macwell",
+    "slug": "building-a-premium-brand-presence-for-a-global-creative-agency",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 29,
+    "seo": {
+      "metaTitle": "Macwell Case Study | Walstar Technologies",
+      "metaDescription": "Building scalable, high-performance websites with advanced CMS functionality and responsive design."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Macwell\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Macwell",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Macwell',
-        headingSuffix: '',
-        description: 'Building scalable, high-performance websites with advanced CMS functionality and responsive design.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Creative Agency' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Design • WordPress • Performance' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "Macwell",
+        "headingSuffix": "",
+        "description": "Building scalable, high-performance websites with advanced CMS functionality and responsive design.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'Macwell',
-            description: 'Building scalable, high-performance websites with advanced CMS functionality and responsive design.',
+            "title": "INDUSTRY",
+            "description": "Creative Agency"
           },
           {
-            icon: 'globe',
-            title: 'Web Design • WordPress • Performance',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Macwell - Walstar Technologies Skip to content We Do Things That Matter Macwell Brand Strategy, Storytelling & Creative Production Macwell: Creating a Digital Experience That Reflects Ambition and Growth Macwell is a global creative collective that helps am...\n• Premium UI/UX Design\n• SEO Foundation Setup',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Conversion-Focused Landing Pages\n• Macwell offers a combination of strategy, storytelling, creative production, and growth consulting. Presenting these interconnected services in a clear and compelling way required a carefully structured content strategy.\n• The website needed to demonstrate Macwell\'s experience working with globally recognized brands while maintaining a modern and approachable brand personality.',
+            "title": "SERVICES",
+            "description": "Web Design – WordPress – Performance"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "Macwell",
+            "description": "Building scalable, high-performance websites with advanced CMS functionality and responsive design."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Design – WordPress – Performance",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Creating premium UI/UX designs and interactive prototypes aligned with brand strategy.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Implementing technical SEO best practices and performance enhancements for long-term visibility and growth.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev Itinerary Insiders AGE Defy Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Reque...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Website Design & Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Premium UI/UX Design",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "SEO Foundation Setup",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Conversion-Focused Landing Pages",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Macwell engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Macwell - Walstar Technologies Skip to content We Do Things That Matter Macwell Brand Strategy, Storytelling & Creative Production Macwell: Creating a Digital Experience That Reflects Ambition and ...' },
-          { icon: '✓', title: 'Premium UI/UX Design' },
-          { icon: '✓', title: 'SEO Foundation Setup' },
-          { icon: '✓', title: 'Conversion-Focused Landing Pages' },
-          { icon: '✓', title: 'Macwell offers a combination of strategy, storytelling, creative production, and growth consulting. Presenting these interconnected services in a clear and compelling way required a carefully struc...' },
-          { icon: '✓', title: 'The website needed to demonstrate Macwell\'s experience working with globally recognized brands while maintaining a modern and approachable brand personality.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'Itinerary Insiders',
-    slug: 'itinerary-insiders-travel-planning-itinerary-website',
-    caseStudyLayout: 'layout_1',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 30,
-    seo: {
-      metaTitle: 'Itinerary Insiders Case Study | Walstar Technologies',
-      metaDescription: 'Developed a fast, modern, and visually immersive travel website using Framer\'s advanced design and development capabilities.',
+    "title": "Itinerary Insiders",
+    "slug": "itinerary-insiders-travel-planning-itinerary-website",
+    "caseStudyLayout": "layout_1",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 30,
+    "seo": {
+      "metaTitle": "Itinerary Insiders Case Study | Walstar Technologies",
+      "metaDescription": "Developed a fast, modern, and visually immersive travel website using Framer's advanced design and development capabilities."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Itinerary Insiders\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Itinerary Insiders",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Itinerary Insiders',
-        headingSuffix: '',
-        description: 'Developed a fast, modern, and visually immersive travel website using Framer\'s advanced design and development capabilities.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Travel & Hospitality' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Development • UI/UX • CMS' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "Itinerary Insiders",
+        "headingSuffix": "",
+        "description": "Developed a fast, modern, and visually immersive travel website using Framer's advanced design and development capabilities.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'Itinerary Insiders',
-            description: 'Developed a fast, modern, and visually immersive travel website using Framer\'s advanced design and development capabilities.',
+            "title": "INDUSTRY",
+            "description": "Travel & Hospitality"
           },
           {
-            icon: 'globe',
-            title: 'Web Development • UI/UX • CMS',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Itinerary Insiders - Walstar Technologies Skip to content We Do Things That Matters Itinerary Insiders Travel & Tourism Itinerary Insiders – Personalized Travel Planning Platform Itinerary Insiders is a travel-focused platform dedicated to helping travelers...\n• Travel Website Design\n• CMS Implementation',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• SEO Optimization\n• Performance Optimization\n• Responsive UI/UX Design',
+            "title": "SERVICES",
+            "description": "Web Development – UI/UX – CMS"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "Itinerary Insiders",
+            "description": "Developed a fast, modern, and visually immersive travel website using Framer's advanced design and development capabilities."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Development – UI/UX – CMS",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Implemented a scalable CMS structure for managing destinations, travel blogs, itineraries, and travel resources.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Configured technical SEO best practices, metadata management, and content structures for improved organic visibility.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Integrated analytics tools to track user engagement, popular destinations, and traveler behavior patterns.' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Prev Onhand Solution Macwell Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a...' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Business Name' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Service Required Select Services Wordpress Shopify' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Travel Website Design",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Framer Website Development",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "CMS Implementation",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "SEO Optimization",
+            "description": ""
+          },
+          {
+            "icon": "layers",
+            "title": "Performance Optimization",
+            "description": ""
+          },
+          {
+            "icon": "gauge",
+            "title": "Responsive UI/UX Design",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Itinerary Insiders engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Itinerary Insiders - Walstar Technologies Skip to content We Do Things That Matters Itinerary Insiders Travel & Tourism Itinerary Insiders – Personalized Travel Planning Platform Itinerary Insiders...' },
-          { icon: '✓', title: 'Travel Website Design' },
-          { icon: '✓', title: 'CMS Implementation' },
-          { icon: '✓', title: 'SEO Optimization' },
-          { icon: '✓', title: 'Performance Optimization' },
-          { icon: '✓', title: 'Responsive UI/UX Design' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'Onhand Solution',
-    slug: 'onhand-solution-business-digitalization-website',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 31,
-    seo: {
-      metaTitle: 'Onhand Solution Case Study | Walstar Technologies',
-      metaDescription: 'Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components.',
+    "title": "Onhand Solution",
+    "slug": "onhand-solution-business-digitalization-website",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 31,
+    "seo": {
+      "metaTitle": "Onhand Solution Case Study | Walstar Technologies",
+      "metaDescription": "Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Onhand Solution\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Onhand Solution",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Onhand Solution',
-        headingSuffix: '',
-        description: 'Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Business Services' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Development • Digitalization' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "Onhand Solution",
+        "headingSuffix": "",
+        "description": "Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'Onhand Solution',
-            description: 'Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components.',
+            "title": "INDUSTRY",
+            "description": "Business Services"
           },
           {
-            icon: 'globe',
-            title: 'Web Development • Digitalization',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Onhand Solution - Walstar Technologies Skip to content We Do Things That Matters Onhand Solution Technology & Business Solutions OnHand Solution – Digital Business Platform OnHand Solution is a technology-driven company providing modern software products an...\n• Responsive Website Design\n• SEO Optimization',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• CMS Implementation\n• Performance Optimization\n• Establish a professional online presence that builds trust with prospective clients.',
+            "title": "SERVICES",
+            "description": "Web Development – Digitalization"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "Onhand Solution",
+            "description": "Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Development – Digitalization",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Implemented scalable content management capabilities for services, company updates, and future business growth.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Applied technical SEO best practices, metadata optimization, and search-friendly website architecture.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev Ezyrack Itinerary Insiders Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Reques...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Framer Website Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Responsive Website Design",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "SEO Optimization",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "CMS Implementation",
+            "description": ""
+          },
+          {
+            "icon": "layers",
+            "title": "Performance Optimization",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Onhand Solution engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Onhand Solution - Walstar Technologies Skip to content We Do Things That Matters Onhand Solution Technology & Business Solutions OnHand Solution – Digital Business Platform OnHand Solution is a tec...' },
-          { icon: '✓', title: 'Responsive Website Design' },
-          { icon: '✓', title: 'SEO Optimization' },
-          { icon: '✓', title: 'CMS Implementation' },
-          { icon: '✓', title: 'Performance Optimization' },
-          { icon: '✓', title: 'Establish a professional online presence that builds trust with prospective clients.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'Ezyrack',
-    slug: 'building-a-modern-e-commerce-experience-for-modular-storage-solutions',
-    caseStudyLayout: 'layout_1',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 32,
-    seo: {
-      metaTitle: 'Ezyrack Case Study | Walstar Technologies',
-      metaDescription: 'Building scalable, high-performance websites with responsive layouts and advanced content management capabilities.',
+    "title": "Ezyrack",
+    "slug": "building-a-modern-e-commerce-experience-for-modular-storage-solutions",
+    "caseStudyLayout": "layout_1",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 32,
+    "seo": {
+      "metaTitle": "Ezyrack Case Study | Walstar Technologies",
+      "metaDescription": "Building scalable, high-performance websites with responsive layouts and advanced content management capabilities."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Ezyrack\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Ezyrack",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Ezyrack',
-        headingSuffix: '',
-        description: 'Building scalable, high-performance websites with responsive layouts and advanced content management capabilities.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Home & Storage' },
-          { title: 'REGION', description: 'Australia' },
-          { title: 'SERVICES', description: 'Shopify • E-Commerce • UI/UX' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "Ezyrack",
+        "headingSuffix": "",
+        "description": "Building scalable, high-performance websites with responsive layouts and advanced content management capabilities.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'Ezyrack',
-            description: 'Building scalable, high-performance websites with responsive layouts and advanced content management capabilities.',
+            "title": "INDUSTRY",
+            "description": "Home & Storage"
           },
           {
-            icon: 'globe',
-            title: 'Shopify • E-Commerce • UI/UX',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Ezyrack - Walstar Technologies Skip to content We Do Things That Matter Ezyrack Product Launch & E-Commerce Growth EzyRack: Creating a High-Converting Digital Storefront for a Revolutionary Storage System EzyRack approached us with the goal of launching a p...\n• UI/UX Design & Conversion Optimization\n• CMS Architecture & Content Management',
+            "title": "REGION",
+            "description": "Australia"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Analytics & Tracking Integration\n• As a new storage solution entering the market, EzyRack needed a website that could educate visitors about the benefits of modular storage while differentiating itself from traditional shelving products.\n• The storage system offers multiple configurations and customization options. Presenting these possibilities in a simple, user-friendly format was critical to helping customers understand the product\'s value.',
+            "title": "SERVICES",
+            "description": "Shopify – E-Commerce – UI/UX"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "Ezyrack",
+            "description": "Building scalable, high-performance websites with responsive layouts and advanced content management capabilities."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Shopify – E-Commerce – UI/UX",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Creating modern user experiences and interactive design prototypes.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Implementing data-driven optimization strategies to improve visibility and conversion performance.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev SIRO Onhand Solution Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Qu...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "E-Commerce Website Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "UI/UX Design & Conversion Optimization",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "CMS Architecture & Content Management",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Analytics & Tracking Integration",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Ezyrack engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Ezyrack - Walstar Technologies Skip to content We Do Things That Matter Ezyrack Product Launch & E-Commerce Growth EzyRack: Creating a High-Converting Digital Storefront for a Revolutionary Storage...' },
-          { icon: '✓', title: 'UI/UX Design & Conversion Optimization' },
-          { icon: '✓', title: 'CMS Architecture & Content Management' },
-          { icon: '✓', title: 'Analytics & Tracking Integration' },
-          { icon: '✓', title: 'As a new storage solution entering the market, EzyRack needed a website that could educate visitors about the benefits of modular storage while differentiating itself from traditional shelving prod...' },
-          { icon: '✓', title: 'The storage system offers multiple configurations and customization options. Presenting these possibilities in a simple, user-friendly format was critical to helping customers understand the produc...' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'SIRO',
-    slug: 'siro-strategic-growth-advisory-website',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 33,
-    seo: {
-      metaTitle: 'SIRO Case Study | Walstar Technologies',
-      metaDescription: 'Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices.',
+    "title": "SIRO",
+    "slug": "siro-strategic-growth-advisory-website",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 33,
+    "seo": {
+      "metaTitle": "SIRO Case Study | Walstar Technologies",
+      "metaDescription": "Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'SIRO\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "SIRO",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'SIRO',
-        headingSuffix: '',
-        description: 'Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Consulting & Advisory' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Design • Strategy • Development' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "SIRO",
+        "headingSuffix": "",
+        "description": "Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'SIRO',
-            description: 'Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices.',
+            "title": "INDUSTRY",
+            "description": "Consulting & Advisory"
           },
           {
-            icon: 'globe',
-            title: 'Web Design • Strategy • Development',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• SIRO - Walstar Technologies Skip to content We Do Things That Matters SIRO Siro – Strategic Growth Advisory Platform Siro is a premium strategic growth advisory firm helping enterprise leaders and growth-stage companies build institutional-grade revenue sys...\n• Present complex advisory services in a clear and compelling format.\n• Differentiate the firm from traditional consulting agencies.',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Communicate measurable business outcomes without publishing detailed client case studies.\n• Create a premium executive-level design experience.\n• Optimize performance despite rich visual content.',
+            "title": "SERVICES",
+            "description": "Web Design – Strategy – Development"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "SIRO",
+            "description": "Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Design – Strategy – Development",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Prev AI Fitness Coaching Platform Ezyrack Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to ...' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Business Name' },
-          { number: '03', title: 'Design &\nBranding', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Project details' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Optimized metadata, semantic structure, and asset loading for strong search visibility.' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
-        ],
-      },
-      {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The SIRO engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'SIRO - Walstar Technologies Skip to content We Do Things That Matters SIRO Siro – Strategic Growth Advisory Platform Siro is a premium strategic growth advisory firm helping enterprise leaders and ...' },
-          { icon: '✓', title: 'Present complex advisory services in a clear and compelling format.' },
-          { icon: '✓', title: 'Differentiate the firm from traditional consulting agencies.' },
-          { icon: '✓', title: 'Communicate measurable business outcomes without publishing detailed client case studies.' },
-          { icon: '✓', title: 'Create a premium executive-level design experience.' },
-          { icon: '✓', title: 'Optimize performance despite rich visual content.' },
-          { icon: '✓', title: 'Technical Challenges' },
-          { icon: '✓', title: 'Premium Executive-Level Website Design' },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'AI Fitness Coaching Platform',
-    slug: 'ai-fitness-coaching-platform-transforming-personal-training-with-smart-technology',
-    caseStudyLayout: 'layout_1',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 34,
-    seo: {
-      metaTitle: 'AI Fitness Coaching Platform Case Study | Walstar Technologies',
-      metaDescription: 'Building scalable, high-performance websites with modern design systems and flexible content management.',
+    "title": "AI Fitness Coaching Platform",
+    "slug": "ai-fitness-coaching-platform-transforming-personal-training-with-smart-technology",
+    "caseStudyLayout": "layout_1",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 34,
+    "seo": {
+      "metaTitle": "AI Fitness Coaching Platform Case Study | Walstar Technologies",
+      "metaDescription": "Building scalable, high-performance websites with modern design systems and flexible content management."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'AI Fitness Coaching Platform\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "AI Fitness Coaching Platform",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'AI Fitness Coaching Platform',
-        headingSuffix: '',
-        description: 'Building scalable, high-performance websites with modern design systems and flexible content management.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Fitness & AI' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Platform • AI Integration • UI/UX' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "AI Fitness Coaching Platform",
+        "headingSuffix": "",
+        "description": "Building scalable, high-performance websites with modern design systems and flexible content management.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'AI Fitness Coaching Platform',
-            description: 'Building scalable, high-performance websites with modern design systems and flexible content management.',
+            "title": "INDUSTRY",
+            "description": "Fitness & AI"
           },
           {
-            icon: 'globe',
-            title: 'Web Platform • AI Integration • UI/UX',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• AI Fitness Coaching Platform - Walstar Technologies Skip to content We Do Things That Matter AI Fitness Coaching Platform Fitness Technology & Digital Innovation AI Fitness Coaching Platform: Transforming Personal Training with Smart Technology Chairon appr...\n• UI/UX Design & User Journey Optimization\n• SEO Optimization (On-Page SEO Setup)',
+            "title": "REGION",
+            "description": "Global"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Analytics & Tracking Integration\n• Chairon combines AI, computer vision, coaching, analytics, and adaptive training into one platform. Communicating this complex value proposition in a simple and engaging way was a significant challenge.\n• Fitness users needed confidence that AI-generated coaching could provide meaningful guidance comparable to traditional personal trainers.',
+            "title": "SERVICES",
+            "description": "Web Platform – AI Integration – UI/UX"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "AI Fitness Coaching Platform",
+            "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Platform – AI Integration – UI/UX",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Designing user-centered interfaces and creating interactive design prototypes.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Implementing technical SEO and performance tracking for continuous optimization and growth.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev Konduskar Kia SIRO Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quot...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Website Design & Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "UI/UX Design & User Journey Optimization",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "SEO Optimization (On-Page SEO Setup)",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Analytics & Tracking Integration",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The AI Fitness Coaching Platform engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'AI Fitness Coaching Platform - Walstar Technologies Skip to content We Do Things That Matter AI Fitness Coaching Platform Fitness Technology & Digital Innovation AI Fitness Coaching Platform: Trans...' },
-          { icon: '✓', title: 'UI/UX Design & User Journey Optimization' },
-          { icon: '✓', title: 'SEO Optimization (On-Page SEO Setup)' },
-          { icon: '✓', title: 'Analytics & Tracking Integration' },
-          { icon: '✓', title: 'Chairon combines AI, computer vision, coaching, analytics, and adaptive training into one platform. Communicating this complex value proposition in a simple and engaging way was a significant chall...' },
-          { icon: '✓', title: 'Fitness users needed confidence that AI-generated coaching could provide meaningful guidance comparable to traditional personal trainers.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'Konduskar Kia',
-    slug: 'fast-website-delivery-building-online-presence-for-family-business',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 35,
-    seo: {
-      metaTitle: 'Konduskar Kia Case Study | Walstar Technologies',
-      metaDescription: 'Building custom, scalable WordPress websites tailored to business needs.',
+    "title": "Konduskar Kia",
+    "slug": "fast-website-delivery-building-online-presence-for-family-business",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 35,
+    "seo": {
+      "metaTitle": "Konduskar Kia Case Study | Walstar Technologies",
+      "metaDescription": "Building custom, scalable WordPress websites tailored to business needs."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Konduskar Kia\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Konduskar Kia",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Konduskar Kia',
-        headingSuffix: '',
-        description: 'Building custom, scalable WordPress websites tailored to business needs.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Automotive' },
-          { title: 'REGION', description: 'India' },
-          { title: 'SERVICES', description: 'Web Development • Fast Delivery' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "Konduskar Kia",
+        "headingSuffix": "",
+        "description": "Building custom, scalable WordPress websites tailored to business needs.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'Konduskar Kia',
-            description: 'Building custom, scalable WordPress websites tailored to business needs.',
+            "title": "INDUSTRY",
+            "description": "Automotive"
           },
           {
-            icon: 'globe',
-            title: 'Web Development • Fast Delivery',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Fast Website Delivery for Family Business | Walstar Technologies Skip to content We Do Things That Matters Konduskar Kia Rapid Business Digitization Fast Website Delivery: Building Online Presence for Family Business In just two days, we successfully delive...\n• UI/UX Design using Elementor\n• SEO Optimization (On-page SEO setup)',
+            "title": "REGION",
+            "description": "India"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Booking System Setup & Integration\n• The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront.\n• The tight 2-day deadline demanded rapid delivery, and the client expected a fully functional, modern, and optimized website within this limited timeframe.',
+            "title": "SERVICES",
+            "description": "Web Development – Fast Delivery"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "Konduskar Kia",
+            "description": "Building custom, scalable WordPress websites tailored to business needs."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Development – Fast Delivery",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Designing responsive, pixel-perfect layouts using Elementor.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Building dynamic backend functionality using PHP with efficient database handling through SQL.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev Top Tutors For Us AI Fitness Coaching Platform Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us ...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_2",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back",
+        "headingSerif": "Growth",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "briefcase",
+            "title": "Business Challenges",
+            "description": "The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Konduskar Kia engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Fast Website Delivery for Family Business | Walstar Technologies Skip to content We Do Things That Matters Konduskar Kia Rapid Business Digitization Fast Website Delivery: Building Online Presence ...' },
-          { icon: '✓', title: 'UI/UX Design using Elementor' },
-          { icon: '✓', title: 'SEO Optimization (On-page SEO setup)' },
-          { icon: '✓', title: 'Booking System Setup & Integration' },
-          { icon: '✓', title: 'The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront.' },
-          { icon: '✓', title: 'The tight 2-day deadline demanded rapid delivery, and the client expected a fully functional, modern, and optimized website within this limited timeframe.' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "WordPress Website Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "UI/UX Design using Elementor",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "SEO Optimization (On-page SEO setup)",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Booking System Setup & Integration",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'Top Tutors For Us',
-    slug: 'top-tutors-connect',
-    caseStudyLayout: 'layout_1',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 36,
-    seo: {
-      metaTitle: 'Top Tutors For Us Case Study | Walstar Technologies',
-      metaDescription: 'The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation.',
+    "title": "Top Tutors Connect",
+    "slug": "top-tutors-connect",
+    "caseStudyLayout": "layout_1",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 36,
+    "seo": {
+      "metaTitle": "Top Tutors For Us Case Study | Walstar Technologies",
+      "metaDescription": "The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Top Tutors For Us\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Top Tutors For Us",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Top Tutors For Us',
-        headingSuffix: '',
-        description: 'The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'EdTech & Tutoring' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Platform • Marketplace • UI/UX' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "Top Tutors Connect",
+        "headingSuffix": "",
+        "description": "A tutoring operations platform that streamlines tutor onboarding, matching, scheduling, communication, and performance tracking for schools and academic programs.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'Top Tutors For Us',
-            description: 'The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation.',
+            "title": "INDUSTRY",
+            "description": "Education / Tutoring & Student Success"
           },
           {
-            icon: 'globe',
-            title: 'Web Platform • Marketplace • UI/UX',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Top Tutors Connect Case Study | Intelligent Tutoring Platform Skip to content We Do Things That Matters Top Tutors For Us Education / Tutoring & Student Success Top Tutors Connect — Intelligent Tutoring Platform Top Tutors Connect is a platform that streaml...\n• Intelligent tutor–student matching engine\n• Scheduling and availability management',
+            "title": "REGION",
+            "description": "United States"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Messaging and notification system\n• Reporting and analytics dashboards\n• Bulk data import/export tools (CSV)',
+            "title": "SERVICES",
+            "description": "Full-Stack Web Application · Matching · Scheduling · Analytics"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "Top Tutors Connect",
+            "description": "The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Platform – Marketplace – UI/UX",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'The backend powers the application with scalable, efficient, and real-time server-side functionality.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'The database ensures secure, reliable, and organized storage of all application data.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Integrations enable smooth communication, automated workflows, and connectivity with external services.' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Prev EcosTravel Konduskar Kia Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request ...' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Business Name' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Service Required Select Services Wordpress Shopify' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_2",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back",
+        "headingSerif": "Growth",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "briefcase",
+            "title": "Business Challenges",
+            "description": "Tutoring programs often rely on spreadsheets, emails, and manual coordination to manage tutor assignments and schedules. As programs grow, managing students, tutors, and sessions becomes difficult and time-consuming."
+          },
+          {
+            "icon": "settings",
+            "title": "Technical Challenges",
+            "description": "The platform required a smart matching engine based on subject expertise, availability, and program requirements. Recurring sessions, multiple time zones, notifications, and large school-program data imports also required a scalable architecture."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Top Tutors For Us engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Top Tutors Connect Case Study | Intelligent Tutoring Platform Skip to content We Do Things That Matters Top Tutors For Us Education / Tutoring & Student Success Top Tutors Connect — Intelligent Tut...' },
-          { icon: '✓', title: 'Intelligent tutor–student matching engine' },
-          { icon: '✓', title: 'Scheduling and availability management' },
-          { icon: '✓', title: 'Messaging and notification system' },
-          { icon: '✓', title: 'Reporting and analytics dashboards' },
-          { icon: '✓', title: 'Bulk data import/export tools (CSV)' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Full-stack web application development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Intelligent tutor–student matching engine",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "Scheduling and availability management",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Messaging and notification system",
+            "description": ""
+          },
+          {
+            "icon": "layers",
+            "title": "Reporting and analytics dashboards",
+            "description": ""
+          },
+          {
+            "icon": "gauge",
+            "title": "Bulk data import/export tools (CSV)",
+            "description": ""
+          },
+          {
+            "icon": "workflow",
+            "title": "Cloud and AI integrations",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+        "__component": "sections.svc-approach-grid",
+        "pill": "TECHNOLOGIES & TOOLS",
+        "headingPrefix": "Tools & ",
+        "headingSerif": "Technologies",
+        "description": "Technologies and working methods identified in the published case study.",
+        "cards": [
+          {
+            "icon": "monitor",
+            "title": "Frontend",
+            "description": "Responsive and interactive user experience with seamless navigation."
+          },
+          {
+            "icon": "server",
+            "title": "Backend",
+            "description": "Scalable server-side functionality for application workflows."
+          },
+          {
+            "icon": "database",
+            "title": "Database",
+            "description": "Secure and organized storage of application data."
+          },
+          {
+            "icon": "plug",
+            "title": "Integrations",
+            "description": "Connectivity for communication, automation, and external services."
+          }
+        ]
       },
-    ],
+      {
+        "__component": "sections.svc-approach-grid",
+        "pill": "RESULTS",
+        "headingPrefix": "The",
+        "headingSerif": "Impact",
+        "description": "Project outcomes described in the published case study.",
+        "cards": [
+          {
+            "icon": "workflow",
+            "title": "Reduced Manual Coordination",
+            "description": "Automated tutor–student matching reduced manual coordination."
+          },
+          {
+            "icon": "calendar-check",
+            "title": "Centralized Scheduling",
+            "description": "Centralized scheduling and communication streamlined operations."
+          },
+          {
+            "icon": "chart-no-axes-combined",
+            "title": "Improved Program Visibility",
+            "description": "Improved visibility into attendance, tutor performance, and program outcomes."
+          },
+          {
+            "icon": "building-2",
+            "title": "Scalable Platform",
+            "description": "A scalable system designed to support large school and district deployments."
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'EcosTravel',
-    slug: 'ecostravel-blog-website',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 37,
-    seo: {
-      metaTitle: 'EcosTravel Case Study | Walstar Technologies',
-      metaDescription: 'Building custom, scalable WordPress websites tailored to business needs.',
+    "title": "EcosTravel",
+    "slug": "ecostravel-blog-website",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 37,
+    "seo": {
+      "metaTitle": "EcosTravel Case Study | Walstar Technologies",
+      "metaDescription": "Building custom, scalable WordPress websites tailored to business needs."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'EcosTravel\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "EcosTravel",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'EcosTravel',
-        headingSuffix: '',
-        description: 'Building custom, scalable WordPress websites tailored to business needs.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Travel & Media' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'WordPress • Blog • SEO' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "EcosTravel",
+        "headingSuffix": "",
+        "description": "A travel blog platform designed to inspire readers with travel stories, photography, and adventure content through a modern, clean, and user-friendly website.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'EcosTravel',
-            description: 'Building custom, scalable WordPress websites tailored to business needs.',
+            "title": "INDUSTRY",
+            "description": "Travel"
           },
           {
-            icon: 'globe',
-            title: 'WordPress • Blog • SEO',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• Ecos Travel – Travel Blog Website | Walstar Technologies Skip to content We Do Things That Matters EcosTravel Travel Ecos Travel – Travel Blog Website Ecos Travel is a travel blog platform designed to inspire readers with engaging travel stories, photograph...\n• SEO Optimization\n• Page Speed Optimization',
+            "title": "REGION",
+            "description": "India"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• The client wanted a visually appealing travel blog that could showcase inspiring stories and photography while maintaining a clean and organized structure for readers.\n• The main challenge was combining design elements from multiple reference sites into a single cohesive design while maintaining performance, usability, and scalability.\n• Ensuring maintainable architecture for future growth',
+            "title": "SERVICES",
+            "description": "WordPress Development · Web Design · SEO · Page Speed Optimization"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "EcosTravel",
+            "description": "Building custom, scalable WordPress websites tailored to business needs."
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "WordPress – Blog – SEO",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Designing responsive, pixel-perfect layouts using Elementor.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Using ACF to manage dynamic content efficiently and flexibly.' },
-          { number: '03', title: 'Design &\nBranding', description: 'Prev RoverDent Top Tutors For Us Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Reque...' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_2",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back",
+        "headingSerif": "Growth",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "briefcase",
+            "title": "Business Challenges",
+            "description": "The client needed a visually engaging travel blog to showcase stories and photography while keeping the reading experience clean and organized."
+          },
+          {
+            "icon": "settings",
+            "title": "Technical Challenges",
+            "description": "The site needed to combine elements from three reference websites into one cohesive experience while maintaining performance, usability, and scalability."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The EcosTravel engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'Ecos Travel – Travel Blog Website | Walstar Technologies Skip to content We Do Things That Matters EcosTravel Travel Ecos Travel – Travel Blog Website Ecos Travel is a travel blog platform designed...' },
-          { icon: '✓', title: 'SEO Optimization' },
-          { icon: '✓', title: 'Page Speed Optimization' },
-          { icon: '✓', title: 'The client wanted a visually appealing travel blog that could showcase inspiring stories and photography while maintaining a clean and organized structure for readers.' },
-          { icon: '✓', title: 'The main challenge was combining design elements from multiple reference sites into a single cohesive design while maintaining performance, usability, and scalability.' },
-          { icon: '✓', title: 'Seamless third-party integrations' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "WordPress Development",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "Web Design",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "SEO Optimization",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Page Speed Optimization",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+        "__component": "sections.svc-approach-grid",
+        "pill": "TECHNOLOGIES & TOOLS",
+        "headingPrefix": "Tools & ",
+        "headingSerif": "Technologies",
+        "description": "Technologies and working methods identified in the published case study.",
+        "cards": [
+          {
+            "icon": "wordpress",
+            "title": "WordPress Developer",
+            "description": "Building a custom, scalable WordPress website."
+          },
+          {
+            "icon": "layout",
+            "title": "Elementor",
+            "description": "Creating responsive page layouts with Elementor."
+          },
+          {
+            "icon": "database",
+            "title": "ACF (Advanced Custom Fields)",
+            "description": "Managing dynamic content with flexible custom fields."
+          }
+        ]
       },
-    ],
+      {
+        "__component": "sections.svc-approach-grid",
+        "pill": "RESULTS",
+        "headingPrefix": "The",
+        "headingSerif": "Impact",
+        "description": "Project outcomes described in the published case study.",
+        "cards": [
+          {
+            "icon": "clock",
+            "title": "On-Time Delivery",
+            "description": "The project was completed within the planned timeline."
+          },
+          {
+            "icon": "heart",
+            "title": "Client Satisfaction",
+            "description": "The client was highly satisfied with the design and overall user experience."
+          },
+          {
+            "icon": "gauge",
+            "title": "Performance",
+            "description": "Improved page speed and SEO readiness."
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
   {
-    title: 'RoverDent',
-    slug: 'roverdent',
-    caseStudyLayout: 'layout_1',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 38,
-    seo: {
-      metaTitle: 'RoverDent Case Study | Walstar Technologies',
-      metaDescription: 'Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote First Name Last Name B...',
+    "title": "RoverDent",
+    "slug": "roverdent",
+    "caseStudyLayout": "layout_1",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 38,
+    "seo": {
+      "metaTitle": "RoverDent Case Study | Walstar Technologies"
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'RoverDent\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "RoverDent",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'RoverDent',
-        headingSuffix: '',
-        description: 'Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote First Name Last Name B...',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Pet Care & Dental' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Development • E-Commerce' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "__component": "sections.svc-intro",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for",
+        "headingSerif": "RoverDent",
+        "headingSuffix": "",
+        "description": "An intelligent dental practice management platform that unifies patient engagement, insurance management, billing, and communication for U.S. dental clinics, including the Zoe AI assistant.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
           {
-            icon: 'heart',
-            title: 'RoverDent',
-            description: 'Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote First Name Last Name B...',
+            "title": "INDUSTRY",
+            "description": "Dental Practice Management"
           },
           {
-            icon: 'globe',
-            title: 'Web Development • E-Commerce',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: '• RoverDent – AI-Powered Dental Practice Management Skip to content We Do Things That Matters RoverDent Healthcare Technology RoverDent — AI-Powered Dental Practice Management Walstar Technologies designed an intelligent platform unifying patient engagement, ...\n• End-to-end UI/UX design\n• Design system creation',
+            "title": "REGION",
+            "description": "North America, United States"
           },
           {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: '• Workflow optimization for front desk teams\n• AI chat & voice assistant experience design\n• Insurance and billing dashboards',
+            "title": "SERVICES",
+            "description": "Product UX Strategy · UI/UX Design · Workflow Automation"
+          }
+        ],
+        "clientOverviewPill": "OVERVIEW",
+        "clientOverviewHeadingPrefix": "Client",
+        "clientOverviewHeadingSerif": "Overview",
+        "clientOverviewCards": [
+          {
+            "icon": "heart",
+            "title": "RoverDent"
           },
-        ],
+          {
+            "icon": "globe",
+            "title": "Web Development – E-Commerce",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Business Name' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '03', title: 'Design &\nBranding', description: 'Crafted a cohesive visual identity and responsive interface aligned with RoverDent.' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Built a high-performance, scalable solution using modern web best practices.' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Optimized metadata, semantic structure, and asset loading for strong search visibility.' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_2",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back",
+        "headingSerif": "Growth",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "briefcase",
+            "title": "Business Challenges",
+            "description": "Dental clinics often face low appointment confirmations, revenue leakage, disconnected tools for scheduling and billing, and limited real-time visibility into bookings, payments, and operational performance."
+          },
+          {
+            "icon": "settings",
+            "title": "Technical Challenges",
+            "description": "The platform needed to unify SMS, voice AI, email, and web chat; handle complex dental insurance rules; and support role-based workflows and flexible patient intake forms."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The RoverDent engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✓', title: 'RoverDent – AI-Powered Dental Practice Management Skip to content We Do Things That Matters RoverDent Healthcare Technology RoverDent — AI-Powered Dental Practice Management Walstar Technologies de...' },
-          { icon: '✓', title: 'End-to-end UI/UX design' },
-          { icon: '✓', title: 'Design system creation' },
-          { icon: '✓', title: 'Workflow optimization for front desk teams' },
-          { icon: '✓', title: 'AI chat & voice assistant experience design' },
-          { icon: '✓', title: 'Insurance and billing dashboards' },
-          { icon: '✓', title: 'Client Overview' },
-          { icon: '✓', title: 'Business Challenges' },
-        ],
+        "__component": "sections.svc-capabilities",
+        "gridColumns": "cols_3",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our",
+        "headingSerif": "Services",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "icon": "layout",
+            "title": "Product UX strategy",
+            "description": ""
+          },
+          {
+            "icon": "palette",
+            "title": "End-to-end UI/UX design",
+            "description": ""
+          },
+          {
+            "icon": "target",
+            "title": "Design system creation",
+            "description": ""
+          },
+          {
+            "icon": "search",
+            "title": "Workflow optimization for front desk teams",
+            "description": ""
+          },
+          {
+            "icon": "layers",
+            "title": "AI chat & voice assistant experience design",
+            "description": ""
+          },
+          {
+            "icon": "gauge",
+            "title": "Insurance and billing dashboards",
+            "description": ""
+          },
+          {
+            "icon": "workflow",
+            "title": "Treatment plan financial visualization",
+            "description": ""
+          },
+          {
+            "icon": "chart-no-axes-combined",
+            "title": "Follow-up automation with Kanban workflow",
+            "description": ""
+          },
+          {
+            "icon": "cloud",
+            "title": "Analytics and KPI dashboard design",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+        "__component": "sections.svc-approach-grid",
+        "pill": "TECHNOLOGIES & TOOLS",
+        "headingPrefix": "Tools & ",
+        "headingSerif": "Technologies",
+        "description": "Technologies and working methods identified in the published case study.",
+        "cards": [
+          {
+            "icon": "figma",
+            "title": "Design",
+            "description": "Figma component-based design system, scalable UI grid, design tokens, and interactive prototypes."
+          },
+          {
+            "icon": "workflow",
+            "title": "Research & Strategy",
+            "description": "Workflow mapping, role-based task analysis, and usability evaluation."
+          },
+          {
+            "icon": "chart-no-axes-combined",
+            "title": "Product Patterns",
+            "description": "KPI dashboards, Kanban workflow pipelines, financial data visualization, and conversational AI interface."
+          }
+        ]
       },
-    ],
+      {
+        "__component": "sections.svc-approach-grid",
+        "pill": "RESULTS",
+        "headingPrefix": "The",
+        "headingSerif": "Impact",
+        "description": "Project outcomes described in the published case study.",
+        "cards": [
+          {
+            "icon": "calendar-check",
+            "title": "Appointment Confirmations",
+            "description": "32% increase in appointment confirmations."
+          },
+          {
+            "icon": "workflow",
+            "title": "Follow-Up Workload",
+            "description": "45% reduction in manual follow-up workload."
+          },
+          {
+            "icon": "trending-up",
+            "title": "Treatment Plan Acceptance",
+            "description": "28% increase in treatment plan acceptance."
+          },
+          {
+            "icon": "clipboard-check",
+            "title": "Pre-Visit Forms",
+            "description": "22% increase in pre-visit form completion."
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
 ];
 
@@ -8467,11 +8883,11 @@ export const INITIAL_FOOTER = {
   consultationShow: true,
   consultationTitle: 'Have Project in mind?',
   consultationSubtitle: "Let's create something great",
-  consultationButtonLabel: 'Free Consultation ↗',
+  consultationButtonLabel: 'Free Consultation ?',
   headlinePrefix: 'Build',
   headlineSerif: 'AI Products',
   headlineSuffix: 'that actually Ships.',
-  ctaLabel: 'Contact Now ↗',
+  ctaLabel: 'Contact Now ?',
   ctaRoute: '/contact',
   ctaOpenInNewTab: false,
   linkColumns: [
@@ -8504,5 +8920,5 @@ export const INITIAL_FOOTER = {
     { platform: 'Facebook', href: '#' },
   ],
   copyrightText:
-    'Copyright © 2026 All Rights Reserved, Terms of Use and Privacy Policy',
+    'Copyright � 2026 All Rights Reserved, Terms of Use and Privacy Policy',
 };

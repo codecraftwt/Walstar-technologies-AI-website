@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
+import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { DoctorsAndHospitalsScreen } from '@/screens/industries/DoctorsAndHospitalsScreen';
 import { getSiteSetting } from '@/lib/strapi';
 
@@ -8,7 +10,21 @@ export const metadata: Metadata = {
     'We design and build secure, fast websites for doctors, clinics and hospitals, with online booking, SEO and WhatsApp built in.',
 };
 
-export default async function DoctorsAndHospitalsWebsitesPage() {
-  const { data: siteSetting } = await getSiteSetting();
+async function getCachedSiteSetting() {
+  'use cache';
+  const { data } = await getSiteSetting();
+  return data;
+}
+
+async function DoctorsAndHospitalsContent() {
+  const siteSetting = await getCachedSiteSetting();
   return <DoctorsAndHospitalsScreen siteSetting={siteSetting} />;
+}
+
+export default function DoctorsAndHospitalsWebsitesPage() {
+  return (
+    <Suspense fallback={<PageLoadingSkeleton />}>
+      <DoctorsAndHospitalsContent />
+    </Suspense>
+  );
 }

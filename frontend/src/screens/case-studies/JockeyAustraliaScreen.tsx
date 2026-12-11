@@ -7,7 +7,6 @@ import type {
   SvcCapabilitiesSection,
   SvcCtaSection,
   SvcIntroSection,
-  SvcProcessSection,
 } from '@/types/strapi';
 
 const CS_HERO: HeroSection = {
@@ -17,7 +16,7 @@ const CS_HERO: HeroSection = {
   headlinePrefix: 'Jockey\n',
   headlineSerif: 'Case Study',
   headlineSuffix: '',
-  description: '',
+  description: "Jockey Australia. E-commerce Website Revamp & Mother's Day Campaign",
   primaryCtaLabel: '',
   primaryCtaHref: '',
   secondaryCtaLabel: '',
@@ -27,78 +26,163 @@ const CS_HERO: HeroSection = {
 const CS_INTRO: SvcIntroSection = {
   __component: 'sections.svc-intro',
   pill: 'CASE STUDY OVERVIEW',
-  headingPrefix: 'Digital Solution for\n',
-  headingSerif: 'Jockey',
+  headingPrefix: 'Jockey Australia ',
+  headingSerif: 'E-commerce Revamp',
   headingSuffix: '',
-  description: 'Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
+  description:
+    'Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.',
   ctaLabel: 'Visit the website ↗',
   ctaHref: '#footer-consultation',
-  image: {
-    url: '/images/placeholder.png',
-    alternativeText: 'Jockey',
-  },
+  clientOverviewPill: 'CLIENT OVERVIEW',
+  clientOverviewHeadingPrefix: 'About ',
+  clientOverviewHeadingSerif: 'Jockey Australia',
+  clientOverviewCards: [
+    {
+      icon: 'heart',
+      title: 'Premium Innerwear & Lifestyle Brand',
+      description:
+        'Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.',
+    },
+    {
+      icon: 'globe',
+      title: 'Magento to Shopify Migration',
+      description:
+        'As part of its digital transformation strategy, Jockey Australia migrated its existing Magento website to Shopify to create a faster, more scalable, and mobile-first e-commerce experience without losing existing SEO rankings and search visibility.',
+    },
+    {
+      icon: 'settings',
+      title: 'Fix Web Issue Integration',
+      description:
+        "To support the migration and improve website performance during the revamp and Mother's Day campaign launch, the brand utilized Fix Web Issue, a website optimization and performance platform developed by Walstar Technologies.",
+    },
+    {
+      icon: 'target',
+      title: 'Project Objective',
+      description:
+        'The project focused on preserving SEO rankings during the Magento-to-Shopify migration while improving website performance, responsiveness, user experience, and campaign scalability across all devices.',
+    },
+  ],
 };
 
 const CS_META = [
-  { title: 'INDUSTRY', description: 'Apparel & Retail' },
-  { title: 'REGION', description: 'Australia' },
-  { title: 'SERVICES', description: 'E-Commerce Revamp • Campaign • UI/UX' },
-  { title: 'STATUS', description: 'Delivered' },
+  { title: 'PLATFORM USED', description: 'Shopify, Fix Web Issue & Website Optimization Platform' },
+  { title: 'REGION', description: 'Australia & New Zealand' },
+  { title: 'INDUSTRY', description: 'Fashion & Apparel / Innerwear & Lifestyle' },
+  { title: 'CLIENT SINCE', description: '2024' },
 ];
 
 const CS_CAPABILITIES: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
   gridColumns: 'cols_2',
   pill: 'CHALLENGES',
-  headingPrefix: 'The Problems Holding\nBack ',
-  headingSerif: 'Growth',
+  headingPrefix: 'The Challenges Behind ',
+  headingSerif: 'The Revamp',
   showCardCta: false,
   capabilityItems: [
     {
       icon: 'briefcase',
       title: 'Business Challenges',
-      description: '• Jockey E-commerce Website Case Study | Walstar Technologies Skip to content We Do Things That Matters Jockey Fashion & Apparel / Innerwear & Lifestyle Jockey Australia. E-commerce Website Revamp & Mother’s Day Campaign Jockey Australia is a globally recogni...\n• Improve customer engagement and shopping experience\n• Increase campaign visibility and seasonal conversions',
+      description:
+        "Migrate from Magento to Shopify smoothly without impacting SEO rankings\nImprove customer engagement and shopping experience\nIncrease campaign visibility and seasonal conversions\nDeliver a premium mobile-first experience\nImprove product discoverability and navigation\nSupport scalable campaign launches and promotional activities\nCreate an emotionally engaging Mother's Day campaign landing experience aligned with the brand's premium identity",
     },
     {
       icon: 'settings',
       title: 'Technical Challenges',
-      description: '• Deliver a premium mobile-first experience\n• Improve product discoverability and navigation\n• Support scalable campaign launches and promotional activities',
+      description:
+        'Slow mobile loading speed\nInconsistent responsiveness across devices\nSEO migration and ranking preservation during Magento-to-Shopify transition\nPoor collection organization and navigation flow\nPerformance bottlenecks affecting engagement\nComplex management of campaigns and collections in the previous Magento setup\nBuild a scalable Shopify solution while maintaining existing search rankings and improving speed, usability, and digital performance',
     },
   ],
 };
 
-const CS_PROCESS: SvcProcessSection = {
-  __component: 'sections.svc-process',
-  pill: 'STRATEGY',
-  headingPrefix: 'Built Around ',
-  headingSerif: 'Measurable Results',
-  steps: [
-    { number: '01', title: 'Discovery &\nAudit', description: 'Prev Patient Capital Mirai Clinical Organic Growth Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us S...' },
-    { number: '02', title: 'UX & Architecture\nPlanning', description: 'Business Name' },
-    { number: '03', title: 'Design &\nBranding', description: 'Crafted a cohesive visual identity and responsive interface aligned with Jockey.' },
-    { number: '04', title: 'Core\nDevelopment', description: 'Built a high-performance, scalable solution using modern web best practices.' },
-    { number: '05', title: 'SEO & Speed\nOptimization', description: 'Optimized metadata, semantic structure, and asset loading for strong search visibility.' },
-    { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
+const CS_OUTCOMES: SvcCapabilitiesSection = {
+  __component: 'sections.svc-capabilities',
+  gridColumns: 'cols_2',
+  pill: 'RESULTS',
+  headingPrefix: 'Delivering Measurable ',
+  headingSerif: 'Results',
+  showCardCta: false,
+  capabilityItems: [
+    {
+      icon: 'trending-up',
+      title: 'Business Impact',
+      description:
+        'Successful migration from Magento to Shopify without losing SEO rankings\nImproved mobile shopping experience\nBetter campaign engagement and visibility\nEnhanced customer browsing experience\nStronger premium digital presentation\nImproved product discoverability',
+    },
+    {
+      icon: 'settings',
+      title: 'Technical Outcomes',
+      description:
+        'Faster website performance\nImproved responsiveness across devices\nPreserved search engine rankings after migration\nEnhanced SEO structure and indexing\nOptimized Core Web Vitals\nBetter scalability for future campaigns\nResolution of multiple technical website issues',
+    },
+  ],
+};
+
+const CS_PLATFORM_INTRO: SvcIntroSection = {
+  __component: 'sections.svc-intro',
+  pill: 'ABOUT THE PLATFORM',
+  headingPrefix: 'About ',
+  headingSerif: 'Fix Web Issue',
+  headingSuffix: '',
+  description:
+    'Fix Web Issue is a website optimization and performance platform developed by Walstar Technologies to help businesses improve website speed, SEO performance, responsiveness, and user experience during website revamps and platform migrations, including Magento-to-Shopify migrations without affecting existing SEO rankings.',
+  ctaLabel: '',
+  ctaHref: '',
+  clientOverviewCards: [
+    {
+      icon: 'activity',
+      title: 'Technical Issue Identification',
+      description:
+        'The platform helps identify technical website issues that affect speed, performance, usability, and search visibility.',
+    },
+    {
+      icon: 'gauge',
+      title: 'Core Web Vitals Optimization',
+      description:
+        'Supports Core Web Vitals improvements and helps deliver faster, more responsive website experiences.',
+    },
+    {
+      icon: 'smartphone',
+      title: 'Mobile Performance',
+      description: 'Improves mobile performance and responsiveness across different devices.',
+    },
+    {
+      icon: 'search',
+      title: 'SEO Visibility Preservation',
+      description:
+        'Helps preserve SEO visibility during website migrations and supports technical SEO improvements.',
+    },
   ],
 };
 
 const CS_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
   pill: 'KEY CAPABILITIES',
-  headingPrefix: 'What the Project ',
+  headingPrefix: 'What Fix Web Issue ',
   headingSerif: 'Delivers',
   description:
-    'The Jockey engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
+    'Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
   cards: [
-    { icon: '✓', title: 'Jockey E-commerce Website Case Study | Walstar Technologies Skip to content We Do Things That Matters Jockey Fashion & Apparel / Innerwear & Lifestyle Jockey Australia. E-commerce Website Revamp & Mother’s Day Campaign Jockey Australia is a globally recogni...' },
-    { icon: '✓', title: 'Improve customer engagement and shopping experience' },
-    { icon: '✓', title: 'Increase campaign visibility and seasonal conversions' },
-    { icon: '✓', title: 'Deliver a premium mobile-first experience' },
-    { icon: '✓', title: 'Improve product discoverability and navigation' },
-    { icon: '✓', title: 'Support scalable campaign launches and promotional activities' },
-    { icon: '✓', title: 'Technical Challenges' },
-    { icon: '✓', title: 'Optimize Your Website Performance with Fix Web Issue' },
+    { icon: 'gauge', title: 'Website Speed Optimization' },
+    { icon: 'activity', title: 'Core Web Vitals Improvement' },
+    { icon: 'smartphone', title: 'Mobile Responsiveness Enhancement' },
+    { icon: 'search', title: 'Technical SEO Optimization' },
+    { icon: 'monitor', title: 'Frontend Performance Monitoring' },
+    { icon: 'target', title: 'Landing Page and Campaign Optimization' },
+    { icon: 'settings', title: 'Ongoing Website Issue Resolution' },
   ],
+};
+
+const CS_PLATFORM_CTA: SvcCtaSection = {
+  __component: 'sections.svc-cta',
+  pill: 'FIX WEB ISSUE',
+  headingPrefix: 'Optimize Your Website ',
+  headingSerif: 'Performance',
+  description1:
+    'Identify technical issues, improve Core Web Vitals, boost SEO performance, and create faster digital experiences with Fix Web Issue. Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
+  btn1Label: 'Start Optimizing Your Website Today ↗',
+  btn1Href: '/contact',
+  btn2Label: '',
+  btn2Href: '',
 };
 
 const CS_CTA: SvcCtaSection = {
@@ -107,11 +191,11 @@ const CS_CTA: SvcCtaSection = {
   headingPrefix: "Let's Build Your ",
   headingSerif: 'Digital Future',
   description1:
-    'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
+    'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
   btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
-  btn2Href: '/contact',
+  btn1Href: '/contact',
+  btn2Label: '',
+  btn2Href: '',
 };
 
 export function JockeyAustraliaScreen({
@@ -129,10 +213,12 @@ export function JockeyAustraliaScreen({
       defaults={{
         hero: CS_HERO,
         intro: CS_INTRO,
+        platformIntro: CS_PLATFORM_INTRO,
         meta: CS_META,
         capabilities: CS_CAPABILITIES,
-        process: CS_PROCESS,
+        outcomes: CS_OUTCOMES,
         approach: CS_APPROACH,
+        platformCta: CS_PLATFORM_CTA,
         cta: CS_CTA,
       }}
     />

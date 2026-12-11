@@ -39,9 +39,24 @@ export interface CaseStudyEditorialProps {
   solutionHeading: string;
   solutionSteps: EditorialSolutionStep[];
   results?: EditorialResultItem[];
+  outcomesHeading?: string;
+  businessOutcomes?: string[];
+  technicalOutcomes?: string[];
+  highlightsSection?: {
+    pill?: string;
+    heading?: string;
+    items: { title: string; description: string }[];
+  };
   capabilitiesHeading: string;
   capabilitiesSummary: string;
   capabilitiesList: string[];
+  platformSection?: {
+    pill?: string;
+    heading?: string;
+    description?: string;
+    cards?: { title?: string; description: string }[];
+  };
+  platformCta?: SvcCtaSection;
   ctaSection: SvcCtaSection;
 }
 
@@ -60,9 +75,15 @@ export function CaseStudyEditorialLayout({
   solutionHeading,
   solutionSteps,
   results = [],
+  outcomesHeading = 'Business Impact & Technical Outcomes',
+  businessOutcomes = [],
+  technicalOutcomes = [],
+  highlightsSection,
   capabilitiesHeading,
   capabilitiesSummary,
   capabilitiesList,
+  platformSection,
+  platformCta,
   ctaSection,
 }: CaseStudyEditorialProps) {
   const [activeSection, setActiveSection] = useState<string>('overview');
@@ -207,7 +228,8 @@ export function CaseStudyEditorialLayout({
             </div>
 
             {/* Challenges */}
-            <div id="challenges" className="border-t border-[#cbd5e1] pt-10">
+            {businessChallenges.length > 0 || technicalChallenges.length > 0 ? (
+              <div id="challenges" className="border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">CHALLENGES</span>
               <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {challengesHeading}
@@ -241,10 +263,12 @@ export function CaseStudyEditorialLayout({
                   </ul>
                 </div>
               </div>
-            </div>
+              </div>
+            ) : null}
 
             {/* Solution */}
-            <div id="solution" className="border-t border-[#cbd5e1] pt-10">
+            {solutionSteps.length > 0 ? (
+              <div id="solution" className="border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">SOLUTION &amp; TECHNOLOGIES</span>
               <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {solutionHeading}
@@ -270,7 +294,8 @@ export function CaseStudyEditorialLayout({
                   </div>
                 ))}
               </div>
-            </div>
+              </div>
+            ) : null}
 
             {/* Results (when provided) */}
             {results.length > 0 ? (
@@ -298,6 +323,73 @@ export function CaseStudyEditorialLayout({
                       </p>
                       <p className="mt-2.5 text-sm leading-relaxed text-[#5d6478]">
                         {r.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            {/* Project Outcomes (when provided) */}
+            {businessOutcomes.length > 0 || technicalOutcomes.length > 0 ? (
+              <div id="outcomes" className="border-t border-[#cbd5e1] pt-10">
+                <span className="section-pill">PROJECT OUTCOMES</span>
+                <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                  {outcomesHeading}
+                </h2>
+
+                <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+                  <div className="group rounded-2xl border border-[#cbd5e1] bg-white p-6 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#E96D01]/40 hover:shadow-[0_14px_30px_rgba(0,25,48,0.07)]">
+                    <h3 className="border-b border-[#cbd5e1] pb-2.5 text-sm font-semibold text-[#0b1d36] transition-colors duration-300 group-hover:text-[#E96D01]">
+                      Business Impact
+                    </h3>
+                    <ul className="mt-4 space-y-3 text-sm text-[#4c5468]">
+                      {businessOutcomes.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E96D01]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="group rounded-2xl border border-[#cbd5e1] bg-white p-6 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:shadow-[0_14px_30px_rgba(0,25,48,0.07)]">
+                    <h3 className="border-b border-[#cbd5e1] pb-2.5 text-sm font-semibold text-[#0b1d36] transition-colors duration-300 group-hover:text-[#41A3FF]">
+                      Technical Outcomes
+                    </h3>
+                    <ul className="mt-4 space-y-3 text-sm text-[#4c5468]">
+                      {technicalOutcomes.map((item, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#41A3FF]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ) : null}
+
+            {/* Key Website Highlights (when provided) */}
+            {highlightsSection && highlightsSection.items.length > 0 ? (
+              <div id="highlights" className="border-t border-[#cbd5e1] pt-10">
+                <span className="section-pill">
+                  {highlightsSection.pill || 'KEY WEBSITE HIGHLIGHTS'}
+                </span>
+                {highlightsSection.heading ? (
+                  <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                    {highlightsSection.heading}
+                  </h2>
+                ) : null}
+
+                <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {highlightsSection.items.map((item, idx) => (
+                    <div
+                      key={`${item.title}-${idx}`}
+                      className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:shadow-[0_14px_30px_rgba(0,25,48,0.07)]"
+                    >
+                      <h3 className="text-sm font-semibold text-[#0b1d36]">{item.title}</h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#5d6478]">
+                        {item.description}
                       </p>
                     </div>
                   ))}
@@ -335,6 +427,42 @@ export function CaseStudyEditorialLayout({
           </div>
         </div>
       </section>
+
+      {/* Platform Section & CTA (when provided) */}
+      {platformSection ? (
+        <section className="w-full border-t border-[#cbd5e1] bg-[#f8fafd] py-14 sm:py-16">
+          <div className="section-container-80">
+            <span className="section-pill">{platformSection.pill || 'ABOUT THE PLATFORM'}</span>
+            {platformSection.heading ? (
+              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                {platformSection.heading}
+              </h2>
+            ) : null}
+            {platformSection.description ? (
+              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#4c5468] sm:text-base">
+                {platformSection.description}
+              </p>
+            ) : null}
+            {platformSection.cards && platformSection.cards.length > 0 ? (
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {platformSection.cards.map((card, idx) => (
+                  <div
+                    key={`${card.title || 'plat'}-${idx}`}
+                    className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:shadow-[0_12px_28px_rgba(0,25,48,0.07)]"
+                  >
+                    {card.title ? (
+                      <h3 className="text-sm font-semibold text-[#0b1d36]">{card.title}</h3>
+                    ) : null}
+                    <p className="mt-2 text-xs leading-relaxed text-[#5d6478]">{card.description}</p>
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
+      {platformCta ? <LetsTalkSection section={platformCta} /> : null}
 
       <LetsTalkSection section={ctaSection} />
 

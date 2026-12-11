@@ -1,117 +1,208 @@
-﻿import { CaseStudyRenderer } from '@/components/case-studies/CaseStudyRenderer';
-import type {
-  HeroSection,
-  LandingPayload,
-  PageItem,
-  SvcApproachGridSection,
-  SvcCapabilitiesSection,
-  SvcCtaSection,
-  SvcIntroSection,
-  SvcProcessSection,
-} from '@/types/strapi';
+import { CaseStudyRenderer } from '@/components/case-studies/CaseStudyRenderer';
+import type { CaseStudyDefaults } from '@/components/case-studies/CaseStudyRenderer';
+import type { LandingPayload, PageItem } from '@/types/strapi';
 
-const CS_HERO: HeroSection = {
-  __component: 'sections.hero',
-  variant: 'compact',
-  chip: 'CASE STUDY',
-  headlinePrefix: 'Top Tutors For Us\n',
-  headlineSerif: 'Case Study',
-  headlineSuffix: '',
-  description: '',
-  primaryCtaLabel: '',
-  primaryCtaHref: '',
-  secondaryCtaLabel: '',
-  secondaryCtaHref: '',
-};
-
-const CS_INTRO: SvcIntroSection = {
-  __component: 'sections.svc-intro',
-  pill: 'CASE STUDY OVERVIEW',
-  headingPrefix: 'Digital Solution for\n',
-  headingSerif: 'Top Tutors For Us',
-  headingSuffix: '',
-  description: 'The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation.',
-  ctaLabel: 'Visit the website ↗',
-  ctaHref: '#footer-consultation',
-  image: {
-    url: '/images/placeholder.png',
-    alternativeText: 'Top Tutors For Us',
+const DEFAULTS: CaseStudyDefaults = {
+  "hero": {
+    "__component": "sections.hero",
+    "variant": "compact",
+    "chip": "CASE STUDY",
+    "headlinePrefix": "Top Tutors For Us",
+    "headlineSerif": "Case Study",
+    "headlineSuffix": "",
+    "description": "",
+    "primaryCtaLabel": "",
+    "primaryCtaHref": "",
+    "secondaryCtaLabel": "",
+    "secondaryCtaHref": ""
   },
-};
-
-const CS_META = [
-  { title: 'INDUSTRY', description: 'EdTech & Tutoring' },
-  { title: 'REGION', description: 'Global' },
-  { title: 'SERVICES', description: 'Web Platform • Marketplace • UI/UX' },
-  { title: 'STATUS', description: 'Delivered' },
-];
-
-const CS_CAPABILITIES: SvcCapabilitiesSection = {
-  __component: 'sections.svc-capabilities',
-  gridColumns: 'cols_2',
-  pill: 'CHALLENGES',
-  headingPrefix: 'The Problems Holding\nBack ',
-  headingSerif: 'Growth',
-  showCardCta: false,
-  capabilityItems: [
+  "intro": {
+    "__component": "sections.svc-intro",
+    "pill": "CASE STUDY OVERVIEW",
+    "headingPrefix": "Digital Solution for",
+    "headingSerif": "Top Tutors Connect",
+    "headingSuffix": "",
+    "description": "A tutoring operations platform that streamlines tutor onboarding, matching, scheduling, communication, and performance tracking for schools and academic programs.",
+    "ctaLabel": "Visit the website ↗",
+    "ctaHref": "#footer-consultation",
+    "metaItems": [
+      {
+        "title": "INDUSTRY",
+        "description": "Education / Tutoring & Student Success"
+      },
+      {
+        "title": "REGION",
+        "description": "United States"
+      },
+      {
+        "title": "SERVICES",
+        "description": "Full-Stack Web Application · Matching · Scheduling · Analytics"
+      }
+    ],
+    "clientOverviewPill": "OVERVIEW",
+    "clientOverviewHeadingPrefix": "Client",
+    "clientOverviewHeadingSerif": "Overview",
+    "clientOverviewCards": [
+      {
+        "icon": "heart",
+        "title": "Top Tutors Connect",
+        "description": "The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation."
+      },
+      {
+        "icon": "globe",
+        "title": "Web Platform – Marketplace – UI/UX",
+        "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+      }
+    ]
+  },
+  "meta": [
     {
-      icon: 'briefcase',
-      title: 'Business Challenges',
-      description: '• Top Tutors Connect Case Study | Intelligent Tutoring Platform Skip to content We Do Things That Matters Top Tutors For Us Education / Tutoring & Student Success Top Tutors Connect — Intelligent Tutoring Platform Top Tutors Connect is a platform that streaml...\n• Intelligent tutor–student matching engine\n• Scheduling and availability management',
+      "title": "INDUSTRY",
+      "description": "Education / Tutoring & Student Success"
     },
     {
-      icon: 'settings',
-      title: 'Technical Challenges',
-      description: '• Messaging and notification system\n• Reporting and analytics dashboards\n• Bulk data import/export tools (CSV)',
+      "title": "REGION",
+      "description": "United States"
     },
+    {
+      "title": "SERVICES",
+      "description": "Full-Stack Web Application · Matching · Scheduling · Analytics"
+    }
   ],
-};
-
-const CS_PROCESS: SvcProcessSection = {
-  __component: 'sections.svc-process',
-  pill: 'STRATEGY',
-  headingPrefix: 'Built Around ',
-  headingSerif: 'Measurable Results',
-  steps: [
-    { number: '01', title: 'Discovery &\nAudit', description: 'The backend powers the application with scalable, efficient, and real-time server-side functionality.' },
-    { number: '02', title: 'UX & Architecture\nPlanning', description: 'The database ensures secure, reliable, and organized storage of all application data.' },
-    { number: '03', title: 'Design &\nBranding', description: 'Integrations enable smooth communication, automated workflows, and connectivity with external services.' },
-    { number: '04', title: 'Core\nDevelopment', description: 'Prev EcosTravel Konduskar Kia Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request ...' },
-    { number: '05', title: 'SEO & Speed\nOptimization', description: 'Business Name' },
-    { number: '06', title: 'QA & Launch\nSupport', description: 'Service Required Select Services Wordpress Shopify' },
-  ],
-};
-
-const CS_APPROACH: SvcApproachGridSection = {
-  __component: 'sections.svc-approach-grid',
-  pill: 'KEY CAPABILITIES',
-  headingPrefix: 'What the Project ',
-  headingSerif: 'Delivers',
-  description:
-    'The Top Tutors For Us engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-  cards: [
-    { icon: '✓', title: 'Top Tutors Connect Case Study | Intelligent Tutoring Platform Skip to content We Do Things That Matters Top Tutors For Us Education / Tutoring & Student Success Top Tutors Connect — Intelligent Tutoring Platform Top Tutors Connect is a platform that streaml...' },
-    { icon: '✓', title: 'Intelligent tutor–student matching engine' },
-    { icon: '✓', title: 'Scheduling and availability management' },
-    { icon: '✓', title: 'Messaging and notification system' },
-    { icon: '✓', title: 'Reporting and analytics dashboards' },
-    { icon: '✓', title: 'Bulk data import/export tools (CSV)' },
-    { icon: '✓', title: 'Client Overview' },
-    { icon: '✓', title: 'Business Challenges' },
-  ],
-};
-
-const CS_CTA: SvcCtaSection = {
-  __component: 'sections.svc-cta',
-  pill: "LET'S TALK",
-  headingPrefix: "Let's Build Your ",
-  headingSerif: 'Digital Future',
-  description1:
-    'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
-  btn2Href: '/contact',
+  "capabilities": {
+    "__component": "sections.svc-capabilities",
+    "gridColumns": "cols_2",
+    "pill": "CHALLENGES",
+    "headingPrefix": "The Problems Holding Back",
+    "headingSerif": "Growth",
+    "showCardCta": false,
+    "capabilityItems": [
+      {
+        "icon": "briefcase",
+        "title": "Business Challenges",
+        "description": "Tutoring programs often rely on spreadsheets, emails, and manual coordination to manage tutor assignments and schedules. As programs grow, managing students, tutors, and sessions becomes difficult and time-consuming."
+      },
+      {
+        "icon": "settings",
+        "title": "Technical Challenges",
+        "description": "The platform required a smart matching engine based on subject expertise, availability, and program requirements. Recurring sessions, multiple time zones, notifications, and large school-program data imports also required a scalable architecture."
+      }
+    ]
+  },
+  "outcomes": {
+    "__component": "sections.svc-capabilities",
+    "gridColumns": "cols_3",
+    "pill": "SERVICES WE DELIVERED",
+    "headingPrefix": "Our",
+    "headingSerif": "Services",
+    "showCardCta": false,
+    "capabilityItems": [
+      {
+        "icon": "layout",
+        "title": "Full-stack web application development",
+        "description": ""
+      },
+      {
+        "icon": "palette",
+        "title": "Intelligent tutor–student matching engine",
+        "description": ""
+      },
+      {
+        "icon": "target",
+        "title": "Scheduling and availability management",
+        "description": ""
+      },
+      {
+        "icon": "search",
+        "title": "Messaging and notification system",
+        "description": ""
+      },
+      {
+        "icon": "layers",
+        "title": "Reporting and analytics dashboards",
+        "description": ""
+      },
+      {
+        "icon": "gauge",
+        "title": "Bulk data import/export tools (CSV)",
+        "description": ""
+      },
+      {
+        "icon": "workflow",
+        "title": "Cloud and AI integrations",
+        "description": ""
+      }
+    ]
+  },
+  "resultsSection": {
+    "__component": "sections.svc-approach-grid",
+    "pill": "RESULTS",
+    "headingPrefix": "The",
+    "headingSerif": "Impact",
+    "description": "Project outcomes described in the published case study.",
+    "cards": [
+      {
+        "icon": "workflow",
+        "title": "Reduced Manual Coordination",
+        "description": "Automated tutor–student matching reduced manual coordination."
+      },
+      {
+        "icon": "calendar-check",
+        "title": "Centralized Scheduling",
+        "description": "Centralized scheduling and communication streamlined operations."
+      },
+      {
+        "icon": "chart-no-axes-combined",
+        "title": "Improved Program Visibility",
+        "description": "Improved visibility into attendance, tutor performance, and program outcomes."
+      },
+      {
+        "icon": "building-2",
+        "title": "Scalable Platform",
+        "description": "A scalable system designed to support large school and district deployments."
+      }
+    ]
+  },
+  "approach": {
+    "__component": "sections.svc-approach-grid",
+    "pill": "TECHNOLOGIES & TOOLS",
+    "headingPrefix": "Tools & ",
+    "headingSerif": "Technologies",
+    "description": "Technologies and working methods identified in the published case study.",
+    "cards": [
+      {
+        "icon": "monitor",
+        "title": "Frontend",
+        "description": "Responsive and interactive user experience with seamless navigation."
+      },
+      {
+        "icon": "server",
+        "title": "Backend",
+        "description": "Scalable server-side functionality for application workflows."
+      },
+      {
+        "icon": "database",
+        "title": "Database",
+        "description": "Secure and organized storage of application data."
+      },
+      {
+        "icon": "plug",
+        "title": "Integrations",
+        "description": "Connectivity for communication, automation, and external services."
+      }
+    ]
+  },
+  "cta": {
+    "__component": "sections.svc-cta",
+    "pill": "LET'S TALK",
+    "headingPrefix": "Let's Build Your",
+    "headingSerif": "Digital Future",
+    "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+    "btn1Label": "Connect Us ↗",
+    "btn1Href": "#footer-consultation",
+    "btn2Label": "Get a free consultation ↗",
+    "btn2Href": "/contact"
+  }
 };
 
 export function TopTutorsConnectScreen({
@@ -126,15 +217,7 @@ export function TopTutorsConnectScreen({
       data={data}
       page={page}
       defaultLayout="layout_1"
-      defaults={{
-        hero: CS_HERO,
-        intro: CS_INTRO,
-        meta: CS_META,
-        capabilities: CS_CAPABILITIES,
-        process: CS_PROCESS,
-        approach: CS_APPROACH,
-        cta: CS_CTA,
-      }}
+      defaults={DEFAULTS}
     />
   );
 }

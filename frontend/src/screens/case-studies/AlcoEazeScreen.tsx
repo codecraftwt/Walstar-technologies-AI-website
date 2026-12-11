@@ -1,117 +1,167 @@
-﻿import { CaseStudyRenderer } from '@/components/case-studies/CaseStudyRenderer';
-import type {
-  HeroSection,
-  LandingPayload,
-  PageItem,
-  SvcApproachGridSection,
-  SvcCapabilitiesSection,
-  SvcCtaSection,
-  SvcIntroSection,
-  SvcProcessSection,
-} from '@/types/strapi';
+import { CaseStudyRenderer } from '@/components/case-studies/CaseStudyRenderer';
+import type { CaseStudyDefaults } from '@/components/case-studies/CaseStudyRenderer';
+import type { LandingPayload, PageItem } from '@/types/strapi';
 
-const CS_HERO: HeroSection = {
-  __component: 'sections.hero',
-  variant: 'compact',
-  chip: 'CASE STUDY',
-  headlinePrefix: 'AlcoEaze\n',
-  headlineSerif: 'Case Study',
-  headlineSuffix: '',
-  description: '',
-  primaryCtaLabel: '',
-  primaryCtaHref: '',
-  secondaryCtaLabel: '',
-  secondaryCtaHref: '',
-};
-
-const CS_INTRO: SvcIntroSection = {
-  __component: 'sections.svc-intro',
-  pill: 'CASE STUDY OVERVIEW',
-  headingPrefix: 'Digital Solution for\n',
-  headingSerif: 'AlcoEaze',
-  headingSuffix: '',
-  description: 'Building scalable e-commerce experiences optimized for customer acquisition and retention.',
-  ctaLabel: 'Visit the website ↗',
-  ctaHref: '#footer-consultation',
-  image: {
-    url: '/images/placeholder.png',
-    alternativeText: 'AlcoEaze',
+const DEFAULTS: CaseStudyDefaults = {
+  "hero": {
+    "__component": "sections.hero",
+    "variant": "compact",
+    "chip": "CASE STUDY",
+    "headlinePrefix": "AlcoEaze",
+    "headlineSerif": "Case Study",
+    "headlineSuffix": "",
+    "description": "",
+    "primaryCtaLabel": "",
+    "primaryCtaHref": "",
+    "secondaryCtaLabel": "",
+    "secondaryCtaHref": ""
   },
-};
-
-const CS_META = [
-  { title: 'INDUSTRY', description: 'Health & Wellness' },
-  { title: 'REGION', description: 'United States' },
-  { title: 'SERVICES', description: 'Shopify • CRO • E-Commerce' },
-  { title: 'STATUS', description: 'Delivered' },
-];
-
-const CS_CAPABILITIES: SvcCapabilitiesSection = {
-  __component: 'sections.svc-capabilities',
-  gridColumns: 'cols_2',
-  pill: 'CHALLENGES',
-  headingPrefix: 'The Problems Holding\nBack ',
-  headingSerif: 'Growth',
-  showCardCta: false,
-  capabilityItems: [
+  "intro": {
+    "__component": "sections.svc-intro",
+    "pill": "CASE STUDY OVERVIEW",
+    "headingPrefix": "Digital Solution for",
+    "headingSerif": "AlcoEaze",
+    "headingSuffix": "",
+    "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention.",
+    "ctaLabel": "Visit the website ↗",
+    "ctaHref": "#footer-consultation",
+    "metaItems": [
+      {
+        "title": "INDUSTRY",
+        "description": "Health & Wellness"
+      },
+      {
+        "title": "REGION",
+        "description": "United States"
+      },
+      {
+        "title": "SERVICES",
+        "description": "Shopify – CRO – E-Commerce"
+      }
+    ],
+    "clientOverviewPill": "OVERVIEW",
+    "clientOverviewHeadingPrefix": "Client",
+    "clientOverviewHeadingSerif": "Overview",
+    "clientOverviewCards": [
+      {
+        "icon": "heart",
+        "title": "AlcoEaze",
+        "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention."
+      },
+      {
+        "icon": "globe",
+        "title": "Shopify – CRO – E-Commerce",
+        "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+      }
+    ]
+  },
+  "meta": [
     {
-      icon: 'briefcase',
-      title: 'Business Challenges',
-      description: '• AlcoEaze - Walstar Technologies Skip to content We Do Things That Matter AlcoEaze E-Commerce Growth & Consumer Wellness AlcoEaze: Creating a Premium Shopify Experience We partnered with AlcoEaze to build a conversion-focused Shopify store that effectively c...\n• Conversion Rate Optimization (CRO)\n• Mobile-First Responsive Development',
+      "title": "INDUSTRY",
+      "description": "Health & Wellness"
     },
     {
-      icon: 'settings',
-      title: 'Technical Challenges',
-      description: '• Speed & Performance Optimization\n• Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.\n• As a health and wellness product, the website needed to establish credibility through ingredient transparency, scientific positioning, and customer-focused messaging.',
+      "title": "REGION",
+      "description": "United States"
     },
+    {
+      "title": "SERVICES",
+      "description": "Shopify – CRO – E-Commerce"
+    }
   ],
-};
-
-const CS_PROCESS: SvcProcessSection = {
-  __component: 'sections.svc-process',
-  pill: 'STRATEGY',
-  headingPrefix: 'Built Around ',
-  headingSerif: 'Measurable Results',
-  steps: [
-    { number: '01', title: 'Discovery &\nAudit', description: 'Designing intuitive customer journeys that improve engagement and increase sales.' },
-    { number: '02', title: 'UX & Architecture\nPlanning', description: 'Implementing technical SEO and speed improvements to support long-term growth.' },
-    { number: '03', title: 'Design &\nBranding', description: 'Prev NAMA Fred.ai Next Let’s Build your Digital Future Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help. Connect Us Scroll to Top Request a Quote Firs...' },
-    { number: '04', title: 'Core\nDevelopment', description: 'Business Name' },
-    { number: '05', title: 'SEO & Speed\nOptimization', description: 'Service Required Select Services Wordpress Shopify' },
-    { number: '06', title: 'QA & Launch\nSupport', description: 'Project details' },
-  ],
-};
-
-const CS_APPROACH: SvcApproachGridSection = {
-  __component: 'sections.svc-approach-grid',
-  pill: 'KEY CAPABILITIES',
-  headingPrefix: 'What the Project ',
-  headingSerif: 'Delivers',
-  description:
-    'The AlcoEaze engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-  cards: [
-    { icon: '✓', title: 'AlcoEaze - Walstar Technologies Skip to content We Do Things That Matter AlcoEaze E-Commerce Growth & Consumer Wellness AlcoEaze: Creating a Premium Shopify Experience We partnered with AlcoEaze to build a conversion-focused Shopify store that effectively c...' },
-    { icon: '✓', title: 'Conversion Rate Optimization (CRO)' },
-    { icon: '✓', title: 'Mobile-First Responsive Development' },
-    { icon: '✓', title: 'Speed & Performance Optimization' },
-    { icon: '✓', title: 'Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.' },
-    { icon: '✓', title: 'As a health and wellness product, the website needed to establish credibility through ingredient transparency, scientific positioning, and customer-focused messaging.' },
-    { icon: '✓', title: 'Client Overview' },
-    { icon: '✓', title: 'Business Challenges' },
-  ],
-};
-
-const CS_CTA: SvcCtaSection = {
-  __component: 'sections.svc-cta',
-  pill: "LET'S TALK",
-  headingPrefix: "Let's Build Your ",
-  headingSerif: 'Digital Future',
-  description1:
-    'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
-  btn2Label: 'Get a free consultation ↗',
-  btn2Href: '/contact',
+  "capabilities": {
+    "__component": "sections.svc-capabilities",
+    "gridColumns": "cols_2",
+    "pill": "CHALLENGES",
+    "headingPrefix": "The Problems Holding Back",
+    "headingSerif": "Growth",
+    "showCardCta": false,
+    "capabilityItems": [
+      {
+        "icon": "briefcase",
+        "title": "Business Challenges",
+        "description": "Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits."
+      }
+    ]
+  },
+  "outcomes": {
+    "__component": "sections.svc-capabilities",
+    "gridColumns": "cols_3",
+    "pill": "SERVICES WE DELIVERED",
+    "headingPrefix": "Our",
+    "headingSerif": "Services",
+    "showCardCta": false,
+    "capabilityItems": [
+      {
+        "icon": "layout",
+        "title": "Custom Shopify Store Development",
+        "description": ""
+      },
+      {
+        "icon": "palette",
+        "title": "Conversion Rate Optimization (CRO)",
+        "description": ""
+      },
+      {
+        "icon": "target",
+        "title": "Mobile-First Responsive Development",
+        "description": ""
+      },
+      {
+        "icon": "search",
+        "title": "Speed & Performance Optimization",
+        "description": ""
+      }
+    ]
+  },
+  "resultsSection": {
+    "__component": "sections.svc-approach-grid",
+    "pill": "RESULTS",
+    "headingPrefix": "The",
+    "headingSerif": "Impact",
+    "description": "Project outcomes described in the published case study.",
+    "cards": [
+      {
+        "icon": "award",
+        "title": "Strong Brand Positioning",
+        "description": "Established a modern wellness brand presence through product storytelling and premium visual design."
+      },
+      {
+        "icon": "shopping-cart",
+        "title": "Improved Conversion Experience",
+        "description": "Optimized product pages and subscription flows to create a smoother purchasing journey."
+      },
+      {
+        "icon": "gauge",
+        "title": "High-Performance Shopify Store",
+        "description": "Delivered a fast, responsive, mobile-optimized shopping experience."
+      },
+      {
+        "icon": "layers",
+        "title": "Scalable E-Commerce Foundation",
+        "description": "Built a flexible Shopify platform to support future product launches and marketing campaigns."
+      }
+    ]
+  },
+  "approach": {
+    "__component": "sections.svc-approach-grid",
+    "pill": "KEY CAPABILITIES",
+    "headingPrefix": "",
+    "headingSerif": "",
+    "description": "",
+    "cards": []
+  },
+  "cta": {
+    "__component": "sections.svc-cta",
+    "pill": "LET'S TALK",
+    "headingPrefix": "Let's Build Your",
+    "headingSerif": "Digital Future",
+    "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+    "btn1Label": "Connect Us ↗",
+    "btn1Href": "#footer-consultation",
+    "btn2Label": "Get a free consultation ↗",
+    "btn2Href": "/contact"
+  }
 };
 
 export function AlcoEazeScreen({
@@ -126,15 +176,7 @@ export function AlcoEazeScreen({
       data={data}
       page={page}
       defaultLayout="layout_2"
-      defaults={{
-        hero: CS_HERO,
-        intro: CS_INTRO,
-        meta: CS_META,
-        capabilities: CS_CAPABILITIES,
-        process: CS_PROCESS,
-        approach: CS_APPROACH,
-        cta: CS_CTA,
-      }}
+      defaults={DEFAULTS}
     />
   );
 }
