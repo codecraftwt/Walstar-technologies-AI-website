@@ -93,7 +93,7 @@ const PACKAGES = [
   {
     name: 'Starter',
     price: '$299',
-    sub: '20 Products · 5–7 Days Delivery',
+    sub: '20 Products | 5-7 Days Delivery',
     popular: false,
     cta: 'Choose Starter',
     features: [
@@ -106,13 +106,13 @@ const PACKAGES = [
       { label: 'WhatsApp Integration', included: false },
       { label: 'Inventory Management Setup', included: false },
       { label: 'SEO Optimization Plus', included: false },
-      { label: '1 Revision Round · 7 Days Support', included: true },
+      { label: '1 Revision Round | 7 Days Support', included: true },
     ],
   },
   {
     name: 'Business',
     price: '$499',
-    sub: '50 Products · 10–14 Days Delivery',
+    sub: '50 Products | 10-14 Days Delivery',
     popular: true,
     cta: 'Choose Business',
     features: [
@@ -125,13 +125,13 @@ const PACKAGES = [
       { label: 'Inventory Management Setup', included: true },
       { label: 'Security & Backup', included: true },
       { label: 'SEO Optimization Plus', included: false },
-      { label: '2 Revision Rounds · 15 Days Support', included: true },
+      { label: '2 Revision Rounds | 15 Days Support', included: true },
     ],
   },
   {
     name: 'Professional',
     price: '$699',
-    sub: '100 Products · 14–21 Days Delivery',
+    sub: '100 Products | 14-21 Days Delivery',
     popular: false,
     cta: 'Choose Professional',
     features: [
@@ -143,7 +143,7 @@ const PACKAGES = [
       { label: 'WhatsApp Integration', included: true },
       { label: 'Inventory Management Setup', included: true },
       { label: 'Security & Backup', included: true },
-      { label: '3 Revision Rounds · 30 Days Support', included: true },
+      { label: '3 Revision Rounds | 30 Days Support', included: true },
     ],
   },
 ];
@@ -171,7 +171,7 @@ const FAQS = [
   },
   {
     q: '6. How long does it take to launch an eCommerce website?',
-    a: 'Depending on the package and project requirements, most eCommerce websites are completed within 5–21 days.',
+    a: 'Depending on the package and project requirements, most eCommerce websites are completed within 5-21 days.',
   },
 ];
 
@@ -266,7 +266,7 @@ export function EcommerceRetailScreen({
                     key={item}
                     className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-4 py-1.5 text-[0.85rem] font-medium text-[var(--color-ink)] shadow-xs"
                   >
-                    <span className="font-bold text-[var(--color-brand-blue)]">✓</span>
+                    <span className="font-bold text-[var(--color-brand-blue)]">&#10003;</span>
                     {item}
                   </span>
                 ))}
@@ -308,7 +308,7 @@ export function EcommerceRetailScreen({
               </h2>
               <p className="mt-4 max-w-[54ch] text-[1rem] leading-[1.65] text-[var(--color-body-text)]">
                 We design high-converting websites for online stores, retail brands, wholesalers,
-                and eCommerce businesses — built to attract customers, showcase products, and
+                and eCommerce businesses - built to attract customers, showcase products, and
                 increase online sales globally.
               </p>
 
@@ -383,7 +383,7 @@ export function EcommerceRetailScreen({
                 Our eCommerce &amp; Retail Website Portfolio
               </h2>
               <p className="mt-3 max-w-[60ch] text-[1rem] text-[var(--color-body-text)]">
-                Explore some of the high-performing eCommerce and retail websites we’ve designed and
+                Explore some of the high-performing eCommerce and retail websites we've designed and
                 developed for online stores, retail brands, and growing businesses.
               </p>
             </div>
@@ -512,7 +512,7 @@ export function EcommerceRetailScreen({
                               : ''
                           }`}
                         >
-                          {feat.included ? '✓' : '–'}
+                          {feat.included ? '&#10003;' : '-'}
                         </span>
                         {feat.label}
                       </li>
@@ -578,7 +578,7 @@ export function EcommerceRetailScreen({
                   Ready to launch or scale your eCommerce store?
                 </h2>
                 <p className="mt-3 max-w-[46ch] text-[var(--color-text-on-dark)]">
-                  Tell us about your products and goals, and we’ll send a tailored plan within one
+                  Tell us about your products and goals, and we'll send a tailored plan within one
                   business day.
                 </p>
               </div>

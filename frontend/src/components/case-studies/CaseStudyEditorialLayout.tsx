@@ -409,32 +409,40 @@ export function CaseStudyEditorialLayout({
             ) : null}
 
             {/* Key Capabilities */}
-            <div id="capabilities" className="border-t border-[#cbd5e1] pt-10">
-              <span className="section-pill">KEY CAPABILITIES</span>
-              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
-                {capabilitiesHeading}
-              </h2>
+            {capabilitiesList.length > 0 || capabilitiesSummary.trim().length > 0 ? (
+              <div id="capabilities" className="border-t border-[#cbd5e1] pt-10">
+                <span className="section-pill">KEY CAPABILITIES</span>
+                {capabilitiesHeading ? (
+                  <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                    {capabilitiesHeading}
+                  </h2>
+                ) : null}
 
-              <div className="mt-6 rounded-2xl bg-[#edf6ff] p-6 sm:p-8">
-                <p className="text-sm leading-relaxed text-[#3d4659] sm:text-[15px]">
-                  {capabilitiesSummary}
-                </p>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                {capabilitiesList.map((cap, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-3 rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-medium text-[#0b1d36]"
-                  >
-                    <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#edf6ff] text-xs font-bold text-[#41A3FF]">
-                      ✓
-                    </span>
-                    <span>{cap}</span>
+                {capabilitiesSummary.trim().length > 0 ? (
+                  <div className="mt-6 rounded-2xl bg-[#edf6ff] p-6 sm:p-8">
+                    <p className="text-sm leading-relaxed text-[#3d4659] sm:text-[15px]">
+                      {capabilitiesSummary}
+                    </p>
                   </div>
-                ))}
+                ) : null}
+
+                {capabilitiesList.length > 0 ? (
+                  <div className="mt-6 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                    {capabilitiesList.map((cap, idx) => (
+                      <div
+                        key={idx}
+                        className="flex items-center gap-3 rounded-xl border border-[#cbd5e1] bg-white px-4 py-3 text-sm font-medium text-[#0b1d36]"
+                      >
+                        <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#edf6ff] text-xs font-bold text-[#41A3FF]">
+                          ✓
+                        </span>
+                        <span>{cap}</span>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
               </div>
-            </div>
+            ) : null}
           </div>
         </div>
       </section>

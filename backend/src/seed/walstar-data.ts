@@ -18,7 +18,7 @@
     { label: 'About Us', href: '/about-us', hasDropdown: false },
     { label: 'Contact', href: '/contact', hasDropdown: false },
   ],
-  headerCtaLabel: 'Book a strategy call ?',
+  headerCtaLabel: 'Book a strategy call',
   headerCtaHref: '/contact',
   tagline: 'AI-Powered Innovation  Digital Solutions  Business Growth',
   heroTitle: 'AI-Powered Software, Apps & Websites That Grow Your Business',
@@ -29,11 +29,11 @@
     'Results-driven digital agency building secure, scalable solutions for global businesses.',
   footerNewsletterTitle: 'Have Project in mind?',
   footerNewsletterSubtitle: "Let's create something great",
-  footerNewsletterButtonLabel: 'Free Consultation ?',
+  footerNewsletterButtonLabel: 'Free Consultation',
   footerBigPrefix: 'Build',
   footerBigSerif: 'AI Products',
   footerBigSuffix: 'that actually Ships.',
-  footerCtaLabel: 'Contact Now ?',
+  footerCtaLabel: 'Contact Now',
   footerCtaHref: '/contact',
   footerPrimaryLinks: [
     { label: 'Home', href: '/', hasDropdown: false },
@@ -60,7 +60,7 @@ const SHARED_PARTNER_LOGOS = [
     image: { url: '/images/partners/bigcommerce.png', alternativeText: 'BIGCOMMERCE' },
   },
   {
-    name: '? shopify partner',
+    name: 'shopify partner',
     image: { url: '/images/partners/shopify.png', alternativeText: 'Shopify Partner' },
   },
   {
@@ -72,7 +72,7 @@ const SHARED_PARTNER_LOGOS = [
     image: { url: '/images/partners/razorpay.png', alternativeText: 'Razorpay' },
   },
   {
-    name: '? Certified',
+    name: 'Certified',
     image: { url: '/images/partners/certified.png', alternativeText: 'Certified' },
   },
   {
@@ -88,7 +88,7 @@ const SHARED_TRUSTED_LOGOS = [
   { name: 'CENTURY' },
   { name: '' },
   { name: 'GLN' },
-  { name: '? HOT' },
+  { name: 'HOT' },
   { name: 'WebWorks' },
 ];
 
@@ -138,7 +138,7 @@ const SHARED_CTA_BAND = {
   pill: 'CTA',
   heading: 'Still have a question?',
   subheading: 'Our team is happy to help.',
-  buttonLabel: 'Talk to Our Team ?',
+  buttonLabel: 'Talk to Our Team',
   buttonHref: '#',
 };
 
@@ -271,7 +271,7 @@ export const INITIAL_SERVICES = [
     isWide: true,
     description:
       'Build AI-powered applications, intelligent agents, chatbots, and automated workflows that reduce repetitive work and improve business efficiency.',
-    icon: '?',
+    icon: '✦',
     image: {
       url: 'https://res.cloudinary.com/dwwykeft2/image/upload/v1794897929/Collaborative_AI_in_a_Modern_Office_1_59e5ed1401.png',
       alternativeText: 'AI Solutions & Business Automation',
@@ -287,7 +287,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Get discovered, attract the right visitors, and turn measurable campaign performance into qualified leads.',
-    icon: '?',
+    icon: '◀',
     themeVariant: 'b' as const,
     order: 2,
   },
@@ -299,7 +299,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Make complex operations feel simple with custom ERP, CRM, inventory, and connected business systems.',
-    icon: '?',
+    icon: '▣',
     themeVariant: 'c' as const,
     order: 3,
   },
@@ -311,7 +311,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Launch fast, secure websites and scalable SaaS products, with visibility and performance built in from day one.',
-    icon: '?',
+    icon: '◉',
     themeVariant: 'd' as const,
     order: 4,
   },
@@ -323,7 +323,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Reach customers wherever they are with intuitive Android and iOS apps, dependable integrations, and a scalable foundation.',
-    icon: '??',
+    icon: '📱',
     themeVariant: 'a' as const,
     order: 5,
   },
@@ -335,7 +335,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Create smooth digital shopping experiences with B2B portals and the payment, shipping, and inventory tools you need.',
-    icon: '??',
+    icon: '🛍',
     themeVariant: 'b' as const,
     order: 6,
   },
@@ -347,7 +347,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Ship with confidence using secure cloud foundations and smarter deployments that keep applications fast, stable.',
-    icon: '?',
+    icon: '☁',
     themeVariant: 'c' as const,
     order: 7,
   },
@@ -359,7 +359,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Protect your systems and keep applications healthy, secure, and reliable with responsive ongoing technical support.',
-    icon: '??',
+    icon: '🛡',
     themeVariant: 'd' as const,
     order: 8,
   },
@@ -371,7 +371,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Turn user research and testing into clear, on-brand experiences designed to earn sign-ups, sales.',
-    icon: '?',
+    icon: '✏',
     themeVariant: 'a' as const,
     order: 9,
   },
@@ -384,7 +384,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Extend your team without the hiring burden. Work with us as a confidential delivery partner, or add dedicated developers to your own workflow.',
-    icon: '??',
+    icon: '👥',
     themeVariant: 'b' as const,
     order: 10,
   },
@@ -396,7 +396,7 @@ export const INITIAL_SERVICES = [
     isWide: false,
     description:
       'Enhance your Amazon product listings with compelling A+ Content, engaging Brand Stories, and professional Brand Stores that build trust, showcase your brand, and drive more conversions.',
-    icon: '??',
+    icon: '🛍',
     themeVariant: 'a' as const,
     order: 11,
   },
@@ -980,9 +980,9 @@ export const INITIAL_PAGES = [
         headlineSuffix: '',
         description:
           'Your Technology Partner for AI-Powered Software Development & Digital Growth.\nWalstar Technologies helps startups, SMEs, and enterprises build intelligent AI\nsolutions, scalable software, high-performance websites, and digital experiences\nthat turn business ideas into measurable results.',
-        primaryCtaLabel: 'Get a Free Consultation ?',
+        primaryCtaLabel: 'Get a Free Consultation',
         primaryCtaHref: '#',
-        secondaryCtaLabel: 'View Our Work ?',
+        secondaryCtaLabel: 'View Our Work',
         secondaryCtaHref: '#',
       },
       {
@@ -1035,7 +1035,7 @@ export const INITIAL_PAGES = [
         overlapBannerTitle: "Have a Project in Mind? Let's Build It Together.",
         overlapBannerDescription:
           "Whether you're planning an AI solution, developing custom business software, modernizing an existing application, or improving your digital growth, Walstar Technologies can help you explore the right approach. Tell us what you want to achieve. We'll discuss your requirements and the next steps.",
-        overlapBannerCtaLabel: 'Discuss Your Project ?',
+        overlapBannerCtaLabel: 'Discuss Your Project',
         overlapBannerCtaHref: '/contact',
       },
       {
@@ -1078,7 +1078,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Business Results.',
         subtitle:
           'Selected technology projects built where clean engineering meets measurable business impact, reliability and data-led performance.',
-        ctaLabel: 'View All Case Studies ?',
+        ctaLabel: 'View All Case Studies',
         ctaHref: '#',
         showAllCaseStudies: true,
         ctaBannerTitle: "Let's Turn Your Idea Into Something Exceptional.",
@@ -1186,14 +1186,14 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero' as const,
         variant: 'compact' as const,
-        chip: '? About Us',
+        chip: 'About Us',
         headlinePrefix: 'Building Digital',
         headlineSerif: 'Experiences',
         headlineSuffix: '\nThat Move Business Forward.',
       },
       {
         __component: 'sections.who-we-are' as const,
-        pill: '? Who we are',
+        pill: 'Who we are',
         headingPrefix: 'A trusted partner for\n',
         headingSerif: 'whats next',
         description: [
@@ -1205,7 +1205,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.journey-stats' as const,
-        pill: '? The Walstar Way',
+        pill: 'The Walstar Way',
         headingPrefix: 'From first idea to\n',
         headingSerif: 'lasting impact',
         description:
@@ -1242,7 +1242,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.solutions-grid' as const,
-        pill: '? What we do',
+        pill: 'What we do',
         headingPrefix: 'Digital solutions',
         headingSerif: 'Scale',
         subtitle:
@@ -1315,7 +1315,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.why-choose' as const,
-        pill: '? Why choose Walstar',
+        pill: 'Why choose Walstar',
         headingPrefix: 'Built different. ',
         headingSerif: 'Built\nfor impact.',
         reasons: [
@@ -1371,7 +1371,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.vision-mission' as const,
-        pill: '? Our Purpose',
+        pill: 'Our Purpose',
         headingPrefix: 'Shaping the',
         headingSerif: 'future',
         headingSuffix: '\ntogether',
@@ -1379,7 +1379,7 @@ export const INITIAL_PAGES = [
         visionTitle: 'Our Vision',
         visionDescription:
           'To become a trusted global technology partner by delivering innovative digital solutions that shape the future of businesses.',
-        visionCtaLabel: 'Work With Us ?',
+        visionCtaLabel: 'Work With Us',
         visionCtaHref: '/contact',
         missionIcon: '?',
         missionTitle: 'Our Mission',
@@ -1388,7 +1388,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.team-showcase' as const,
-        pill: '? Our Leadership',
+        pill: 'Our Leadership',
         headingPrefix: 'We do things that\n',
         headingSerif: 'matter',
         executiveLabel: 'Executive Team',
@@ -1589,7 +1589,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ?',
+        buttonLabel: 'Connect With Us',
         buttonHref: '/contact',
       },
     ],
@@ -1644,7 +1644,7 @@ export const INITIAL_PAGES = [
         formTitle: "Let's Get Started",
         formSubtitle:
           'Receive a free consultation for your project to discuss ideas, solutions, and next steps.',
-        formButtonLabel: 'Send Message ?',
+        formButtonLabel: 'Send Message',
         formSource: 'contact-page',
         budgetOptions: CONTACT_BUDGET_OPTIONS,
         serviceOptions: CONTACT_INTEREST_OPTIONS,
@@ -1655,7 +1655,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ?',
+        buttonLabel: 'Connect With Us',
         buttonHref: '#',
       },
     ],
@@ -1699,7 +1699,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ?',
+        buttonLabel: 'Connect With Us',
         buttonHref: '/contact',
       },
     ],
@@ -1723,14 +1723,14 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero' as const,
         variant: 'compact' as const,
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: '',
         headlineSerif: 'AI',
         headlineSuffix: 'Solutions &\nBusiness Automation',
         },
       {
         __component: 'sections.svc-intro' as const,
-        pill: '? AI Solutions & Business Automation',
+        pill: 'AI Solutions & Business Automation',
         headingPrefix: 'AI Agents and Automation that cut\n',
         headingSerif: 'Manual Work',
         headingSuffix: 'and bring in\nmore Leads',
@@ -1740,12 +1740,12 @@ export const INITIAL_PAGES = [
           url: 'https://res.cloudinary.com/dwwykeft2/image/upload/v1794897929/Collaborative_AI_in_a_Modern_Office_1_59e5ed1401.png',
           alternativeText: 'AI Solutions & Business Automation',
         },
-        ctaLabel: 'Get a Free AI Consultation ?',
+        ctaLabel: 'Get a Free AI Consultation',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-challenges' as const,
-        pill: '? AI Solutions & Business Automation',
+        pill: 'AI Solutions & Business Automation',
         headingPrefix: 'Turn everyday Business challenges\ninto',
         headingSerif: 'Intelligent Solutions',
         description1:
@@ -1754,22 +1754,22 @@ export const INITIAL_PAGES = [
           "Walstar designs and builds AI solutions that connect to your website, CRM, WhatsApp and internal tools. We don't sell AI as a buzzword. We start with a business problem, such as missed leads or hours of manual data entry, and build the smallest solution that solves it. Because we also build and run our own AI products, we know what works in real businesses and what only works in a demo.",
         challengeItems: [
           {
-            icon: '?',
+            icon: '◷',
             title: 'Slow replies',
             description: 'Leads go cold while they wait for an answer.',
           },
           {
-            icon: '?',
+            icon: '⚙',
             title: 'Repeated manual tasks',
             description: 'Hours lost to data entry and routine follow-ups.',
           },
           {
-            icon: '?',
+            icon: '✲',
             title: 'Scattered data',
             description: 'Information spread across tools and teams.',
           },
           {
-            icon: '?',
+            icon: '☻',
             title: 'Processes that depend on one person',
             description: 'Work stops when that person is unavailable.',
           },
@@ -1777,7 +1777,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-capabilities' as const,
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'What we',
         headingSerif: 'Build',
         showCardCta: false,
@@ -1859,40 +1859,40 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits' as const,
-        pill: '? Benefits',
+        pill: 'Benefits',
         headingPrefix: 'What an AI Automation do',
         headingSerif: '\nfor Your Business?',
         benefitItems: [
           {
-            icon: '?',
+            icon: '◷',
             title: 'Save Time on Repetitive Tasks',
             description:
               'Automate routine activities and reduce the need for manual intervention across everyday workflows.',
             isDark: false,
           },
           {
-            icon: '?',
+            icon: '☺',
             title: 'Improve Customer Engagement',
             description:
               'Automate routine activities and reduce the need for manual intervention across everyday workflows.',
             isDark: true,
           },
           {
-            icon: '?',
+            icon: '◎',
             title: 'Streamline Business Operations',
             description:
               'Connect systems, reduce unnecessary handoffs, and make business processes more consistent.',
             isDark: false,
           },
           {
-            icon: '?',
+            icon: '◍',
             title: 'Make Better-Informed Decisions',
             description:
               'Use available business data to identify patterns, generate insights, and support decision-making.',
             isDark: false,
           },
           {
-            icon: '?',
+            icon: '▣',
             title: 'Scale With Greater Efficiency',
             description:
               'Build automation workflows that can adapt as your business, customer base, and operational needs grow.',
@@ -1902,7 +1902,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process' as const,
-        pill: '? How we work',
+        pill: 'How we work',
         headingPrefix: 'Our AI Development &',
         headingSerif: '\nAutomation Process',
         steps: [
@@ -1940,7 +1940,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach' as const,
-        pill: '? Our Approach',
+        pill: 'Our Approach',
         headingPrefix: 'AI Solutions Built Around',
         headingSerif: '\nYour Business',
         description1:
@@ -1958,14 +1958,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta' as const,
-        pill: "? Let's Talk",
+        pill: "Let's Talk",
         headingPrefix: 'Ready to Make Your',
         headingSerif: 'Business Smarter?',
         description1:
           'Discover how AI solutions and business automation can help simplify your operations, improve customer experiences, and unlock new opportunities for growth.',
         description2:
           "Let's discuss your goals and find the right solution for your business.",
-        btn1Label: 'Discuss Your AI Project ?',
+        btn1Label: 'Discuss Your AI Project',
         btn1Href: '#',
       },
       {
@@ -1973,7 +1973,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ?',
+        buttonLabel: 'Connect With Us',
         buttonHref: '/contact',
       },
     ],
@@ -1997,7 +1997,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero' as const,
         variant: 'compact' as const,
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'Custom Software Built',
         headlineSerif: 'for Your Business',
         headlineSuffix: '',
@@ -2005,7 +2005,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro' as const,
-        pill: '? Designed to Scale',
+        pill: 'Designed to Scale',
         headingPrefix: 'Build ',
         headingSerif: 'Custom Software',
         headingSuffix: ' That\nWorks the Way Your Business\nWorks',
@@ -2015,12 +2015,12 @@ export const INITIAL_PAGES = [
           url: '/images/placeholder.png',
           alternativeText: 'Custom Software Built for Your Business',
         },
-        ctaLabel: 'Discuss Your Software Project ?',
+        ctaLabel: 'Discuss Your Software Project',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities' as const,
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'Custom Software Solutions for\nBetter',
         headingSerif: 'Business Management',
         headingSuffix: '',
@@ -2100,14 +2100,14 @@ export const INITIAL_PAGES = [
             title: 'Ready To Build Software Around Your Business?',
             description: '',
             isDark: false,
-            ctaLabel: 'Discuss Your Project ?',
+            ctaLabel: 'Discuss Your Project',
             ctaHref: '#',
           },
         ],
       },
       {
         __component: 'sections.svc-benefits' as const,
-        pill: '? Benefits',
+        pill: 'Benefits',
         headingPrefix: 'How Custom Software\n',
         headingSerif: 'Helps Your Business',
         benefitItems: [
@@ -2171,7 +2171,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process' as const,
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our Custom Software\n',
         headingSerif: 'Development Process',
         steps: [
@@ -2221,7 +2221,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '? Our Approach',
+        pill: 'Our Approach',
         headingPrefix: 'Software Designed Around\n',
         headingSerif: 'Your Business Requirements',
         description:
@@ -2238,12 +2238,12 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta' as const,
-        pill: "? Let's Talk",
+        pill: "Let's Talk",
         headingPrefix: 'Ready to Build Software\n',
         headingSerif: 'Around Your Business?',
         description1:
           'Let\'s discuss your business challenges, understand your requirements, and explore\nhow custom software can simplify your operations and support your growth.',
-        btn1Label: 'Discuss Your Software Project ?',
+        btn1Label: 'Discuss Your Software Project',
         btn1Href: '#',
       },
       {
@@ -2251,7 +2251,7 @@ export const INITIAL_PAGES = [
         pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
-        buttonLabel: 'Connect With Us ?',
+        buttonLabel: 'Connect With Us',
         buttonHref: '#',
       },
     ],
@@ -2285,7 +2285,7 @@ export const INITIAL_PAGES = [
           '',
           'Add, reorder, or customize sections inside Strapi Content Manager -> Page, publish your changes, and Next.js automatically renders the updated layout.',
         ].join('\n'),
-        ctaLabel: 'Back to Homepage ?',
+        ctaLabel: 'Back to Homepage',
         ctaHref: '/',
       },
       {
@@ -2311,7 +2311,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'Digital Marketing &',
         headlineSerif: 'Performance Growth',
         headlineSuffix: '',
@@ -2319,7 +2319,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? Growth & Visibility',
+        pill: 'Growth & Visibility',
         headingPrefix: 'SEO, AI Search Visibility &',
         headingSerif: 'Performance Marketing',
         headingSuffix: '',
@@ -2329,12 +2329,12 @@ export const INITIAL_PAGES = [
           url: '/images/services/digital-marketing.png',
           alternativeText: 'Marketing team reviewing performance dashboards',
         },
-        ctaLabel: 'Free AI & SEO Audit ?',
+        ctaLabel: 'Free AI & SEO Audit',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? What we do',
+        pill: 'What we do',
         headingPrefix: 'Digital Strategies Designed to\n',
         headingSerif: 'Drive Business Growth',
         headingSuffix: '',
@@ -2441,14 +2441,14 @@ export const INITIAL_PAGES = [
             description:
               "Let's grow your online presence and generate more qualified leads.",
             isDark: false,
-            ctaLabel: 'Get Started ?',
+            ctaLabel: 'Get Started',
             ctaHref: '#',
           },
         ],
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Benefits',
+        pill: 'Benefits',
         headingPrefix: 'How Digital Marketing Helps\nYour Business ',
         headingSerif: 'Grow',
         benefitItems: [
@@ -2491,7 +2491,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? How we work',
+        pill: 'How we work',
         headingPrefix: 'Our Digital Marketing\n',
         headingSerif: 'Process',
         steps: [
@@ -2529,7 +2529,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach',
-        pill: '? Your goals first',
+        pill: 'Your goals first',
         headingPrefix: 'Digital Growth Strategies\nTailored to ',
         headingSerif: 'Your Business',
         description1:
@@ -2547,12 +2547,12 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Ready to Turn Your Digital\nPresence Into ',
         headingSerif: 'Business Growth?',
         description1:
           "Let's identify the right opportunities to improve your online visibility, reach your\ntarget audience, and generate more meaningful business inquiries.",
-        btn1Label: 'Discuss Your Growth Strategy ?',
+        btn1Label: 'Discuss Your Growth Strategy',
         btn1Href: '#',
       },
       {
@@ -2578,7 +2578,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'Web & SaaS\n',
         headlineSerif: 'Product Development',
         headlineSuffix: '',
@@ -2586,7 +2586,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? Web & SaaS',
+        pill: 'Web & SaaS',
         headingPrefix: 'Build Powerful Web Experiences\n and ',
         headingSerif: 'Scalable SaaS Products',
         headingSuffix: '',
@@ -2596,12 +2596,12 @@ export const INITIAL_PAGES = [
           url: '/images/services/web-saas.png',
           alternativeText: 'Team working with web application dashboards',
         },
-        ctaLabel: 'Discuss Your Web Project ?',
+        ctaLabel: 'Discuss Your Web Project',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'Web & SaaS Solutions\n Designed for ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -2686,7 +2686,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Benefits',
+        pill: 'Benefits',
         headingPrefix: 'How Web & SaaS Development\n Helps Your ',
         headingSerif: 'Business Grow',
         benefitItems: [
@@ -2729,7 +2729,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our Web & SaaS Product\n',
         headingSerif: 'Development Process',
         steps: [
@@ -2773,7 +2773,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '? Our Approach',
+        pill: 'Our Approach',
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Flexibility & Growth',
         description:
@@ -2790,14 +2790,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Have an Idea for Your\n Next ',
         headingSerif: 'Digital Product?',
         description1:
           "Whether you're planning a new website, launching a SaaS startup, or improving an existing web application,\n Walstar Technologies can help turn your idea into a functional digital product.\n Let's discuss your vision, explore the possibilities, and plan the right development approach for your business.",
-        btn1Label: 'Discuss Your Project ?',
+        btn1Label: 'Discuss Your Project',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ?',
+        btn2Label: 'Contact Our Team',
         btn2Href: '#',
       },
       {
@@ -2823,7 +2823,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'Mobile App\n',
         headlineSerif: 'Development',
         headlineSuffix: '',
@@ -2831,7 +2831,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? Mobile App Development',
+        pill: 'Mobile App Development',
         headingPrefix: 'Build Powerful Mobile Apps That\n Connect ',
         headingSerif: 'Your Business With\n',
         headingSuffix: 'Customers',
@@ -2841,12 +2841,12 @@ export const INITIAL_PAGES = [
           url: '/images/services/mobile-app.png',
           alternativeText: 'Person holding a smartphone showing app analytics',
         },
-        ctaLabel: 'Discuss Your App Project ?',
+        ctaLabel: 'Discuss Your App Project',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'Mobile App Solutions Designed\n Around ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -2941,7 +2941,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Benefits',
+        pill: 'Benefits',
         headingPrefix: 'Our Mobile App\n',
         headingSerif: 'Development Process',
         benefitItems: [
@@ -2984,7 +2984,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our Mobile App\n',
         headingSerif: 'Development Process',
         steps: [
@@ -3034,7 +3034,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '? Our Approach',
+        pill: 'Our Approach',
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Usability & Scalability',
         description:
@@ -3052,14 +3052,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Mobile App?',
         description1:
           "Let's turn your idea into a mobile experience that helps your business connect\n with customers, simplify operations, and create new opportunities for growth.",
-        btn1Label: 'Discuss Your Project ?',
+        btn1Label: 'Discuss Your Project',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ?',
+        btn2Label: 'Contact Our Team',
         btn2Href: '#',
       },
       {
@@ -3085,7 +3085,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'ECommerce &\n',
         headlineSerif: 'Shopify Solutions',
         headlineSuffix: '',
@@ -3093,7 +3093,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? ECommerce Solutions',
+        pill: 'ECommerce Solutions',
         headingPrefix: 'Build an Online Store\nReady for ',
         headingSerif: "What's Next",
         headingSuffix: '',
@@ -3103,12 +3103,12 @@ export const INITIAL_PAGES = [
           url: '/images/case-studies/jockey-australia.jpg',
           alternativeText: 'Online store and eCommerce shopping experience',
         },
-        ctaLabel: 'Discuss Your Store ?',
+        ctaLabel: 'Discuss Your Store',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'E-Commerce Solutions Designed\nAround ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -3193,7 +3193,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Solutions',
+        pill: 'Solutions',
         headingPrefix: 'eCommerce Solutions\n',
         headingSerif: 'We Build',
         benefitItems: [
@@ -3249,7 +3249,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our eCommerce\n',
         headingSerif: 'Development Process',
         steps: [
@@ -3299,7 +3299,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '? Our Approach',
+        pill: 'Our Approach',
         headingPrefix: 'Built for Seamless Shopping &\nReliable ',
         headingSerif: 'Store Management',
         description:
@@ -3319,14 +3319,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Ready to Take Your\n',
         headingSerif: 'Business Online?',
         description1:
           "Whether you're launching a new Shopify store or upgrading an existing eCommerce platform,\nlet's discuss how we can build a seamless online shopping experience for your customers.",
-        btn1Label: 'Discuss Your Store ?',
+        btn1Label: 'Discuss Your Store',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ?',
+        btn2Label: 'Contact Our Team',
         btn2Href: '#',
       },
       {
@@ -3352,7 +3352,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'Amazon EBC &\n',
         headlineSerif: 'Brand Content',
         headlineSuffix: '',
@@ -3360,7 +3360,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? Amazon Brand & Marketplace',
+        pill: 'Amazon Brand & Marketplace',
         headingPrefix: 'Helping Brands Build a\n',
         headingSerif: 'Stronger Presence',
         headingSuffix: ' on Amazon',
@@ -3370,12 +3370,12 @@ export const INITIAL_PAGES = [
           url: '/images/case-studies/jockey-australia.jpg',
           alternativeText: 'Amazon EBC and Brand Store creative design',
         },
-        ctaLabel: 'Discuss Your Project ?',
+        ctaLabel: 'Discuss Your Project',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'Amazon Marketplace Solutions\nDesigned ',
         headingSerif: 'Around Your Brand',
         headingSuffix: '',
@@ -3460,7 +3460,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Solutions',
+        pill: 'Solutions',
         headingPrefix: 'Amazon Brand Store\nSolutions ',
         headingSerif: 'We Build',
         benefitItems: [
@@ -3516,7 +3516,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our Amazon Marketplace\n',
         headingSerif: 'Development Process',
         steps: [
@@ -3566,7 +3566,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '? Our Approach',
+        pill: 'Our Approach',
         headingPrefix: 'Built for Seamless Shopping &\nReliable ',
         headingSerif: 'Store Management',
         description:
@@ -3586,14 +3586,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Ready to Strengthen Your\n',
         headingSerif: 'Amazon Brand Presence?',
         description1:
           "Whether you're launching new A+ Content, building an Amazon Brand Store, or refreshing your\nproduct catalog, let's discuss how we can elevate your brand on Amazon.",
-        btn1Label: 'Discuss Your Project ?',
+        btn1Label: 'Discuss Your Project',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ?',
+        btn2Label: 'Contact Our Team',
         btn2Href: '#',
       },
       {
@@ -3619,7 +3619,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'Cloud, DevOps &\n',
         headlineSerif: 'Platform Engineering',
         headlineSuffix: '',
@@ -3627,7 +3627,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? Cloud & DevOps Engineering',
+        pill: 'Cloud & DevOps Engineering',
         headingPrefix: 'Powering Your Applications with\nReliable ',
         headingSerif: 'Cloud Infrastructure',
         headingSuffix: '',
@@ -3637,12 +3637,12 @@ export const INITIAL_PAGES = [
           url: '/images/contact-keyboard.jpg',
           alternativeText: 'Cloud infrastructure and DevOps engineering',
         },
-        ctaLabel: 'Discuss Your Cloud Project ?',
+        ctaLabel: 'Discuss Your Cloud Project',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'Reliable Cloud Infrastructure for\n',
         headingSerif: 'Growing Businesses',
         headingSuffix: '',
@@ -3739,7 +3739,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Solutions',
+        pill: 'Solutions',
         headingPrefix: 'Cloud & DevOps\nSolutions We Help\n',
         headingSerif: 'Businesses Implement',
         benefitItems: [
@@ -3795,7 +3795,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our Cloud & DevOps\n',
         headingSerif: 'Implementation Process',
         steps: [
@@ -3845,7 +3845,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '? Technologies',
+        pill: 'Technologies',
         headingPrefix: 'Technologies & Platforms\n',
         headingSerif: 'We Work With',
         description:
@@ -3877,14 +3877,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Ready to Improve Your\n',
         headingSerif: 'Cloud Infrastructure?',
         description1:
           "Whether you're migrating to the cloud, automating deployments, or improving platform reliability,\nlet's discuss how we can build a scalable cloud foundation for your business.",
-        btn1Label: 'Discuss Your Project ?',
+        btn1Label: 'Discuss Your Project',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ?',
+        btn2Label: 'Contact Our Team',
         btn2Href: '#',
       },
       {
@@ -3910,7 +3910,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'Cybersecurity &\n',
         headlineSerif: 'Managed IT Services',
         headlineSuffix: '',
@@ -3918,7 +3918,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? Cybersecurity & Managed IT',
+        pill: 'Cybersecurity & Managed IT',
         headingPrefix: 'Keep Your Business Technology\nSecure, ',
         headingSerif: 'Supported & Running',
         headingSuffix: '',
@@ -3928,12 +3928,12 @@ export const INITIAL_PAGES = [
           url: '/images/contact-hero-building.jpg',
           alternativeText: 'Cybersecurity and managed IT operations',
         },
-        ctaLabel: 'Discuss Your IT Needs ?',
+        ctaLabel: 'Discuss Your IT Needs',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'Our Cybersecurity &\n',
         headingSerif: 'Managed IT Services',
         headingSuffix: '',
@@ -3981,7 +3981,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Solutions',
+        pill: 'Solutions',
         headingPrefix: 'Cybersecurity & IT\nSolutions We Help\n',
         headingSerif: 'Businesses Implement',
         benefitItems: [
@@ -4021,7 +4021,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our IT Security &\n',
         headingSerif: 'Support Process',
         steps: [
@@ -4071,7 +4071,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: '? Technologies',
+        pill: 'Technologies',
         headingPrefix: 'Technologies &\n',
         headingSerif: 'IT Solutions',
         description:
@@ -4096,14 +4096,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Give Your Business a More\n',
         headingSerif: 'Secure IT Foundation',
         description1:
           "Whether you're looking to strengthen data protection, automate backups, or get dependable IT support,\nlet's discuss how we can keep your systems secure and running smoothly.",
-        btn1Label: 'Discuss IT Security ?',
+        btn1Label: 'Discuss IT Security',
         btn1Href: '#',
-        btn2Label: 'Schedule a Consultation ?',
+        btn2Label: 'Schedule a Consultation',
         btn2Href: '#',
       },
       {
@@ -4129,7 +4129,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'UI/UX &\n',
         headlineSerif: 'Product Design',
         headlineSuffix: '',
@@ -4137,7 +4137,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? UI/UX & Product Design',
+        pill: 'UI/UX & Product Design',
         headingPrefix: 'Great Products Begin\nwith ',
         headingSerif: 'Great Experiences',
         headingSuffix: '',
@@ -4147,12 +4147,12 @@ export const INITIAL_PAGES = [
           url: '/images/case-studies/patient-financing.jpg',
           alternativeText: 'UI/UX and digital product design',
         },
-        ctaLabel: 'Discuss Your Design Project ?',
+        ctaLabel: 'Discuss Your Design Project',
         ctaHref: '#',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Capabilities',
+        pill: 'Capabilities',
         headingPrefix: 'Design Experiences That\n',
         headingSerif: 'Make a Difference',
         headingSuffix: '',
@@ -4249,7 +4249,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Solutions',
+        pill: 'Solutions',
         headingPrefix: 'Digital Experiences\n',
         headingSerif: 'We Design',
         benefitItems: [
@@ -4313,7 +4313,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? Process',
+        pill: 'Process',
         headingPrefix: 'Our UI/UX &\n',
         headingSerif: 'Product Design Process',
         steps: [
@@ -4363,14 +4363,14 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: '? Lets talk',
+        pill: 'Lets talk',
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Digital Product?',
         description1:
           "Whether you're designing a new product from scratch or improving an existing interface,\nlet's discuss how thoughtful UI/UX design can elevate your user experience.",
-        btn1Label: 'Discuss Your Design Project ?',
+        btn1Label: 'Discuss Your Design Project',
         btn1Href: '#',
-        btn2Label: 'Contact Our Team ?',
+        btn2Label: 'Contact Our Team',
         btn2Href: '#',
       },
       {
@@ -4396,7 +4396,7 @@ export const INITIAL_PAGES = [
       {
         __component: 'sections.hero',
         variant: 'compact',
-        chip: '? Services',
+        chip: 'Services',
         headlinePrefix: 'White-Label Development\n& ',
         headlineSerif: 'Dedicated Teams',
         headlineSuffix: '',
@@ -4404,18 +4404,18 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: '? Dedicated Engineering Partner',
+        pill: 'Dedicated Engineering Partner',
         headingPrefix: 'Your Technology Partner Behind\nevery ',
         headingSerif: 'Successful Project',
         headingSuffix: '',
         description:
           'Scale your delivery capacity without overhead. Our white-label engineering teams work seamlessly under your brand, processes, and quality standards.',
-        ctaLabel: 'Explore Partnership Models ?',
+        ctaLabel: 'Explore Partnership Models',
         ctaHref: '#flexibility',
       },
       {
         __component: 'sections.svc-capabilities',
-        pill: '? Our Capabilities',
+        pill: 'Our Capabilities',
         headingPrefix: 'Extend Your Development Capabilities\nwith the ',
         headingSerif: 'Right Technology Partner',
         headingSuffix: '',
@@ -4450,7 +4450,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-flexibility',
-        pill: '? Engagement Models',
+        pill: 'Engagement Models',
         headingPrefix: 'Flexible Engagement\nModels for ',
         headingSerif: 'Your Business',
         headingSuffix: '',
@@ -4481,7 +4481,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-benefits',
-        pill: '? Who We Help',
+        pill: 'Who We Help',
         headingPrefix: 'Who Can Benefit from\nOur ',
         headingSerif: 'Development Partnerships?',
         headingSuffix: '',
@@ -4510,7 +4510,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-process',
-        pill: '? How We Work',
+        pill: 'How We Work',
         headingPrefix: 'Our Partnership &\n',
         headingSerif: 'Development Process',
         headingSuffix: '',
@@ -4545,7 +4545,7 @@ export const INITIAL_PAGES = [
         headingSuffix: '',
         description:
           'Let us help you deliver high-quality digital products on time and under your brand.',
-        primaryCtaLabel: 'Book a Strategy Call ?',
+        primaryCtaLabel: 'Book a Strategy Call',
         primaryCtaHref: '/contact',
       },
     ],
@@ -4582,7 +4582,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Wherever They Are',
         description:
           'Living thousands of kilometres away from home shouldnt mean being disconnected from the people and responsibilities that matter most.\nNRI Circle is a digital platform built to help Indians living abroad manage their families, properties, paperwork, emergencies and everyday needs in India, all from one convenient place.\nWith technology, verified local service providers, dedicated Relationship Managers and transparent service tracking, getting things done in India feels easy and stress-free.',
-        ctaLabel: 'Discuss Your Software Project ?',
+        ctaLabel: 'Discuss Your Software Project',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4675,9 +4675,9 @@ export const INITIAL_PAGES = [
         description:
           'NRI Circle goes beyond a marketplace or directory. It combines technology, verified local execution and human coordination into one complete support ecosystem. No more searching for vendors, making endless calls or depending on family members to coordinate everything.',
         cards: [
-          { icon: '?', title: 'Verified & transparent services' },
-          { icon: '?', title: 'Faster response' },
-          { icon: '?', title: 'Centralized service management' },
+          { icon: '✓', title: 'Verified & transparent services' },
+          { icon: '⚡', title: 'Faster response' },
+          { icon: '⊞', title: 'Centralized service management' },
         ],
       },
       {
@@ -4726,7 +4726,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Websites & E-Commerce',
         description:
           'Talk2Site crawls your live website and product catalog, qualifies visitor intent across 5 behavioral stages, and books verified calendar demos 24/7deployed with a single embed snippet.\nEngineered by Walstar Technologies with Dual-Tier Agentic RAG (< 1.0s response SLA) and 700+ webhook integrations, it turns passive traffic into qualified pipeline.',
-        ctaLabel: 'Request Custom Enterprise Setup ?',
+        ctaLabel: 'Request Custom Enterprise Setup',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4748,55 +4748,55 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '??',
+            icon: '🛍',
             title: 'Shopify & WooCommerce Live Sync',
             description:
               'Real-time product recommendations, pricing sync, stock indicators, and 1-click checkout permalinks inside the chat window.',
           },
           {
-            icon: '??',
+            icon: '🔗',
             title: 'Universal Webhooks (700+ Apps)',
             description:
               'Signed HMAC-SHA256 event payloads dispatched instantly to Zapier, Make, HubSpot, Salesforce, Zoho, and custom REST endpoints.',
           },
           {
-            icon: '?',
+            icon: '⚡',
             title: 'Proactive Behavior Triggers',
             description:
               'Engage high-intent visitors automatically using exit-intent modals, scroll-depth triggers, time-on-page rules, and branded greeting bubbles.',
           },
           {
-            icon: '??',
+            icon: '📅',
             title: 'Verified Google Calendar Booking',
             description:
               'Displays real-time availability and schedules demos directly inside chat with instant calendar invites.',
           },
           {
-            icon: '??',
+            icon: '🧠',
             title: 'Smart Lead Enrichment & AI Summaries',
             description:
               'Generates concise conversation summaries, buyer intent scores, and next-step action items for your sales reps.',
           },
           {
-            icon: '??',
+            icon: '🔍',
             title: 'Website Intelligence & SEO Audits',
             description:
               'Monitors page crawl latency, flags broken links, and uncovers unanswered visitor questions to improve site content.',
           },
           {
-            icon: '?',
+            icon: '✉',
             title: 'Automated SMTP Email Workflows',
             description:
               'Sends instant lead notifications to your team and branded follow-up confirmations to prospects via your own SMTP server.',
           },
           {
-            icon: '??',
+            icon: '📊',
             title: 'GA4 Analytics Integration',
             description:
               'Connects Google Analytics 4 traffic and conversion events directly to chat interactions for clear ROI tracking.',
           },
           {
-            icon: '??',
+            icon: '🛡',
             title: 'Enterprise Data Isolation & Security',
             description:
               'Strict tenant isolation ensures responses are grounded exclusively in your approved URLs and documentsnever public hallucinations.',
@@ -4843,11 +4843,11 @@ export const INITIAL_PAGES = [
         description:
           'Delivers 3.2x higher CTR on live interactive product cards, +48% lead volume via 5-stage qualification, and < 1.0s response SLA powered by Dual-Tier Agentic RAG.',
         cards: [
-          { icon: '??', title: 'AI-powered website chatbot' },
-          { icon: '??', title: 'Lead generation and qualification' },
-          { icon: '??', title: 'Automated conversations' },
-          { icon: '??', title: 'Meeting booking' },
-          { icon: '??', title: '24/7 availability' },
+          { icon: '🤖', title: 'AI-powered website chatbot' },
+          { icon: '🎯', title: 'Lead generation and qualification' },
+          { icon: '💬', title: 'Automated conversations' },
+          { icon: '📅', title: 'Meeting booking' },
+          { icon: '🕒', title: '24/7 availability' },
         ],
       },
       {
@@ -4857,9 +4857,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Done-For-You AI Setup?',
         description1:
           'As the engineering team behind Talk2Site, Walstar Technologies helps enterprises design custom agentic workflows, bespoke ERP/CRM integrations, and high-converting storefront deployments.',
-        btn1Label: 'Launch Free on Talk2Site.com ?',
+        btn1Label: 'Launch Free on Talk2Site.com',
         btn1Href: 'https://talk2site.com',
-        btn2Label: 'Book Enterprise Consultation ?',
+        btn2Label: 'Book Enterprise Consultation',
         btn2Href: '/contact',
       },
     ],
@@ -4896,7 +4896,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Village Administration',
         description:
           'Streamline record-keeping, tax collection workflows, certificate/request tracking, and community coordination in a simple Marathi-friendly web and mobile platform.\nDesigned to reduce manual paperwork, save time, and bring clarity to everyday local operations.',
-        ctaLabel: 'Request a Demo ?',
+        ctaLabel: 'Request a Demo',
         ctaHref: '#footer-consultation',
       },
       {
@@ -4918,37 +4918,37 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '??',
+            icon: '🏛',
             title: 'Property Tax & Namuna 8, 9, 10',
             description:
               'Track property records, tax dues, and standard registers/forms (Namuna 8, 9, 10) in an organized digital format.',
           },
           {
-            icon: '??',
+            icon: '📜',
             title: 'Certificate & Record Workflows',
             description:
               'Manage birth, death, marriage, and residence record requests and documentation smoothly without scattered registers.',
           },
           {
-            icon: '??',
+            icon: '💳',
             title: 'Online & Offline Payment Support',
             description:
               'Support convenient payment collection including Cash, UPI, and Net Banking options.',
           },
           {
-            icon: '??',
+            icon: '🌐',
             title: 'Marathi-First Usability',
             description:
               'Intuitive Marathi interface built so staff and operators can work confidently without heavy technical training.',
           },
           {
-            icon: '??',
+            icon: '📁',
             title: 'Paperless & Time-Saving Ops',
             description:
               'Reduce physical register handling, speed up lookups, and minimize repetitive manual work.',
           },
           {
-            icon: '??',
+            icon: '📱',
             title: 'Web & Mobile Accessibility',
             description:
               'Access records and updates from the web portal and mobile app during working hours.',
@@ -4995,10 +4995,10 @@ export const INITIAL_PAGES = [
         description:
           'PanchayatPro is a privately developed software application by Walstar Technologies that lowers paper overhead, speeds up lookups, and keeps records access-controlled.',
         cards: [
-          { icon: '??', title: 'Data security & privacy' },
-          { icon: '??', title: 'Cost-effective paperless solution' },
-          { icon: '?', title: 'Faster turnaround & lookups' },
-          { icon: '??', title: 'Custom administrative reporting' },
+          { icon: '🛡', title: 'Data security & privacy' },
+          { icon: '💰', title: 'Cost-effective paperless solution' },
+          { icon: '⚡', title: 'Faster turnaround & lookups' },
+          { icon: '📊', title: 'Custom administrative reporting' },
         ],
       },
       {
@@ -5008,9 +5008,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Walstar Technologies',
         description1:
           'Connect with Walstar Technologies in Kolhapur for a live walkthrough, custom reporting requirements, and guided onboarding.',
-        btn1Label: 'Visit PanchayatPro.in ?',
+        btn1Label: 'Visit PanchayatPro.in',
         btn1Href: 'https://panchayatpro.in/',
-        btn2Label: 'Book Demo With Walstar ?',
+        btn2Label: 'Book Demo With Walstar',
         btn2Href: '/contact',
       },
     ],
@@ -5047,7 +5047,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'At 50,000+ Candidate Scale',
         description:
           'SmartApti gives institutions, coaching academies, and hiring teams their own white-labeled workspace ({workspace}.smartapti.com), question bank, built-in proctoring, and instant analyticswithout managing any exam infrastructure.\nEngineered with under 80KB JS footprint and graceful 3G low-bandwidth support so candidates never drop off.',
-        ctaLabel: 'Book Institutional Demo ?',
+        ctaLabel: 'Book Institutional Demo',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5069,37 +5069,37 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '??',
+            icon: '🏢',
             title: 'True Multi-Tenant Isolation',
             description:
               'Dedicated white-labeled subdomain ({workspace}.smartapti.com), custom branding, and row-level database isolation.',
           },
           {
-            icon: '??',
+            icon: '🧠',
             title: 'Question Bank & AI Generation',
             description:
               'Organize, tag, version, and reuse questions across drives, or generate topic- and difficulty-aligned questions with AI.',
           },
           {
-            icon: '??',
+            icon: '🛡',
             title: 'Anti-Cheating & Webcam Proctoring',
             description:
               'Full-screen lock, copy/paste/right-click block, tab-switch detection, periodic webcam snapshots, and unique exam codes.',
           },
           {
-            icon: '?',
+            icon: '⚡',
             title: 'Low-Bandwidth 3G Ready',
             description:
               'Under 80KB JS footprint with graceful 3G support, 5-minute timer warnings, keyboard navigation, and multi-device access.',
           },
           {
-            icon: '??',
+            icon: '📊',
             title: 'Real-Time Analytics & Exports',
             description:
               'Track completion rates, pass trends, score distributions, and item difficulty with one-click CSV, Excel, and PDF exports.',
           },
           {
-            icon: '??',
+            icon: '🔔',
             title: 'Custom Rules & Notifications',
             description:
               'Configure timers, negative marking, shuffling, cut-offs, and automated email/in-app alerts for invites and results.',
@@ -5146,9 +5146,9 @@ export const INITIAL_PAGES = [
         description:
           'Built to handle 50,000+ candidates with under 10-minute setup and a 4-hour paid support SLA.',
         cards: [
-          { icon: '?', title: '50,000+ candidate scale' },
-          { icon: '?', title: 'Under 10-minute workspace setup' },
-          { icon: '??', title: '4-hour paid support SLA' },
+          { icon: '⚡', title: '50,000+ candidate scale' },
+          { icon: '⏱', title: 'Under 10-minute workspace setup' },
+          { icon: '🛡', title: '4-hour paid support SLA' },
         ],
       },
       {
@@ -5158,9 +5158,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Managed Exam Operations?',
         description1:
           'Built and supported by Walstar Technologies, SmartApti can be adopted as a ready-to-use SaaS workspace or paired with custom integrations and dedicated onboarding.',
-        btn1Label: 'Start Free on SmartApti.com ?',
+        btn1Label: 'Start Free on SmartApti.com',
         btn1Href: 'https://smartapti.com',
-        btn2Label: 'Talk to Walstar Technologies ?',
+        btn2Label: 'Talk to Walstar Technologies',
         btn2Href: '/contact',
       },
     ],
@@ -5197,7 +5197,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'For Better Patient Care',
         description:
           'Multispecialty Hospital Management System is a unified cloud-based healthcare platform for clinics and multispecialty hospitals that connects patient care, appointments, diagnostics, pharmacy, billing, and analytics.\nBy bringing every department onto a single real-time system, healthcare teams reduce manual errors and focus more time on patients.',
-        ctaLabel: 'Discuss Your Software Project ?',
+        ctaLabel: 'Discuss Your Software Project',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5219,31 +5219,31 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '??',
+            icon: '🩺',
             title: 'Electronic Medical Records (EMR)',
             description:
               'Maintains centralized, accurate patient records for faster, informed treatment decisions.',
           },
           {
-            icon: '??',
+            icon: '📅',
             title: 'Appointment & Patient Flow',
             description:
               'Simplifies scheduling, reduces waiting times, and coordinates clinic or hospital visits.',
           },
           {
-            icon: '??',
+            icon: '💳',
             title: 'Billing & Insurance Processing',
             description:
               'Automates billing operations and supports insurance claim workflows with higher accuracy.',
           },
           {
-            icon: '??',
+            icon: '🧪',
             title: 'Lab & Pharmacy Integration',
             description:
               'Connects diagnostic labs and pharmacy operations with clinical workflows for smoother coordination.',
           },
           {
-            icon: '??',
+            icon: '📊',
             title: 'Real-Time Analytics & Cloud Access',
             description:
               'Offers reporting dashboards and scalable cloud access from authorized locations.',
@@ -5290,9 +5290,9 @@ export const INITIAL_PAGES = [
         description:
           'Reduces manual errors, improves inter-departmental coordination, and supports faster, more reliable patient care across your entire healthcare facility.',
         cards: [
-          { icon: '?', title: 'Fewer manual & billing errors' },
-          { icon: '??', title: 'Seamless inter-department sync' },
-          { icon: '?', title: 'Scalable cloud access anywhere' },
+          { icon: '✓', title: 'Fewer manual & billing errors' },
+          { icon: '🔗', title: 'Seamless inter-department sync' },
+          { icon: '☁', title: 'Scalable cloud access anywhere' },
         ],
       },
       {
@@ -5341,7 +5341,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Save Weekend Hours',
         description:
           'Get reliable doorstep two-wheeler and four-wheeler washing, interior vacuuming, and care right at your home, office, or preferred spot in Kolhapur.\nBuilt and operated by Walstar Technologies / SwiftReach Services with transparent monthly subscription plans starting at ?400/month.',
-        ctaLabel: 'Book Your Doorstep Wash ?',
+        ctaLabel: 'Book Your Doorstep Wash',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5363,25 +5363,25 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '??',
+            icon: '🧽',
             title: 'Exterior Hand Wash',
             description:
               'Careful manual washing using microfiber mitts and pH-neutral shampoos to protect paintwork and gloss without harsh abrasion.',
           },
           {
-            icon: '??',
+            icon: '🧹',
             title: 'Interior Vacuuming',
             description:
               'Thorough vacuuming of seats, floor mats, footwells, and hard-to-reach cabin corners for a fresh interior.',
           },
           {
-            icon: '??',
+            icon: '🛞',
             title: 'Tyre & Rim Detailing',
             description:
               'Focused cleaning of tyres, alloys, and wheel arches to remove road grime, mud, and brake dust.',
           },
           {
-            icon: '??',
+            icon: '📍',
             title: 'Doorstep Service',
             description:
               'Convenient on-location service at your home, office, or apartment complex across Kolhapurno driving to wash bays required.',
@@ -5428,10 +5428,10 @@ export const INITIAL_PAGES = [
         description:
           'Reliable, on-time doorstep slots with quality cleaning agents, flexible monthly plans, and mindful water usage.',
         cards: [
-          { icon: '??', title: 'Scheduled on-time washes' },
-          { icon: '?', title: 'Premium pH-neutral products' },
-          { icon: '??', title: 'Flexible monthly plans' },
-          { icon: '??', title: 'Sustainable water practices' },
+          { icon: '🕒', title: 'Scheduled on-time washes' },
+          { icon: '✨', title: 'Premium pH-neutral products' },
+          { icon: '💳', title: 'Flexible monthly plans' },
+          { icon: '💧', title: 'Sustainable water practices' },
         ],
       },
       {
@@ -5441,7 +5441,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Wash Today',
         description1:
           'Available on Google Play & App Store across Kolhapur. Call +91 96234 48771 or connect with our team.',
-        btn1Label: 'Book Now / Get Started ?',
+        btn1Label: 'Book Now / Get Started',
         btn1Href: '#footer-consultation',
         btn2Label: 'Get a free consultation ↗',
         btn2Href: '/contact',
@@ -5480,7 +5480,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Stronger Relationships.',
         description:
           'Manage customer conversations, launch targeted WhatsApp campaigns, build AI-powered bot flows, and automate follow-ups from one unified workspacetrusted by 2,400+ teams messaging smarter every day.\nEverything businesses need for WhatsApp marketing, automated support, and CRM-connected engagement in one platform.',
-        ctaLabel: 'Request Custom Setup ?',
+        ctaLabel: 'Request Custom Setup',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5502,49 +5502,49 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '??',
+            icon: '📣',
             title: 'Campaign Management',
             description:
               'Create targeted WhatsApp campaigns that feel personal, reaching the right audience segments with timely messages.',
           },
           {
-            icon: '??',
+            icon: '🤖',
             title: 'AI Bot & Flowise Integration',
             description:
               'Connect AI-powered chatbot capabilities (including Flowise AI) and visual bot flows to answer queries 24/7.',
           },
           {
-            icon: '??',
+            icon: '💬',
             title: 'Familiar WhatsApp Team Inbox',
             description:
               'Native-style shared chat interface where multiple agents collaborate with custom contact attributes.',
           },
           {
-            icon: '??',
+            icon: '📝',
             title: 'In-App Template Management',
             description:
               'Create and manage WhatsApp message templates directly inside the platform without bouncing between tools.',
           },
           {
-            icon: '??',
+            icon: '📱',
             title: 'Multiple Phone Numbers',
             description:
               'Manage multiple phone numbers under the same WhatsApp Business Account with embedded signup.',
           },
           {
-            icon: '??',
+            icon: '🔗',
             title: 'API & Webhook Access',
             description:
               'Connect external CRMs, ERPs, and business tools via APIs and webhooks to sync customer data and trigger actions.',
           },
           {
-            icon: '??',
+            icon: '👥',
             title: 'Custom Fields & Import/Export',
             description:
               'Store custom contact attributes for personalized outreach and easily import/export segmented contact lists.',
           },
           {
-            icon: '??',
+            icon: '💳',
             title: 'Subscription & Billing System',
             description:
               'Streamline recurring plans and automated subscription billing (with Stripe integration) and brand color systems.',
@@ -5591,9 +5591,9 @@ export const INITIAL_PAGES = [
         description:
           'Trusted by 2,400+ teams messaging smarter every day on WhatsApp with instant reach, higher conversions, and 24/7 automated support.',
         cards: [
-          { icon: '?', title: 'Instant, personal WhatsApp reach' },
-          { icon: '??', title: 'Higher lead & sales conversions' },
-          { icon: '??', title: '24/7 automated customer support' },
+          { icon: '⚡', title: 'Instant, personal WhatsApp reach' },
+          { icon: '🎯', title: 'Higher lead & sales conversions' },
+          { icon: '🤖', title: '24/7 automated customer support' },
         ],
       },
       {
@@ -5603,9 +5603,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Dedicated WhatsApp Setup?',
         description1:
           'Built by Walstar Technologies, Chat WalstarGroup can be launched directly as a SaaS workspace or customized with bespoke CRM integrations and tailored bot workflows.',
-        btn1Label: 'Launch Chat WalstarGroup ?',
+        btn1Label: 'Launch Chat WalstarGroup',
         btn1Href: 'https://chat.walstargroup.com/',
-        btn2Label: 'Talk to Walstar Technologies ?',
+        btn2Label: 'Talk to Walstar Technologies',
         btn2Href: '/contact',
       },
     ],
@@ -5642,7 +5642,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Verified Field Accountability',
         description:
           'Replace manual paper logs and unverified check-ins with live GPS tracking, timestamped photo and location visit proof, attendance insights, and mobile apps for iOS and Android.\nBuilt for teams from 10 to 10,000+ users, Team Trackify eliminates blind spots in daily field reporting and customer visits.',
-        ctaLabel: 'Book a Live Demo ?',
+        ctaLabel: 'Book a Live Demo',
         ctaHref: '#footer-consultation',
       },
       {
@@ -5664,37 +5664,37 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            icon: '??',
+            icon: '💼',
             title: 'Field Sales Teams',
             description:
               'Track active field movement, monitor client meetings, and collect faster, more accurate visit reporting.',
           },
           {
-            icon: '??',
+            icon: '💳',
             title: 'Collection Agents',
             description:
               'Capture reliable location proof for every payment or recovery visit made in the field.',
           },
           {
-            icon: '??',
+            icon: '🔧',
             title: 'Service Engineers',
             description:
               'Coordinate on-site service visits, track technician progress, and streamline task execution on the go.',
           },
           {
-            icon: '??',
+            icon: '📣',
             title: 'Marketing Executives',
             description:
               'Map territory coverage, review field activity, and evaluate ground-level campaign execution.',
           },
           {
-            icon: '??',
+            icon: '📋',
             title: 'Survey & Inspection Teams',
             description:
               'Record location-tagged site checks and inspections with clear verification trails.',
           },
           {
-            icon: '??',
+            icon: '🚚',
             title: 'Delivery & Logistics',
             description:
               'Monitor on-ground movement and support timely, accountable local deliveries.',
@@ -5741,9 +5741,9 @@ export const INITIAL_PAGES = [
         description:
           'Trusted by 500+ businesses with iOS & Android mobile apps, cloud backups, and architecture built to scale from 10 to 10,000+ users.',
         cards: [
-          { icon: '??', title: 'Real-time GPS & visit accuracy' },
-          { icon: '??', title: 'Secure & reliable cloud backups' },
-          { icon: '??', title: 'Scalable from 10 to 10,000+ users' },
+          { icon: '📍', title: 'Real-time GPS & visit accuracy' },
+          { icon: '🛡', title: 'Secure & reliable cloud backups' },
+          { icon: '📈', title: 'Scalable from 10 to 10,000+ users' },
         ],
       },
       {
@@ -5753,9 +5753,9 @@ export const INITIAL_PAGES = [
         headingSerif: 'Prove Every Visit?',
         description1:
           'Launch Team Trackify on iOS and Android or connect with Walstar Technologies for custom workflows, ERP/CRM integrations, and enterprise rollout.',
-        btn1Label: 'Get Started on TeamTrackify.com ?',
+        btn1Label: 'Get Started on TeamTrackify.com',
         btn1Href: 'https://www.teamtrackify.com/',
-        btn2Label: 'Book a Live Demo ?',
+        btn2Label: 'Book a Live Demo',
         btn2Href: '/contact',
       },
     ],
@@ -5894,14 +5894,14 @@ export const INITIAL_PAGES = [
         description:
           "Rapid Recovery Clinic's SEO strategy focuses on strengthening local search visibility, improving rankings for treatment and pain-related searches, increasing qualified organic traffic, and building a stronger digital presence across its Healesville, Seville, and Ferntree Gully clinics.",
         cards: [
-          { icon: '?', title: 'Local SEO and organic traffic growth' },
-          { icon: '?', title: 'Location-based keyword visibility improvement' },
-          { icon: '?', title: 'Keyword research and search-intent optimization' },
-          { icon: '?', title: 'Technical SEO and on-page optimization' },
-          { icon: '?', title: 'Service and treatment page optimization' },
-          { icon: '?', title: 'Educational content and blog strategy' },
-          { icon: '?', title: 'Local landing page optimization' },
-          { icon: '?', title: 'Topical authority development' },
+          { icon: '✓', title: 'Local SEO and organic traffic growth' },
+          { icon: '✓', title: 'Location-based keyword visibility improvement' },
+          { icon: '✓', title: 'Keyword research and search-intent optimization' },
+          { icon: '✓', title: 'Technical SEO and on-page optimization' },
+          { icon: '✓', title: 'Service and treatment page optimization' },
+          { icon: '✓', title: 'Educational content and blog strategy' },
+          { icon: '✓', title: 'Local landing page optimization' },
+          { icon: '✓', title: 'Topical authority development' },
         ],
       },
       {
@@ -5913,7 +5913,7 @@ export const INITIAL_PAGES = [
           'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
         btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
-        btn2Label: 'More case studies ?',
+        btn2Label: 'More case studies',
         btn2Href: '/#cases',
       },
     ],
@@ -6105,14 +6105,14 @@ export const INITIAL_PAGES = [
         description:
           'Steadfast Golf progressed from zero organic and AI presence in January 2026 to a cited source across Google AI Overviews and leading LLMs, while cutting Meta Ads CPA from  to .',
         cards: [
-          { icon: '?', title: 'Build SEO & Organic Traffic' },
-          { icon: '?', title: 'Establish AI Search Presence' },
-          { icon: '?', title: 'Cut Meta Ads CPA:  ? ' },
-          { icon: '?', title: 'Stand Up a Profitable Google Ads Funnel' },
-          { icon: '?', title: 'Content & Topical Authority' },
-          { icon: '?', title: 'Answer Engine Optimization' },
-          { icon: '?', title: 'Schema / Structured Data Markup' },
-          { icon: '?', title: 'AI Overview & LLM Citation Tracking' },
+          { icon: '✦', title: 'Build SEO & Organic Traffic' },
+          { icon: '✦', title: 'Establish AI Search Presence' },
+          { icon: '✦', title: 'Cut Meta Ads CPA:  ? ' },
+          { icon: '✦', title: 'Stand Up a Profitable Google Ads Funnel' },
+          { icon: '✦', title: 'Content & Topical Authority' },
+          { icon: '✦', title: 'Answer Engine Optimization' },
+          { icon: '✦', title: 'Schema / Structured Data Markup' },
+          { icon: '✦', title: 'AI Overview & LLM Citation Tracking' },
         ],
       },
       {
@@ -6494,11 +6494,11 @@ export const INITIAL_PAGES = [
         description:
           'Terra Bella Flowers transitioned from fluctuating weekly ad performance to a repeatable, full-funnel Google Ads engine that scales efficiently through peak gifting seasons.',
         cards: [
-          { icon: '?', title: 'Significant increase in purchase volume & sales' },
-          { icon: '?', title: 'Improved conversion value, last 6 months vs. previous' },
-          { icon: '?', title: 'Higher ROAS driven by structured funnel targeting' },
-          { icon: '?', title: 'Reduced cost per acquisition (CPA)' },
-          { icon: '?', title: 'More consistent, scalable performance month over month' },
+          { icon: '✦', title: 'Significant increase in purchase volume & sales' },
+          { icon: '✦', title: 'Improved conversion value, last 6 months vs. previous' },
+          { icon: '✦', title: 'Higher ROAS driven by structured funnel targeting' },
+          { icon: '✦', title: 'Reduced cost per acquisition (CPA)' },
+          { icon: '✦', title: 'More consistent, scalable performance month over month' },
         ],
       },
       {
@@ -6880,7 +6880,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Performance',
         description1:
           'Identify technical issues, improve Core Web Vitals, boost SEO performance, and create faster digital experiences with Fix Web Issue. Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
-        btn1Label: 'Start Optimizing Your Website Today ?',
+        btn1Label: 'Start Optimizing Your Website Today',
         btn1Href: '/contact',
         btn2Label: '',
         btn2Href: '',
@@ -7241,14 +7241,14 @@ export const INITIAL_PAGES = [
         description:
           'The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
         cards: [
-          { icon: '?', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strate...' },
-          { icon: '?', title: 'Brand Positioning' },
-          { icon: '?', title: 'SEO Optimization' },
-          { icon: '?', title: 'CMS Implementation' },
-          { icon: '?', title: 'Performance Optimization' },
-          { icon: '?', title: 'Simplify complex AI concepts for non-technical business owners.' },
-          { icon: '?', title: 'Client Overview' },
-          { icon: '?', title: 'Business Challenges' },
+          { icon: '✦', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strate...' },
+          { icon: '✦', title: 'Brand Positioning' },
+          { icon: '✦', title: 'SEO Optimization' },
+          { icon: '✦', title: 'CMS Implementation' },
+          { icon: '✦', title: 'Performance Optimization' },
+          { icon: '✦', title: 'Simplify complex AI concepts for non-technical business owners.' },
+          { icon: '✦', title: 'Client Overview' },
+          { icon: '✦', title: 'Business Challenges' },
         ],
       },
       {
@@ -7298,7 +7298,7 @@ export const INITIAL_PAGES = [
         headingPrefix: "Let's Build Your ",
         headingSerif: 'Digital Future',
         description1:
-          'Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.',
+          'Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.',
         btn1Label: 'Connect Us ↗',
         btn1Href: '#footer-consultation',
         btn2Label: 'Get a free consultation ↗',
@@ -7351,7 +7351,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Shopify – CRO – E-Commerce"
+            "description": "Shopify - CRO - E-Commerce"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -7365,7 +7365,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Shopify – CRO – E-Commerce",
+            "title": "Shopify - CRO - E-Commerce",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -7449,7 +7449,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -7502,7 +7502,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Shopify – UI/UX – E-Commerce"
+            "description": "Shopify - UI/UX - E-Commerce"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -7516,7 +7516,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Shopify – UI/UX – E-Commerce",
+            "title": "Shopify - UI/UX - E-Commerce",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -7566,7 +7566,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -7619,7 +7619,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Shopify Plus – Custom Theme – UI/UX"
+            "description": "Shopify Plus - Custom Theme - UI/UX"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -7633,7 +7633,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Shopify Plus – Custom Theme – UI/UX",
+            "title": "Shopify Plus - Custom Theme - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -7688,7 +7688,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -7741,7 +7741,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Shopify – E-Commerce – Branding"
+            "description": "Shopify - E-Commerce - Branding"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -7755,7 +7755,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Shopify – E-Commerce – Branding",
+            "title": "Shopify - E-Commerce - Branding",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -7810,7 +7810,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -7863,7 +7863,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Web Design – WordPress – Performance"
+            "description": "Web Design - WordPress - Performance"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -7877,7 +7877,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Design – WordPress – Performance",
+            "title": "Web Design - WordPress - Performance",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -7917,7 +7917,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -7970,7 +7970,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Web Development – UI/UX – CMS"
+            "description": "Web Development - UI/UX - CMS"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -7984,7 +7984,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Development – UI/UX – CMS",
+            "title": "Web Development - UI/UX - CMS",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8034,7 +8034,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8087,7 +8087,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Web Development – Digitalization"
+            "description": "Web Development - Digitalization"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8101,7 +8101,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Development – Digitalization",
+            "title": "Web Development - Digitalization",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8146,7 +8146,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8199,7 +8199,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Shopify – E-Commerce – UI/UX"
+            "description": "Shopify - E-Commerce - UI/UX"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8213,7 +8213,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Shopify – E-Commerce – UI/UX",
+            "title": "Shopify - E-Commerce - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8253,7 +8253,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8306,7 +8306,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Web Design – Strategy – Development"
+            "description": "Web Design - Strategy - Development"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8320,7 +8320,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Design – Strategy – Development",
+            "title": "Web Design - Strategy - Development",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8330,7 +8330,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8383,7 +8383,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Web Platform – AI Integration – UI/UX"
+            "description": "Web Platform - AI Integration - UI/UX"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8397,7 +8397,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Platform – AI Integration – UI/UX",
+            "title": "Web Platform - AI Integration - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8437,7 +8437,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8490,7 +8490,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Web Development – Fast Delivery"
+            "description": "Web Development - Fast Delivery"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8504,7 +8504,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Development – Fast Delivery",
+            "title": "Web Development - Fast Delivery",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8559,7 +8559,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8612,7 +8612,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Full-Stack Web Application · Matching · Scheduling · Analytics"
+            "description": "Full-Stack Web Application | Matching | Scheduling | Analytics"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8626,7 +8626,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Platform – Marketplace – UI/UX",
+            "title": "Web Platform - Marketplace - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8666,7 +8666,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "palette",
-            "title": "Intelligent tutor–student matching engine",
+            "title": "Intelligent tutor-student matching engine",
             "description": ""
           },
           {
@@ -8735,7 +8735,7 @@ export const INITIAL_PAGES = [
           {
             "icon": "workflow",
             "title": "Reduced Manual Coordination",
-            "description": "Automated tutor–student matching reduced manual coordination."
+            "description": "Automated tutor-student matching reduced manual coordination."
           },
           {
             "icon": "calendar-check",
@@ -8759,7 +8759,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8812,7 +8812,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "WordPress Development · Web Design · SEO · Page Speed Optimization"
+            "description": "WordPress Development | Web Design | SEO | Page Speed Optimization"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8826,7 +8826,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "WordPress – Blog – SEO",
+            "title": "WordPress - Blog - SEO",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -8934,7 +8934,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -8986,7 +8986,7 @@ export const INITIAL_PAGES = [
           },
           {
             "title": "SERVICES",
-            "description": "Product UX Strategy · UI/UX Design · Workflow Automation"
+            "description": "Product UX Strategy | UI/UX Design | Workflow Automation"
           }
         ],
         "clientOverviewPill": "OVERVIEW",
@@ -8999,7 +8999,7 @@ export const INITIAL_PAGES = [
           },
           {
             "icon": "globe",
-            "title": "Web Development – E-Commerce",
+            "title": "Web Development - E-Commerce",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
@@ -9137,7 +9137,7 @@ export const INITIAL_PAGES = [
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your",
         "headingSerif": "Digital Future",
-        "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
         "btn1Label": "Connect Us ↗",
         "btn1Href": "#footer-consultation",
         "btn2Label": "Get a free consultation ↗",
@@ -9218,11 +9218,11 @@ export const INITIAL_FOOTER = {
   consultationShow: true,
   consultationTitle: 'Have Project in mind?',
   consultationSubtitle: "Let's create something great",
-  consultationButtonLabel: 'Free Consultation ?',
+  consultationButtonLabel: 'Free Consultation',
   headlinePrefix: 'Build',
   headlineSerif: 'AI Products',
   headlineSuffix: 'that actually Ships.',
-  ctaLabel: 'Contact Now ?',
+  ctaLabel: 'Contact Now',
   ctaRoute: '/contact',
   ctaOpenInNewTab: false,
   linkColumns: [

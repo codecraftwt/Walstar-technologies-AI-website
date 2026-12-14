@@ -49,7 +49,7 @@ const PACKAGES = [
   {
     name: 'Starter',
     price: '$299',
-    sub: '5 pages · 5–7 days delivery',
+    sub: '5 pages | 5-7 days delivery',
     popular: false,
     cta: 'Choose Starter',
     features: [
@@ -69,7 +69,7 @@ const PACKAGES = [
   {
     name: 'Business',
     price: '$499',
-    sub: '10 pages · 10–14 days delivery',
+    sub: '10 pages | 10-14 days delivery',
     popular: true,
     cta: 'Choose Business',
     features: [
@@ -89,7 +89,7 @@ const PACKAGES = [
   {
     name: 'Professional',
     price: '$699',
-    sub: '20 pages · 14–21 days delivery',
+    sub: '20 pages | 14-21 days delivery',
     popular: false,
     cta: 'Choose Professional',
     features: [
@@ -128,7 +128,7 @@ const FAQS = [
   },
   {
     q: '6. How long does it take to build a healthcare website?',
-    a: 'Depending on the package and project requirements, healthcare websites are typically completed within 5–21 days.',
+    a: 'Depending on the package and project requirements, healthcare websites are typically completed within 5-21 days.',
   },
 ];
 
@@ -244,7 +244,7 @@ export function DoctorsAndHospitalsScreen({
             <div>
               <span className="section-pill">Healthcare Web Solutions</span>
               <h1 className="mt-2 font-[var(--font-heading)] text-[clamp(2.4rem,4.8vw,4.25rem)] font-bold leading-[1.08] tracking-[-0.025em] text-[var(--color-navy)]">
-                Healthcare websites that earn patients’ trust before the first visit.
+                Healthcare websites that earn patients' trust before the first visit.
               </h1>
               <p className="mt-6 max-w-[50ch] text-[1.08rem] leading-[1.7] text-[var(--color-body-text)]">
                 We design and build secure, fast websites for doctors, clinics and hospitals, with
@@ -258,7 +258,7 @@ export function DoctorsAndHospitalsScreen({
                       key={item}
                       className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-4 py-1.5 text-[0.85rem] font-medium text-[var(--color-ink)] shadow-xs"
                     >
-                      <span className="font-bold text-[var(--color-brand-blue)]">✓</span>
+                      <span className="font-bold text-[var(--color-brand-blue)]">&#10003;</span>
                       {item}
                     </span>
                   )
@@ -497,7 +497,7 @@ export function DoctorsAndHospitalsScreen({
                               : ''
                           }`}
                         >
-                          {feat.included ? '✓' : '–'}
+                          {feat.included ? '&#10003;' : '-'}
                         </span>
                         {feat.label}
                       </li>
@@ -528,7 +528,7 @@ export function DoctorsAndHospitalsScreen({
                 aria-hidden
                 className="pointer-events-none absolute right-8 -top-10 font-[var(--font-accent)] text-[14rem] leading-none text-white/[0.06]"
               >
-                ”
+                "
               </span>
               <blockquote className="relative max-w-[32ch] font-[var(--font-heading)] text-[clamp(1.4rem,2.6vw,2.2rem)] font-semibold leading-[1.35]">
                 Walstar delivered a healthcare website that balanced functionality with a modern
@@ -608,7 +608,7 @@ export function DoctorsAndHospitalsScreen({
                   Need a website that brings in more patients?
                 </h2>
                 <p className="mt-3 max-w-[44ch] text-[var(--color-text-on-dark)]">
-                  Tell us about your practice and we’ll send a plan within a day.
+                  Tell us about your practice and we'll send a plan within a day.
                 </p>
               </div>
               <Link
