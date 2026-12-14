@@ -2419,7 +2419,8 @@ export const INITIAL_PAGES = [
               "tag": "DATA TRACKING",
               "bgColor": "sky",
               "ctaStyle": "button",
-              "title": "Ready To Accelerate Your Digital Growth?",
+              "isWide": true,
+        "title": "Ready To Accelerate Your Digital Growth?",
               "description": "Let's strengthen your online presence with strategic digital marketing, targeted campaigns, and data-driven strategies that attract the right audience, generate qualified leads, and drive sustainable business growth.",
               "ctaLabel": "Get Started ↗",
               "ctaHref": "#footer-consultation"

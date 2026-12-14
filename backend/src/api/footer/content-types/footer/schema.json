@@ -43,6 +43,11 @@
       "multiple": false,
       "allowedTypes": ["images", "files"]
     },
+    "certificateImages": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    },
     "consultationShow": {
       "type": "boolean",
       "default": true

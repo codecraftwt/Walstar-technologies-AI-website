@@ -23,6 +23,7 @@ export const NAVBAR_POPULATE = {
 export const FOOTER_POPULATE = {
   logoImage: true,
   aboutLogo: true,
+  certificateImages: true,
   socialLinks: {
     populate: ['icon'],
   },

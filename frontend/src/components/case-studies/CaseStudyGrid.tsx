@@ -11,6 +11,7 @@ export interface CaseStudyGridEntry {
   slug: string;
   title: string;
   category: string;
+  industry?: string;
   imageUrl?: string;
 }
 
@@ -27,27 +28,27 @@ export const DEFAULT_CASE_STUDY_FILTERS = [
 
 /** Fallback data (21 case studies) used when Strapi returns nothing. */
 export const DEFAULT_CASE_STUDY_GRID_ITEMS: CaseStudyGridEntry[] = [
-  { slug: 'rapid-recovery-clinic', title: 'Rapid Recovery Clinic', category: 'SEO & Marketing' },
-  { slug: 'steadfast-golf', title: 'Steadfast Golf', category: 'SEO & Marketing' },
-  { slug: 'terra-bella-flowers', title: 'Terra Bella Flowers', category: 'SEO & Marketing' },
-  { slug: 'mirai-clinical-organic-growth', title: 'Mirai Clinical Organic Growth', category: 'SEO & Marketing' },
-  { slug: 'jockey-australia-e-commerce-website-revamp-mothers-day-campaign', title: 'Jockey', category: 'Shopify' },
-  { slug: 'building-a-high-conversion-patient-financing-website-for-ophthalmology', title: 'Patient Capital', category: 'WordPress' },
-  { slug: 'fred-ai-ai-strategy-automation-website', title: 'Fred.Ai', category: 'Framer' },
-  { slug: 'building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand', title: 'AlcoEaze', category: 'Shopify' },
-  { slug: 'elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences', title: 'NAMA', category: 'Shopify' },
-  { slug: 'building-a-luxury-shopify-experience-for-a-global-fashion-brand', title: 'Ever by X', category: 'Shopify' },
-  { slug: 'building-a-premium-e-commerce-experience-for-a-modern-wellness-brand', title: 'AGE Defy', category: 'Shopify' },
-  { slug: 'building-a-premium-brand-presence-for-a-global-creative-agency', title: 'Macwell', category: 'WordPress' },
-  { slug: 'itinerary-insiders-travel-planning-itinerary-website', title: 'Itinerary Insiders', category: 'UX/UI' },
-  { slug: 'onhand-solution-business-digitalization-website', title: 'Onhand Solution', category: 'Webflow' },
-  { slug: 'building-a-modern-e-commerce-experience-for-modular-storage-solutions', title: 'Ezyrack', category: 'Shopify' },
-  { slug: 'siro-strategic-growth-advisory-website', title: 'SIRO', category: 'Framer' },
-  { slug: 'ai-fitness-coaching-platform-transforming-personal-training-with-smart-technology', title: 'AI Fitness Coaching Platform', category: 'Mobile App Development' },
-  { slug: 'fast-website-delivery-building-online-presence-for-family-business', title: 'Konduskar Kia', category: 'WordPress' },
-  { slug: 'top-tutors-connect', title: 'Top Tutors For Us', category: 'UX/UI' },
-  { slug: 'ecostravel-blog-website', title: 'EcosTravel', category: 'WordPress' },
-  { slug: 'roverdent', title: 'RoverDent', category: 'Webflow' },
+  { slug: 'rapid-recovery-clinic', title: 'Rapid Recovery Clinic', category: 'SEO & Marketing', industry: 'Medical · Physiotherapy & Recovery' },
+  { slug: 'steadfast-golf', title: 'Steadfast Golf', category: 'SEO & Marketing', industry: 'eCommerce · Custom Golf Shafts' },
+  { slug: 'terra-bella-flowers', title: 'Terra Bella Flowers', category: 'SEO & Marketing', industry: 'eCommerce · Floral & Gifting' },
+  { slug: 'mirai-clinical-organic-growth', title: 'Mirai Clinical Organic Growth', category: 'SEO & Marketing', industry: 'eCommerce · Skincare & Wellness' },
+  { slug: 'jockey-australia-e-commerce-website-revamp-mothers-day-campaign', title: 'Jockey', category: 'Shopify', industry: 'Fashion & Apparel · Innerwear & Lifestyle' },
+  { slug: 'building-a-high-conversion-patient-financing-website-for-ophthalmology', title: 'Patient Capital', category: 'WordPress', industry: 'Healthcare · Patient Financing' },
+  { slug: 'fred-ai-ai-strategy-automation-website', title: 'Fred.Ai', category: 'Framer', industry: 'Artificial Intelligence & Business Consulting' },
+  { slug: 'building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand', title: 'AlcoEaze', category: 'Shopify', industry: 'Health & Wellness Supplements' },
+  { slug: 'elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences', title: 'NAMA', category: 'Shopify', industry: 'Fashion & Activewear' },
+  { slug: 'building-a-luxury-shopify-experience-for-a-global-fashion-brand', title: 'Ever by X', category: 'Shopify', industry: 'Luxury Fashion & Apparel' },
+  { slug: 'building-a-premium-e-commerce-experience-for-a-modern-wellness-brand', title: 'AGE Defy', category: 'Shopify', industry: 'Wellness & Longevity' },
+  { slug: 'building-a-premium-brand-presence-for-a-global-creative-agency', title: 'Macwell', category: 'WordPress', industry: 'Creative & Digital Agency' },
+  { slug: 'itinerary-insiders-travel-planning-itinerary-website', title: 'Itinerary Insiders', category: 'UX/UI', industry: 'Travel & Tourism' },
+  { slug: 'onhand-solution-business-digitalization-website', title: 'Onhand Solution', category: 'Webflow', industry: 'Business Digitalization' },
+  { slug: 'building-a-modern-e-commerce-experience-for-modular-storage-solutions', title: 'Ezyrack', category: 'Shopify', industry: 'Modular Storage Solutions' },
+  { slug: 'siro-strategic-growth-advisory-website', title: 'SIRO', category: 'Framer', industry: 'Strategic Growth Advisory' },
+  { slug: 'ai-fitness-coaching-platform-transforming-personal-training-with-smart-technology', title: 'AI Fitness Coaching Platform', category: 'Mobile App Development', industry: 'Fitness & Smart Technology' },
+  { slug: 'fast-website-delivery-building-online-presence-for-family-business', title: 'Konduskar Kia', category: 'WordPress', industry: 'Automotive Dealership' },
+  { slug: 'top-tutors-connect', title: 'Top Tutors For Us', category: 'UX/UI', industry: 'EdTech & Tutoring' },
+  { slug: 'ecostravel-blog-website', title: 'EcosTravel', category: 'WordPress', industry: 'Travel & Editorial Blog' },
+  { slug: 'roverdent', title: 'RoverDent', category: 'Webflow', industry: 'Healthcare · Dental Practice Management' },
 ];
 
 const ALL = 'All';
@@ -121,6 +122,7 @@ export function CaseStudyGrid({
             slug: cs.slug,
             title: cs.title,
             category: cs.category || '',
+            industry: cs.metaOneValue || undefined,
             imageUrl: getStrapiMediaUrl(cs.coverImage?.url) || undefined,
           }))
         : DEFAULT_CASE_STUDY_GRID_ITEMS,
@@ -176,10 +178,10 @@ export function CaseStudyGrid({
   };
 
   return (
-    <section className="w-full bg-white py-10 sm:py-16">
+    <section className="w-full bg-[#f5f6f8] py-10 sm:py-16">
       <div className="section-container-80">
         <header className="mb-8 flex flex-col items-center text-center">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#f5f6f8] px-5 py-2.5 text-[13px] font-medium uppercase tracking-[0.12em] text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.06)]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-[12px] font-medium uppercase tracking-[0.12em] text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.06)]">
             <span className="h-2 w-2 rounded-full bg-[#0a66d6]" aria-hidden="true" />
             {pill}
           </span>
@@ -192,7 +194,7 @@ export function CaseStudyGrid({
         <div
           role="tablist"
           aria-label="Filter case studies by category"
-          className="mb-8 flex flex-wrap items-center justify-center gap-3 lg:justify-between"
+          className="mb-10 flex flex-wrap items-center justify-center gap-2.5 lg:gap-3"
         >
           {tabs.map((tab) => {
             const active = tab === activeTab;
@@ -203,10 +205,10 @@ export function CaseStudyGrid({
                 role="tab"
                 aria-selected={active}
                 onClick={() => selectTab(tab)}
-                className={`rounded-full border px-5 py-2.5 font-['Poppins',sans-serif] text-[14px] font-medium uppercase leading-none transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073DE] sm:px-7 sm:py-3.5 ${
+                className={`rounded-full border px-5 py-2.5 font-['Poppins',sans-serif] text-[12px] font-medium uppercase leading-none tracking-wide transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073DE] sm:px-6 sm:py-3 ${
                   active
                     ? 'border-[#143B5F] bg-[#143B5F] text-[#9ECCF7]'
-                    : 'border-[#0073DE] bg-transparent text-[#0073DE] hover:bg-[#143B5F] hover:text-[#9ECCF7]'
+                    : 'border-[#0073DE] bg-white text-[#0073DE] hover:bg-[#143B5F] hover:text-[#9ECCF7]'
                 }`}
               >
                 {tab}
@@ -223,9 +225,14 @@ export function CaseStudyGrid({
                 <Link
                   key={`${item.slug}-${idx}`}
                   href={`/case-studies/${item.slug}`}
-                  className="group flex flex-col rounded-[18px] bg-white p-5 shadow-[0_4px_20px_rgba(0,25,48,0.08)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(0,25,48,0.16)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a66d6] motion-reduce:transform-none"
+                  className="group flex flex-col rounded-[18px] bg-white p-3.5 shadow-[0_4px_18px_rgba(0,25,48,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,25,48,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a66d6] motion-reduce:transform-none"
                 >
-                  <div className="relative aspect-[2/1] w-full overflow-hidden rounded-[16px] bg-[#edf6ff]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#edf6ff]">
+                    {item.category ? (
+                      <span className="absolute left-3 top-3 z-10 rounded-full bg-[#41A3FF]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-sm backdrop-blur-sm">
+                        {item.category}
+                      </span>
+                    ) : null}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={strapiImages?.[item.slug] || item.imageUrl || '/images/placeholder.png'}
@@ -235,18 +242,16 @@ export function CaseStudyGrid({
                     />
                   </div>
 
-                  <div className="mt-6 flex items-end justify-between gap-4 px-1 pb-1">
-                    <div className="min-w-0">
-                      {item.category ? (
-                        <p className="mb-1.5 text-[14px] font-normal uppercase leading-tight text-[#0a66d6]">
-                          {item.category}
-                        </p>
-                      ) : null}
-                      <h3 className="m-0 font-[var(--font-body)] text-sm font-medium leading-[1.25] text-[#0b1d36] sm:text-xl">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <ArrowRight className="mb-1 shrink-0 text-[#e96d00] transition-transform duration-300 ease-out group-hover:-rotate-45 group-hover:translate-x-0.5 motion-reduce:transform-none" />
+                  <div className="px-1.5 pb-1.5 pt-4">
+                    <h3 className="m-0 font-[var(--font-body)] text-[17px] font-semibold leading-snug text-[#0b1d36] transition-colors duration-200 group-hover:text-[#0073DE]">
+                      {item.title}
+                    </h3>
+                    {item.industry ? (
+                      <p className="mt-1.5 flex items-center gap-2 text-[12px] text-[#5d6478]">
+                        <span className="inline-block h-px w-4 shrink-0 bg-[#94a3b8]" aria-hidden="true" />
+                        <span className="truncate">{item.industry}</span>
+                      </p>
+                    ) : null}
                   </div>
                 </Link>
               ))}

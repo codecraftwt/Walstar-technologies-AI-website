@@ -318,22 +318,39 @@ export function WalstarFooter({
         <div className="f2">
           <div className="f2-lead flex h-full items-center justify-center self-center">
             <div className="flex flex-wrap items-center justify-center gap-6">
-              {/* Placeholder ISO Certification Badges - replace with Strapi media when uploaded */}
-              <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-white/30 bg-white/5 p-3 text-center shadow-inner">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
-                  Certified Company
-                </span>
-                <span className="mt-1 text-xl font-bold leading-none text-white">ISO</span>
-                <span className="mt-1 text-[10px] font-medium text-[#41A3FF]">27001:2022</span>
-              </div>
+              {footer?.certificateImages && footer.certificateImages.length > 0 ? (
+                footer.certificateImages.map((cert, idx) => {
+                  const certUrl = getStrapiMediaUrl(cert.url);
+                  if (!certUrl) return null;
+                  return (
+                    <img
+                      key={cert.id ?? idx}
+                      src={certUrl}
+                      alt={cert.alternativeText || `Certification ${idx + 1}`}
+                      className="h-28 w-28 rounded-full object-contain"
+                    />
+                  );
+                })
+              ) : (
+                <>
+                  {/* Placeholder ISO Certification Badges - replace with Strapi media when uploaded */}
+                  <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-white/30 bg-white/5 p-3 text-center shadow-inner">
+                    <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
+                      Certified Company
+                    </span>
+                    <span className="mt-1 text-xl font-bold leading-none text-white">ISO</span>
+                    <span className="mt-1 text-[10px] font-medium text-[#41A3FF]">27001:2022</span>
+                  </div>
 
-              <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-white/30 bg-white/5 p-3 text-center shadow-inner">
-                <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
-                  Certified Company
-                </span>
-                <span className="mt-1 text-xl font-bold leading-none text-white">ISO</span>
-                <span className="mt-1 text-[10px] font-medium text-[#41A3FF]">9001:2015</span>
-              </div>
+                  <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-white/30 bg-white/5 p-3 text-center shadow-inner">
+                    <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
+                      Certified Company
+                    </span>
+                    <span className="mt-1 text-xl font-bold leading-none text-white">ISO</span>
+                    <span className="mt-1 text-[10px] font-medium text-[#41A3FF]">9001:2015</span>
+                  </div>
+                </>
+              )}
             </div>
           </div>
 

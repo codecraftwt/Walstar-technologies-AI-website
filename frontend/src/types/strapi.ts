@@ -966,6 +966,7 @@ export interface FooterData {
   logoAccentText?: string | null;
   aboutText?: string | null;
   aboutLogo?: StrapiMedia | null;
+  certificateImages?: StrapiMedia[] | null;
   consultationShow?: boolean;
   consultationTitle?: string | null;
   consultationSubtitle?: string | null;
