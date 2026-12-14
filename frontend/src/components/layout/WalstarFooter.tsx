@@ -316,79 +316,25 @@ export function WalstarFooter({
         </div>
 
         <div className="f2">
-          <div className="f2-lead">
-            <div className="fbig">
-              {(() => {
-                const prefix = resolved.headlinePrefix?.trim() || 'Build';
-                const serif = resolved.headlineSerif?.trim() || 'AI Products';
-                const rawSuffix = (resolved.headlineSuffix || 'that actually Ships.').trim();
+          <div className="f2-lead flex h-full items-center justify-center self-center">
+            <div className="flex flex-wrap items-center justify-center gap-6">
+              {/* Placeholder ISO Certification Badges - replace with Strapi media when uploaded */}
+              <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-white/30 bg-white/5 p-3 text-center shadow-inner">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
+                  Certified Company
+                </span>
+                <span className="mt-1 text-xl font-bold leading-none text-white">ISO</span>
+                <span className="mt-1 text-[10px] font-medium text-[#41A3FF]">27001:2022</span>
+              </div>
 
-                // Format: line 1 "Build AI Products that", line 2 "actually Ships."
-                const match = rawSuffix.match(/^(that\s+)?(actually\s+ships\.?)$/i);
-                if (match) {
-                  const thatPart = match[1] ? match[1].trim() : '';
-                  const shipsPart = match[2];
-                  return (
-                    <>
-                      <span className="fbig-line1">
-                        {prefix ? `${prefix} ` : ''}
-                        <span className="section-heading-serif">{serif}</span>
-                        {thatPart ? ` ${thatPart}` : ''}
-                      </span>
-                      <span className="fbig-line2">{shipsPart}</span>
-                    </>
-                  );
-                }
-
-                if (rawSuffix.includes('\n')) {
-                  const [l1, ...rest] = rawSuffix.split('\n');
-                  return (
-                    <>
-                      <span className="fbig-line1">
-                        {prefix ? `${prefix} ` : ''}
-                        <span className="section-heading-serif">{serif}</span>
-                        {l1 ? ` ${l1.trim()}` : ''}
-                      </span>
-                      <span className="fbig-line2">{rest.join(' ').trim()}</span>
-                    </>
-                  );
-                }
-
-                // If suffix starts with "that" followed by more words
-                const thatMatch = rawSuffix.match(/^that\s+(.+)$/i);
-                if (thatMatch) {
-                  return (
-                    <>
-                      <span className="fbig-line1">
-                        {prefix ? `${prefix} ` : ''}
-                        <span className="section-heading-serif">{serif}</span>
-                        {' that'}
-                      </span>
-                      <span className="fbig-line2">{thatMatch[1]}</span>
-                    </>
-                  );
-                }
-
-                return (
-                  <>
-                    <span className="fbig-line1">
-                      {prefix ? `${prefix} ` : ''}
-                      <span className="section-heading-serif">{serif}</span>
-                    </span>
-                    <span className="fbig-line2">{rawSuffix}</span>
-                  </>
-                );
-              })()}
+              <div className="flex h-28 w-28 flex-col items-center justify-center rounded-full border-2 border-white/30 bg-white/5 p-3 text-center shadow-inner">
+                <span className="text-[9px] font-semibold uppercase tracking-[0.12em] text-white/75">
+                  Certified Company
+                </span>
+                <span className="mt-1 text-xl font-bold leading-none text-white">ISO</span>
+                <span className="mt-1 text-[10px] font-medium text-[#41A3FF]">9001:2015</span>
+              </div>
             </div>
-            <WalstarButton
-              variant="orange"
-              href={resolved.ctaRoute}
-              target={resolved.ctaOpenInNewTab ? '_blank' : undefined}
-              rel={resolved.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
-              className="footer-contact-btn"
-            >
-              {resolved.ctaLabel}
-            </WalstarButton>
           </div>
 
           <div className="f2-links">
@@ -447,31 +393,41 @@ export function WalstarFooter({
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
                 </svg>
               </span>
-              <div className="flex flex-col gap-0.5">
-                {resolved.officePhones
-                  .split(/\r?\n/)
-                  .map((line) => line.trim())
-                  .filter(Boolean)
-                  .map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone.replace(/[^\d+]/g, '')}`}
-                    >
-                      {phone}
-                    </a>
-                  ))}
+              <div className="flex flex-col gap-1 text-[13px]">
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="font-semibold text-white">HR:</span>
+                  <a href="tel:+917775032331" className="hover:text-white">
+                    +91 7775032331
+                  </a>
+                </div>
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="font-semibold text-white">Sales:</span>
+                  <a href="tel:+919665784568" className="hover:text-white">
+                    +91 9665784568
+                  </a>
+                  <span className="text-white/40">|</span>
+                  <a href="tel:+16176101904" className="hover:text-white">
+                    +1 617 610 1904
+                  </a>
+                </div>
               </div>
             </div>
+
             <div>
               <span className="fc-icon" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
               </span>
-              <a href={`mailto:${resolved.contactEmail}`}>
-                {resolved.contactEmail}
-              </a>
+              <div className="flex flex-col gap-1 text-[13px]">
+                <a href="mailto:career@walstartechnologies.com" className="whitespace-nowrap hover:text-white">
+                  career@walstartechnologies.com
+                </a>
+                <a href="mailto:sales@walstartechnologies.com" className="whitespace-nowrap hover:text-white">
+                  sales@walstartechnologies.com
+                </a>
+              </div>
             </div>
           </div>
         </div>

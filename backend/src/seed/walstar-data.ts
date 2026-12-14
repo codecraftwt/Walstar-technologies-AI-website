@@ -49,7 +49,7 @@
   ],
   officeAddress:
     '2103/47 E, Rukmini Nagar, Front of Datta Mandir Kolhapur, Maharashtra 416005',
-  officePhones: '+91 9665764568\n+44 787 791 0843\n+18178109184',
+  officePhones: 'HR: +91 7775032331\nSales: +91 9665784568 | +1 617 610 1904',
   copyrightText:
     'Copyright  2026 All Rights Reserved, Terms of Use and Privacy Policy',
 };
@@ -2019,92 +2019,84 @@ export const INITIAL_PAGES = [
         ctaHref: '#',
       },
       {
-        __component: 'sections.svc-capabilities' as const,
-        pill: 'Capabilities',
-        headingPrefix: 'Custom Software Solutions for\nBetter',
-        headingSerif: 'Business Management',
-        headingSuffix: '',
-        useSection80Width: true,
-        showCardCta: true,
-        description:
-          'Every business has its own processes, challenges, and operational requirements. Off-the-\nshelf software may not always provide the flexibility or functionality you need.\nOur custom software development services help businesses build applications that fit their\nworkflows, connect their systems, and support their long-term goals.',
-        capabilityItems: [
-          {
-            icon: 'layers',
-            tag: 'ERP SOLUTIONS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Custom ERP Software Development',
-            description:
-              'Manage finance, sales, inventory, purchasing, and employees with customized ERP solutions that streamline business operations and reporting.',
-          },
-          {
-            icon: 'users',
-            tag: 'SALES AUTOMATION',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'CRM Software Development',
-            description:
-              'Build stronger customer relationships with custom CRM solutions for managing leads, sales, communication, follow-ups, and business opportunities.',
-          },
-          {
-            icon: 'box',
-            tag: 'STOCK CONTROL',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Inventory & Stock Management Systems',
-            description:
-              'Gain inventory control with stock tracking, purchase orders, warehouse management, supplier coordination, and real-time reporting.',
-          },
-          {
-            icon: 'flow',
-            tag: 'SMART WORKFLOWS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Business Process & Workflow Automation',
-            description:
-              'Automate approvals, notifications, data entry, and task assignments to reduce manual work and improve operational efficiency.',
-          },
-          {
-            icon: 'grid',
-            tag: 'WEB DEVELOPMENT',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Custom Business Applications',
-            description:
-              'Build custom web applications tailored to business needs, streamlining internal management, operations, and specialized workflows.',
-          },
-          {
-            icon: 'plug',
-            tag: 'API INTEGRATION',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Enterprise Application Integration',
-            description:
-              'Connect software, databases, and business applications for seamless data sharing and smoother, more efficient workflows.',
-          },
-          {
-            icon: 'chart',
-            tag: 'DATA ANALYTICS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Reporting & Business Intelligence Solutions',
-            description:
-              'Gain business insights through customized dashboards, reports, and data visualizations that support smarter decision-making.',
-          },
-          {
-            icon: 'bolt',
-            tag: 'SMARTER SOFTWARE',
-            bgColor: 'sky' as const,
-            ctaStyle: 'button' as const,
-            title: 'Ready To Build Software Around Your Business?',
-            description: '',
-            isDark: false,
-            ctaLabel: 'Discuss Your Project',
-            ctaHref: '#',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "Custom Software Solutions for\nBetter ",
+          "headingSerif": "Business Management",
+          "headingSuffix": "",
+          "description": "Every business has its own processes, challenges, and operational requirements. Off-the-shelf software may not always provide the flexibility or functionality you need. Our custom software development services help businesses build applications that fit their workflows, connect their systems, and support their long-term goals.",
+          "showCardCta": false,
+          "useSection80Width": true,
+          "gridColumns": "cols_4",
+          "capabilityItems": [
+            {
+              "icon": "layers",
+              "tag": "ERP SOLUTIONS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Custom ERP Software Development",
+              "description": "Manage finance, sales, inventory, purchasing, and employees with customized ERP solutions that streamline business operations and reporting."
+            },
+            {
+              "icon": "users",
+              "tag": "SALES AUTOMATION",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "CRM Software Development",
+              "description": "Build stronger customer relationships with custom CRM solutions for managing leads, sales, communication, follow-ups, and business opportunities."
+            },
+            {
+              "icon": "package",
+              "tag": "STOCK CONTROL",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Inventory & Stock Management Systems",
+              "description": "Gain inventory control with stock tracking, purchase orders, warehouse management, supplier coordination, and real-time reporting."
+            },
+            {
+              "icon": "settings",
+              "tag": "SMART WORKFLOWS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Business Process & Workflow Automation",
+              "description": "Automate approvals, notifications, data entry, and task assignments to reduce manual work and improve operational efficiency."
+            },
+            {
+              "icon": "layout",
+              "tag": "WEB DEVELOPMENT",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Custom Business Applications",
+              "description": "Build custom web applications tailored to business needs, streamlining internal management, operations, and specialized workflows."
+            },
+            {
+              "icon": "plug",
+              "tag": "API INTEGRATION",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Enterprise Application Integration",
+              "description": "Connect software, databases, and business applications for seamless data sharing and smoother, more efficient workflows."
+            },
+            {
+              "icon": "trending-up",
+              "tag": "DATA ANALYTICS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Reporting & Business Intelligence Solutions",
+              "description": "Gain business insights through customized dashboards, reports, and data visualizations that support smarter decision-making."
+            },
+            {
+              "icon": "thumbs-up",
+              "tag": "SMARTER SOFTWARE",
+              "bgColor": "sky",
+              "ctaStyle": "orange",
+              "title": "Ready To Build Software Around Your Business?",
+              "description": "",
+              "ctaLabel": "Discuss Your Project ↗",
+              "ctaHref": "#footer-consultation"
+            }
+          ]
+        },
       {
         __component: 'sections.svc-benefits' as const,
         pill: 'Benefits',
@@ -2313,7 +2305,7 @@ export const INITIAL_PAGES = [
         variant: 'compact',
         chip: 'Services',
         headlinePrefix: 'Digital Marketing &',
-        headlineSerif: 'Performance Growth',
+        headlineSerif: '\nPerformance Growth',
         headlineSuffix: '',
         description: null,
       },
@@ -2333,119 +2325,107 @@ export const INITIAL_PAGES = [
         ctaHref: '#',
       },
       {
-        __component: 'sections.svc-capabilities',
-        pill: 'What we do',
-        headingPrefix: 'Digital Strategies Designed to\n',
-        headingSerif: 'Drive Business Growth',
-        headingSuffix: '',
-        useSection80Width: true,
-        showCardCta: true,
-        capabilityItems: [
-          {
-            icon: 'search',
-            tag: 'ORGANIC GROWTH',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Search Engine Optimization (SEO)',
-            description:
-              'Technical fixes, keyword research, on-page optimization and link building that lift your rankings for the searches your buyers actually make.',
-          },
-          {
-            icon: 'robot',
-            tag: 'AI SEARCH',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'AI-Search Optimization',
-            description:
-              'Clear, well-structured, expert content with schema markup, so ChatGPT, Gemini and Google AI Overviews can find, understand and cite your business.',
-          },
-          {
-            icon: 'location-pin',
-            tag: 'LOCAL VISIBILITY',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Local SEO and Listing Optimization',
-            description:
-              'Google Business Profile setup, consistent listings and location-focused content that put you in front of nearby customers.',
-          },
-          {
-            icon: 'document-list',
-            tag: 'CONTENT STRATEGY',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Content Marketing and Strategy',
-            description:
-              'Articles, guides and pages built around real buyer questions, designed to earn trust, rank in search and support the sales process.',
-          },
-          {
-            icon: 'megaphone',
-            tag: 'PAID GROWTH',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Paid Advertising and PPC',
-            description:
-              'Targeted search, social, and display campaigns engineered to capture high-intent demand and maximize return on ad spend.',
-          },
-          {
-            icon: 'share',
-            tag: 'SOCIAL GROWTH',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Social Media Marketing',
-            description:
-              'A consistent, platform-specific content plan that builds awareness and engages the right audience, with performance tracked.',
-          },
-          {
-            icon: 'email',
-            tag: 'EMAIL AUTOMATION',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Email Marketing and Automation',
-            description:
-              'Targeted email and follow-up sequences that nurture leads and turn subscribers into customers.',
-          },
-          {
-            icon: 'funnel',
-            tag: 'CONVERSION',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Lead Generation and Conversion Optimization',
-            description:
-              'Landing page improvements, A/B testing, and conversion tracking designed to turn more website visitors into qualified leads.',
-          },
-          {
-            icon: 'shopping-cart',
-            tag: 'ECOMMERCE',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'eCommerce Marketing',
-            description:
-              'Product page SEO, shopping and retargeting campaigns, and retention marketing to grow online store sales.',
-          },
-          {
-            icon: 'analytics-bars',
-            tag: 'ANALYTICS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            title: 'Analytics and Performance Tracking',
-            description:
-              'GA4, conversion tracking and CRM connection, with reports that show which channels bring real leads and revenue.',
-          },
-          {
-            icon: 'bolt',
-            tag: 'GET STARTED',
-            bgColor: 'sky' as const,
-            isWide: true,
-            ctaStyle: 'button' as const,
-            title: 'Ready to Accelerate Your Digital Growth?',
-            description:
-              "Let's grow your online presence and generate more qualified leads.",
-            isDark: false,
-            ctaLabel: 'Get Started',
-            ctaHref: '#',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "Digital Strategies Designed to\n",
+          "headingSerif": "Drive Business Growth",
+          "headingSuffix": "",
+          "showCardCta": false,
+          "useSection80Width": true,
+          "gridColumns": "cols_4",
+          "capabilityItems": [
+            {
+              "icon": "search",
+              "tag": "SEO GROWTH",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Search Engine Optimization (SEO)",
+              "description": "Technical fixes, keyword research, on-page optimization and link building that lift your rankings for the searches your buyers actually make."
+            },
+            {
+              "icon": "robot",
+              "tag": "AI VISIBILITY",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "AI-Search Optimization",
+              "description": "Clear, well-structured, expert content with schema markup, so ChatGPT, Gemini and Google AI Overviews can find, understand and cite your business."
+            },
+            {
+              "icon": "map-pin",
+              "tag": "LOCAL VISIBILITY",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Local SEO And Listing Optimization",
+              "description": "Google Business Profile setup, consistent listings and location-focused content that put you in front of nearby customers."
+            },
+            {
+              "icon": "file-text",
+              "tag": "CONTENT STRATEGY",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Content Marketing And Strategy",
+              "description": "Articles, guides and pages built around real buyer questions, designed to earn trust, rank in search and support the sales process."
+            },
+            {
+              "icon": "megaphone",
+              "tag": "WEB SOLUTIONS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Paid Advertising And PPC",
+              "description": "Build custom web applications tailored to business needs, streamlining internal management, operations, and specialized workflows."
+            },
+            {
+              "icon": "share-2",
+              "tag": "SOCIAL GROWTH",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Social Media Marketing",
+              "description": "A consistent, platform-specific content plan that builds awareness and engages the right audience, with performance tracked."
+            },
+            {
+              "icon": "mail",
+              "tag": "SOCIAL GROWTH",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Email Marketing And Automation",
+              "description": "Targeted email and follow-up sequences that nurture leads and turn subscribers into customers."
+            },
+            {
+              "icon": "filter",
+              "tag": "DATA ANALYTICS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Lead Generation And Conversion Optimization",
+              "description": "Gain business insights through customized dashboards, reports, and data visualizations that support smarter decision-making."
+            },
+            {
+              "icon": "shopping-cart",
+              "tag": "STORE GROWTH",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "ECommerce Marketing",
+              "description": "Technical fixes, keyword research, on-page optimization and link building that lift your rankings for the searches your buyers actually make."
+            },
+            {
+              "icon": "bar-chart-2",
+              "tag": "DATA TRACKING",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Analytics And Performance Tracking",
+              "description": "GA4, conversion tracking and CRM connection, with reports that show which channels bring real leads and revenue."
+            },
+            {
+              "icon": "thumbs-up",
+              "tag": "DATA TRACKING",
+              "bgColor": "sky",
+              "ctaStyle": "orange",
+              "title": "Ready To Accelerate Your Digital Growth?",
+              "description": "Let's strengthen your online presence with strategic digital marketing, targeted campaigns, and data-driven strategies that attract the right audience, generate qualified leads, and drive sustainable business growth.",
+              "ctaLabel": "Get Started ↗",
+              "ctaHref": "#footer-consultation"
+            }
+          ]
+        },
       {
         __component: 'sections.svc-benefits',
         pill: 'Benefits',
@@ -2600,90 +2580,82 @@ export const INITIAL_PAGES = [
         ctaHref: '#',
       },
       {
-        __component: 'sections.svc-capabilities',
-        pill: 'Capabilities',
-        headingPrefix: 'Web & SaaS Solutions\n Designed for ',
-        headingSerif: 'Your Business',
-        headingSuffix: '',
-        useSection80Width: true,
-        showCardCta: false,
-        description:
-          'Every digital product has a purpose. Your website needs to communicate your value, your web application\n needs to solve a problem, and your SaaS platform needs to deliver a consistent experience as it grows.\n Our web and SaaS development services focus on building reliable, user-friendly, and scalable digital\n solutions aligned with your business objectives.',
-        capabilityItems: [
-          {
-            tag: 'Custom Websites',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'monitor',
-            title: 'Custom Website\n Development',
-            description:
-              'Build a professional online\n presence with custom-\n designed websites that\n communicate your brand,\n showcase your services, and\n create meaningful experiences\n for visitors.',
-          },
-          {
-            tag: 'Smarter Operations',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'monitor-settings',
-            title: 'Web Application\n Development',
-            description:
-              'Develop powerful web-based\n applications tailored to your\n business requirements,\n including interactive\n dashboards, customer portals,\n management platforms, and\n specialized business tools.',
-          },
-          {
-            tag: 'Workflow AI',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'cloud-gear',
-            title: 'SaaS Product\n Development',
-            description:
-              'Turn your software idea into a\n market-ready SaaS product\n with subscription-based\n access, user management,\n application dashboards, and\n scalable product architecture.',
-          },
-          {
-            tag: 'Tailored AI',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'network-nodes',
-            title: 'SaaS MVP\n Development',
-            description:
-              'Validate your product idea with\n a Minimum Viable Product\n (MVP) that focuses on essential\n features, core functionality, and\n early user feedback before\n expanding into a full-scale\n platform.',
-          },
-          {
-            tag: 'UI/UX Design',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'ui-layout',
-            title: 'UI/UX Design &\n Product Experience',
-            description:
-              'Create intuitive digital\n experiences through user\n research, wireframes,\n interactive prototypes, and\n modern interface design that\n make your products easier to\n use.',
-          },
-          {
-            tag: 'Admin Dashboards',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'api-plug',
-            title: 'API Development\n & Third-Party\n Integrations',
-            description:
-              'Connect your digital products\n with external services, payment\n gateways, communication\n platforms, business\n applications, and other systems\n through suitable APIs and\n integrations.',
-          },
-          {
-            tag: 'Smart Assistance',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'robot',
-            title: 'Generative AI &\n Business Assistants',
-            description:
-              'Explore AI-powered assistants\n that help teams find\n information, summarize\n documents, generate content,\n and work with business\n knowledge more efficiently.',
-          },
-          {
-            tag: 'App Modernization',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'browser-window',
-            title: 'SaaS Modernization &\n Product Enhancement',
-            description:
-              'Improve existing web\n applications and SaaS\n platforms with updated\n interfaces, enhanced\n functionality, better\n performance, and maintainable\n architecture.',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "Web & SaaS Solutions\nDesigned for ",
+          "headingSerif": "Your Business",
+          "headingSuffix": "",
+          "description": "Every digital product has a purpose. Your website needs to communicate your value, your web application needs to solve a problem, and your SaaS platform needs to deliver a consistent experience as it grows. Our web and SaaS development services focus on building reliable, user-friendly, and scalable digital solutions aligned with your business objectives.",
+          "showCardCta": false,
+          "useSection80Width": true,
+          "gridColumns": "cols_4",
+          "capabilityItems": [
+            {
+              "icon": "monitor",
+              "tag": "CUSTOM WEBSITES",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Custom Website Development",
+              "description": "Build a professional online presence with custom-designed websites that communicate your brand, showcase your services, and create meaningful experiences for visitors."
+            },
+            {
+              "icon": "code",
+              "tag": "SMARTER OPERATIONS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Web Application Development",
+              "description": "Develop powerful web-based applications tailored to your business requirements, including interactive dashboards, customer portals, management platforms, and specialized business tools."
+            },
+            {
+              "icon": "cloud",
+              "tag": "WORKFLOW AI",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "SaaS Product Development",
+              "description": "Turn your software idea into a market-ready SaaS product with subscription-based access, user management, application dashboards, and scalable product architecture."
+            },
+            {
+              "icon": "cpu",
+              "tag": "TAILORED AI",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "SaaS MVP Development",
+              "description": "Validate your product idea with a Minimum Viable Product (MVP) that focuses on essential features, core functionality, and early user feedback before expanding into a full-scale platform."
+            },
+            {
+              "icon": "palette",
+              "tag": "UI/UX DESIGN",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "UI/UX Design & Product Experience",
+              "description": "Create intuitive digital experiences through user research, wireframes, interactive prototypes, and modern interface design that make your products easier to use."
+            },
+            {
+              "icon": "plug",
+              "tag": "ADMIN DASHBOARDS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "API Development & Third-Party Integrations",
+              "description": "Connect your digital products with external services, payment gateways, communication platforms, business applications, and other systems through suitable APIs and integrations."
+            },
+            {
+              "icon": "robot",
+              "tag": "SMART ASSISTANCE",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Generative AI & Business Assistants",
+              "description": "Explore AI-powered assistants that help teams find information, summarize documents, generate content, and work with business knowledge more efficiently."
+            },
+            {
+              "icon": "layout",
+              "tag": "APP MODERNIZATION",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "SaaS Modernization & Product Enhancement",
+              "description": "Improve existing web applications and SaaS platforms with updated interfaces, enhanced functionality, better performance, and maintainable architecture."
+            }
+          ]
+        },
       {
         __component: 'sections.svc-benefits',
         pill: 'Benefits',
@@ -2845,100 +2817,90 @@ export const INITIAL_PAGES = [
         ctaHref: '#',
       },
       {
-        __component: 'sections.svc-capabilities',
-        pill: 'Capabilities',
-        headingPrefix: 'Mobile App Solutions Designed\n Around ',
-        headingSerif: 'Your Business',
-        headingSuffix: '',
-        useSection80Width: true,
-        gridColumns: 'cols_3' as const,
-        showCardCta: false,
-        description:
-          'Every mobile application serves a different purpose. Whether you want to reach more customers, improve\n internal operations, or launch a new digital product, we develop mobile solutions tailored to your business\n goals and user requirements.',
-        capabilityItems: [
-          {
-            tag: 'Android Development',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'smartphone-tablet',
-            title: 'Android App\n Development',
-            description:
-              'Reach a wider audience with custom Android\n applications designed for performance,\n usability, and compatibility across supported\n Android devices.',
-          },
-          {
-            tag: 'IOS Development',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'apple',
-            title: 'IOS App\n Development',
-            description:
-              'Deliver seamless experiences to Apple users\n with custom iPhone and iPad applications\n designed around your product requirements\n and platform guidelines.',
-          },
-          {
-            tag: 'Multi-Platform Apps',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'settings-target',
-            title: 'Cross-Platform App\n Development',
-            description:
-              'Build Android and iOS apps using Flutter and\n React Native with a shared codebase,\n consistent experiences, and faster\n development across platforms.',
-          },
-          {
-            tag: 'Mobile UI/UX',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'palette',
-            title: 'UI/UX Design For\n Mobile Apps',
-            description:
-              'Create intuitive and engaging mobile\n experiences through user research,\n wireframes, interactive prototypes, and user-\n focused interface design.',
-          },
-          {
-            tag: 'Briefcase-Business',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'users-group',
-            title: 'Business & Enterprise\n Mobile Applications',
-            description:
-              'Simplify business operations with mobile\n applications for employee management, field\n operations, customer communication, service\n management, and internal workflows.',
-          },
-          {
-            tag: 'Mobile Commerce',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'shopping-cart',
-            title: 'ECommerce & MCommerce\n App Development',
-            description:
-              'Make shopping more convenient with mobile\n commerce applications that support product\n browsing, customer accounts, shopping carts,\n payment integrations.',
-          },
-          {
-            tag: 'Progressive Web Apps',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'layout-grid',
-            title: 'Progressive Web App\n (PWA) Development',
-            description:
-              'Create web applications that offer app-like\n experiences through modern browser\n technologies, responsive interfaces, and\n installable functionality where supported.',
-          },
-          {
-            tag: 'App Integration',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'api-plug',
-            title: 'App Integration &\n API Development',
-            description:
-              'Connect mobile applications with existing\n business software, CRM and ERP systems,\n payment gateways, maps, communication\n tools, and other third-party services.',
-          },
-          {
-            tag: 'App Maintenance',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'tools',
-            title: 'App Maintenance\n & Support',
-            description:
-              'Keep your application updated and reliable\n through bug fixes, compatibility updates,\n performance improvements, technical\n support, and feature enhancements.',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "Mobile App Solutions Designed\n",
+          "headingSerif": "Around Your Business",
+          "headingSuffix": "",
+          "description": "Every mobile application serves a different purpose. Whether you want to reach more customers, improve internal operations, or launch a new digital product, we develop mobile solutions tailored to your business goals and user requirements.",
+          "showCardCta": false,
+          "useSection80Width": true,
+          "gridColumns": "cols_3",
+          "capabilityItems": [
+            {
+              "icon": "smartphone",
+              "tag": "ANDROID DEVELOPMENT",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Android App Development",
+              "description": "Reach a wider audience with custom Android applications designed for performance, usability, and compatibility across supported Android devices."
+            },
+            {
+              "icon": "smartphone",
+              "tag": "IOS DEVELOPMENT",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "iOS App Development",
+              "description": "Deliver seamless experiences to Apple users with custom iPhone and iPad applications designed around your product requirements and platform guidelines."
+            },
+            {
+              "icon": "layers",
+              "tag": "MULTI-PLATFORM APPS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Cross-Platform App Development",
+              "description": "Build Android and iOS apps using Flutter and React Native with a shared codebase, consistent experiences, and faster development across platforms."
+            },
+            {
+              "icon": "palette",
+              "tag": "MOBILE UI/UX",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "UI/UX Design For Mobile Apps",
+              "description": "Create intuitive and engaging mobile experiences through user research, wireframes, interactive prototypes, and user-focused interface design."
+            },
+            {
+              "icon": "briefcase",
+              "tag": "BRIEFCASE-BUSINESS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Business & Enterprise Mobile Applications",
+              "description": "Simplify business operations with mobile applications for employee management, field operations, customer communication, service management, and internal workflows."
+            },
+            {
+              "icon": "shopping-cart",
+              "tag": "MOBILE COMMERCE",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "ECommerce & MCommerce App Development",
+              "description": "Make shopping more convenient with mobile commerce applications that support product browsing, customer accounts, shopping carts, payment integrations."
+            },
+            {
+              "icon": "layout",
+              "tag": "PROGRESSIVE WEB APPS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Progressive Web App (PWA) Development",
+              "description": "Create web applications that offer app-like experiences through modern browser technologies, responsive interfaces, and installable functionality where supported."
+            },
+            {
+              "icon": "plug",
+              "tag": "APP INTEGRATION",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "App Integration & API Development",
+              "description": "Connect mobile applications with existing business software, CRM and ERP systems, payment gateways, maps, communication tools, and other third-party services."
+            },
+            {
+              "icon": "wrench",
+              "tag": "APP MAINTENANCE",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "App Maintenance & Support",
+              "description": "Keep your application updated and reliable through bug fixes, compatibility updates, performance improvements, technical support, and feature enhancements."
+            }
+          ]
+        },
       {
         __component: 'sections.svc-benefits',
         pill: 'Benefits',
@@ -3093,104 +3055,96 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'ECommerce Solutions',
+        pill: 'ECommerce & Shopify Solutions',
         headingPrefix: 'Build an Online Store\nReady for ',
         headingSerif: "What's Next",
         headingSuffix: '',
         description:
-          'We build high-performing online stores, B2B commerce portals, and custom\neCommerce platforms designed for conversion, speed, and scalable growth.',
+          'Launch a powerful eCommerce experience with custom Shopify and online store solutions designed to help your business sell, grow, and scale.',
         image: {
           url: '/images/case-studies/jockey-australia.jpg',
           alternativeText: 'Online store and eCommerce shopping experience',
         },
-        ctaLabel: 'Discuss Your Store',
+        ctaLabel: 'Discuss Your Web Project',
         ctaHref: '#',
       },
       {
-        __component: 'sections.svc-capabilities',
-        pill: 'Capabilities',
-        headingPrefix: 'E-Commerce Solutions Designed\nAround ',
-        headingSerif: 'Your Business',
-        headingSuffix: '',
-        useSection80Width: true,
-        showCardCta: false,
-        description:
-          'Whether you are launching your first online store, migrating to Shopify, or scaling an enterprise commerce\nplatform, we deliver end-to-end eCommerce solutions built for seamless shopping and reliable operations.',
-        capabilityItems: [
-          {
-            tag: 'CUSTOM STORES',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'shopping-cart',
-            title: 'Custom E-Commerce\nWebsite Development',
-            description:
-              'Build custom online stores tailored to your\nbrand, product catalog, checkout flow, and\nbusiness operations.',
-          },
-          {
-            tag: 'SHOPIFY EXPERTS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'store',
-            title: 'Shopify\nStore Development',
-            description:
-              'Launch fast, conversion-focused Shopify and\nShopify Plus storefronts with clean product\narchitecture and reliable apps.',
-          },
-          {
-            tag: 'BRAND DESIGN',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'palette',
-            title: 'Shopify\nTheme Customization',
-            description:
-              'Customize Shopify themes with responsive\nlayouts, brand-aligned UI, and intuitive\nnavigation that improves shopping conversion.',
-          },
-          {
-            tag: 'APP EXTENSIONS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'plug',
-            title: 'Shopify App\nIntegration & Customization',
-            description:
-              'Extend your store with third-party apps,\ncustom integrations, loyalty programs, and\nautomated store workflows.',
-          },
-          {
-            tag: 'WORDPRESS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'browser-window',
-            title: 'WooCommerce\nDevelopment',
-            description:
-              'Create flexible WooCommerce stores with\ncustom plugins, payment gateways, and\ncontent-driven commerce experiences.',
-          },
-          {
-            tag: 'SEAMLESS MOVE',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'refresh',
-            title: 'ECommerce\nPlatform Migration',
-            description:
-              'Migrate products, customer records, orders,\nand SEO redirects safely to Shopify or modern\neCommerce platforms.',
-          },
-          {
-            tag: 'INTEGRATIONS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'sliders',
-            title: 'Payment Gateway\n& Shipping Integrations',
-            description:
-              'Connect payment providers, tax engines,\nshipping carriers, and real-time inventory\nsystems for smooth order fulfillment.',
-          },
-          {
-            tag: 'GROWTH & SPEED',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'bolt',
-            title: 'ECommerce\nMaintenance & Optimization',
-            description:
-              'Improve store speed, conversion rates,\nsecurity, and ongoing platform reliability\nwith proactive technical support.',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "E-Commerce Solutions Designed\nAround ",
+          "headingSerif": "Your Business",
+          "headingSuffix": "",
+          "description": "A successful online store needs more than an attractive design. It requires a smooth shopping experience, reliable functionality, secure payment processing, and a flexible platform that can grow with your business. Walstar Technologies develops customized eCommerce solutions that help businesses establish their online presence, manage products efficiently, simplify order processing, and deliver better customer experiences. Whether you're launching a new online store, migrating an existing business, or improving your current eCommerce platform, we build solutions aligned with your business goals.",
+          "showCardCta": false,
+          "useSection80Width": true,
+          "gridColumns": "cols_4",
+          "capabilityItems": [
+            {
+              "icon": "shopping-cart",
+              "tag": "CUSTOM STORES",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Custom ECommerce Website Development",
+              "description": "Build an online store tailored to your products, business model, and customer requirements, with flexible features and a seamless shopping experience."
+            },
+            {
+              "icon": "shopping-bag",
+              "tag": "SHOPIFY SOLUTIONS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Shopify Store Development",
+              "description": "Launch a professional Shopify store with customized themes, product pages, collections, shopping cart functionality, and essential store configurations."
+            },
+            {
+              "icon": "palette",
+              "tag": "THEME STYLING",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Shopify Theme Customization",
+              "description": "Customize Shopify themes to match your brand identity, improve store usability, and create a consistent shopping experience across devices."
+            },
+            {
+              "icon": "plug",
+              "tag": "APP INTEGRATIONS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Shopify App Integration & Customization",
+              "description": "Extend your Shopify store's capabilities by integrating suitable apps and developing custom functionality to support your business operations."
+            },
+            {
+              "icon": "shopping-bag",
+              "tag": "STORE BUILDING",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Woo Commerce Development",
+              "description": "Build WooCommerce stores with custom catalogs, seamless checkout, payment integrations, and easy store management features."
+            },
+            {
+              "icon": "refresh-cw",
+              "tag": "ADMIN DASHBOARDS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "ECommerce Platform Migration",
+              "description": "Migrate your online store to Shopify, WooCommerce, or another platform, preserving product data, customers, orders, and SEO."
+            },
+            {
+              "icon": "credit-card",
+              "tag": "PAYMENTS & SHIPPING",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Payment Gateway & Shipping Integration",
+              "description": "Integrate suitable payment gateways, shipping providers, tax configurations, and order management features to simplify the purchasing process."
+            },
+            {
+              "icon": "settings",
+              "tag": "STORE OPTIMIZATION",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "ECommerce Maintenance & Optimization",
+              "description": "Keep your online store updated, secure, and performing efficiently through ongoing maintenance, bug fixes, performance improvements."
+            }
+          ]
+        },
       {
         __component: 'sections.svc-benefits',
         pill: 'Solutions',
@@ -3360,7 +3314,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'Amazon Brand & Marketplace',
+        pill: 'Amazon EBC & Brand Content',
         headingPrefix: 'Helping Brands Build a\n',
         headingSerif: 'Stronger Presence',
         headingSuffix: ' on Amazon',
@@ -3374,90 +3328,82 @@ export const INITIAL_PAGES = [
         ctaHref: '#',
       },
       {
-        __component: 'sections.svc-capabilities',
-        pill: 'Capabilities',
-        headingPrefix: 'Amazon Marketplace Solutions\nDesigned ',
-        headingSerif: 'Around Your Brand',
-        headingSuffix: '',
-        useSection80Width: true,
-        showCardCta: false,
-        description:
-          'Whether you are launching new products or scaling an established brand on Amazon, our creative\nand marketplace specialists help you stand out with high-converting A+ Content and Brand Stores.',
-        capabilityItems: [
-          {
-            tag: 'CATALOGING',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'layers',
-            title: 'Amazon\nCataloging\nServices',
-            description:
-              'Structure product titles, bullet points,\nbackend attributes, and variations for\nclearer discoverability.',
-          },
-          {
-            tag: 'A+ CONTENT',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'document-list',
-            title: 'Amazon A+\nBrand\nContent',
-            description:
-              'Create rich visual modules that explain\nproduct benefits, build buyer trust,\nand improve conversion rates.',
-          },
-          {
-            tag: 'LAYOUTS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'layout-grid',
-            title: 'Custom\nModule Layout\nPlanning',
-            description:
-              'Plan module hierarchies and visual\nstorytelling tailored to your product\ncategory and buyer journey.',
-          },
-          {
-            tag: 'VISUALS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'palette',
-            title: 'Feature\nImage\nHighlights',
-            description:
-              'Design crisp feature callouts and\nbenefit-led graphics that make key\nselling points easy to scan.',
-          },
-          {
-            tag: 'COMPARISONS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'bars',
-            title: 'Comparison\nCharts',
-            description:
-              'Showcase product variations and\ncross-sell complementary SKUs with\nclear comparison tables.',
-          },
-          {
-            tag: 'LIFESTYLE',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'users-group',
-            title: 'Lifestyle\nCreative\nSections',
-            description:
-              'Connect with shoppers through real-\nworld product imagery and relatable\nuse-case storytelling.',
-          },
-          {
-            tag: 'BRANDING',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'megaphone',
-            title: 'Brand\nMessaging\nAlignment',
-            description:
-              'Maintain consistent tone, typography,\nand brand guidelines across all\nAmazon product detail pages.',
-          },
-          {
-            tag: 'OPTIMIZATION',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'settings-target',
-            title: 'Custom\nModule Design\nSupport',
-            description:
-              'Support ongoing content updates,\nseasonal refreshes, and A+ module\noptimizations as your catalog grows.',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "Amazon Marketplace Solutions\nDesigned ",
+          "headingSerif": "Around Your Brand",
+          "headingSuffix": "",
+          "description": "We provide complete Amazon marketplace content solutions to help brands build professional product listings, engaging storefronts, and consistent brand experiences.",
+          "showCardCta": false,
+          "useSection80Width": true,
+          "gridColumns": "cols_4",
+          "capabilityItems": [
+            {
+              "icon": "clipboard",
+              "tag": "STRUCTURED LISTINGS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Amazon Cataloging Services",
+              "description": "Create accurate and structured product listings with essential product information, attributes, and variations."
+            },
+            {
+              "icon": "layout",
+              "tag": "PREMIUM EXPERIENCE",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Enhanced Brand Content",
+              "description": "Transform standard product descriptions into engaging visual experiences with premium layouts and brand storytelling."
+            },
+            {
+              "icon": "layout",
+              "tag": "STRATEGIC LAYOUTS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Custom Content Layout Planning",
+              "description": "Create structured content layouts that highlight product features, benefits, and unique selling points."
+            },
+            {
+              "icon": "sparkles",
+              "tag": "VISUAL STORYTELLING",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Product Feature Highlights",
+              "description": "Showcase important product features through engaging visuals, informative graphics, and clear messaging."
+            },
+            {
+              "icon": "git-compare",
+              "tag": "SMART COMPARISONS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Comparison Charts",
+              "description": "Help customers compare product features, specifications, and benefits through organized comparison layouts."
+            },
+            {
+              "icon": "image",
+              "tag": "REAL-LIFE EXPERIENCES",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Lifestyle Content Sections",
+              "description": "Present products in real-life settings to help customers understand their usage, benefits, and applications."
+            },
+            {
+              "icon": "fingerprint",
+              "tag": "BRAND IDENTITY",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Brand Messaging Development",
+              "description": "Communicate your brand identity, product value, and unique selling propositions through consistent messaging."
+            },
+            {
+              "icon": "box",
+              "tag": "ENGAGING MODULES",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Content Module Design Support",
+              "description": "Design structured A+ Content modules that create an informative and visually appealing shopping experience."
+            }
+          ]
+        },
       {
         __component: 'sections.svc-benefits',
         pill: 'Solutions',
@@ -3627,7 +3573,7 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'Cloud & DevOps Engineering',
+        pill: 'Cloud, DevOps & Platform Engineering',
         headingPrefix: 'Powering Your Applications with\nReliable ',
         headingSerif: 'Cloud Infrastructure',
         headingSuffix: '',
@@ -3650,36 +3596,36 @@ export const INITIAL_PAGES = [
         gridColumns: 'cols_3' as const,
         showCardCta: false,
         description:
-          'Whether you are migrating legacy workloads, automating CI/CD pipelines, or scaling production\napplications, our cloud and DevOps engineers build reliable, secure foundations.',
+          'As businesses grow, their applications need infrastructure that is reliable, scalable, and easier to manage.\nManaging servers, deployments, backups, and application environments manually can become time-\nconsuming and difficult to maintain.',
         descriptionTwo:
-          'We design cloud architectures that balance performance, uptime, security, and cost control\nas your business grows.',
+          'Walstar Technologies helps businesses establish and improve their cloud infrastructure and development\nworkflows. From cloud environment setup and application deployment to automation, monitoring, and\nongoing technical support, we focus on building practical solutions that make your applications easier to\ndeploy, manage, and maintain.',
         capabilityItems: [
           {
-            tag: 'ARCHITECTURE',
+            tag: 'CLOUD DEPLOYMENT',
             bgColor: 'sky' as const,
             ctaStyle: 'none' as const,
             icon: 'cloud-gear',
             title: 'Cloud\nInfrastructure Setup',
             description:
-              'Design and provision scalable cloud\nenvironments with networking, storage,\nand access controls tailored to your\napplication workloads.',
+              'Set up cloud environments to host your\nwebsites, applications, databases, and\nbusiness systems. We help configure the\nessential infrastructure based on your\napplication requirements and expected usage.',
           },
           {
-            tag: 'MIGRATION',
+            tag: 'CLOUD MIGRATION',
             bgColor: 'sky' as const,
             ctaStyle: 'none' as const,
             icon: 'cloud-upload',
             title: 'Cloud Migration &\nDeployment',
             description:
-              'Migrate applications, databases, and\nservices to the cloud with structured\nplanning and minimal downtime.',
+              'Move applications, websites, and selected\nbusiness systems to suitable cloud\nenvironments. We help plan migrations and\ndeployments to minimize disruption and\nsupport a smooth transition.',
           },
           {
-            tag: 'AUTOMATION',
+            tag: 'AUTOMATED DEPLOYMENT',
             bgColor: 'sky' as const,
             ctaStyle: 'none' as const,
             icon: 'flow',
             title: 'CI/CD Pipeline\nImplementation',
             description:
-              'Automate code builds, testing, and\ndeployments to deliver updates faster\nand reduce manual release errors.',
+              'Improve your software delivery process by\nautomating key steps involved in building,\ntesting, and deploying applications. CI/CD\nworkflows help development teams release\nupdates more consistently and efficiently.',
           },
           {
             tag: 'SERVERS',
@@ -4151,102 +4097,90 @@ export const INITIAL_PAGES = [
         ctaHref: '#',
       },
       {
-        __component: 'sections.svc-capabilities',
-        pill: 'Capabilities',
-        headingPrefix: 'Design Experiences That\n',
-        headingSerif: 'Make a Difference',
-        headingSuffix: '',
-        useSection80Width: true,
-        gridColumns: 'cols_3' as const,
-        showCardCta: false,
-        description:
-          'Great design is more than aesthetics. It shapes how users understand your product, complete tasks,\nand build trust with your brand.',
-        descriptionTwo:
-          'Our UI/UX and product design services focus on clarity, usability, and visual consistency across\nwebsites, mobile apps, and SaaS platforms.',
-        capabilityItems: [
-          {
-            tag: 'RESEARCH',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'search',
-            title: 'User Interface\nDesign',
-            description:
-              'Create clean, modern, and visually\nconsistent interfaces that align with your\nbrand and make digital products intuitive.',
-          },
-          {
-            tag: 'EXPERIENCE',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'users-group',
-            title: 'User Experience\nDesign',
-            description:
-              'Design logical user journeys, clear\ninformation architecture, and frictionless\ninteractions based on real user needs.',
-          },
-          {
-            tag: 'RESPONSIVE',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'monitor',
-            title: 'Website\nDesign',
-            description:
-              'Craft responsive marketing websites and\nlanding pages that communicate value\nclearly and guide visitors toward action.',
-          },
-          {
-            tag: 'MOBILE APPS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'smartphone-tablet',
-            title: 'Mobile App UI/UX\nDesign',
-            description:
-              'Design native iOS and Android app\ninterfaces focused on thumb-friendly\nnavigation and effortless mobile flows.',
-          },
-          {
-            tag: 'PLATFORMS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'cloud-gear',
-            title: 'SaaS & Web\nApplication Design',
-            description:
-              'Simplify complex SaaS workflows into\norganized, scalable web application\ninterfaces that users adopt quickly.',
-          },
-          {
-            tag: 'DASHBOARDS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'analytics-bars',
-            title: 'Dashboards & Admin\nPanel Design',
-            description:
-              'Turn dense operational data into clear\ndataviz, tables, and admin controls\ndesigned for daily decision-making.',
-          },
-          {
-            tag: 'PROTOTYPES',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'layout-grid',
-            title: 'Wireframing &\nPrototyping',
-            description:
-              'Validate layouts, user flows, and\ninteractions early with clickable\nwireframes and interactive prototypes.',
-          },
-          {
-            tag: 'CONSISTENCY',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'palette',
-            title: 'Design Systems & UI\nComponents',
-            description:
-              'Build reusable component libraries,\ntypography scales, and design tokens\nfor faster, consistent product delivery.',
-          },
-          {
-            tag: 'IMPROVEMENTS',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'wrench',
-            title: 'Product Redesign &\nUX Improvement',
-            description:
-              'Audit existing products to fix usability\nbottlenecks, modernize outdated UI,\nand improve conversion rates.',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "Design Experiences That\n",
+          "headingSerif": "Make a Difference",
+          "headingSuffix": "",
+          "description": "A successful digital product is not just about how it looks. It is about how easily people can understand, navigate, and interact with it. At Walstar Technologies, we design user-focused digital experiences that bring together creativity, usability, and functionality. From websites and mobile applications to SaaS platforms and business dashboards, we help transform ideas into clear, engaging, and practical digital experiences. Our approach focuses on understanding user needs, simplifying interactions, and creating designs that support both business objectives and customer expectations.",
+          "useSection80Width": true,
+          "gridColumns": "cols_3",
+          "showCardCta": false,
+          "capabilityItems": [
+            {
+              "icon": "palette",
+              "tag": "UI DESIGN",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "User Interface Design",
+              "description": "Create visually appealing and consistent interfaces for websites, mobile applications, and digital platforms. We focus on layouts, typography, colors, components, and visual hierarchy to create a clear and engaging user experience."
+            },
+            {
+              "icon": "compass",
+              "tag": "UX DESIGN",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "User Experience Design",
+              "description": "Improve how users interact with your digital products through thoughtful user journeys, navigation structures, and interaction planning. Our goal is to make digital experiences easier to understand and use."
+            },
+            {
+              "icon": "monitor",
+              "tag": "CREATIVE WEBSITES",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Website Design",
+              "description": "Design modern, responsive, and user-friendly website experiences that communicate your brand effectively and help visitors navigate your content and services."
+            },
+            {
+              "icon": "smartphone",
+              "tag": "APP INTERFACES",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Mobile App UI/UX Design",
+              "description": "Create intuitive mobile application experiences with user-friendly navigation, clear layouts, and interactions designed for mobile devices."
+            },
+            {
+              "icon": "layout",
+              "tag": "SMART PLATFORMS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "SaaS & Web Application Design",
+              "description": "Design functional interfaces for SaaS products, web applications, and business platforms, including dashboards, user workflows, and application interfaces."
+            },
+            {
+              "icon": "bar-chart-2",
+              "tag": "SMART ANALYTICS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Dashboard & Admin Panel Design",
+              "description": "Create organized dashboards and administration interfaces that help users understand information, manage tasks, and access important features efficiently."
+            },
+            {
+              "icon": "layers",
+              "tag": "INTERACTIVE FLOWS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Wireframing & Prototyping",
+              "description": "Monitor essential infrastructure and application performance indicators to identify potential issues, understand resource usage, and support reliable operations."
+            },
+            {
+              "icon": "box",
+              "tag": "UI STANDARDS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Design Systems & UI Components",
+              "description": "Create reusable design elements, component libraries, typography guidelines, and visual standards to maintain consistency across digital products."
+            },
+            {
+              "icon": "refresh-cw",
+              "tag": "PRODUCT EVOLUTION",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Product Redesign & UX Improvement",
+              "description": "Improve existing digital products by identifying usability challenges, simplifying workflows, updating interfaces, and creating a more consistent user experience."
+            }
+          ]
+        },
       {
         __component: 'sections.svc-benefits',
         pill: 'Solutions',
@@ -4414,40 +4348,82 @@ export const INITIAL_PAGES = [
         ctaHref: '#flexibility',
       },
       {
-        __component: 'sections.svc-capabilities',
-        pill: 'Our Capabilities',
-        headingPrefix: 'Extend Your Development Capabilities\nwith the ',
-        headingSerif: 'Right Technology Partner',
-        headingSuffix: '',
-        description:
-          'From full-stack web & SaaS platforms to mobile apps, cloud infrastructure, and ongoing maintenance, our teams integrate directly into your workflow.',
-        items: [
-          {
-            pill: 'WEB & SAAS',
-            title: 'Full-Stack Web Development',
-            description:
-              'Scalable React, Next.js, Node.js, and modern web applications built to your exact specifications.',
-          },
-          {
-            pill: 'MOBILE',
-            title: 'iOS, Android & Cross-Platform',
-            description:
-              'Native and React Native / Flutter mobile apps engineered for performance and reliability.',
-          },
-          {
-            pill: 'ECOMMERCE',
-            title: 'Custom Storefronts & Integrations',
-            description:
-              'High-converting Shopify, headless commerce, and custom B2B portal implementations.',
-          },
-          {
-            pill: 'DEVOPS',
-            title: 'Cloud, CI/CD & Infrastructure',
-            description:
-              'Automated deployments, cloud architecture, monitoring, and security hardening.',
-          },
-        ],
-      },
+          "__component": "sections.svc-capabilities",
+          "pill": "Capabilities",
+          "headingPrefix": "Extend Your Development Capabilities\nwith the ",
+          "headingSerif": "Right Technology Partner",
+          "headingSuffix": "",
+          "description": "Managing multiple projects, meeting client expectations, and maintaining an in-house development team can be challenging for growing businesses.\nWalstar Technologies partners with software companies, digital agencies, startups, and businesses to provide flexible development support. Whether you need a team to deliver projects under your brand or skilled developers to strengthen your existing workforce, we help you access the technical capabilities required to move projects forward.\nFrom website and application development to custom software and ongoing technical support, we work as an extension of your business while aligning with your project requirements and delivery processes.",
+          "useSection80Width": true,
+          "gridColumns": "cols_4",
+          "showCardCta": false,
+          "capabilityItems": [
+            {
+              "icon": "globe",
+              "tag": "WEB SOLUTIONS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "White-Label Web Development",
+              "description": "Build websites and web applications for your clients under your own company brand. We handle the development work while you manage the client relationship and present the finished solution as your own service."
+            },
+            {
+              "icon": "smartphone",
+              "tag": "MOBILE APPS",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "White-Label Mobile App Development",
+              "description": "Extend your service offerings with Android, iOS, and cross-platform application development. We support the technical development while your business manages client communication and branding."
+            },
+            {
+              "icon": "layout",
+              "tag": "CUSTOM SOFTWARE",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "White-Label Custom Software Development",
+              "description": "Get development support for custom business applications, management systems, portals, and software solutions that you can deliver to your clients under your brand."
+            },
+            {
+              "icon": "shopping-cart",
+              "tag": "ONLINE STORES",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "White-Label ECommerce Development",
+              "description": "Extend your service offerings with Android, iOS, and cross-platform application development. We support the technical development while your business manages client communication and branding."
+            },
+            {
+              "icon": "user-check",
+              "tag": "EXPERT TALENT",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Dedicated Developer Hiring",
+              "description": "Strengthen your existing team with developers who work on your projects according to your technical requirements, preferred workflows, and delivery priorities."
+            },
+            {
+              "icon": "users",
+              "tag": "TEAM EXTENSION",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Dedicated Development Teams",
+              "description": "Access a coordinated team of developers and other agreed project roles to work on your ongoing projects, product development, or business requirements."
+            },
+            {
+              "icon": "layers",
+              "tag": "PROJECT DELIVERY",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Project-Based Development Support",
+              "description": "Get additional development capacity for specific projects, feature development, upgrades, integrations, or technical requirements without making long-term hiring commitments."
+            },
+            {
+              "icon": "settings",
+              "tag": "ONGOING SUPPORT",
+              "bgColor": "sky",
+              "ctaStyle": "none",
+              "title": "Ongoing Development & Maintenance Support",
+              "description": "Continue improving and maintaining your digital products with development assistance for bug fixes, enhancements, updates, and agreed technical support."
+            }
+          ]
+        },
       {
         __component: 'sections.svc-flexibility',
         pill: 'Engagement Models',
@@ -9247,7 +9223,7 @@ export const INITIAL_FOOTER = {
   ],
   officeAddress:
     '2103/47 E, Rukmini Nagar, Front of Datta Mandir Kolhapur, Maharashtra 416005',
-  officePhones: '+91 9665784568\n+44 787 791 0843\n+16178109184',
+  officePhones: 'HR: +91 7775032331\nSales: +91 9665784568 | +1 617 610 1904',
   contactEmail: 'sales@walstartechnologies.com',
   socialLinks: [
     { platform: 'X', href: '#' },

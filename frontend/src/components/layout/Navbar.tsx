@@ -405,7 +405,7 @@ function MegaPanel({
       onBlur={onBlurOut}
       onKeyDown={(e) => onKeyDown(e, triggerId)}
       className={cx(
-        'fixed inset-x-0 z-[9998] mx-auto w-[90%] overflow-visible rounded-[22px] border border-white/15 text-[#f3f5ff]',
+        'fixed inset-x-0 z-[9998] mx-auto w-[min(calc(100%-48px),1215px)] overflow-visible rounded-[22px] border border-white/15 text-[#f3f5ff]',
         'bg-[#0b0f33]/85 backdrop-blur-3xl backdrop-saturate-[1.8]',
         'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9),inset_0_1px_0_rgba(255,255,255,0.1)]',
         `transition-[opacity,transform,visibility] duration-200 ${EASE} motion-reduce:transition-none`,
@@ -418,7 +418,7 @@ function MegaPanel({
       )}
     >
       <div
-        className="grid gap-6 p-5 lg:grid-cols-[minmax(0,1fr)_380px] lg:p-6"
+        className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:p-6"
         style={{ maxHeight: `calc(100vh - ${top + 28}px)` }}
       >
         {/* ---------- LEFT: heading + link list ---------- */}
@@ -491,7 +491,7 @@ function MegaPanel({
           href={card.href}
           tabIndex={-1}
           onClick={onNavigate}
-          className="group/card relative hidden min-h-[320px] overflow-hidden rounded-2xl border border-white/10 bg-[#050720] no-underline outline-none lg:block"
+          className="group/card relative hidden min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#050720] no-underline outline-none lg:block"
         >
           {card.image ? (
             <Image
@@ -499,7 +499,7 @@ function MegaPanel({
               src={card.image}
               alt={card.imageAlt}
               fill
-              sizes="380px"
+              sizes="300px"
               className="object-cover transition-transform duration-500 group-hover/card:scale-105"
             />
           ) : (
@@ -508,7 +508,7 @@ function MegaPanel({
               src={DEFAULT_MEGA_MENU_IMAGE}
               alt={card.imageAlt || label}
               fill
-              sizes="380px"
+              sizes="300px"
               className="object-cover transition-transform duration-500 group-hover/card:scale-105"
             />
           )}
