@@ -80,7 +80,7 @@ function renderCloudDevopsSection(
           key={`cloud-devops-benefits-${idx}`}
           section={section}
           defaults={{
-            pill: 'Solutions',
+            pill: 'Benefits',
             headingPrefix: 'Cloud & DevOps\nSolutions We Help\n',
             headingSerif: 'Businesses Implement',
             items: [
@@ -88,23 +88,23 @@ function renderCloudDevopsSection(
                 icon: 'cloud-upload',
                 title: 'Cloud Hosting Environments',
                 description:
-                  'Reliable production hosting tailored to your application performance and uptime requirements.',
+                  'Infrastructure for hosting websites, web applications, APIs, and business platforms.',
                 contentAlignment: 'left',
                 isDark: false,
               },
               {
-                icon: 'layers',
+                icon: 'rocket',
                 title: 'Application Deployment Workflows',
                 description:
-                  'Consistent, repeatable release workflows for web, mobile, and SaaS applications.',
+                  'Repeatable processes for releasing application updates and new versions.',
                 contentAlignment: 'left',
                 isDark: false,
               },
               {
                 icon: 'monitor-settings',
-                title: 'Development & Staging Environments',
+                title: 'Development & Testing Environments',
                 description:
-                  'Isolated staging and testing setups so teams can validate changes safely before production.',
+                  'Separate environments for application development and testing before production.',
                 contentAlignment: 'left',
                 isDark: false,
               },
@@ -112,15 +112,15 @@ function renderCloudDevopsSection(
                 icon: 'flow',
                 title: 'Automated Build & Deployment Pipelines',
                 description:
-                  'End-to-end CI/CD pipelines that speed up delivery and reduce manual deployment risks.',
+                  'Workflows that reduce manual steps in software delivery.',
                 contentAlignment: 'left',
                 isDark: false,
               },
               {
                 icon: 'gauge',
-                title: 'Application Monitoring Setup',
+                title: 'Application Monitoring Setups',
                 description:
-                  'Centralized metrics, uptime alerts, and performance dashboards for proactive operations.',
+                  'Basic visibility into application availability, system health, and resource usage.',
                 contentAlignment: 'left',
                 isDark: false,
               },
@@ -128,7 +128,7 @@ function renderCloudDevopsSection(
                 icon: 'shield-lock',
                 title: 'Backup & Recovery Solutions',
                 description:
-                  'Scheduled backups and recovery drills to safeguard databases, files, and configurations.',
+                  'Processes for protecting important data and supporting recovery when required.',
                 contentAlignment: 'left',
                 isDark: false,
               },
@@ -151,42 +151,42 @@ function renderCloudDevopsSection(
                 number: '01',
                 title: 'Requirement Analysis & Assessment',
                 description:
-                  'We review your current hosting, workloads, traffic patterns, security posture, and operational bottlenecks.',
+                  'We understand your existing applications, infrastructure, technology stack, deployment process, and business requirements.',
                 contentAlignment: 'left',
               },
               {
                 number: '02',
                 title: 'Infrastructure Planning',
                 description:
-                  'We design a scalable cloud topology, select appropriate services, and plan deployment and security controls.',
+                  'We identify a suitable cloud platform and plan the required infrastructure, environments, configurations, and implementation approach.',
                 contentAlignment: 'left',
               },
               {
                 number: '03',
                 title: 'Cloud Setup & Configuration',
                 description:
-                  'We provision networks, servers, databases, storage, and environment configurations with security best practices.',
+                  'We configure the required cloud resources, servers, application environments, networking, and access permissions.',
                 contentAlignment: 'left',
               },
               {
                 number: '04',
                 title: 'Automation & Deployment Setup',
                 description:
-                  'We configure CI/CD pipelines, container workflows, and automated deployment scripts for reliable releases.',
+                  'We implement CI/CD automation for consistent builds, testing, and deployments.',
                 contentAlignment: 'left',
               },
               {
                 number: '05',
                 title: 'Testing & Monitoring Configuration',
                 description:
-                  'We validate failover, backups, access permissions, and monitoring alerts before going live.',
+                  'We verify deployments and configure essential monitoring and backup processes.',
                 contentAlignment: 'left',
               },
               {
                 number: '06',
                 title: 'Ongoing Maintenance & Improvements',
                 description:
-                  'We monitor uptime, apply updates, optimize cloud costs, and support your growing infrastructure.',
+                  'We provide ongoing support, maintenance, and troubleshooting.',
                 contentAlignment: 'left',
               },
             ],
@@ -201,11 +201,11 @@ function renderCloudDevopsSection(
           section={section}
           columns={3}
           defaults={{
-            pill: 'Technologies',
+            pill: 'Our Approach',
             headingPrefix: 'Technologies & Platforms\n',
             headingSerif: 'We Work With',
             description:
-              'We support modern cloud platforms, automation tools, and deployment stacks tailored to your infrastructure needs.',
+              'Cloud and DevOps technologies are selected based on the application, infrastructure requirements, and project scope.',
             cards: [
               {
                 icon: 'cloud-gear',
@@ -216,17 +216,19 @@ function renderCloudDevopsSection(
               },
               {
                 icon: 'flow',
-                title: 'DevOps & Automation',
-                point1: 'GitHub Actions',
-                point2: 'GitLab CI/CD',
-                point3: 'Jenkins',
+                title: 'DevOps & Automation Tools',
+                point1: 'Git and GitHub',
+                point2: 'GitHub Actions',
+                point3: 'Docker',
+                point4: 'Jenkins',
               },
               {
                 icon: 'layers',
-                title: 'Containerization & Monitoring',
-                point1: 'Docker',
-                point2: 'Kubernetes',
-                point3: 'Prometheus & Grafana',
+                title: 'Infrastructure & Server Technologies',
+                point1: 'Linux Server Administration',
+                point2: 'Nginx',
+                point3: 'Apache',
+                point4: 'Cloud-based Virtual Machines',
               },
             ],
           }}

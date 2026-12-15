@@ -756,7 +756,13 @@ export function CapabilitiesBlock({
                       }`}
                     >
                       {card.ctaStyle === 'button' ? (
-                        <WalstarButton variant="orange" href={card.href}>
+                        <WalstarButton
+                          variant="orange"
+                          href={card.href}
+                          className="!min-w-0 !px-5 !py-2.5 !text-[13px]"
+                          arrowWidth={15}
+                          arrowHeight={18}
+                        >
                           {cardCtaLabel}
                         </WalstarButton>
                       ) : (

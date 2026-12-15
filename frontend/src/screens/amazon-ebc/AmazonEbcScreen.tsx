@@ -97,7 +97,7 @@ function renderAmazonEbcSection(
                 icon: 'palette',
                 title: 'Homepage Design',
                 description:
-                  'Create a welcoming storefront landing page that highlights flagship products.',
+                  'Engaging homepage layouts that highlight your brand and featured products.',
                 contentAlignment: 'left',
                 isDark: false,
               },
