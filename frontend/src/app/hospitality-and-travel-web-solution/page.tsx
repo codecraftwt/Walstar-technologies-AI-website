@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { HospitalityTravelScreen } from '@/screens/industries/HospitalityTravelScreen';
-import { getSiteSetting } from '@/lib/strapi';
+import { getLandingData } from '@/lib/strapi';
 
 export const metadata: Metadata = {
   title: 'Walstar Technologies | Hospitality & Travel Web Solutions',
@@ -10,15 +11,18 @@ export const metadata: Metadata = {
     'Attract more travelers, showcase your destinations, and grow your travel business with modern, fast, and conversion-focused travel websites.',
 };
 
-async function getCachedSiteSetting() {
-  'use cache';
-  const { data } = await getSiteSetting();
-  return data;
-}
-
 async function HospitalityTravelContent() {
-  const siteSetting = await getCachedSiteSetting();
-  return <HospitalityTravelScreen siteSetting={siteSetting} />;
+  await connection();
+  const { data } = await getLandingData();
+  return (
+    <HospitalityTravelScreen
+      siteSetting={data.siteSetting}
+      navbar={data.navbar}
+      services={data.services}
+      products={data.products}
+      footer={data.footer}
+    />
+  );
 }
 
 export default function HospitalityTravelPage() {

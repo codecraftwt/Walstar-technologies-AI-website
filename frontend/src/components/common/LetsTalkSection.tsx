@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import {
   cleanPill,
   renderHeadingParts,
@@ -8,59 +7,80 @@ import {
 import { WalstarButton } from '@/components/common/WalstarButton';
 import type { SvcCtaSection } from '@/types/strapi';
 
+export interface LetsTalkDefaults {
+  pill?: string;
+  headingPrefix?: string;
+  headingSerif?: string;
+  headingSuffix?: string;
+  description1?: string;
+  description2?: string;
+  btn1Label?: string;
+  btn1Href?: string;
+  btn2Label?: string;
+  btn2Href?: string;
+}
+
 /**
  * Reusable Tailwind-styled Let's Talk CTA banner section for service and landing screens.
  */
 export function LetsTalkSection({
   section,
+  defaults,
   className = '',
 }: {
   section: SvcCtaSection;
+  defaults?: LetsTalkDefaults;
   className?: string;
 }) {
-  const pillText = cleanPill(section.pill) || "Let's Talk";
-  const prefix = resolveHeadingText(section.headingPrefix, 'Ready to Make Your');
-  const serif = resolveHeadingText(section.headingSerif, 'Business Smarter?');
-  const suffix = resolveHeadingText(section.headingSuffix);
-  const description1 = section.description1 ?? section.bodyOne;
-  const description2 = section.description2 ?? section.bodyTwo;
-  const btn1Label = section.btn1Label ?? section.ctaLabel;
-  const btn1Href = section.btn1Href ?? section.ctaHref ?? '#contact-form';
-  const btn2Label = section.btn2Label ?? section.secondaryCtaLabel;
-  const btn2Href = section.btn2Href ?? section.secondaryCtaHref ?? '#contact';
+  const rawPill = cleanPill(section.pill) || defaults?.pill || "Let's Talk";
+  const pillText = /^lets\s+talk$/i.test(rawPill) ? "Let's Talk" : rawPill;
+  const prefix = resolveHeadingText(section.headingPrefix, defaults?.headingPrefix ?? 'Ready to Make Your');
+  const serif = resolveHeadingText(section.headingSerif, defaults?.headingSerif ?? 'Business Smarter?');
+  const suffix = resolveHeadingText(section.headingSuffix, defaults?.headingSuffix);
+  const description1 = section.description1?.trim()
+    ? section.description1
+    : section.bodyOne?.trim()
+      ? section.bodyOne
+      : defaults?.description1;
+  const description2 = section.description2?.trim()
+    ? section.description2
+    : section.bodyTwo?.trim()
+      ? section.bodyTwo
+      : defaults?.description2;
+  const btn1Label = section.btn1Label?.trim() || section.ctaLabel?.trim() || defaults?.btn1Label;
+  const btn1Href = section.btn1Href ?? section.ctaHref ?? defaults?.btn1Href ?? '#contact-form';
+  const btn2Label = section.btn2Label?.trim() || section.secondaryCtaLabel?.trim() || defaults?.btn2Label;
+  const btn2Href = section.btn2Href ?? section.secondaryCtaHref ?? defaults?.btn2Href ?? '#contact';
 
   return (
-    <section className={`my-2 w-full px-0 sm:px-6 md:my-2 md:px-0 ${className}`.trim()} id="cta">
-      <div className="section-container-90 rounded-[24px] bg-[#2B92F3] px-5 py-12 text-center text-white shadow-[0_12px_36px_rgba(43,146,243,0.22)] sm:px-8 md:px-12 md:py-20">
-        <div className="mx-auto flex max-w-[680px] flex-col items-center px-3 sm:px-0">
+    <section className={`my-4 w-full md:my-6 ${className}`.trim()} id="cta">
+      <div className="section-container-90 rounded-[20px] bg-[#2B92F3] text-center text-white shadow-[0_12px_36px_rgba(43,146,243,0.22)] sm:rounded-[24px]">
+        <div className="mx-auto flex flex-col items-center px-5 py-10 sm:px-8 sm:py-14 md:px-12 md:py-20">
           <span className="section-pill !bg-white/80 !text-[#001930]">{pillText}</span>
-          <h2 className="my-5 font-[Urbanist,Poppins,system-ui,sans-serif] text-[clamp(28px,3.2vw,42px)] font-medium leading-[1.2] text-[#001930] [&_.section-heading-serif]:!text-white">
+          <h2 className="my-4 font-[Urbanist,Poppins,system-ui,sans-serif] text-[clamp(24px,4.2vw,46px)] font-semibold leading-[1.2] text-[#001930] sm:my-5 [&_.section-heading-serif]:!text-white">
             {renderHeadingParts(prefix, serif, suffix)}
           </h2>
           {description1 ? (
-            <p className="max-w-[640px] text-center text-[15px] leading-relaxed text-[#eaf3ff]">
+            <p className="max-w-[900px] text-center text-[14px] leading-relaxed text-[#eaf3ff] sm:text-[15px]">
               {renderMultilineText(description1)}
             </p>
           ) : null}
           {description2 ? (
-            <p className="mt-2.5 max-w-[640px] text-center text-[15px] leading-relaxed text-[#eaf3ff]">
+            <p className="mt-2.5 max-w-[900px] text-center text-[14px] leading-relaxed text-[#eaf3ff] sm:text-[15px]">
               {renderMultilineText(description2)}
             </p>
           ) : null}
           {btn1Label || btn2Label ? (
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
               {btn1Label ? (
-                <WalstarButton variant="orange" href={btn1Href}>
+                <WalstarButton variant="orange" href={btn1Href} className="w-full justify-center sm:w-auto">
                   {btn1Label}
                 </WalstarButton>
               ) : null}
               {btn2Label ? (
-                <Link
-                  href={btn2Href}
-                  className="inline-flex items-center justify-center rounded-full border border-white/80 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/15"
-                >
+                <WalstarButton variant="ghost" href={btn2Href} className="w-full justify-center sm:w-auto">
                   {btn2Label}
-                </Link>
+                </WalstarButton>
               ) : null}
             </div>
           ) : null}

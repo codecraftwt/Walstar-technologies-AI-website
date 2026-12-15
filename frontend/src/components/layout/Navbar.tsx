@@ -45,6 +45,12 @@ const MEGA_THRESHOLD = 5;
 const CLOSE_DELAY_MS = 160;
 const EASE = 'ease-[cubic-bezier(0.16,1,0.3,1)]';
 
+/**
+ * Shared horizontal container. Used by BOTH the <nav> and the mega menu so the
+ * mega menu's left edge lines up with the logo and its right edge with the CTA button.
+ */
+const NAV_CONTAINER = 'mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10';
+
 type SubItem = NonNullable<NavItem['subItems']>[number];
 
 /** Optional Strapi fields used by the featured card (all have fallbacks). */
@@ -339,6 +345,9 @@ function PathnameTracker({ onChange }: { onChange: (value: string) => void }) {
 
 /* =====================================================================
  * MEGA PANEL — left: heading + link list, right: featured image card
+ *
+ * Width: the panel sits inside the SAME container as the <nav>
+ * (NAV_CONTAINER), so its edges match the logo (left) and CTA (right).
  * ===================================================================== */
 function MegaPanel({
   id,
@@ -394,148 +403,159 @@ function MegaPanel({
   const twoCols = subItems.length > 6;
 
   return (
+    // Full-width fixed layer. It never blocks clicks itself.
     <div
-      id={id}
-      role="menu"
-      aria-label={label}
-      aria-hidden={!isOpen}
       style={{ top: top + 8 }}
-      onMouseEnter={onEnter}
-      onMouseLeave={onLeave}
-      onBlur={onBlurOut}
-      onKeyDown={(e) => onKeyDown(e, triggerId)}
-      className={cx(
-        'fixed inset-x-0 z-[9998] mx-auto w-[min(calc(100%-48px),1215px)] overflow-visible rounded-[22px] border border-white/15 text-[#f3f5ff]',
-        'bg-[#0b0f33]/85 backdrop-blur-3xl backdrop-saturate-[1.8]',
-        'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9),inset_0_1px_0_rgba(255,255,255,0.1)]',
-        `transition-[opacity,transform,visibility] duration-200 ${EASE} motion-reduce:transition-none`,
-        // invisible hover bridge so the menu doesn't close when crossing the gap
-        "before:absolute before:inset-x-0 before:-top-4 before:h-4 before:content-['']",
-        'max-[1024px]:hidden',
-        isOpen
-          ? 'visible translate-y-0 opacity-100'
-          : 'pointer-events-none invisible -translate-y-2 opacity-0'
-      )}
+      className="pointer-events-none fixed inset-x-0 z-[9998] max-[1024px]:hidden"
     >
-      <div
-        className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:p-6"
-        style={{ maxHeight: `calc(100vh - ${top + 28}px)` }}
-      >
-        {/* ---------- LEFT: heading + link list ---------- */}
-        <div className="min-w-0 overflow-y-auto pr-1 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]">
-          <p className="mb-3 px-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white/55">
-            {label}
-          </p>
-
+      {/* Same container as the <nav>, so the edges match the logo and CTA exactly */}
+      <div className={NAV_CONTAINER}>
+        <div
+          id={id}
+          role="menu"
+          aria-label={label}
+          aria-hidden={!isOpen}
+          onMouseEnter={onEnter}
+          onMouseLeave={onLeave}
+          onBlur={onBlurOut}
+          onKeyDown={(e) => onKeyDown(e, triggerId)}
+          className={cx(
+            'relative w-full overflow-visible rounded-[22px] border border-white/15 text-[#f3f5ff]',
+            'bg-[#0b0f33]/85 backdrop-blur-3xl backdrop-saturate-[1.8]',
+            'shadow-[0_32px_80px_-20px_rgba(2,4,20,0.9),inset_0_1px_0_rgba(255,255,255,0.1)]',
+            `transition-[opacity,transform,visibility] duration-200 ${EASE} motion-reduce:transition-none`,
+            // invisible hover bridge so the menu doesn't close when crossing the gap
+            "before:absolute before:inset-x-0 before:-top-4 before:h-4 before:content-['']",
+            isOpen
+              ? 'pointer-events-auto visible translate-y-0 opacity-100'
+              : 'pointer-events-none invisible -translate-y-2 opacity-0'
+          )}
+        >
           <div
-            className={cx(
-              'grid content-start gap-x-2 gap-y-0.5',
-              twoCols ? 'grid-cols-2' : 'grid-cols-1'
-            )}
+            className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:p-6"
+            style={{ maxHeight: `calc(100vh - ${top + 28}px)` }}
           >
-            {subItems.map((sub, i) => {
-              const subHref = resolveRoute(sub.route, sub.page);
-              const subActive = isRouteActive(pathname, subHref);
+            {/* ---------- LEFT: heading + link list ---------- */}
+            <div className="min-w-0 overflow-y-auto pr-1 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]">
+              <p className="mb-3 px-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white/55">
+                {label}
+              </p>
 
-              return (
-                <Link
-                  key={`${sub.label}-${sub.id ?? i}`}
-                  href={subHref}
-                  role="menuitem"
-                  tabIndex={isOpen ? 0 : -1}
-                  target={sub.openInNewTab ? '_blank' : undefined}
-                  rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
-                  onClick={onNavigate}
-                  onMouseEnter={() => setHovered(i)}
-                  onFocus={() => setHovered(i)}
-                  className={cx(
-                    'group/row flex items-center gap-3 rounded-xl px-3 py-2.5 no-underline outline-none transition-colors duration-150',
-                    'focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
-                    subActive || hovered === i
-                      ? 'bg-white/[0.09]'
-                      : 'hover:bg-white/[0.06]'
-                  )}
-                >
-                  <SubItemIcon sub={sub} active={subActive} darkBg={label.trim().toLowerCase() === 'products'} />
+              <div
+                className={cx(
+                  'grid content-start gap-x-2 gap-y-0.5',
+                  twoCols ? 'grid-cols-2' : 'grid-cols-1'
+                )}
+              >
+                {subItems.map((sub, i) => {
+                  const subHref = resolveRoute(sub.route, sub.page);
+                  const subActive = isRouteActive(pathname, subHref);
 
-                  <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className="flex items-center gap-2">
-                      <span
-                        className={cx(
-                          'truncate text-[0.9375rem] font-medium transition-colors',
-                          subActive ? 'text-[#ffb48a]' : 'text-white'
-                        )}
-                      >
-                        {sub.label}
-                      </span>
-                      {sub.badge ? (
-                        <span className="flex-none rounded-full border border-[#F4691F]/40 bg-[#F4691F]/15 px-2 py-0.5 text-[0.65rem] font-semibold text-[#ffb48a]">
-                          {sub.badge}
+                  return (
+                    <Link
+                      key={`${sub.label}-${sub.id ?? i}`}
+                      href={subHref}
+                      role="menuitem"
+                      tabIndex={isOpen ? 0 : -1}
+                      target={sub.openInNewTab ? '_blank' : undefined}
+                      rel={sub.openInNewTab ? 'noopener noreferrer' : undefined}
+                      onClick={onNavigate}
+                      onMouseEnter={() => setHovered(i)}
+                      onFocus={() => setHovered(i)}
+                      className={cx(
+                        'group/row flex items-center gap-3 rounded-xl px-3 py-2.5 no-underline outline-none transition-colors duration-150',
+                        'focus-visible:ring-2 focus-visible:ring-[#0A76E8]',
+                        subActive || hovered === i
+                          ? 'bg-white/[0.09]'
+                          : 'hover:bg-white/[0.06]'
+                      )}
+                    >
+                      <SubItemIcon
+                        sub={sub}
+                        active={subActive}
+                        darkBg={label.trim().toLowerCase() === 'products'}
+                      />
+
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="flex items-center gap-2">
+                          <span
+                            className={cx(
+                              'truncate text-[0.9375rem] font-medium transition-colors',
+                              subActive ? 'text-[#ffb48a]' : 'text-white'
+                            )}
+                          >
+                            {sub.label}
+                          </span>
+                          {sub.badge ? (
+                            <span className="flex-none rounded-full border border-[#F4691F]/40 bg-[#F4691F]/15 px-2 py-0.5 text-[0.65rem] font-semibold text-[#ffb48a]">
+                              {sub.badge}
+                            </span>
+                          ) : null}
                         </span>
-                      ) : null}
-                    </span>
-                    {sub.description ? (
-                      <span className="line-clamp-1 text-xs text-white/55">
-                        {sub.description}
+                        {sub.description ? (
+                          <span className="line-clamp-1 text-xs text-white/55">
+                            {sub.description}
+                          </span>
+                        ) : null}
                       </span>
-                    ) : null}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ---------- RIGHT: featured card (updates on hover) ---------- */}
+            <Link
+              href={card.href}
+              tabIndex={-1}
+              onClick={onNavigate}
+              className="group/card relative hidden min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#050720] no-underline outline-none lg:block"
+            >
+              {card.image ? (
+                <Image
+                  key={card.image}
+                  src={card.image}
+                  alt={card.imageAlt}
+                  fill
+                  sizes="300px"
+                  className="object-cover transition-transform duration-500 group-hover/card:scale-105"
+                />
+              ) : (
+                <Image
+                  key={DEFAULT_MEGA_MENU_IMAGE}
+                  src={DEFAULT_MEGA_MENU_IMAGE}
+                  alt={card.imageAlt || label}
+                  fill
+                  sizes="300px"
+                  className="object-cover transition-transform duration-500 group-hover/card:scale-105"
+                />
+              )}
+
+              {/* readability gradient */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#03041a] via-[#03041a]/60 to-transparent"
+              />
+
+              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5">
+                <span className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#ffb48a]">
+                  {label}
+                </span>
+                <span className="text-lg font-semibold leading-snug text-white">
+                  {card.title}
+                </span>
+                {card.description ? (
+                  <span className="line-clamp-3 text-sm leading-relaxed text-white/75">
+                    {card.description}
                   </span>
-                </Link>
-              );
-            })}
+                ) : null}
+                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-transform group-hover/card:translate-x-0.5">
+                  Explore <ArrowRightIcon size={14} />
+                </span>
+              </div>
+            </Link>
           </div>
         </div>
-
-        {/* ---------- RIGHT: featured card (updates on hover) ---------- */}
-        <Link
-          href={card.href}
-          tabIndex={-1}
-          onClick={onNavigate}
-          className="group/card relative hidden min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#050720] no-underline outline-none lg:block"
-        >
-          {card.image ? (
-            <Image
-              key={card.image}
-              src={card.image}
-              alt={card.imageAlt}
-              fill
-              sizes="300px"
-              className="object-cover transition-transform duration-500 group-hover/card:scale-105"
-            />
-          ) : (
-            <Image
-              key={DEFAULT_MEGA_MENU_IMAGE}
-              src={DEFAULT_MEGA_MENU_IMAGE}
-              alt={card.imageAlt || label}
-              fill
-              sizes="300px"
-              className="object-cover transition-transform duration-500 group-hover/card:scale-105"
-            />
-          )}
-
-          {/* readability gradient */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#03041a] via-[#03041a]/60 to-transparent"
-          />
-
-          <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5">
-            <span className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#ffb48a]">
-              {label}
-            </span>
-            <span className="text-lg font-semibold leading-snug text-white">
-              {card.title}
-            </span>
-            {card.description ? (
-              <span className="line-clamp-3 text-sm leading-relaxed text-white/75">
-                {card.description}
-              </span>
-            ) : null}
-            <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-transform group-hover/card:translate-x-0.5">
-              Explore <ArrowRightIcon size={14} />
-            </span>
-          </div>
-        </Link>
       </div>
     </div>
   );
@@ -759,7 +779,8 @@ export function Navbar({
       <nav
         ref={navRef}
         className={cx(
-          'mx-auto flex w-full max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10',
+          'flex items-center justify-between gap-4',
+          NAV_CONTAINER,
           scrolled ? 'min-h-[58px] py-2 pt-2' : 'min-h-[76px] py-3 pt-3 md:pt-8'
         )}
         aria-label={data.name || 'Primary navigation'}
@@ -1142,10 +1163,10 @@ export function Navbar({
                             : item.subItems ?? [];
                         const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
                         const active =
-              isNavItemActive(pathname, item) ||
-              subItems.some((sub) =>
-                isRouteActive(pathname, resolveRoute(sub.route, sub.page))
-              );
+                          isNavItemActive(pathname, item) ||
+                          subItems.some((sub) =>
+                            isRouteActive(pathname, resolveRoute(sub.route, sub.page))
+                          );
                         const isSubOpen = Boolean(expandedMobileKeys[itemKey]);
 
                         return (

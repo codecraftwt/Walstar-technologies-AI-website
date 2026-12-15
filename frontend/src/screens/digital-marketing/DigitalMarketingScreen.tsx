@@ -63,15 +63,40 @@ function renderDigitalMarketingSection(
         />
       );
     case 'sections.svc-capabilities':
-    case 'sections.capabilities':
+    case 'sections.capabilities': {
+      const normalizedSection =
+        section.__component === 'sections.svc-capabilities'
+          ? {
+              ...section,
+              showCardCta: section.showCardCta ?? true,
+              capabilityItems: (section.capabilityItems ?? []).map((item) => {
+                const isCtaCard =
+                  item.ctaStyle === 'button' ||
+                  item.isWide ||
+                  item.title?.toLowerCase().includes('ready to accelerate');
+                if (!isCtaCard) return item;
+                return {
+                  ...item,
+                  isWide: typeof item.isWide === 'boolean' ? item.isWide : true,
+                  ctaStyle: item.ctaStyle ?? ('button' as const),
+                  description:
+                    item.description?.trim() ||
+                    "Let's strengthen your online presence with strategic digital marketing, targeted campaigns, and data-driven strategies that attract the right audience, generate qualified leads, and drive sustainable business growth.",
+                  ctaLabel: item.ctaLabel?.trim() || 'Get Started ↗',
+                  ctaHref: item.ctaHref?.trim() || '#footer-consultation',
+                };
+              }),
+            }
+          : { ...section, showCardCta: section.showCardCta ?? true };
       return (
         <CapabilitiesBlock
           key={`digital-marketing-capabilities-${idx}`}
-          section={section}
+          section={normalizedSection}
           fallbackServices={data.services}
           forceSection80Width
         />
       );
+    }
     case 'sections.svc-benefits':
       return (
         <BenefitsSection
@@ -137,9 +162,18 @@ export function DigitalMarketingScreen({
   const sections = data.page.sections ?? [];
   const hasHeroFirst = sections[0]?.__component === 'sections.hero';
   const lastSection = sections[sections.length - 1];
-  const trailingCta =
+  const rawTrailingCta =
     lastSection?.__component === 'sections.cta-band' ? lastSection : null;
-  const middleSections = trailingCta ? sections.slice(0, -1) : sections;
+  const trailingCta = rawTrailingCta
+    ? {
+        ...rawTrailingCta,
+        heading:
+          rawTrailingCta.heading?.trim() || 'For Instant Support, Please Contact Us',
+        subheading:
+          rawTrailingCta.subheading?.trim() || 'Have a project in mind?',
+      }
+    : null;
+  const middleSections = rawTrailingCta ? sections.slice(0, -1) : sections;
 
   return (
     <div className="min-h-screen bg-[#f5f6f8] text-[#001930]">

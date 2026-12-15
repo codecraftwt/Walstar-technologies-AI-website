@@ -64,15 +64,38 @@ function renderCustomSoftwareSection(
         />
       );
     case 'sections.svc-capabilities':
-    case 'sections.capabilities':
+    case 'sections.capabilities': {
+      const normalizedSection =
+        section.__component === 'sections.svc-capabilities'
+          ? {
+              ...section,
+              showCardCta: section.showCardCta ?? true,
+              capabilityItems: (section.capabilityItems ?? []).map((item) => {
+                const isCtaCard =
+                  item.ctaStyle === 'button' ||
+                  item.title?.toLowerCase().includes('ready to build software');
+                if (!isCtaCard) return item;
+                return {
+                  ...item,
+                  ctaStyle: item.ctaStyle ?? ('button' as const),
+                  description:
+                    item.description?.trim() ||
+                    "Let's design and build custom software tailored to your workflows, systems, and long-term business goals.",
+                  ctaLabel: item.ctaLabel?.trim() || 'Discuss Your Project ↗',
+                  ctaHref: item.ctaHref?.trim() || '#footer-consultation',
+                };
+              }),
+            }
+          : { ...section, showCardCta: section.showCardCta ?? true };
       return (
         <CapabilitiesBlock
           key={`custom-software-capabilities-${idx}`}
-          section={section}
+          section={normalizedSection}
           fallbackServices={data.services}
           forceSection80Width
         />
       );
+    }
     case 'sections.svc-benefits':
       return (
         <BenefitGridSection

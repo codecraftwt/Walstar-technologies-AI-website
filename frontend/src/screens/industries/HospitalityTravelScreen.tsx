@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { IndustryHero } from '@/components/industries/IndustryHero';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
-import type { SiteSetting } from '@/types/strapi';
+import type { FooterData, NavbarData, ProductItem, ServiceItem, SiteSetting } from '@/types/strapi';
 
 const PORTFOLIO_ITEMS = [
   {
@@ -151,8 +151,16 @@ const FAQS = [
 
 export function HospitalityTravelScreen({
   siteSetting,
+  navbar,
+  services,
+  products,
+  footer,
 }: {
   siteSetting: SiteSetting | null;
+  navbar?: NavbarData | null;
+  services?: ServiceItem[];
+  products?: ProductItem[];
+  footer?: FooterData | null;
 }) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [overlapProgress, setOverlapProgress] = useState(0);
@@ -224,6 +232,9 @@ export function HospitalityTravelScreen({
 
       <IndustryHero
         siteSetting={siteSetting}
+        navbar={navbar}
+        services={services}
+        products={products}
         currentPath="/hospitality-and-travel-web-solution"
         badge="Hospitality & Travel Web Solutions"
         title="Hospitality & Travel Websites Designed to Increase Bookings & Build Traveler Trust"
@@ -671,7 +682,7 @@ export function HospitalityTravelScreen({
         </section>
       </main>
 
-      <WalstarFooter />
+      <WalstarFooter footer={footer ?? undefined} siteSetting={siteSetting ?? undefined} />
     </div>
   );
 }

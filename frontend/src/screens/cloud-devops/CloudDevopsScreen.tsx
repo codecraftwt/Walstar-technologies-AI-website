@@ -45,6 +45,8 @@ function renderCloudDevopsSection(
             pill: 'Cloud & DevOps Engineering',
             headingPrefix: 'Powering Your Applications with\nReliable ',
             headingSerif: 'Cloud Infrastructure',
+            description:
+              'Scale with confidence through secure cloud architecture and automated deployment, keeping platforms fast, stable, and cost-efficient.',
             image: '/images/contact-keyboard.jpg',
             alt: 'Cloud infrastructure and DevOps engineering',
           }}
@@ -77,6 +79,61 @@ function renderCloudDevopsSection(
         <BenefitGridSection
           key={`cloud-devops-benefits-${idx}`}
           section={section}
+          defaults={{
+            pill: 'Solutions',
+            headingPrefix: 'Cloud & DevOps\nSolutions We Help\n',
+            headingSerif: 'Businesses Implement',
+            items: [
+              {
+                icon: 'cloud-upload',
+                title: 'Cloud Hosting Environments',
+                description:
+                  'Reliable production hosting tailored to your application performance and uptime requirements.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'layers',
+                title: 'Application Deployment Workflows',
+                description:
+                  'Consistent, repeatable release workflows for web, mobile, and SaaS applications.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'monitor-settings',
+                title: 'Development & Staging Environments',
+                description:
+                  'Isolated staging and testing setups so teams can validate changes safely before production.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'flow',
+                title: 'Automated Build & Deployment Pipelines',
+                description:
+                  'End-to-end CI/CD pipelines that speed up delivery and reduce manual deployment risks.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'gauge',
+                title: 'Application Monitoring Setup',
+                description:
+                  'Centralized metrics, uptime alerts, and performance dashboards for proactive operations.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'shield-lock',
+                title: 'Backup & Recovery Solutions',
+                description:
+                  'Scheduled backups and recovery drills to safeguard databases, files, and configurations.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+            ],
+          }}
         />
       );
     case 'sections.svc-process':
@@ -89,6 +146,50 @@ function renderCloudDevopsSection(
             pill: 'Process',
             headingPrefix: 'Our Cloud & DevOps\n',
             headingSerif: 'Implementation Process',
+            steps: [
+              {
+                number: '01',
+                title: 'Requirement Analysis & Assessment',
+                description:
+                  'We review your current hosting, workloads, traffic patterns, security posture, and operational bottlenecks.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '02',
+                title: 'Infrastructure Planning',
+                description:
+                  'We design a scalable cloud topology, select appropriate services, and plan deployment and security controls.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '03',
+                title: 'Cloud Setup & Configuration',
+                description:
+                  'We provision networks, servers, databases, storage, and environment configurations with security best practices.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '04',
+                title: 'Automation & Deployment Setup',
+                description:
+                  'We configure CI/CD pipelines, container workflows, and automated deployment scripts for reliable releases.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '05',
+                title: 'Testing & Monitoring Configuration',
+                description:
+                  'We validate failover, backups, access permissions, and monitoring alerts before going live.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '06',
+                title: 'Ongoing Maintenance & Improvements',
+                description:
+                  'We monitor uptime, apply updates, optimize cloud costs, and support your growing infrastructure.',
+                contentAlignment: 'left',
+              },
+            ],
           }}
         />
       );
@@ -136,6 +237,17 @@ function renderCloudDevopsSection(
         <LetsTalkSection
           key={`cloud-devops-cta-${idx}`}
           section={section}
+          defaults={{
+            pill: "Let's Talk",
+            headingPrefix: 'Ready to Improve Your\n',
+            headingSerif: 'Cloud Infrastructure?',
+            description1:
+              "Whether you're migrating to the cloud, automating deployments, or improving platform reliability, let's discuss how we can build a scalable cloud foundation for your business.",
+            btn1Label: 'Discuss Your Project',
+            btn1Href: '#footer-consultation',
+            btn2Label: 'Contact Our Team',
+            btn2Href: '/contact',
+          }}
         />
       );
     case 'sections.faq-section':

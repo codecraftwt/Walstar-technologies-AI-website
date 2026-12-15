@@ -8,6 +8,15 @@ import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { SvcFlexibilitySection } from '@/types/strapi';
 
+export interface FlexibilityDefaults {
+  pill?: string;
+  headingPrefix?: string;
+  headingSerif?: string;
+  headingSuffix?: string;
+  description?: string;
+  cards?: SvcFlexibilitySection['cards'];
+}
+
 /**
  * Reusable Tailwind-styled Flexibility / Engagement Models section
  * (centered header + 2-column grid of white cards with circular icon,
@@ -15,21 +24,23 @@ import type { SvcFlexibilitySection } from '@/types/strapi';
  */
 export function FlexibilitySection({
   section,
+  defaults,
 }: {
   section: SvcFlexibilitySection;
+  defaults?: FlexibilityDefaults;
 }) {
-  const cards = section.cards ?? [];
-  const pillText = cleanPill(section.pill) || 'Flexibility';
+  const cards = section.cards?.length ? section.cards : defaults?.cards ?? [];
+  const pillText = cleanPill(section.pill) || defaults?.pill || 'Flexibility';
 
   const prefix = section.headingPrefix?.trim()
     ? section.headingPrefix
-    : 'Flexible Engagement\nModels for ';
+    : defaults?.headingPrefix || 'Flexible Engagement\nModels for ';
   const serif = section.headingSerif?.trim()
     ? section.headingSerif
-    : 'Your Business';
+    : defaults?.headingSerif || 'Your Business';
   const suffix = section.headingSuffix?.trim()
     ? section.headingSuffix
-    : undefined;
+    : defaults?.headingSuffix;
 
   return (
     <section className="w-full bg-[#DCEEFF] py-14 md:py-20">

@@ -726,7 +726,7 @@ export function CapabilitiesBlock({
                 >
                   <div className="flex w-full items-center justify-between gap-3">
                     {card.tag ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0A6FD8] before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-[#0077ed] before:content-['']">
+                      <span className="inline-flex items-center rounded-full bg-white/80 px-3 py-1 text-[12px] font-medium uppercase tracking-wider text-[#0A6FD8]">
                         {cleanPill(card.tag)}
                       </span>
                     ) : (
@@ -739,12 +739,12 @@ export function CapabilitiesBlock({
                       {renderCardIcon(card)}
                     </span>
                   </div>
-                  <h3 className="mt-4 w-full font-[Poppins,system-ui,sans-serif] text-[18px] font-medium leading-[24px] tracking-[-0.21px] text-[#001930] sm:min-h-[52px] sm:text-[21px] sm:leading-[26px]">
+                  <h3 className="mt-4 w-full font-[Poppins,system-ui,sans-serif] text-[18px] font-medium leading-[24px] tracking-[-0.21px] text-[#000000] sm:min-h-[52px] sm:text-[21px] sm:leading-[26px]">
                     {typeof card.title === 'string'
                       ? renderMultilineText(card.title.replace(/[ \t]+/g, ' ').trim())
                       : card.title}
                   </h3>
-                  <p className="mt-2 w-full font-[Poppins,system-ui,sans-serif] text-[14px] font-normal leading-[20px] text-[#4b5563] sm:text-[15px] sm:leading-[22px]">
+                  <p className="mt-2 w-full font-[Poppins,system-ui,sans-serif] text-[14px] font-normal leading-[20px] text-[#666666] sm:text-[15px] sm:leading-[22px]">
                     {typeof card.description === 'string'
                       ? card.description.replace(/\s+/g, ' ').trim()
                       : card.description}

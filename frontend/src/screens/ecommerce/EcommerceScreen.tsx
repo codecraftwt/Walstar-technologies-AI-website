@@ -77,6 +77,61 @@ function renderEcommerceSection(
         <BenefitGridSection
           key={`ecommerce-benefits-${idx}`}
           section={section}
+          defaults={{
+            pill: 'Benefits',
+            headingPrefix: 'eCommerce Solutions\n',
+            headingSerif: 'We Build',
+            items: [
+              {
+                icon: 'shopping-bag',
+                title: 'B2C Online Stores:',
+                description:
+                  'Direct-to-consumer shopping platforms for selling products online.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'building',
+                title: 'B2B eCommerce Platforms:',
+                description:
+                  'Online ordering solutions with business-specific pricing, account access, and purchasing workflows.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'layout-grid',
+                title: 'Multi-Category Online Stores:',
+                description:
+                  'Product catalogs with organized categories, filters, search, and product management.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'refresh-cw',
+                title: 'Subscription-Based Stores',
+                description:
+                  'Shopping experiences that support recurring orders and subscription-based business models.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'store',
+                title: 'Brand & Retail Stores:',
+                description:
+                  'Branded online shopping platforms designed to showcase products and strengthen customer relationships.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'settings',
+                title: 'Custom eCommerce Platforms:',
+                description:
+                  'Tailored solutions for unique product, order, and business management requirements.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+            ],
+          }}
         />
       );
     case 'sections.svc-process':
@@ -89,6 +144,50 @@ function renderEcommerceSection(
             pill: 'Process',
             headingPrefix: 'Our eCommerce\n',
             headingSerif: 'Development Process',
+            steps: [
+              {
+                number: '01',
+                title: 'Business Understanding & Requirement Analysis',
+                description:
+                  'We understand your products, target audience, business model, and store requirements to define the right eCommerce approach.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '02',
+                title: 'Platform Selection & Planning',
+                description:
+                  'We recommend a suitable platform, such as Shopify, WooCommerce, or custom development, based on your business needs and future plans.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '03',
+                title: 'UI/UX Design & Store Planning',
+                description:
+                  'We plan and design the store experience, including homepage layouts, product pages, navigation, and checkout flow.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '04',
+                title: 'Development & Integration',
+                description:
+                  'We develop your online store, configure essential features, and integrate payment gateways, shipping services, and required third-party tools.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '05',
+                title: 'Testing & Quality Assurance',
+                description:
+                  'We test store functionality, responsiveness, checkout processes, integrations, and overall performance before launch.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '06',
+                title: 'Launch & Ongoing Support',
+                description:
+                  'We help deploy your store and provide ongoing technical support, maintenance, and improvements as your business evolves.',
+                contentAlignment: 'left',
+              },
+            ],
           }}
         />
       );
@@ -103,18 +202,18 @@ function renderEcommerceSection(
             headingPrefix: 'Built for Seamless Shopping &\nReliable ',
             headingSerif: 'Store Management',
             description:
-              'Every online store needs fast performance, intuitive navigation, and dependable backend workflows to convert visitors into repeat customers.',
+              'Our eCommerce solutions focus on the essential capabilities of a modern online store:',
             cards: [
-              { icon: 'layout-grid', title: 'Responsive storefront design' },
-              { icon: 'layers', title: 'Clear product and catalog management' },
-              { icon: 'shield-lock', title: 'Secure payment and checkout flows' },
-              { icon: 'users-group', title: 'Customer account management' },
-              { icon: 'analytics-bars', title: 'SEO-friendly store architecture' },
-              { icon: 'smartphone-tablet', title: 'Mobile-optimized shopping experience' },
-              { icon: 'sliders', title: 'Automated order & fulfillment workflows' },
-              { icon: 'api-plug', title: 'Shipping and inventory integrations' },
-              { icon: 'gauge', title: 'Speed and performance optimization' },
-              { icon: 'wrench', title: 'Scalable architecture for growing catalogs' },
+              { icon: 'smartphone-tablet', title: 'Mobile-responsive storefront design' },
+              { icon: 'layout-grid', title: 'User-friendly product catalogs and navigation' },
+              { icon: 'package', title: 'Product, inventory, and order management' },
+              { icon: 'shield-lock', title: 'Secure payment gateway integration' },
+              { icon: 'shopping-bag', title: 'Shopping cart and streamlined checkout' },
+              { icon: 'shopping-cart', title: 'Shipping and delivery integrations' },
+              { icon: 'users-group', title: 'Customer accounts and order tracking' },
+              { icon: 'search', title: 'Search engine-friendly store structure' },
+              { icon: 'analytics-bars', title: 'Analytics and performance tracking' },
+              { icon: 'settings', title: 'Scalable architecture and ongoing support' },
             ],
           }}
         />
@@ -124,6 +223,17 @@ function renderEcommerceSection(
         <LetsTalkSection
           key={`ecommerce-cta-${idx}`}
           section={section}
+          defaults={{
+            pill: "Let's Talk",
+            headingPrefix: 'Ready to Take Your\n',
+            headingSerif: 'Business Online?',
+            description1:
+              "Let's Build an eCommerce Experience That Moves Your Business Forward. Whether you're starting a new online store, expanding your digital sales, or upgrading an existing eCommerce platform, Walstar Technologies can help you build a solution designed for your business growth.",
+            btn1Label: 'Discuss Your Project',
+            btn1Href: '#footer-consultation',
+            btn2Label: 'Contact Our Team',
+            btn2Href: '/contact',
+          }}
         />
       );
     case 'sections.faq-section':

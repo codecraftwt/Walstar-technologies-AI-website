@@ -28,12 +28,12 @@ export const DEFAULT_CASE_STUDY_FILTERS = [
 
 /** Fallback data (21 case studies) used when Strapi returns nothing. */
 export const DEFAULT_CASE_STUDY_GRID_ITEMS: CaseStudyGridEntry[] = [
-  { slug: 'rapid-recovery-clinic', title: 'Rapid Recovery Clinic', category: 'SEO & Marketing', industry: 'Medical · Physiotherapy & Recovery' },
-  { slug: 'steadfast-golf', title: 'Steadfast Golf', category: 'SEO & Marketing', industry: 'eCommerce · Custom Golf Shafts' },
-  { slug: 'terra-bella-flowers', title: 'Terra Bella Flowers', category: 'SEO & Marketing', industry: 'eCommerce · Floral & Gifting' },
-  { slug: 'mirai-clinical-organic-growth', title: 'Mirai Clinical Organic Growth', category: 'SEO & Marketing', industry: 'eCommerce · Skincare & Wellness' },
-  { slug: 'jockey-australia-e-commerce-website-revamp-mothers-day-campaign', title: 'Jockey', category: 'Shopify', industry: 'Fashion & Apparel · Innerwear & Lifestyle' },
-  { slug: 'building-a-high-conversion-patient-financing-website-for-ophthalmology', title: 'Patient Capital', category: 'WordPress', industry: 'Healthcare · Patient Financing' },
+  { slug: 'rapid-recovery-clinic', title: 'Rapid Recovery Clinic', category: 'SEO & Marketing', industry: 'Medical : Physiotherapy & Recovery' },
+  { slug: 'steadfast-golf', title: 'Steadfast Golf', category: 'SEO & Marketing', industry: 'eCommerce : Custom Golf Shafts' },
+  { slug: 'terra-bella-flowers', title: 'Terra Bella Flowers', category: 'SEO & Marketing', industry: 'eCommerce : Floral & Gifting' },
+  { slug: 'mirai-clinical-organic-growth', title: 'Mirai Clinical Organic Growth', category: 'SEO & Marketing', industry: 'eCommerce : Skincare & Wellness' },
+  { slug: 'jockey-australia-e-commerce-website-revamp-mothers-day-campaign', title: 'Jockey', category: 'Shopify', industry: 'Fashion & Apparel : Innerwear & Lifestyle' },
+  { slug: 'building-a-high-conversion-patient-financing-website-for-ophthalmology', title: 'Patient Capital', category: 'WordPress', industry: 'Healthcare : Patient Financing' },
   { slug: 'fred-ai-ai-strategy-automation-website', title: 'Fred.Ai', category: 'Framer', industry: 'Artificial Intelligence & Business Consulting' },
   { slug: 'building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand', title: 'AlcoEaze', category: 'Shopify', industry: 'Health & Wellness Supplements' },
   { slug: 'elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences', title: 'NAMA', category: 'Shopify', industry: 'Fashion & Activewear' },
@@ -48,7 +48,7 @@ export const DEFAULT_CASE_STUDY_GRID_ITEMS: CaseStudyGridEntry[] = [
   { slug: 'fast-website-delivery-building-online-presence-for-family-business', title: 'Konduskar Kia', category: 'WordPress', industry: 'Automotive Dealership' },
   { slug: 'top-tutors-connect', title: 'Top Tutors For Us', category: 'UX/UI', industry: 'EdTech & Tutoring' },
   { slug: 'ecostravel-blog-website', title: 'EcosTravel', category: 'WordPress', industry: 'Travel & Editorial Blog' },
-  { slug: 'roverdent', title: 'RoverDent', category: 'Webflow', industry: 'Healthcare · Dental Practice Management' },
+  { slug: 'roverdent', title: 'RoverDent', category: 'Webflow', industry: 'Healthcare : Dental Practice Management' },
 ];
 
 const ALL = 'All';
@@ -78,25 +78,6 @@ function buildPageList(current: number, total: number): (number | '…')[] {
   return out;
 }
 
-function ArrowRight({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      width="28"
-      height="28"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 12h16M14 6l6 6-6 6" />
-    </svg>
-  );
-}
-
 export function CaseStudyGrid({
   caseStudies,
   strapiImages,
@@ -122,7 +103,8 @@ export function CaseStudyGrid({
             slug: cs.slug,
             title: cs.title,
             category: cs.category || '',
-            industry: cs.metaOneValue || undefined,
+            // Reference design uses " : " as the separator between industry parts.
+            industry: cs.metaOneValue?.replace(/\s*·\s*/g, ' : ') || undefined,
             imageUrl: getStrapiMediaUrl(cs.coverImage?.url) || undefined,
           }))
         : DEFAULT_CASE_STUDY_GRID_ITEMS,
@@ -161,7 +143,6 @@ export function CaseStudyGrid({
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-  const pageList = buildPageList(currentPage, totalPages);
 
   // Bring the grid back into view when the page changes (skip the initial mount).
   useEffect(() => {
@@ -178,7 +159,7 @@ export function CaseStudyGrid({
   };
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-10 sm:py-16">
+    <section className="w-full bg-white py-10 sm:py-16">
       <div className="section-container-80">
         <header className="mb-8 flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-[12px] font-medium uppercase tracking-[0.12em] text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.06)]">
@@ -194,7 +175,7 @@ export function CaseStudyGrid({
         <div
           role="tablist"
           aria-label="Filter case studies by category"
-          className="mb-10 flex flex-wrap items-center justify-center gap-2.5 lg:gap-3"
+          className="mb-14 flex flex-wrap items-center justify-center gap-3 lg:justify-between lg:gap-2"
         >
           {tabs.map((tab) => {
             const active = tab === activeTab;
@@ -205,10 +186,10 @@ export function CaseStudyGrid({
                 role="tab"
                 aria-selected={active}
                 onClick={() => selectTab(tab)}
-                className={`rounded-full border px-5 py-2.5 font-['Poppins',sans-serif] text-[12px] font-medium uppercase leading-none tracking-wide transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073DE] sm:px-6 sm:py-3 ${
+                className={`rounded-full border px-6 py-2.5 font-['Poppins',sans-serif] text-[14px] font-normal uppercase leading-none tracking-normal transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073DE] ${
                   active
-                    ? 'border-[#143B5F] bg-[#143B5F] text-[#9ECCF7]'
-                    : 'border-[#0073DE] bg-white text-[#0073DE] hover:bg-[#143B5F] hover:text-[#9ECCF7]'
+                    ? 'border-[#143B5F] bg-[#143B5F] text-white'
+                    : 'border-[#0073DE] bg-white text-[#0073DE] hover:bg-[#143B5F] hover:text-white'
                 }`}
               >
                 {tab}
@@ -220,16 +201,16 @@ export function CaseStudyGrid({
         {/* Grid */}
         <div ref={gridTopRef} className="scroll-mt-24">
           {visible.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-14 md:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
               {visible.map((item, idx) => (
                 <Link
                   key={`${item.slug}-${idx}`}
                   href={`/case-studies/${item.slug}`}
-                  className="group flex flex-col rounded-[18px] bg-white p-3.5 shadow-[0_4px_18px_rgba(0,25,48,0.06)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,25,48,0.12)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a66d6] motion-reduce:transform-none"
+                  className="group flex flex-col focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0a66d6]"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[#edf6ff]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[10px] bg-[#edf6ff]">
                     {item.category ? (
-                      <span className="absolute left-3 top-3 z-10 rounded-full bg-[#41A3FF]/95 px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white shadow-sm backdrop-blur-sm">
+                      <span className="absolute left-4 top-5 z-10 rounded-full bg-[#5BB0FF] px-4 py-1.5 text-[13px] font-medium uppercase leading-none text-white">
                         {item.category}
                       </span>
                     ) : null}
@@ -242,17 +223,15 @@ export function CaseStudyGrid({
                     />
                   </div>
 
-                  <div className="px-1.5 pb-1.5 pt-4">
-                    <h3 className="m-0 font-[var(--font-body)] text-[17px] font-semibold leading-snug text-[#0b1d36] transition-colors duration-200 group-hover:text-[#0073DE]">
-                      {item.title}
-                    </h3>
-                    {item.industry ? (
-                      <p className="mt-1.5 flex items-center gap-2 text-[12px] text-[#5d6478]">
-                        <span className="inline-block h-px w-4 shrink-0 bg-[#94a3b8]" aria-hidden="true" />
-                        <span className="truncate">{item.industry}</span>
-                      </p>
-                    ) : null}
-                  </div>
+                  <h3 className="m-0 mt-4 font-[var(--font-body)] text-[22px] font-medium leading-snug text-[#0b1d36] transition-colors duration-200 group-hover:text-[#0073DE]">
+                    {item.title}
+                  </h3>
+                  {item.industry ? (
+                    <p className="mt-2 flex items-center gap-3 text-[15px] text-[#5d6478]">
+                      <span className="inline-block h-px w-6 shrink-0 bg-[#94a3b8]" aria-hidden="true" />
+                      <span className="truncate">{item.industry}</span>
+                    </p>
+                  ) : null}
                 </Link>
               ))}
             </div>

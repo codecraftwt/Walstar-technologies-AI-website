@@ -7,7 +7,15 @@ import {
 } from '@/components/common/SectionPrimitives';
 import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import type { SvcBenefitsSection } from '@/types/strapi';
+import type { SvcBenefitItem, SvcBenefitsSection } from '@/types/strapi';
+
+export interface BenefitGridDefaults {
+  pill?: string;
+  headingPrefix?: string;
+  headingSerif?: string;
+  headingSuffix?: string;
+  items?: SvcBenefitItem[];
+}
 
 const CARD_ALIGN_CLASS: Record<'left' | 'center' | 'right', string> = {
   left: 'items-start text-left',
@@ -21,25 +29,28 @@ const CARD_ALIGN_CLASS: Record<'left' | 'center' | 'right', string> = {
  */
 export function BenefitGridSection({
   section,
+  defaults,
   lastCardFullWidth = false,
 }: {
   section: SvcBenefitsSection;
+  defaults?: BenefitGridDefaults;
   lastCardFullWidth?: boolean;
 }) {
-  const items = section.benefitItems ?? section.benefitCards ?? [];
-  const pillText = cleanPill(section.pill) || 'Benefits';
+  const rawItems = section.benefitItems ?? section.benefitCards ?? [];
+  const items = rawItems.length > 0 ? rawItems : defaults?.items ?? [];
+  const pillText = cleanPill(section.pill) || defaults?.pill || 'Benefits';
   const regularItems = items.filter((it) => !it.isDark);
   const darkItems = items.filter((it) => it.isDark);
 
   const prefix = section.headingPrefix?.trim()
     ? section.headingPrefix
-    : 'How Custom Software\n';
+    : defaults?.headingPrefix || 'How Custom Software\n';
   const serif = section.headingSerif?.trim()
     ? section.headingSerif
-    : 'Helps Your Business';
+    : defaults?.headingSerif || 'Helps Your Business';
   const suffix = section.headingSuffix?.trim()
     ? section.headingSuffix
-    : undefined;
+    : defaults?.headingSuffix;
 
   return (
     <section className="w-full bg-[#F3F4F6] py-6 sm:py-12">
@@ -93,13 +104,13 @@ export function BenefitGridSection({
                   </div>
                   <div className={isFullWidth ? 'flex flex-col gap-1' : undefined}>
                     <h3
-                      className={`${isFullWidth ? 'mb-1' : 'mb-2.5'} text-[16px] font-medium leading-[24px] text-[#0b1033]`}
+                      className={`${isFullWidth ? 'mb-1' : 'mb-2.5'} text-xl font-medium leading-[24px] text-[#000000]`}
                     >
-                      {renderTextWithBreaks(item.title)}
+                      {item.title.replace(/\s+/g, ' ').trim()}
                     </h3>
                     {item.description ? (
-                      <p className="m-0 text-[12px] leading-[19px] text-[#555d70]">
-                        {renderTextWithBreaks(item.description)}
+                      <p className="m-0 text-sm leading-[19px] text-[#666666]">
+                        {item.description.replace(/\s+/g, ' ').trim()}
                       </p>
                     ) : null}
                   </div>
@@ -136,11 +147,11 @@ export function BenefitGridSection({
                   </div>
                   <div>
                     <h3 className="mb-1.5 text-[17px] font-normal leading-snug text-white">
-                      {renderTextWithBreaks(darkItem.title)}
+                      {darkItem.title.replace(/\s+/g, ' ').trim()}
                     </h3>
                     {darkItem.description ? (
                       <p className="m-0 text-[12.5px] leading-[19px] text-[#cfd3f5]">
-                        {renderTextWithBreaks(darkItem.description)}
+                        {darkItem.description.replace(/\s+/g, ' ').trim()}
                       </p>
                     ) : null}
                   </div>

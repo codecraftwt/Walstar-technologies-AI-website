@@ -1,11 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { WalstarCompactHeader } from '@/components/common/WalstarBranding';
-import type { SiteSetting } from '@/types/strapi';
+import { WalstarHeaderNav } from '@/components/common/WalstarBranding';
+import type { NavbarData, ProductItem, ServiceItem, SiteSetting } from '@/types/strapi';
 
 export interface IndustryHeroProps {
   siteSetting: SiteSetting | null;
+  navbar?: NavbarData | null;
+  services?: ServiceItem[];
+  products?: ProductItem[];
   currentPath: string;
   badge: string;
   title: string;
@@ -20,6 +23,9 @@ export interface IndustryHeroProps {
 
 export function IndustryHero({
   siteSetting,
+  navbar,
+  services,
+  products,
   currentPath,
   badge,
   title,
@@ -71,13 +77,19 @@ export function IndustryHero({
   return (
     <>
       {siteSetting && (
-        <div className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-white/90 backdrop-blur-md">
-          <WalstarCompactHeader siteSetting={siteSetting} currentPath={currentPath} />
+        <div className="absolute inset-x-0 top-0 z-50">
+          <WalstarHeaderNav
+            navbar={navbar}
+            siteSetting={siteSetting}
+            currentPath={currentPath}
+            services={services}
+            products={products}
+          />
         </div>
       )}
 
       <section
-        className="sticky top-[72px] z-0 flex min-h-[calc(100vh-72px)] w-full items-center overflow-hidden bg-[var(--color-navy)] text-white"
+        className="sticky top-0 z-0 flex min-h-screen w-full items-center overflow-hidden bg-[var(--color-navy)] text-white"
         style={{ perspective: '1200px' }}
       >
         {/* Full-bleed background image with smooth 3D scroll parallax & zoom */}
@@ -107,7 +119,7 @@ export function IndustryHero({
 
         {/* Content with smooth 3D depth on scroll */}
         <div
-          className="relative z-10 mx-auto w-[90%] max-w-[1440px] py-20 will-change-transform md:py-28"
+          className="relative z-10 mx-auto w-[90%] max-w-[1440px] pt-28 pb-20 will-change-transform md:pt-32 md:pb-28"
           style={{
             transform: `translate3d(0, ${contentTranslateY}px, 0) rotateX(${contentRotateX}deg)`,
             opacity: contentOpacity,

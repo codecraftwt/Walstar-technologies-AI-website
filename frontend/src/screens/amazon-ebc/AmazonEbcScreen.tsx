@@ -42,10 +42,12 @@ function renderAmazonEbcSection(
           key={`amazon-ebc-intro-${idx}`}
           section={section}
           defaults={{
-            pill: 'Amazon Brand & Marketplace',
+            pill: 'Amazon EBC & Brand Content',
             headingPrefix: 'Helping Brands Build a\n',
             headingSerif: 'Stronger Presence',
             headingSuffix: ' on Amazon',
+            description:
+              'At Walstar Technologies, we help brands enhance their Amazon storefront presence through professionally managed catalog creation, A+ Content (Enhanced Brand Content), Brand Story development, and Amazon Brand Store design.\n\nOur focus is to help businesses present their products effectively, maintain accurate catalog information, and create engaging brand experiences that improve customer trust and product discoverability.',
             image: '/images/case-studies/jockey-australia.jpg',
             alt: 'Amazon EBC and Brand Store creative design',
           }}
@@ -78,6 +80,61 @@ function renderAmazonEbcSection(
         <BenefitGridSection
           key={`amazon-ebc-benefits-${idx}`}
           section={section}
+          defaults={{
+            pill: 'Benefits',
+            headingPrefix: 'Amazon Brand Store\nSolutions ',
+            headingSerif: 'We Build',
+            items: [
+              {
+                icon: 'layout-grid',
+                title: 'Store Structure Planning',
+                description:
+                  'Organize your Brand Store hierarchy and page flow for effortless browsing.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'palette',
+                title: 'Homepage Design',
+                description:
+                  'Create a welcoming storefront landing page that highlights flagship products.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'layout-grid',
+                title: 'Category & Collection Pages',
+                description:
+                  'Structured product categories for easy browsing and shopping.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'map-pin',
+                title: 'Product Navigation Setup',
+                description:
+                  'User-friendly navigation to help customers explore your product range.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'palette',
+                title: 'Brand-Focused Content Layouts',
+                description:
+                  'Branded online shopping platforms designed to showcase products and strengthen customer relationships.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+              {
+                icon: 'refresh-cw',
+                title: 'Store Updates & Enhancements',
+                description:
+                  'Ongoing improvements to maintain an organized and updated storefront.',
+                contentAlignment: 'left',
+                isDark: false,
+              },
+            ],
+          }}
         />
       );
     case 'sections.svc-process':
@@ -90,6 +147,50 @@ function renderAmazonEbcSection(
             pill: 'Process',
             headingPrefix: 'Our Amazon Marketplace\n',
             headingSerif: 'Development Process',
+            steps: [
+              {
+                number: '01',
+                title: 'Discovery & Consultation',
+                description:
+                  'Understanding your products, brand, and business goals to define the right Amazon strategy.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '02',
+                title: 'Content Planning',
+                description:
+                  'Defining catalog structure, A+ Content strategy, and Brand Store requirements.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '03',
+                title: 'Design & Development',
+                description:
+                  'Creating engaging product content, storefront layouts, and visual designs according to Amazon marketplace standards.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '04',
+                title: 'Development & Setup',
+                description:
+                  'Implementing and organizing product listings, catalog information, and Brand Store content.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '05',
+                title: 'Review & Optimization',
+                description:
+                  'Reviewing content and ensuring consistency across brand assets and listings.',
+                contentAlignment: 'left',
+              },
+              {
+                number: '06',
+                title: 'Ongoing Support',
+                description:
+                  'Assisting with future updates, catalog maintenance, and content enhancements.',
+                contentAlignment: 'left',
+              },
+            ],
           }}
         />
       );
@@ -104,18 +205,18 @@ function renderAmazonEbcSection(
             headingPrefix: 'Built for Seamless Shopping &\nReliable ',
             headingSerif: 'Store Management',
             description:
-              'Every Amazon brand needs clear product storytelling, compliant A+ modules, and an intuitive Brand Store that turns marketplace traffic into loyal customers.',
+              'Our Amazon solutions focus on the essential elements of professional marketplace content and brand presentation.',
             cards: [
-              { icon: 'layout-grid', title: 'Catalog & listing alignment' },
-              { icon: 'document-list', title: 'Conversion-focused A+ module copy' },
-              { icon: 'palette', title: 'Consistent brand visual identity' },
-              { icon: 'bars', title: 'Structured product comparison tables' },
-              { icon: 'smartphone-tablet', title: 'Mobile-friendly module layouts' },
-              { icon: 'store', title: 'Multi-page Brand Store navigation' },
-              { icon: 'shield-lock', title: 'Amazon guideline compliance' },
-              { icon: 'users-group', title: 'Customer-centric product storytelling' },
-              { icon: 'gauge', title: 'High-resolution visual optimization' },
-              { icon: 'wrench', title: 'Ongoing storefront updates & support' },
+              { icon: 'smartphone-tablet', title: 'Accurate product listing creation' },
+              { icon: 'layout-grid', title: 'Professional Amazon Brand Store design' },
+              { icon: 'package', title: 'Well-structured product categories and variations' },
+              { icon: 'shield-lock', title: 'Consistent brand messaging and visual identity' },
+              { icon: 'shopping-bag', title: 'Product inventory and catalog management' },
+              { icon: 'shopping-cart', title: 'Product image and content optimization' },
+              { icon: 'users-group', title: 'Engaging A+ Content and brand storytelling' },
+              { icon: 'search', title: 'Listing updates and catalog corrections' },
+              { icon: 'analytics-bars', title: 'Product feature highlights and comparison charts' },
+              { icon: 'settings', title: 'Scalable content management and ongoing support' },
             ],
           }}
         />
@@ -125,6 +226,17 @@ function renderAmazonEbcSection(
         <LetsTalkSection
           key={`amazon-ebc-cta-${idx}`}
           section={section}
+          defaults={{
+            pill: "Let's Talk",
+            headingPrefix: 'Ready to Strengthen Your\n',
+            headingSerif: 'Amazon Brand Presence?',
+            description1:
+              "Whether you're launching a new product line or enhancing an existing Amazon presence, Walstar Technologies can help you create professional listings, compelling A+ Content, engaging Brand Stores, and structured brand experiences.",
+            btn1Label: 'Contact Us Today',
+            btn1Href: '#footer-consultation',
+            btn2Label: 'Get a Free Consultation',
+            btn2Href: '/contact',
+          }}
         />
       );
     case 'sections.faq-section':

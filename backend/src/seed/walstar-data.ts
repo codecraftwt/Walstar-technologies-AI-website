@@ -136,9 +136,9 @@ const SHARED_BEFORE_AFTER = {
 const SHARED_CTA_BAND = {
   __component: 'sections.cta-band' as const,
   pill: 'CTA',
-  heading: 'Still have a question?',
-  subheading: 'Our team is happy to help.',
-  buttonLabel: 'Talk to Our Team',
+  heading: 'For Instant Support, Please Contact Us',
+  subheading: 'Have a project in mind?',
+  buttonLabel: 'Connect With Us ↗',
   buttonHref: '#',
 };
 
@@ -2025,7 +2025,7 @@ export const INITIAL_PAGES = [
           "headingSerif": "Business Management",
           "headingSuffix": "",
           "description": "Every business has its own processes, challenges, and operational requirements. Off-the-shelf software may not always provide the flexibility or functionality you need. Our custom software development services help businesses build applications that fit their workflows, connect their systems, and support their long-term goals.",
-          "showCardCta": false,
+          "showCardCta": true,
           "useSection80Width": true,
           "gridColumns": "cols_4",
           "capabilityItems": [
@@ -2091,7 +2091,7 @@ export const INITIAL_PAGES = [
               "bgColor": "sky",
               "ctaStyle": "button",
               "title": "Ready To Build Software Around Your Business?",
-              "description": "",
+              "description": "Let's design and build custom software tailored to your workflows, systems, and long-term business goals.",
               "ctaLabel": "Discuss Your Project ↗",
               "ctaHref": "#footer-consultation"
             }
@@ -2330,7 +2330,7 @@ export const INITIAL_PAGES = [
           "headingPrefix": "Digital Strategies Designed to\n",
           "headingSerif": "Drive Business Growth",
           "headingSuffix": "",
-          "showCardCta": false,
+          "showCardCta": true,
           "useSection80Width": true,
           "gridColumns": "cols_4",
           "capabilityItems": [
@@ -2538,6 +2538,8 @@ export const INITIAL_PAGES = [
       },
       {
         ...SHARED_CTA_BAND,
+        heading: 'For Instant Support, Please Contact Us',
+        subheading: 'Have a project in mind?',
         buttonHref: '/contact',
       },
     ],
@@ -2806,8 +2808,8 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-intro',
         pill: 'Mobile App Development',
         headingPrefix: 'Build Powerful Mobile Apps That\n Connect ',
-        headingSerif: 'Your Business With\n',
-        headingSuffix: 'Customers',
+        headingSerif: 'Your Business With\nCustomers',
+        headingSuffix: '',
         description:
           'We design and develop user-friendly, high-performance mobile\n applications that help businesses improve customer engagement,\n simplify operations, and grow digitally.',
         image: {
@@ -3001,15 +3003,15 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Built for Performance,\n',
         headingSerif: 'Usability & Scalability',
         description:
-          'A successful mobile application needs more than attractive screens. It should\n provide a reliable experience, work smoothly across supported devices, and\n adapt as your business grows.\n\nWe select the development technologies and architecture based on the\n applications functionality, target platforms, and long-term requirements.',
+          "A successful mobile application needs more than attractive screens. It should provide a reliable experience, work smoothly across supported devices, and adapt as your business grows.\n\nWe select the development technologies and architecture based on the application's functionality, target platforms, and long-term requirements.",
         cards: [
           { icon: 'layout-grid', title: 'Intuitive and user-friendly interfaces' },
-          { icon: 'responsive-devices', title: 'Responsive experiences across supported devices' },
-          { icon: 'gauge', title: 'Performance-focused application development' },
-          { icon: 'shield-lock', title: 'Secure authentication and data handling' },
           { icon: 'api-plug', title: 'API and third-party service integrations' },
+          { icon: 'responsive-devices', title: 'Responsive experiences across supported devices' },
           { icon: 'layers', title: 'Scalable application architecture' },
+          { icon: 'gauge', title: 'Performance-focused application development' },
           { icon: 'clipboard-check', title: 'Testing and quality assurance' },
+          { icon: 'shield-lock', title: 'Secure authentication and data handling' },
           { icon: 'wrench', title: 'Ongoing maintenance and technical support' },
         ],
       },
@@ -3148,55 +3150,55 @@ export const INITIAL_PAGES = [
         },
       {
         __component: 'sections.svc-benefits',
-        pill: 'Solutions',
+        pill: 'Benefits',
         headingPrefix: 'eCommerce Solutions\n',
         headingSerif: 'We Build',
         benefitItems: [
           {
-            icon: 'shopping-cart',
-            title: 'B2C Online\nStores',
+            icon: 'shopping-bag',
+            title: 'B2C Online Stores:',
             description:
-              'Direct-to-consumer storefronts built for\nengaging product discovery and smooth\ncheckout experiences.',
+              'Direct-to-consumer shopping platforms for selling products online.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
-            icon: 'users-group',
-            title: 'B2B ECommerce\nPlatforms',
+            icon: 'building',
+            title: 'B2B eCommerce Platforms:',
             description:
-              'Wholesale portals with tiered pricing,\nbulk ordering, account approvals, and ERP\nintegrations.',
+              'Online ordering solutions with business-specific pricing, account access, and purchasing workflows.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'layout-grid',
+            title: 'Multi-Category Online Stores:',
+            description:
+              'Product catalogs with organized categories, filters, search, and product management.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'refresh-cw',
+            title: 'Subscription-Based Stores',
+            description:
+              'Shopping experiences that support recurring orders and subscription-based business models.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'store',
-            title: 'Multi-Category\nOnline Stores',
+            title: 'Brand & Retail Stores:',
             description:
-              'Organized catalogs with smart filtering,\nsearch, and structured navigation for large\nproduct inventories.',
+              'Branded online shopping platforms designed to showcase products and strengthen customer relationships.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
-            icon: 'globe',
-            title: 'Subscription-Based\nStores',
+            icon: 'settings',
+            title: 'Custom eCommerce Platforms:',
             description:
-              'Recurring billing, subscription management,\nand customer self-service portals for\nrepeat orders.',
-            contentAlignment: 'left' as const,
-            isDark: false,
-          },
-          {
-            icon: 'layers',
-            title: 'Single-Brand\nStores',
-            description:
-              'Focused brand storytelling and curated\nproduct pages designed to maximize\ncustomer trust and conversions.',
-            contentAlignment: 'left' as const,
-            isDark: false,
-          },
-          {
-            icon: 'settings-target',
-            title: 'Custom ECommerce\nPlatforms',
-            description:
-              'Tailored commerce architectures built\naround unique business rules and\noperational workflows.',
+              'Tailored solutions for unique product, order, and business management requirements.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
@@ -3210,44 +3212,44 @@ export const INITIAL_PAGES = [
         steps: [
           {
             number: '01',
-            title: 'Business Understanding &\nRequirement Analysis',
+            title: 'Business Understanding & Requirement Analysis',
             description:
-              'We understand your products, target\ncustomers, sales channels, and operational\nworkflows to plan the right store.',
+              'We understand your products, target audience, business model, and store requirements to define the right eCommerce approach.',
             contentAlignment: 'left' as const,
           },
           {
             number: '02',
-            title: 'Platform Selection &\nPlanning',
+            title: 'Platform Selection & Planning',
             description:
-              'We recommend the best commerce stack,\nstructure product categories, and define\nrequired integrations and features.',
+              'We recommend a suitable platform, such as Shopify, WooCommerce, or custom development, based on your business needs and future plans.',
             contentAlignment: 'left' as const,
           },
           {
             number: '03',
-            title: 'UI/UX Design & Store\nStructuring',
+            title: 'UI/UX Design & Store Planning',
             description:
-              'We design intuitive storefronts, product\npages, and checkout flows focused on\nclarity and conversion.',
+              'We plan and design the store experience, including homepage layouts, product pages, navigation, and checkout flow.',
             contentAlignment: 'left' as const,
           },
           {
             number: '04',
-            title: 'Development &\nIntegration',
+            title: 'Development & Integration',
             description:
-              'Our team builds the store, configures\npayments and shipping, and integrates\nwith ERP, CRM, or inventory tools.',
+              'We develop your online store, configure essential features, and integrate payment gateways, shipping services, and required third-party tools.',
             contentAlignment: 'left' as const,
           },
           {
             number: '05',
-            title: 'Testing & Quality\nAssurance',
+            title: 'Testing & Quality Assurance',
             description:
-              'We test checkout flows, mobile\nresponsiveness, payment security, and\npage speed before going live.',
+              'We test store functionality, responsiveness, checkout processes, integrations, and overall performance before launch.',
             contentAlignment: 'left' as const,
           },
           {
             number: '06',
-            title: 'Launch & Ongoing\nSupport',
+            title: 'Launch & Ongoing Support',
             description:
-              'We support store launch and provide\ncontinuous optimization, feature updates,\nand technical maintenance.',
+              'We help deploy your store and provide ongoing technical support, maintenance, and improvements as your business evolves.',
             contentAlignment: 'left' as const,
           },
         ],
@@ -3258,31 +3260,31 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Built for Seamless Shopping &\nReliable ',
         headingSerif: 'Store Management',
         description:
-          'Every online store needs fast performance, intuitive navigation, and dependable backend workflows to convert visitors into repeat customers.',
+          'Our eCommerce solutions focus on the essential capabilities of a modern online store:',
         cards: [
-          { icon: 'layout-grid', title: 'Responsive storefront design' },
-          { icon: 'layers', title: 'Clear product and catalog management' },
-          { icon: 'shield-lock', title: 'Secure payment and checkout flows' },
-          { icon: 'users-group', title: 'Customer account management' },
-          { icon: 'analytics-bars', title: 'SEO-friendly store architecture' },
-          { icon: 'smartphone-tablet', title: 'Mobile-optimized shopping experience' },
-          { icon: 'sliders', title: 'Automated order & fulfillment workflows' },
-          { icon: 'api-plug', title: 'Shipping and inventory integrations' },
-          { icon: 'gauge', title: 'Speed and performance optimization' },
-          { icon: 'wrench', title: 'Scalable architecture for growing catalogs' },
+          { icon: 'smartphone-tablet', title: 'Mobile-responsive storefront design' },
+          { icon: 'layout-grid', title: 'User-friendly product catalogs and navigation' },
+          { icon: 'package', title: 'Product, inventory, and order management' },
+          { icon: 'shield-lock', title: 'Secure payment gateway integration' },
+          { icon: 'shopping-bag', title: 'Shopping cart and streamlined checkout' },
+          { icon: 'shopping-cart', title: 'Shipping and delivery integrations' },
+          { icon: 'users-group', title: 'Customer accounts and order tracking' },
+          { icon: 'search', title: 'Search engine-friendly store structure' },
+          { icon: 'analytics-bars', title: 'Analytics and performance tracking' },
+          { icon: 'settings', title: 'Scalable architecture and ongoing support' },
         ],
       },
       {
         __component: 'sections.svc-cta',
-        pill: 'Lets talk',
+        pill: "Let's Talk",
         headingPrefix: 'Ready to Take Your\n',
         headingSerif: 'Business Online?',
         description1:
-          "Whether you're launching a new Shopify store or upgrading an existing eCommerce platform,\nlet's discuss how we can build a seamless online shopping experience for your customers.",
-        btn1Label: 'Discuss Your Store',
-        btn1Href: '#',
+          "Let's Build an eCommerce Experience That Moves Your Business Forward. Whether you're starting a new online store, expanding your digital sales, or upgrading an existing eCommerce platform, Walstar Technologies can help you build a solution designed for your business growth.",
+        btn1Label: 'Discuss Your Project',
+        btn1Href: '#footer-consultation',
         btn2Label: 'Contact Our Team',
-        btn2Href: '#',
+        btn2Href: '/contact',
       },
       {
         ...SHARED_CTA_BAND,
@@ -3320,13 +3322,13 @@ export const INITIAL_PAGES = [
         headingSerif: 'Stronger Presence',
         headingSuffix: ' on Amazon',
         description:
-          'Enhance your Amazon product listings with compelling A+ Content, engaging\nBrand Stories, and professional Brand Stores that build trust, showcase your\nbrand, and drive more conversions.',
+          'At Walstar Technologies, we help brands enhance their Amazon storefront presence through professionally managed catalog creation, A+ Content (Enhanced Brand Content), Brand Story development, and Amazon Brand Store design.\n\nOur focus is to help businesses present their products effectively, maintain accurate catalog information, and create engaging brand experiences that improve customer trust and product discoverability.',
         image: {
           url: '/images/case-studies/jockey-australia.jpg',
           alternativeText: 'Amazon EBC and Brand Store creative design',
         },
         ctaLabel: 'Discuss Your Project',
-        ctaHref: '#',
+        ctaHref: '#footer-consultation',
       },
       {
           "__component": "sections.svc-capabilities",
@@ -3407,55 +3409,55 @@ export const INITIAL_PAGES = [
         },
       {
         __component: 'sections.svc-benefits',
-        pill: 'Solutions',
+        pill: 'Benefits',
         headingPrefix: 'Amazon Brand Store\nSolutions ',
         headingSerif: 'We Build',
         benefitItems: [
           {
             icon: 'layout-grid',
-            title: 'Store Structure\nPlanning',
+            title: 'Store Structure Planning',
             description:
-              'Organize your Brand Store hierarchy\nand page flow for effortless browsing.',
+              'Organize your Brand Store hierarchy and page flow for effortless browsing.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'palette',
-            title: 'Homepage\nDesign',
+            title: 'Homepage Design',
             description:
-              'Create a welcoming storefront landing\npage that highlights flagship products.',
+              'Create a welcoming storefront landing page that highlights flagship products.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
-            icon: 'layers',
-            title: 'Category &\nCollection Pages',
+            icon: 'layout-grid',
+            title: 'Category & Collection Pages',
             description:
-              'Group products logically so shoppers\ncan explore collections with ease.',
+              'Structured product categories for easy browsing and shopping.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
-            icon: 'sliders',
-            title: 'Product Navigation\nSetup',
+            icon: 'map-pin',
+            title: 'Product Navigation Setup',
             description:
-              'Build clear menus and visual tiles\nfor quick discovery across categories.',
+              'User-friendly navigation to help customers explore your product range.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
-            icon: 'store',
-            title: 'Brand-Focused\nContent Layouts',
+            icon: 'palette',
+            title: 'Brand-Focused Content Layouts',
             description:
-              'Showcase your brand story, values,\nand differentiators inside Amazon.',
+              'Branded online shopping platforms designed to showcase products and strengthen customer relationships.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
-            icon: 'wrench',
-            title: 'Store Updates &\nEnhancements',
+            icon: 'refresh-cw',
+            title: 'Store Updates & Enhancements',
             description:
-              'Keep your Brand Store updated with\nnew launches and seasonal campaigns.',
+              'Ongoing improvements to maintain an organized and updated storefront.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
@@ -3469,44 +3471,44 @@ export const INITIAL_PAGES = [
         steps: [
           {
             number: '01',
-            title: 'Discovery & Brand Audit',
+            title: 'Discovery & Consultation',
             description:
-              'We review your existing listings, catalog\nstructure, brand guidelines, and\ncompetitor positioning.',
+              'Understanding your products, brand, and business goals to define the right Amazon strategy.',
             contentAlignment: 'left' as const,
           },
           {
             number: '02',
-            title: 'Content Strategy',
+            title: 'Content Planning',
             description:
-              'We plan A+ Content modules, Brand Story\nmessaging, and Brand Store page hierarchy.',
+              'Defining catalog structure, A+ Content strategy, and Brand Store requirements.',
             contentAlignment: 'left' as const,
           },
           {
             number: '03',
-            title: 'Design & Module Layout',
+            title: 'Design & Development',
             description:
-              'We design custom graphics, comparison\ncharts, and responsive layouts aligned\nwith Amazon standards.',
+              'Creating engaging product content, storefront layouts, and visual designs according to Amazon marketplace standards.',
             contentAlignment: 'left' as const,
           },
           {
             number: '04',
             title: 'Development & Setup',
             description:
-              'We assemble and configure A+ modules\nand Brand Store pages ready for review.',
+              'Implementing and organizing product listings, catalog information, and Brand Store content.',
             contentAlignment: 'left' as const,
           },
           {
             number: '05',
             title: 'Review & Optimization',
             description:
-              'We validate compliance, mobile\nreadability, and visual clarity before\npublishing.',
+              'Reviewing content and ensuring consistency across brand assets and listings.',
             contentAlignment: 'left' as const,
           },
           {
             number: '06',
             title: 'Ongoing Support',
             description:
-              'We assist with new SKU rollouts, seasonal\nupdates, and storefront enhancements.',
+              'Assisting with future updates, catalog maintenance, and content enhancements.',
             contentAlignment: 'left' as const,
           },
         ],
@@ -3517,31 +3519,31 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Built for Seamless Shopping &\nReliable ',
         headingSerif: 'Store Management',
         description:
-          'Every Amazon brand needs clear product storytelling, compliant A+ modules, and an intuitive Brand Store that turns marketplace traffic into loyal customers.',
+          'Our Amazon solutions focus on the essential elements of professional marketplace content and brand presentation.',
         cards: [
-          { icon: 'layout-grid', title: 'Catalog & listing alignment' },
-          { icon: 'document-list', title: 'Conversion-focused A+ module copy' },
-          { icon: 'palette', title: 'Consistent brand visual identity' },
-          { icon: 'bars', title: 'Structured product comparison tables' },
-          { icon: 'smartphone-tablet', title: 'Mobile-friendly module layouts' },
-          { icon: 'store', title: 'Multi-page Brand Store navigation' },
-          { icon: 'shield-lock', title: 'Amazon guideline compliance' },
-          { icon: 'users-group', title: 'Customer-centric product storytelling' },
-          { icon: 'gauge', title: 'High-resolution visual optimization' },
-          { icon: 'wrench', title: 'Ongoing storefront updates & support' },
+          { icon: 'smartphone-tablet', title: 'Accurate product listing creation' },
+          { icon: 'layout-grid', title: 'Professional Amazon Brand Store design' },
+          { icon: 'package', title: 'Well-structured product categories and variations' },
+          { icon: 'shield-lock', title: 'Consistent brand messaging and visual identity' },
+          { icon: 'shopping-bag', title: 'Product inventory and catalog management' },
+          { icon: 'shopping-cart', title: 'Product image and content optimization' },
+          { icon: 'users-group', title: 'Engaging A+ Content and brand storytelling' },
+          { icon: 'search', title: 'Listing updates and catalog corrections' },
+          { icon: 'analytics-bars', title: 'Product feature highlights and comparison charts' },
+          { icon: 'settings', title: 'Scalable content management and ongoing support' },
         ],
       },
       {
         __component: 'sections.svc-cta',
-        pill: 'Lets talk',
+        pill: "Let's Talk",
         headingPrefix: 'Ready to Strengthen Your\n',
         headingSerif: 'Amazon Brand Presence?',
         description1:
-          "Whether you're launching new A+ Content, building an Amazon Brand Store, or refreshing your\nproduct catalog, let's discuss how we can elevate your brand on Amazon.",
-        btn1Label: 'Discuss Your Project',
-        btn1Href: '#',
-        btn2Label: 'Contact Our Team',
-        btn2Href: '#',
+          "Whether you're launching a new product line or enhancing an existing Amazon presence, Walstar Technologies can help you create professional listings, compelling A+ Content, engaging Brand Stores, and structured brand experiences.",
+        btn1Label: 'Contact Us Today',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a Free Consultation',
+        btn2Href: '/contact',
       },
       {
         ...SHARED_CTA_BAND,
@@ -3748,44 +3750,44 @@ export const INITIAL_PAGES = [
         steps: [
           {
             number: '01',
-            title: 'Infrastructure Analysis\n& Assessment',
+            title: 'Requirement Analysis & Assessment',
             description:
-              'We review your current hosting, workloads,\ntraffic patterns, security posture, and\noperational bottlenecks.',
+              'We review your current hosting, workloads, traffic patterns, security posture, and operational bottlenecks.',
             contentAlignment: 'left' as const,
           },
           {
             number: '02',
-            title: 'Architecture\nPlanning',
+            title: 'Infrastructure Planning',
             description:
-              'We design a scalable cloud topology,\nselect appropriate services, and plan\ndeployment and security controls.',
+              'We design a scalable cloud topology, select appropriate services, and plan deployment and security controls.',
             contentAlignment: 'left' as const,
           },
           {
             number: '03',
-            title: 'Cloud Setup &\nConfiguration',
+            title: 'Cloud Setup & Configuration',
             description:
-              'We provision networks, servers, databases,\nstorage, and environment configurations\nwith security best practices.',
+              'We provision networks, servers, databases, storage, and environment configurations with security best practices.',
             contentAlignment: 'left' as const,
           },
           {
             number: '04',
-            title: 'Automation &\nPipeline Setup',
+            title: 'Automation & Deployment Setup',
             description:
-              'We configure CI/CD pipelines, container\nworkflows, and automated deployment\nscripts for reliable releases.',
+              'We configure CI/CD pipelines, container workflows, and automated deployment scripts for reliable releases.',
             contentAlignment: 'left' as const,
           },
           {
             number: '05',
-            title: 'Testing & Security\nVerification',
+            title: 'Testing & Monitoring Configuration',
             description:
-              'We validate failover, backups, access\npermissions, and load handling before\ngoing live.',
+              'We validate failover, backups, access permissions, and monitoring alerts before going live.',
             contentAlignment: 'left' as const,
           },
           {
             number: '06',
-            title: 'Ongoing Maintenance &\nOptimization',
+            title: 'Ongoing Maintenance & Improvements',
             description:
-              'We monitor uptime, apply updates,\noptimize cloud costs, and support your\ngrowing infrastructure.',
+              'We monitor uptime, apply updates, optimize cloud costs, and support your growing infrastructure.',
             contentAlignment: 'left' as const,
           },
         ],
@@ -3824,15 +3826,15 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-cta',
-        pill: 'Lets talk',
+        pill: "Let's Talk",
         headingPrefix: 'Ready to Improve Your\n',
         headingSerif: 'Cloud Infrastructure?',
         description1:
-          "Whether you're migrating to the cloud, automating deployments, or improving platform reliability,\nlet's discuss how we can build a scalable cloud foundation for your business.",
+          "Whether you're migrating to the cloud, automating deployments, or improving platform reliability, let's discuss how we can build a scalable cloud foundation for your business.",
         btn1Label: 'Discuss Your Project',
-        btn1Href: '#',
+        btn1Href: '#footer-consultation',
         btn2Label: 'Contact Our Team',
-        btn2Href: '#',
+        btn2Href: '/contact',
       },
       {
         ...SHARED_CTA_BAND,
@@ -3865,18 +3867,18 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'Cybersecurity & Managed IT',
+        pill: 'Cybersecurity & Managed IT Services',
         headingPrefix: 'Keep Your Business Technology\nSecure, ',
         headingSerif: 'Supported & Running',
         headingSuffix: '',
         description:
-          'Protect digital systems, maintain application health, resolve technical issues,\nand keep your business applications secure and reliable.',
+          'Maintain your business systems, protect important data, and get reliable technical assistance to keep your daily operations running smoothly.',
         image: {
           url: '/images/contact-hero-building.jpg',
           alternativeText: 'Cybersecurity and managed IT operations',
         },
-        ctaLabel: 'Discuss Your IT Needs',
-        ctaHref: '#',
+        ctaLabel: 'Discuss Your IT Requirements',
+        ctaHref: '#footer-consultation',
       },
       {
         __component: 'sections.svc-capabilities',
@@ -3889,46 +3891,46 @@ export const INITIAL_PAGES = [
         showCardCta: false,
         capabilityItems: [
           {
-            tag: 'IT CONSULTING',
-            bgColor: 'sky' as const,
-            ctaStyle: 'none' as const,
-            icon: 'shield-lock',
-            title: 'IT Consulting &\nTechnical\nGuidance',
-            description:
-              'Get practical guidance on IT\ninfrastructure, security best\npractices, system upgrades, and\ntechnology planning aligned with\nyour business goals.',
-          },
-          {
-            tag: 'REMOTE SUPPORT',
+            tag: 'TECHNICAL GUIDANCE',
             bgColor: 'sky' as const,
             ctaStyle: 'none' as const,
             icon: 'head',
-            title: 'Remote IT\nSupport &\nTroubleshooting',
+            title: 'IT Consulting & Technical Assistance',
             description:
-              'Resolve technical issues quickly\nwith responsive remote support\nfor workstations, software,\naccess issues, and everyday IT\nchallenges.',
+              'Get practical guidance to manage and improve your business technology. We help evaluate IT requirements, identify areas for improvement, recommend suitable solutions, and support informed technology decisions.',
           },
           {
-            tag: 'INFRASTRUCTURE',
+            tag: 'REMOTE ASSISTANCE',
             bgColor: 'sky' as const,
             ctaStyle: 'none' as const,
-            icon: 'monitor-settings',
-            title: 'IT\nInfrastructure\nMaintenance',
+            icon: 'wrench',
+            title: 'Remote IT Support & Troubleshooting',
             description:
-              'Keep servers, networks, and\nbusiness systems updated,\nmonitored, and running reliably\nwith proactive routine\nmaintenance.',
+              'Get assistance with everyday technical issues involving computers, software, email, connectivity, and supported business applications. We help identify problems and provide technical guidance to minimize interruptions to daily work.',
           },
           {
-            tag: 'DATA RECOVERY',
+            tag: 'SYSTEM MAINTENANCE',
             bgColor: 'sky' as const,
             ctaStyle: 'none' as const,
-            icon: 'db',
-            title: 'Data Backup &\nRecovery\nManagement',
+            icon: 'gear',
+            title: 'IT Infrastructure Maintenance',
             description:
-              'Protect critical business data\nwith automated backups,\nsecure storage, and tested\nrecovery procedures to minimize\ndowntime.',
+              'Keep your business IT environment running smoothly through system checks, software updates, configuration reviews, and troubleshooting. Our approach ensures supported systems stay updated and operate efficiently.',
+          },
+          {
+            tag: 'DATA PROTECTION',
+            bgColor: 'sky' as const,
+            ctaStyle: 'none' as const,
+            icon: 'shield-lock',
+            title: 'Data Backup & Recovery Management',
+            description:
+              'Protect important business information through suitable backup configurations and recovery planning. We help establish processes for backing up essential files and databases and preparing for data recovery in case of accidental loss.',
           },
         ],
       },
       {
         __component: 'sections.svc-benefits',
-        pill: 'Solutions',
+        pill: 'Benefits',
         headingPrefix: 'Cybersecurity & IT\nSolutions We Help\n',
         headingSerif: 'Businesses Implement',
         benefitItems: [
@@ -3936,7 +3938,7 @@ export const INITIAL_PAGES = [
             icon: 'shield',
             title: 'Data Protection',
             description:
-              'Safeguard sensitive business and\ncustomer data with access controls,\nencryption, and security policies.',
+              'Backup configuration, important file and database backups, and recovery planning to help protect business information.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
@@ -3944,7 +3946,7 @@ export const INITIAL_PAGES = [
             icon: 'wrench',
             title: 'IT Maintenance',
             description:
-              'Routine patching, system updates,\nand proactive health checks to\nprevent unexpected downtime.',
+              'Routine system updates, configuration checks, troubleshooting, and maintenance of supported IT environments.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
@@ -3952,7 +3954,7 @@ export const INITIAL_PAGES = [
             icon: 'head',
             title: 'Technical Support',
             description:
-              'Dependable support for day-to-day\ntechnical issues, user onboarding,\nand application troubleshooting.',
+              'Assistance with everyday IT issues involving computers, software, email, connectivity, and business applications.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
@@ -3960,7 +3962,7 @@ export const INITIAL_PAGES = [
             icon: 'users',
             title: 'IT Consulting',
             description:
-              'Clear recommendations for system\nimprovements, security readiness,\nand technology investments.',
+              'Practical technology recommendations to help businesses improve their existing IT setup and plan future requirements.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
@@ -3974,84 +3976,85 @@ export const INITIAL_PAGES = [
         steps: [
           {
             number: '01',
-            title: 'IT Assessment &\nRequirement Understanding',
+            title: 'IT Assessment & Requirement Understanding',
             description:
-              'We review your current systems, security\nneeds, workflows, and support challenges.',
+              'We understand your existing IT environment, business systems, devices, infrastructure, and technical support requirements.',
             contentAlignment: 'left' as const,
           },
           {
             number: '02',
-            title: 'Review &\nRecommendations',
+            title: 'Review & Recommendations',
             description:
-              'We identify risks, gaps, and practical\nimprovements for security and uptime.',
+              'We review your setup, identify technical challenges, and highlight areas for improvement.',
             contentAlignment: 'left' as const,
           },
           {
             number: '03',
-            title: 'Solution Planning\n& Setup',
+            title: 'Solution Planning & Setup',
             description:
-              'We configure security controls, backups,\nmonitoring, and support workflows.',
+              'Based on the agreed requirements, we plan and configure suitable IT support, maintenance, and backup solutions.',
             contentAlignment: 'left' as const,
           },
           {
             number: '04',
-            title: 'Maintenance &\nTechnical Support',
+            title: 'Maintenance & Technical Support',
             description:
-              'We provide ongoing remote assistance,\ntroubleshooting, and system upkeep.',
+              'We assist with routine system maintenance, software updates, configuration issues, and everyday technical troubleshooting.',
             contentAlignment: 'left' as const,
           },
           {
             number: '05',
-            title: 'Backup & Routine\nSystem Reviews',
+            title: 'Backup Checks & System Reviews',
             description:
-              'We verify backups, apply updates, and\nperform scheduled system health checks.',
+              'We perform agreed checks on backup configurations and supported systems to help identify issues that may require attention.',
             contentAlignment: 'left' as const,
           },
           {
             number: '06',
-            title: 'Ongoing Support &\nImprovement',
+            title: 'Ongoing Support & Improvement',
             description:
-              'We adapt IT security and support as your\nteam and systems evolve.',
+              'We provide continued technical assistance, maintenance, and recommendations based on your business requirements.',
             contentAlignment: 'left' as const,
           },
         ],
       },
       {
         __component: 'sections.svc-approach-grid' as const,
-        pill: 'Technologies',
+        pill: 'Our Approach',
         headingPrefix: 'Technologies &\n',
         headingSerif: 'IT Solutions',
         description:
-          'We work with reliable IT management tools, backup systems, security practices, and support workflows tailored to your business environment.',
+          'We select appropriate tools and solutions according to your existing IT infrastructure, business requirements, and budget. The specific tools and solutions used will depend on your business environment and the scope of the engagement.',
         columns: 'cols_2' as const,
         cards: [
           {
-            icon: 'shield-lock',
-            title: 'Security & Backup',
+            icon: 'db',
+            title: 'Data Backup & Protection :',
             point1: 'Cloud backup solutions',
-            point2: 'Firewall & network security',
-            point3: 'Endpoint protection & access control',
+            point2: 'File and database backups',
+            point3: 'Backup verification and recovery planning',
           },
           {
             icon: 'monitor-settings',
-            title: 'IT Management & Support',
-            point1: 'Server & system administration',
-            point2: 'Operating system updates & patching',
-            point3: 'Remote support & ticket resolution',
+            title: 'IT Management & Support :',
+            point1: 'Remote troubleshooting tools',
+            point2: 'Operating system updates',
+            point3: 'System maintenance utilities',
+            point4: 'Technical support tools',
           },
         ],
       },
       {
         __component: 'sections.svc-cta',
-        pill: 'Lets talk',
+        pill: "Let's Talk",
         headingPrefix: 'Give Your Business a More\n',
         headingSerif: 'Secure IT Foundation',
         description1:
-          "Whether you're looking to strengthen data protection, automate backups, or get dependable IT support,\nlet's discuss how we can keep your systems secure and running smoothly.",
-        btn1Label: 'Discuss IT Security',
-        btn1Href: '#',
-        btn2Label: 'Schedule a Consultation',
-        btn2Href: '#',
+          "Let's Make Your Technology Easier to Manage and Better Protected.\nWhether you need assistance with everyday IT issues, regular system maintenance, data backups, or technology planning, Walstar Technologies can help you identify practical solutions for your business.",
+        btn1Label: 'Contact Us Today',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a Free Consultation',
+        btn2Href: '/contact',
       },
       {
         ...SHARED_CTA_BAND,
@@ -4086,16 +4089,16 @@ export const INITIAL_PAGES = [
         __component: 'sections.svc-intro',
         pill: 'UI/UX & Product Design',
         headingPrefix: 'Great Products Begin\nwith ',
-        headingSerif: 'Great Experiences',
+        headingSerif: 'Great Experiences.',
         headingSuffix: '',
         description:
-          'Design that makes people act. We turn research and testing into clear, on-\nbrand interfaces that increase sign-ups, sales and retention.',
+          'Turn ideas into intuitive digital experiences through thoughtful UI/UX design, user-focused interfaces, and purposeful product design.',
         image: {
           url: '/images/case-studies/patient-financing.jpg',
           alternativeText: 'UI/UX and digital product design',
         },
         ctaLabel: 'Discuss Your Design Project',
-        ctaHref: '#',
+        ctaHref: '#footer-consultation',
       },
       {
           "__component": "sections.svc-capabilities",
@@ -4184,63 +4187,63 @@ export const INITIAL_PAGES = [
         },
       {
         __component: 'sections.svc-benefits',
-        pill: 'Solutions',
+        pill: 'Benefits',
         headingPrefix: 'Digital Experiences\n',
         headingSerif: 'We Design',
         benefitItems: [
           {
-            icon: 'monitor',
-            title: 'Business & Corporate\nWebsites',
+            icon: 'building',
+            title: 'Business & Corporate Websites:',
             description:
-              'Clear brand storytelling and conversion-\nfocused web layouts.',
+              'Professional website experiences that communicate brand identity, services, and business value.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'smartphone-tablet',
-            title: 'Mobile\nApplications',
+            title: 'Mobile Applications:',
             description:
-              'Intuitive iOS and Android interfaces built\nfor everyday usability.',
+              'Intuitive interfaces for Android and iOS applications.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'cloud-gear',
-            title: 'SaaS\nProducts',
+            title: 'SaaS Products:',
             description:
-              'Scalable multi-screen product experiences\nfor growing SaaS teams.',
+              'User-friendly interfaces for subscription-based software and digital platforms.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
-            icon: 'analytics-bars',
-            title: 'Analytics\nDashboards',
+            icon: 'layout-grid',
+            title: 'Business Dashboards:',
             description:
-              'Clean reporting interfaces that make\ncomplex data easy to act on.',
+              'Structured interfaces for analytics, reporting, and business management.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'users-group',
-            title: 'Customer\nPortals',
+            title: 'Customer Portals:',
             description:
-              'Self-service portals designed for clarity,\naccessibility, and trust.',
+              'Easy-to-use platforms for customers to access services, manage accounts, and interact with businesses.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'shopping-cart',
-            title: 'E-Commerce\nExperiences',
+            title: 'eCommerce Experiences:',
             description:
-              'Streamlined browsing, product discovery,\nand checkout journeys.',
+              'Shopping interfaces designed to simplify product discovery, navigation, and checkout.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
           {
             icon: 'layers',
-            title: 'Enterprise\nApplications',
+            title: 'Enterprise Applications:',
             description:
-              'Streamline complex enterprise workflows with structured, user-friendly interfaces.',
+              'Functional interfaces for internal business tools and operational systems.',
             contentAlignment: 'left' as const,
             isDark: false,
           },
@@ -4254,59 +4257,59 @@ export const INITIAL_PAGES = [
         steps: [
           {
             number: '01',
-            title: 'Discovery & Requirement\nUnderstanding',
+            title: 'Discovery & Requirement Understanding',
             description:
-              'We understand your business goals,\ntarget users, product scope, and core\nfunctional requirements.',
+              'We understand your business objectives, target audience, product requirements, and the challenges your users may face.',
             contentAlignment: 'left' as const,
           },
           {
             number: '02',
-            title: 'Research &\nExperience Planning',
+            title: 'Research & Experience Planning',
             description:
-              'We map user flows, information\narchitecture, and key touchpoints before\nmoving into visual design.',
+              'We study the expected user journeys, organize information, and plan how users will navigate and interact with the product.',
             contentAlignment: 'left' as const,
           },
           {
             number: '03',
-            title: 'Wireframing &\nStructure',
+            title: 'Wireframing & Structure',
             description:
-              'We create low-fidelity wireframes to\nestablish layout hierarchy, navigation,\nand screen structure.',
+              'We create wireframes to define page layouts, content hierarchy, navigation, and essential functionality before visual design begins.',
             contentAlignment: 'left' as const,
           },
           {
             number: '04',
-            title: 'UI Design &\nPrototyping',
+            title: 'UI Design & Prototyping',
             description:
-              'We craft high-fidelity interfaces and\ninteractive prototypes aligned with your\nbrand identity.',
+              'We develop the visual interface, including colors, typography, components, and interactive prototypes to demonstrate the intended experience.',
             contentAlignment: 'left' as const,
           },
           {
             number: '05',
-            title: 'Review & Design\nRefinement',
+            title: 'Review & Design Refinement',
             description:
-              'We gather feedback, test usability,\nand refine visual details and edge-case\nstates.',
+              'We review the designs with stakeholders, gather feedback, and make improvements to usability, consistency, and visual presentation.',
             contentAlignment: 'left' as const,
           },
           {
             number: '06',
-            title: 'Developer\nHandoff',
+            title: 'Developer Handoff',
             description:
-              'We deliver organized Figma specs,\ncomponents, and assets for smooth\nengineering implementation.',
+              'We prepare the approved designs, reusable components, and design specifications to help developers implement the product accurately.',
             contentAlignment: 'left' as const,
           },
         ],
       },
       {
         __component: 'sections.svc-cta',
-        pill: 'Lets talk',
+        pill: "Let's Talk",
         headingPrefix: 'Have an Idea for a\n',
         headingSerif: 'Digital Product?',
         description1:
-          "Whether you're designing a new product from scratch or improving an existing interface,\nlet's discuss how thoughtful UI/UX design can elevate your user experience.",
-        btn1Label: 'Discuss Your Design Project',
-        btn1Href: '#',
-        btn2Label: 'Contact Our Team',
-        btn2Href: '#',
+          "Let's Create an Experience Your Users Will Love.\nWhether you're planning a new website, mobile application, SaaS platform, or redesigning an existing product, Walstar Technologies can help turn your ideas into meaningful digital experiences.",
+        btn1Label: 'Contact Us Today',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Get a Free Consultation',
+        btn2Href: '/contact',
       },
       {
         ...SHARED_CTA_BAND,
@@ -4339,14 +4342,18 @@ export const INITIAL_PAGES = [
       },
       {
         __component: 'sections.svc-intro',
-        pill: 'Dedicated Engineering Partner',
-        headingPrefix: 'Your Technology Partner Behind\nevery ',
-        headingSerif: 'Successful Project',
+        pill: 'White-Label Development & Dedicated Teams',
+        headingPrefix: 'Your Technology Partner Behind\nEvery ',
+        headingSerif: 'Successful Project.',
         headingSuffix: '',
         description:
-          'Scale your delivery capacity without overhead. Our white-label engineering teams work seamlessly under your brand, processes, and quality standards.',
-        ctaLabel: 'Explore Partnership Models',
-        ctaHref: '#flexibility',
+          'Expand your development capabilities, deliver more client projects, and grow your business with reliable white-label development services and dedicated technology teams.',
+        image: {
+          url: '/images/about/who-we-are.jpg',
+          alternativeText: 'Dedicated development team collaborating',
+        },
+        ctaLabel: 'Discuss Your Partnership',
+        ctaHref: '#footer-consultation',
       },
       {
           "__component": "sections.svc-capabilities",
@@ -4427,103 +4434,173 @@ export const INITIAL_PAGES = [
         },
       {
         __component: 'sections.svc-flexibility',
-        pill: 'Engagement Models',
+        pill: 'Flexibility',
         headingPrefix: 'Flexible Engagement\nModels for ',
         headingSerif: 'Your Business',
         headingSuffix: '',
-        description:
-          'Choose the collaboration structure that fits your pipeline, timeline, and budget.',
         cards: [
           {
-            title: 'Dedicated Development Team',
+            icon: 'handshake',
+            title: 'White-Label Development Partnership',
             description:
-              'Full-time engineers embedded into your workflow, tools, and daily standups.',
-            points: [
-              '100% dedicated to your projects',
-              'Direct communication with developers',
-              'Flexible monthly scaling',
-            ],
+              'Ideal for digital agencies, software companies, and IT service providers that want to expand their offerings without managing every development task internally.',
+            point1: 'Deliver projects under your own brand',
+            point2: 'Keep client relationships under your control',
+            point3: 'Access development support based on project requirements',
+            point4: 'Expand your service portfolio',
+            point5: 'Manage multiple client projects with additional development capacity',
           },
           {
-            title: 'White-Label Agency Partner',
+            icon: 'user',
+            title: 'Dedicated Developer Model',
             description:
-              'End-to-end project delivery under your brand name with strict NDA protection.',
-            points: [
-              'Zero client-facing Walstar branding',
-              'Fixed-scope or milestone-based delivery',
-              'Complete IP & source code ownership',
-            ],
+              'Ideal for businesses that need additional technical resources to support their internal development teams.',
+            point1: 'Add developers to your existing team',
+            point2: 'Work with resources aligned to your technology requirements',
+            point3: 'Maintain direct project coordination',
+            point4: 'Scale development capacity based on workload',
+            point5: 'Support ongoing product development',
+          },
+          {
+            icon: 'users-group',
+            title: 'Dedicated Team Model',
+            description:
+              'Ideal for startups and businesses that need a development team to build or improve digital products.',
+            point1: 'Build a team around your project requirements',
+            point2: 'Coordinate development activities through agreed workflows',
+            point3: 'Support continuous product development',
+            point4: 'Add or adjust resources as project needs evolve',
+            point5: 'Maintain consistent development collaboration',
+          },
+          {
+            icon: 'clipboard-check',
+            title: 'Project-Based Engagement',
+            description:
+              'Ideal for businesses that need development assistance for a defined project or specific technical requirement.',
+            point1: 'Define the project scope and deliverables',
+            point2: 'Agree on milestones and timelines',
+            point3: 'Get development support for specific requirements',
+            point4: 'Review progress against agreed project goals',
           },
         ],
       },
       {
         __component: 'sections.svc-benefits',
-        pill: 'Who We Help',
+        pill: 'Benefits',
         headingPrefix: 'Who Can Benefit from\nOur ',
         headingSerif: 'Development Partnerships?',
-        headingSuffix: '',
-        items: [
+        benefitItems: [
           {
-            title: 'Digital & Creative Agencies',
+            icon: 'sparkles',
+            title: 'Marketing & Creative Agencies:',
             description:
-              'Expand technical capacity and take on complex builds without hiring full-time.',
+              'Expand your service offerings with website, application, and software development capabilities.',
+            contentAlignment: 'left' as const,
+            isDark: false,
           },
           {
-            title: 'Growing Startups',
+            icon: 'layers',
+            title: 'Software Development Companies:',
             description:
-              'Accelerate product roadmaps with vetted senior engineers ready to ship.',
+              'Increase project delivery capacity and get additional development support when workloads grow.',
+            contentAlignment: 'left' as const,
+            isDark: false,
           },
           {
-            title: 'Enterprise IT Teams',
+            icon: 'building',
+            title: 'IT Consulting Companies:',
             description:
-              'Augment internal teams for specialized cloud, AI, or modernization initiatives.',
+              'Partner with a development team to execute technical projects for your clients.',
+            contentAlignment: 'left' as const,
+            isDark: false,
           },
           {
-            title: 'Product Companies',
+            icon: 'rocket',
+            title: 'Startups & Entrepreneurs:',
             description:
-              'Maintain velocity across parallel feature streams and long-term support.',
+              'Access development resources to build, launch, and improve digital products.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'users-group',
+            title: 'Growing Businesses:',
+            description:
+              'Strengthen your internal technology capabilities without immediately expanding your permanent workforce.',
+            contentAlignment: 'left' as const,
+            isDark: false,
+          },
+          {
+            icon: 'analytics-bars',
+            title: 'SaaS & Product Companies:',
+            description:
+              'Get additional development capacity for product features, enhancements, integrations, and ongoing improvements.',
+            contentAlignment: 'left' as const,
+            isDark: false,
           },
         ],
       },
       {
         __component: 'sections.svc-process',
-        pill: 'How We Work',
+        pill: 'Process',
         headingPrefix: 'Our Partnership &\n',
         headingSerif: 'Development Process',
-        headingSuffix: '',
-        items: [
+        steps: [
           {
-            title: '1. Discovery & Alignment',
+            number: '01',
+            title: 'Understand Your Business & Requirements',
             description:
-              'We align on your tech stack, workflows, NDA requirements, and delivery goals.',
+              'We learn about your business model, service offerings, project requirements, technology preferences, and expected development support.',
+            contentAlignment: 'left' as const,
           },
           {
-            title: '2. Team Onboarding',
+            number: '02',
+            title: 'Define the Engagement Model',
             description:
-              'Hand-picked engineers join your Slack, Jira, GitHub, and sprint ceremonies.',
+              'We identify whether white-label development, dedicated developers, a dedicated team, or project-based support is the right approach.',
+            contentAlignment: 'left' as const,
           },
           {
-            title: '3. Agile Delivery & QA',
+            number: '03',
+            title: 'Finalize Scope & Team Requirements',
             description:
-              'Transparent sprint demos, automated testing, and consistent code quality.',
+              'We agree on the required skills, responsibilities, project scope, communication approach, timelines, and engagement terms.',
+            contentAlignment: 'left' as const,
           },
           {
-            title: '4. Scale & Ongoing Support',
+            number: '04',
+            title: 'Onboarding & Project Alignment',
             description:
-              'Scale team size up or down effortlessly as your project pipeline evolves.',
+              'We establish project access, documentation, development workflows, communication channels, and collaboration practices.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '05',
+            title: 'Development & Progress Updates',
+            description:
+              'Our team works on the agreed requirements and shares progress through the defined communication and review process.',
+            contentAlignment: 'left' as const,
+          },
+          {
+            number: '06',
+            title: 'Delivery & Ongoing Collaboration',
+            description:
+              'We deliver agreed work for review and continue with further development, enhancements, or support based on the engagement.',
+            contentAlignment: 'left' as const,
           },
         ],
       },
       {
         __component: 'sections.svc-cta',
-        pill: 'CTA',
+        pill: "Let's Talk",
         headingPrefix: 'Looking for a Reliable\n',
         headingSerif: 'Development Partner?',
-        headingSuffix: '',
-        description:
-          'Let us help you deliver high-quality digital products on time and under your brand.',
-        primaryCtaLabel: 'Book a Strategy Call',
-        primaryCtaHref: '/contact',
+        description1:
+          "Let's Build More Opportunities Together.\nWhether you want to expand your agency's services, increase your project delivery capacity, or strengthen your internal development team, Walstar Technologies can help you find the right development partnership.",
+        btn1Label: 'Discuss Your Partnership',
+        btn1Href: '#footer-consultation',
+        btn2Label: 'Contact Our Team',
+        btn2Href: '/contact',
       },
     ],
   },

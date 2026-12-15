@@ -44,10 +44,12 @@ function ApproachGridCard({
   item,
   index,
   bulletedDescription = false,
+  inlinePoints = false,
 }: {
   item: SvcApproachCardItem;
   index: number;
   bulletedDescription?: boolean;
+  inlinePoints?: boolean;
 }) {
   const uploadedIconUrl = getStrapiMediaUrl(item.iconImage?.url);
   const points = [
@@ -60,29 +62,40 @@ function ApproachGridCard({
     .map((p) => p?.trim())
     .filter((p): p is string => Boolean(p));
   const hasBody = Boolean(item.description?.trim()) || points.length > 0;
+  const useInlinePoints = inlinePoints && points.length > 0;
   return (
     <article
-      className={`flex min-h-[58px] gap-[14px] rounded-[10px] bg-white px-[18px] text-[14.5px] font-medium text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(0,25,48,0.06)] ${
-        hasBody ? 'items-start py-5' : 'items-center py-2.5'
+      className={`flex min-h-[58px] gap-3.5 rounded-[10px] bg-white px-5 text-[14.5px] font-medium text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_14px_rgba(0,25,48,0.06)] ${
+        useInlinePoints
+          ? 'items-center py-5'
+          : hasBody
+            ? 'items-start py-5'
+            : 'items-center py-3'
       }`}
     >
       <div
-        className="grid h-[38px] w-[38px] shrink-0 place-items-center rounded-[8px] bg-[#dcecff] text-[#0b1d36] [&>svg]:h-5 [&>svg]:w-5"
+        className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-[#dcecff] text-[#0b1d36] [&>svg]:h-6 [&>svg]:w-6"
         aria-hidden="true"
       >
         {uploadedIconUrl ? (
           <Image
             src={uploadedIconUrl}
             alt=""
-            width={20}
-            height={20}
-            className="h-5 w-5 object-contain"
+            width={24}
+            height={24}
+            className="h-6 w-6 object-contain"
           />
         ) : (
           renderNamedSvgIcon(item.icon, index, item.title)
         )}
       </div>
-      <div className="flex flex-col gap-1.5">
+      <div
+        className={
+          useInlinePoints
+            ? 'grid w-full grid-cols-1 items-center gap-2 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.15fr)] sm:gap-4'
+            : 'flex flex-col gap-1.5'
+        }
+      >
         <h3 className="m-0 text-sm sm:text-base font-medium leading-snug text-[#0b1d36]">
           {item.title}
         </h3>
@@ -117,7 +130,7 @@ function ApproachGridColumn({
   bulletedDescription?: boolean;
 }) {
   return (
-    <div className="grid gap-[13px]">
+    <div className="grid content-center self-center gap-[13px]">
       {items.map((item, idx) => (
         <ApproachGridCard
           key={`${item.title}-${item.id ?? idx}`}
@@ -140,12 +153,14 @@ export function ApproachGridSection({
   layout = 'grid',
   columns,
   bulletedDescription,
+  inlinePoints = false,
 }: {
   section: SvcApproachGridSection | SvcApproachSection;
   defaults?: ApproachGridDefaults;
   layout?: 'grid' | 'split';
   columns?: 2 | 3 | 4;
   bulletedDescription?: boolean;
+  inlinePoints?: boolean;
 }) {
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Our Approach';
 
@@ -273,17 +288,16 @@ export function ApproachGridSection({
               ))}
             </div>
           ) : (
-            <div className="mt-[30px] grid grid-cols-1 items-start gap-[21px] lg:grid-cols-2">
-              <ApproachGridColumn
-                items={col1}
-                offset={0}
-                bulletedDescription={useBulletedDescription}
-              />
-              <ApproachGridColumn
-                items={col2}
-                offset={midPoint}
-                bulletedDescription={useBulletedDescription}
-              />
+            <div className="mt-[30px] grid grid-cols-1 items-stretch gap-x-[21px] gap-y-[13px] lg:grid-cols-2">
+              {cards.map((item, idx) => (
+                <ApproachGridCard
+                  key={`${item.title}-${item.id ?? idx}`}
+                  item={item}
+                  index={idx}
+                  bulletedDescription={useBulletedDescription}
+                  inlinePoints={inlinePoints}
+                />
+              ))}
             </div>
           )
         ) : null}

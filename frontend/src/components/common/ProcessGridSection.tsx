@@ -11,6 +11,7 @@ export interface ProcessGridDefaults {
   headingPrefix?: string;
   headingSerif?: string;
   headingSuffix?: string;
+  steps?: SvcProcessSection['steps'];
 }
 
 export interface ProcessGridCtaCard {
@@ -40,7 +41,7 @@ export function ProcessGridSection({
   columns?: 3 | 4;
   ctaCard?: ProcessGridCtaCard;
 }) {
-  const steps = section.steps ?? [];
+  const steps = section.steps?.length ? section.steps : defaults?.steps ?? [];
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Process';
 
   const prefix = section.headingPrefix?.trim()
@@ -81,15 +82,15 @@ export function ProcessGridSection({
                   key={`${step.number}-${step.id ?? idx}`}
                   className="flex min-h-[241px] flex-col items-start rounded-[16px] bg-white px-6 py-7 text-left shadow-[0_4px_14px_rgba(0,25,48,0.03)] transition-all duration-200 hover:-translate-y-[3px] hover:shadow-[0_10px_24px_rgba(0,25,48,0.08)] md:px-[34px] md:py-8"
                 >
-                    <p className="mb-[18px] font-[var(--font-accent)] text-[40px] font-normal italic leading-none text-[#e8700a]">
+                    <p className="mb-[18px] text-center font-[Georgia,serif] text-[40px] font-normal italic leading-none tracking-normal text-[#e8700a]">
                       {step.number}
                     </p>
-                    <h3 className="mb-2.5 font-[var(--font-heading)] text-[18px] font-medium leading-[25px] text-[#0b1d36]">
-                      {renderTextWithBreaks(step.title)}
+                    <h3 className="mb-2.5 w-full font-[family-name:var(--font-heading)] text-xl font-medium leading-[25px] text-[#000000]">
+                      {step.title.replace(/\s+/g, ' ').trim()}
                     </h3>
                     {step.description ? (
-                      <p className="m-0 font-[var(--font-body)] text-[13px] leading-[20px] text-[#5d6478]">
-                        {renderTextWithBreaks(step.description)}
+                      <p className="m-0 w-full font-[family-name:var(--font-body)] text-sm leading-[20px] text-[#666666]">
+                        {step.description.replace(/\s+/g, ' ').trim()}
                       </p>
                     ) : null}
                   </article>
@@ -97,13 +98,13 @@ export function ProcessGridSection({
 
               {ctaCard ? (
                 <article className="flex min-h-[241px] flex-col items-start justify-between rounded-[16px] bg-[#001930] px-6 py-7 text-white shadow-[0_10px_28px_rgba(0,25,48,0.16)] md:px-[30px] md:py-8">
-                  <div>
-                    <h3 className="mb-2.5 font-[var(--font-heading)] text-[20px] font-medium leading-[26px] text-white">
-                      {renderTextWithBreaks(ctaCard.title)}
+                  <div className="w-full">
+                    <h3 className="mb-2.5 w-full font-[family-name:var(--font-heading)] text-[20px] font-medium leading-[26px] text-white">
+                      {ctaCard.title.replace(/\s+/g, ' ').trim()}
                     </h3>
                     {ctaCard.description ? (
-                      <p className="m-0 font-[var(--font-body)] text-[13px] leading-[20px] text-[#cfd3f5]">
-                        {renderTextWithBreaks(ctaCard.description)}
+                      <p className="m-0 w-full font-[family-name:var(--font-body)] text-[13px] leading-[20px] text-[#cfd3f5]">
+                        {ctaCard.description.replace(/\s+/g, ' ').trim()}
                       </p>
                     ) : null}
                   </div>

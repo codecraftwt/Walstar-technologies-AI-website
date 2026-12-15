@@ -13,6 +13,7 @@ export interface ServiceIntroDefaults {
   headingPrefix?: string;
   headingSerif?: string;
   headingSuffix?: string;
+  description?: string;
   image?: string;
   alt?: string;
 }
@@ -51,6 +52,9 @@ export function ServiceIntroSection({
   const suffix = section.headingSuffix?.trim()
     ? section.headingSuffix
     : defaults?.headingSuffix;
+  const description = section.description?.trim()
+    ? section.description
+    : defaults?.description;
 
   return (
     <section className={`w-full py-6 sm:py-12 ${bgClassName}`}>
@@ -84,9 +88,9 @@ export function ServiceIntroSection({
           <h2 className="section-heading text-left">
             {renderHeadingParts(prefix, serif, suffix)}
           </h2>
-          {section.description ? (
+          {description ? (
             <p className="section-description max-w-[620px]">
-              {renderMultilineText(section.description)}
+              {renderMultilineText(description)}
             </p>
           ) : null}
           {section.ctaLabel ? (

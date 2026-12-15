@@ -3,7 +3,6 @@ import {
   cleanPill,
   renderHeadingParts,
   renderMultilineText,
-  renderTextWithBreaks,
 } from '@/components/common/SectionPrimitives';
 import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
 import { getStrapiMediaUrl } from '@/lib/strapi';
@@ -24,7 +23,7 @@ export function BenefitsSection({ section }: { section: SvcBenefitsSection }) {
 
   return (
     <section className="w-full bg-[#f5f6f8] py-6 sm:py-12">
-      <div className="mx-auto w-[92%] max-w-[96rem] sm:w-[88%] lg:w-[80%]">
+      <div className="section-container-80">
         <div className="mb-9 flex flex-col items-center text-center md:mb-12">
           <span className="section-pill">{pillText}</span>
           <h2 className="section-heading text-center">
@@ -73,11 +72,11 @@ export function BenefitsSection({ section }: { section: SvcBenefitsSection }) {
                     )}
                   </div>
                   <h4 className="mb-2.5 text-[18px] font-medium leading-snug text-[#001930] transition-colors duration-300 group-hover:text-white">
-                    {renderTextWithBreaks(item.title)}
+                    {item.title.replace(/\s+/g, ' ').trim()}
                   </h4>
                   {item.description ? (
                     <p className="text-[14px] leading-[1.6] text-[#666666] transition-colors duration-300 group-hover:text-[#cbd5e1]">
-                      {renderMultilineText(item.description)}
+                      {item.description.replace(/\s+/g, ' ').trim()}
                     </p>
                   ) : null}
                 </article>
