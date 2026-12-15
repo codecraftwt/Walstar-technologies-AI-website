@@ -3581,7 +3581,7 @@ export const INITIAL_PAGES = [
         headingSerif: 'Cloud Infrastructure',
         headingSuffix: '',
         description:
-          'Scale with confidence through secure cloud architecture and automated\ndeployment, keeping platforms fast, stable and cost-efficient.',
+          'Simplify application deployment, improve infrastructure reliability, and prepare your business for growth with practical cloud and DevOps solutions.',
         image: {
           url: '/images/contact-keyboard.jpg',
           alternativeText: 'Cloud infrastructure and DevOps engineering',
@@ -3832,10 +3832,10 @@ export const INITIAL_PAGES = [
         headingPrefix: 'Ready to Improve Your\n',
         headingSerif: 'Cloud Infrastructure?',
         description1:
-          "Whether you're migrating to the cloud, automating deployments, or improving platform reliability, let's discuss how we can build a scalable cloud foundation for your business.",
-        btn1Label: 'Discuss Your Project',
+          "Let's Build a More Reliable Foundation for Your Applications.\nWhether you're planning your first cloud deployment, improving an existing infrastructure, or looking to simplify software releases, Walstar Technologies can help you take the next step with practical cloud and DevOps solutions.",
+        btn1Label: 'Contact Us Today',
         btn1Href: '#footer-consultation',
-        btn2Label: 'Contact Our Team',
+        btn2Label: 'Get a Free Consultation',
         btn2Href: '/contact',
       },
       {
