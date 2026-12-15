@@ -208,14 +208,14 @@ function renderAmazonEbcSection(
               'Our Amazon solutions focus on the essential elements of professional marketplace content and brand presentation.',
             cards: [
               { icon: 'smartphone-tablet', title: 'Accurate product listing creation' },
-              { icon: 'layout-grid', title: 'Professional Amazon Brand Store design' },
               { icon: 'package', title: 'Well-structured product categories and variations' },
-              { icon: 'shield-lock', title: 'Consistent brand messaging and visual identity' },
               { icon: 'shopping-bag', title: 'Product inventory and catalog management' },
-              { icon: 'shopping-cart', title: 'Product image and content optimization' },
               { icon: 'users-group', title: 'Engaging A+ Content and brand storytelling' },
-              { icon: 'search', title: 'Listing updates and catalog corrections' },
               { icon: 'analytics-bars', title: 'Product feature highlights and comparison charts' },
+              { icon: 'layout-grid', title: 'Professional Amazon Brand Store design' },
+              { icon: 'shield-lock', title: 'Consistent brand messaging and visual identity' },
+              { icon: 'shopping-cart', title: 'Product image and content optimization' },
+              { icon: 'search', title: 'Listing updates and catalog corrections' },
               { icon: 'settings', title: 'Scalable content management and ongoing support' },
             ],
           }}

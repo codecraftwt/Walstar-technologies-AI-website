@@ -1862,24 +1862,10 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
                 onMouseEnter={() => {
                   if (isCompactViewport) return;
                   setActiveOfficeId(officeId);
-                  const match = markers.find((m) => m.countryCode === geo.countryCode);
-                  if (match) {
-                    handlePointEnter(match.id);
-                    const subIdx = match.locations.findIndex(
-                      (l) =>
-                        l.id === officeId ||
-                        l.title.toLowerCase() === office.title.toLowerCase() ||
-                        (office.cityRegion && office.cityRegion.toLowerCase().includes(l.city.toLowerCase()))
-                    );
-                    if (subIdx !== -1) {
-                      setActiveSubIndices((prev) => ({ ...prev, [match.id]: subIdx }));
-                    }
-                  }
                 }}
                 onMouseLeave={() => {
                   if (isCompactViewport) return;
                   setActiveOfficeId(null);
-                  handlePointLeave();
                 }}
                 style={{ cursor: 'pointer', transition: 'all 0.25s ease' }}
               >

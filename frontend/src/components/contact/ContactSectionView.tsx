@@ -30,16 +30,37 @@ function splitLines(value?: string | null): string[] {
 
 function PhoneIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M6.62 10.79a15.15 15.15 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.02l-2.2 2.19Z" />
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92Z" />
     </svg>
   );
 }
 
 function EmailIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5L4 8V6l8 5 8-5v2Z" />
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="20" height="16" x="2" y="4" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
     </svg>
   );
 }
@@ -59,12 +80,24 @@ export function ContactSectionView({
   const phones = splitLines(
     section.callPhones || siteSetting.officePhones
   );
-  const emails = splitLines(
-    section.emailAddresses ||
-      [siteSetting.contactEmail, siteSetting.topbarEmail]
-        .filter(Boolean)
-        .join('\n')
+  const uniqueEmails = Array.from(
+    new Set(
+      splitLines(
+        section.emailAddresses ||
+          [siteSetting.contactEmail, siteSetting.topbarEmail]
+            .filter(Boolean)
+            .join('\n')
+      )
+    )
   );
+  const emails = uniqueEmails.length > 0 ? uniqueEmails : ['career@walstartechnologies.com', 'sales@walstartechnologies.com'];
+  const callIconUrl = getStrapiMediaUrl(section.callIcon?.url);
+  const emailIconUrl = getStrapiMediaUrl(section.emailIcon?.url);
+
+  const normalizedPhones = phones.map((raw) => raw.replace(/^(HR|Sales)\s*:\s*/i, '').trim());
+  const hasStandardWalstarPhones =
+    normalizedPhones.some((p) => p.includes('7775032331')) ||
+    normalizedPhones.some((p) => p.includes('9665784568'));
 
   const budgetOptions =
     section.budgetOptions?.map((item) => item.label).filter(Boolean) ?? [
@@ -101,34 +134,65 @@ export function ContactSectionView({
                     <article className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm">
                       <div className="flex items-center gap-3">
                         <div
-                          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6FF]"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6FF] text-[#41A3FF]"
                           aria-hidden="true"
                         >
-                          <img
-                            src={
-                              getStrapiMediaUrl(section.callIcon?.url) ||
-                              'https://strapicrm.walstartechnologies.com/uploads/call_933c700878.png'
-                            }
-                            alt=""
-                            className="h-5 w-5 object-contain"
-                          />
+                          {callIconUrl ? (
+                            <img
+                              src={callIconUrl}
+                              alt=""
+                              className="h-5 w-5 object-contain"
+                            />
+                          ) : (
+                            <PhoneIcon />
+                          )}
                         </div>
                         <h3 className="font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#41A3FF]">
                           {section.callLabel || 'Call Us :'}
                         </h3>
                       </div>
-                      <ul className="flex list-none flex-col gap-2 p-0 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#666666]">
-                        {phones.map((phone) => (
-                          <li key={phone}>
+                      {hasStandardWalstarPhones ? (
+                        <div className="flex flex-col gap-2 font-[Poppins,sans-serif] text-[15px] font-normal leading-snug text-[#666666]">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-semibold text-[#001930]">HR:</span>
                             <a
-                              href={`tel:${phone.replace(/\s+/g, '')}`}
+                              href="tel:+917775032331"
                               className="transition-colors hover:text-[#2F8BFF]"
                             >
-                              {phone}
+                              +91 7775032331
                             </a>
-                          </li>
-                        ))}
-                      </ul>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-semibold text-[#001930]">Sales:</span>
+                            <a
+                              href="tel:+919665784568"
+                              className="transition-colors hover:text-[#2F8BFF]"
+                            >
+                              +91 9665784568
+                            </a>
+                            <span className="text-[#cbd5e1]">|</span>
+                            <a
+                              href="tel:+16176101904"
+                              className="transition-colors hover:text-[#2F8BFF]"
+                            >
+                              +1 617 610 1904
+                            </a>
+                          </div>
+                        </div>
+                      ) : (
+                        <ul className="flex list-none flex-col gap-2 p-0 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#666666]">
+                          {phones.map((phone) => (
+                            <li key={phone}>
+                              <a
+                                href={`tel:${phone.replace(/\s+/g, '')}`}
+                                className="transition-colors hover:text-[#2F8BFF]"
+                              >
+                                {phone}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
                     </article>
                   ) : null}
 
@@ -136,33 +200,45 @@ export function ContactSectionView({
                     <article className="flex flex-col gap-3 rounded-2xl bg-white p-5 shadow-sm">
                       <div className="flex items-center gap-3">
                         <div
-                          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6FF]"
+                          className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF6FF] text-[#41A3FF]"
                           aria-hidden="true"
                         >
-                          <img
-                            src={
-                              getStrapiMediaUrl(section.emailIcon?.url) ||
-                              'https://strapicrm.walstartechnologies.com/uploads/mail_737ae9e6f4.png'
-                            }
-                            alt=""
-                            className="h-5 w-5 object-contain"
-                          />
+                          {emailIconUrl ? (
+                            <img
+                              src={emailIconUrl}
+                              alt=""
+                              className="h-5 w-5 object-contain"
+                            />
+                          ) : (
+                            <EmailIcon />
+                          )}
                         </div>
                         <h3 className="font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#41A3FF]">
                           {section.emailLabel || 'Email Us :'}
                         </h3>
                       </div>
-                      <ul className="flex list-none flex-col gap-2 p-0 font-[Poppins,sans-serif] text-[16px] font-normal leading-none tracking-[0] text-[#666666]">
-                        {emails.map((email) => (
-                          <li key={email}>
-                            <a
-                              href={`mailto:${email}`}
-                              className="break-all transition-colors hover:text-[#2F8BFF]"
-                            >
-                              {email}
-                            </a>
-                          </li>
-                        ))}
+                      <ul className="flex list-none flex-col gap-2 p-0 font-[Poppins,sans-serif] text-[15px] font-normal leading-snug tracking-[0] text-[#666666]">
+                        {emails.map((email) => {
+                          const lower = email.toLowerCase();
+                          const label = lower.includes('career') || lower.includes('hr')
+                            ? 'HR:'
+                            : lower.includes('sales')
+                              ? 'Sales:'
+                              : null;
+                          return (
+                            <li key={email} className="flex flex-wrap items-center gap-1.5">
+                              {label ? (
+                                <span className="font-semibold text-[#001930]">{label}</span>
+                              ) : null}
+                              <a
+                                href={`mailto:${email}`}
+                                className="break-all transition-colors hover:text-[#2F8BFF]"
+                              >
+                                {email}
+                              </a>
+                            </li>
+                          );
+                        })}
                       </ul>
                     </article>
                   ) : null}

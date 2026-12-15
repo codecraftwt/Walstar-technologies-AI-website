@@ -114,12 +114,12 @@ function renderMobileSection(
               "A successful mobile application needs more than attractive screens. It should provide a reliable experience, work smoothly across supported devices, and adapt as your business grows.\n\nWe select the development technologies and architecture based on the application's functionality, target platforms, and long-term requirements.",
             cards: [
               { icon: 'layout-grid', title: 'Intuitive and user-friendly interfaces' },
-              { icon: 'api-plug', title: 'API and third-party service integrations' },
               { icon: 'responsive-devices', title: 'Responsive experiences across supported devices' },
-              { icon: 'layers', title: 'Scalable application architecture' },
               { icon: 'gauge', title: 'Performance-focused application development' },
-              { icon: 'clipboard-check', title: 'Testing and quality assurance' },
               { icon: 'shield-lock', title: 'Secure authentication and data handling' },
+              { icon: 'api-plug', title: 'API and third-party service integrations' },
+              { icon: 'layers', title: 'Scalable application architecture' },
+              { icon: 'clipboard-check', title: 'Testing and quality assurance' },
               { icon: 'wrench', title: 'Ongoing maintenance and technical support' },
             ],
           }}

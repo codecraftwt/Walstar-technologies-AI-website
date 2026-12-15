@@ -205,14 +205,14 @@ function renderEcommerceSection(
               'Our eCommerce solutions focus on the essential capabilities of a modern online store:',
             cards: [
               { icon: 'smartphone-tablet', title: 'Mobile-responsive storefront design' },
-              { icon: 'layout-grid', title: 'User-friendly product catalogs and navigation' },
               { icon: 'package', title: 'Product, inventory, and order management' },
-              { icon: 'shield-lock', title: 'Secure payment gateway integration' },
               { icon: 'shopping-bag', title: 'Shopping cart and streamlined checkout' },
-              { icon: 'shopping-cart', title: 'Shipping and delivery integrations' },
               { icon: 'users-group', title: 'Customer accounts and order tracking' },
-              { icon: 'search', title: 'Search engine-friendly store structure' },
               { icon: 'analytics-bars', title: 'Analytics and performance tracking' },
+              { icon: 'layout-grid', title: 'User-friendly product catalogs and navigation' },
+              { icon: 'shield-lock', title: 'Secure payment gateway integration' },
+              { icon: 'shopping-cart', title: 'Shipping and delivery integrations' },
+              { icon: 'search', title: 'Search engine-friendly store structure' },
               { icon: 'settings', title: 'Scalable architecture and ongoing support' },
             ],
           }}

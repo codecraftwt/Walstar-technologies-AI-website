@@ -124,19 +124,28 @@ function ApproachGridColumn({
   items,
   offset,
   bulletedDescription = false,
+  inlinePoints = false,
+  align = 'start',
 }: {
   items: SvcApproachCardItem[];
   offset: number;
   bulletedDescription?: boolean;
+  inlinePoints?: boolean;
+  align?: 'start' | 'center';
 }) {
   return (
-    <div className="grid content-center self-center gap-[13px]">
+    <div
+      className={`grid gap-[13px] ${
+        align === 'center' ? 'content-center self-center' : 'content-start self-start'
+      }`}
+    >
       {items.map((item, idx) => (
         <ApproachGridCard
           key={`${item.title}-${item.id ?? idx}`}
           item={item}
           index={offset + idx}
           bulletedDescription={bulletedDescription}
+          inlinePoints={inlinePoints}
         />
       ))}
     </div>
@@ -238,6 +247,8 @@ export function ApproachGridSection({
               items={cards}
               offset={0}
               bulletedDescription={useBulletedDescription}
+              inlinePoints={inlinePoints}
+              align="center"
             />
           ) : null}
         </div>
@@ -288,16 +299,19 @@ export function ApproachGridSection({
               ))}
             </div>
           ) : (
-            <div className="mt-[30px] grid grid-cols-1 items-stretch gap-x-[21px] gap-y-[13px] lg:grid-cols-2">
-              {cards.map((item, idx) => (
-                <ApproachGridCard
-                  key={`${item.title}-${item.id ?? idx}`}
-                  item={item}
-                  index={idx}
-                  bulletedDescription={useBulletedDescription}
-                  inlinePoints={inlinePoints}
-                />
-              ))}
+            <div className="mt-[30px] grid grid-cols-1 items-start gap-[21px] lg:grid-cols-2">
+              <ApproachGridColumn
+                items={col1}
+                offset={0}
+                bulletedDescription={useBulletedDescription}
+                inlinePoints={inlinePoints}
+              />
+              <ApproachGridColumn
+                items={col2}
+                offset={midPoint}
+                bulletedDescription={useBulletedDescription}
+                inlinePoints={inlinePoints}
+              />
             </div>
           )
         ) : null}
