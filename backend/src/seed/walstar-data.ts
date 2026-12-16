@@ -7494,8 +7494,12 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "Client",
+            "value": "AlcoEaze"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Health & Wellness"
+            "value": "Health & Wellness Supplements"
           },
           {
             "label": "REGION",
@@ -7504,18 +7508,13 @@ export const INITIAL_PAGES = [
           {
             "label": "SERVICES",
             "value": "Shopify - CRO - E-Commerce"
-          }
+          },
         ],
         "clientOverviewCards": [
           {
             "title": "AlcoEaze",
-            "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention."
-          },
-          {
-            "title": "Shopify - CRO - E-Commerce",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
-          }
-        ]
+            "description": "AlcoEaze is a wellness supplement brand focused on helping consumers recover faster and feel better after social events through science-backed recovery gummies."
+          }        ]
       },
       {
         "__component": "sections.cs-challenges",
@@ -7526,32 +7525,66 @@ export const INITIAL_PAGES = [
           {
             "title": "Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.",
             "description": ""
+          },
+          {
+            "title": "As a health and wellness product, the website needed to establish credibility through ingredient transparency, scientific positioning, and customer-focused messaging.",
+            "description": ""
+          },
+          {
+            "title": "The client wanted to encourage recurring purchases through subscription offerings while maintaining a frictionless shopping experience.",
+            "description": ""
           }
         ],
-        "technicalChallenges": []
+        "technicalChallenges": [
+          {
+            "title": "The website required engaging visuals, animations, and product-focused content while maintaining fast loading speeds and excellent user experience.",
+            "description": ""
+          },
+          {
+            "title": "A majority of wellness consumers browse and purchase through mobile devices, making responsive design and usability critical.",
+            "description": ""
+          },
+          {
+            "title": "The platform needed to support one-time purchases, bundle offers, and recurring subscription plans through an intuitive shopping flow.",
+            "description": ""
+          }
+        ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
-        "description": "",
-        "items": [
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
           {
-            "title": "Custom Shopify Store Development",
-            "description": ""
+            "number": "01",
+            "title": "Design & Customization",
+            "description": "We created a bold and modern design that reflects the energetic personality of the AlcoEaze brand while keeping the shopping experience simple and intuitive."
           },
           {
-            "title": "Conversion Rate Optimization (CRO)",
-            "description": ""
+            "number": "02",
+            "title": "Conversion & Performance Optimization",
+            "description": "We optimized the customer journey to increase engagement and purchase intent through high-converting product pages."
           },
           {
-            "title": "Mobile-First Responsive Development",
-            "description": ""
+            "number": "03",
+            "title": "Scalability & Growth",
+            "description": "The Shopify store was built to support future growth and marketing initiatives."
           },
           {
-            "title": "Speed & Performance Optimization",
-            "description": ""
+            "number": "04",
+            "title": "Shopify",
+            "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention."
+          },
+          {
+            "number": "05",
+            "title": "UI/UX Design",
+            "description": "Designing intuitive customer journeys that improve engagement and increase sales."
+          },
+          {
+            "number": "06",
+            "title": "SEO & Performance Optimization",
+            "description": "Implementing technical SEO and speed improvements to support long-term growth."
           }
         ]
       },
@@ -7628,64 +7661,162 @@ export const INITIAL_PAGES = [
         "headingPrefix": "Digital Solution for",
         "headingSerif": "NAMA",
         "headingSuffix": "",
-        "description": "Building scalable, high-performance websites with modern design systems and flexible content management.",
+        "description": "NAMA is a premium activewear and lifestyle apparel brand focused on delivering elevated essentials that seamlessly transition from studio to street. The brand emphasizes thoughtful design, comfort, quality fabrics, and versatile silhouettes that empower women to feel confident in every aspect of their daily lives.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
+          {
+            "label": "CLIENT",
+            "value": "NAMA"
+          },
           {
             "label": "INDUSTRY",
             "value": "Activewear & Fashion"
           },
           {
             "label": "REGION",
-            "value": "Global"
+            "value": "North America"
           },
           {
-            "label": "SERVICES",
-            "value": "Shopify - UI/UX - E-Commerce"
+            "label": "Client Since",
+            "value": "2025"
           }
         ],
         "clientOverviewCards": [
           {
             "title": "NAMA",
-            "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
+            "description": "NAMA was founded with a vision to bridge the gap between highly technical activewear and trend-driven fashion. The brand focuses on creating premium essentials with flattering fits, quality materials, and timeless designs that support an active lifestyle while maintaining a sophisticated aesthetic. Their collections are designed to provide comfort, confidence, and versatility for modern women."
           },
           {
             "title": "Shopify - UI/UX - E-Commerce",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "NAMA is more than an activewear brand—it’s a lifestyle movement centered around confidence, wellness, and intentional living. The company designs premium apparel that supports active lifestyles while maintaining a refined and contemporary look. Through a combination of innovative design, quality construction, and customer-centric experiences, NAMA continues to inspire women to move comfortably and confidently every day."
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "Establishing a strong digital presence within the highly competitive activewear market.",
+            "description": ""
+          },
+          {
+            "title": "Communicating the brand’s premium positioning and product quality effectively.",
+            "description": ""
+          },
+          {
+            "title": "Creating a seamless shopping experience that reflects the brand’s elevated identity.",
+            "description": ""
+          },
+          {
+            "title": "Increasing customer trust and purchase confidence through improved product storytelling.  .",
+            "description": ""
+          },
+          {
+            "title": "Supporting business growth while maintaining a consistent and premium customer experience.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Managing a growing product catalog with multiple collections and variants.",
+            "description": ""
+          },
+          {
+            "title": "Ensuring fast-loading pages and smooth mobile shopping experiences.",
+            "description": ""
+          },
+          {
+            "title": "Creating scalable e-commerce architecture for future product launches.",
+            "description": ""
+          },
+          {
+            "title": "Optimizing navigation and product discovery to improve conversion rates.",
+            "description": ""
+          },
+          {
+            "title": "Implementing analytics systems for data-driven business decisions.",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Premium Brand Experience",
+            "description": "Developed a visually refined storefront that reflects NAMA's commitment to quality, elegance, and modern activewear culture."
+          },
+          {
+            "number": "02",
+            "title": "Conversion-Focused User Journey",
+            "description": "Created intuitive navigation structures, streamlined shopping flows, and optimized product pages that guide users from discovery to checkout."
+          },
+          {
+            "number": "03",
+            "title": "Mobile-First Commerce",
+            "description": "Implemented responsive design principles to ensure a seamless experience across smartphones, tablets, and desktop devices."
+          },
+          {
+            "number": "04",
+            "title": "Product Storytelling & Merchandising",
+            "description": "Enhanced product presentation through engaging layouts, detailed product information, and collection-focused merchandising strategies."
+          },
+          {
+            "number": "05",
+            "title": "Performance & Scalability",
+            "description": "Built a scalable e-commerce foundation capable of supporting new collections, seasonal campaigns, and long-term business growth."
+          },
+          {
+            "number": "06",
+            "title": "Shopify",
+            "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
+          },
+          {
+            "number": "07",
+            "title": "Figma",
+            "description": "Designing user-centered interfaces and creating interactive design prototypes."
+          },
+          {
+            "number": "08",
+            "title": "SEO & Analytics",
+            "description": "Implementing technical SEO and performance tracking for continuous optimization and growth."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Shopify Store Development",
-            "description": ""
+            "value": "01",
+            "label": "Enhanced Brand Positioning",
+            "description": "Successfully transformed a complex AI fitness product into a clear, engaging, and professional digital experience."
           },
           {
-            "title": "UX/UI Design Optimization",
-            "description": ""
+            "value": "02",
+            "label": "Improved User Experience",
+            "description": "Created an intuitive user journey that simplifies advanced AI coaching features and helps users quickly understand platform."
           },
           {
-            "title": "E-Commerce Conversion Optimization",
-            "description": ""
+            "value": "03",
+            "label": "High Performance",
+            "description": "Delivered a fast-loading, responsive website optimized for mobile and desktop users while maintaining strong performance standards."
           },
           {
-            "title": "Product Catalog Architecture",
-            "description": ""
-          },
-          {
-            "title": "Mobile Experience Enhancement",
-            "description": ""
-          },
-          {
-            "title": "SEO & Organic Growth Strategy",
-            "description": ""
+            "value": "04",
+            "label": "Increased Conversion Opportunities",
+            "description": "Implemented strategic call-to-actions, content hierarchy, and user flows designed to increase app downloads."
           }
         ]
       },
@@ -7733,17 +7864,21 @@ export const INITIAL_PAGES = [
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Ever by X",
         "headingSuffix": "",
-        "description": "Building scalable and high-performing e-commerce stores optimized for fashion brands.",
+        "description": "Ever by X approached us with the goal of elevating their online shopping experience while showcasing their signature multiwear fashion collection. The objective was to create a premium Shopify storefront that communicates the brand’s luxury positioning, highlights product versatility, and delivers a seamless shopping experience for customers worldwide.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "CLIENT",
+            "value": "Ever by X"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Luxury Fashion"
+            "value": "Fashion & Apparel"
           },
           {
             "label": "REGION",
-            "value": "Global"
+            "value": "Australia & Global"
           },
           {
             "label": "SERVICES",
@@ -7753,11 +7888,7 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "Ever by X",
-            "description": "Building scalable and high-performing e-commerce stores optimized for fashion brands."
-          },
-          {
-            "title": "Shopify Plus - Custom Theme - UI/UX",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "Ever by X is an Australian fashion brand specializing in luxury multiwear clothing designed for versatility, comfort, and timeless style. Their signature collection features garments that can be styled in multiple ways while adapting to different body shapes and occasions."
           }
         ]
       },
@@ -7770,32 +7901,95 @@ export const INITIAL_PAGES = [
           {
             "title": "The brand's multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors.",
             "description": ""
+          },
+          {
+            "title": "The website needed to reflect the premium quality of the products while maintaining a clean and sophisticated shopping experience.",
+            "description": ""
+          },
+          {
+            "title": "Customers needed detailed product information, styling inspiration, and trust-building elements before making a purchase decision.",
+            "description": ""
           }
         ],
-        "technicalChallenges": []
+        "technicalChallenges": [
+          {
+            "title": "High-quality fashion imagery and lifestyle content had to be balanced with fast page loading speeds and excellent performance.",
+            "description": ""
+          },
+          {
+            "title": "A significant portion of fashion shoppers browse and purchase through mobile devices, requiring a highly optimized mobile experience.",
+            "description": ""
+          },
+          {
+            "title": "The store needed dynamic layouts capable of showcasing product versatility, styling options, and customer inspiration.",
+            "description": ""
+          }
+        ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Design & Customization",
+            "description": "We created a modern and elegant design that reflects Ever by X’s premium fashion identity. The user experience was carefully structured to guide customers through product discovery, styling inspiration, and purchase decisions.."
+          },
+          {
+            "number": "02",
+            "title": "Conversion & Performance Optimization",
+            "description": "We implemented best practices to improve user engagement and sales performance"
+          },
+          {
+            "number": "03",
+            "title": "Flexibility & Future Growth",
+            "description": "The Shopify store was built to support ongoing growth and expansion."
+          },
+          {
+            "number": "04",
+            "title": "Shopify",
+            "description": "Building scalable and high-performing e-commerce stores optimized for fashion brands."
+          },
+          {
+            "number": "05",
+            "title": "UI/UX Design",
+            "description": "Designing elegant customer journeys focused on engagement and conversions."
+          },
+          {
+            "number": "06",
+            "title": "SEO & Performance Optimization",
+            "description": "Improving search visibility, user experience, and store performance."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Shopify Store Development",
-            "description": ""
+            "value": "01",
+            "label": "Luxury Brand Experience",
+            "description": "Created a premium Shopify storefront that reflects Ever by X’s luxury positioning and product quality."
           },
           {
-            "title": "Mobile-First Responsive Design",
-            "description": ""
+            "value": "02",
+            "label": "Improved Product Discovery",
+            "description": "Enhanced navigation and product presentation to help customers explore collections more effectively."
           },
           {
-            "title": "Shopify App Integration",
-            "description": ""
+            "value": "03",
+            "label": "High-Performance Store",
+            "description": "Delivered a fast, responsive, and mobile-optimized shopping experience for global customers."
           },
           {
-            "title": "Speed & Performance Optimization",
-            "description": ""
+            "value": "04",
+            "label": "Scalable E-Commerce Platform",
+            "description": "Built a future-ready Shopify solution capable of supporting new collections, campaigns."
           }
         ]
       },
@@ -7840,34 +8034,34 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "AGE Defy",
+        "headingPrefix": "Premium Shopify Store",
+        "headingSerif": "Development for Shop Defy",
         "headingSuffix": "",
-        "description": "Premium Shopify store development for Shop Defy, with a focus on product presentation, conversion, and a streamlined shopping experience.",
+        "description": "We partnered with Shop Defy to create a modern Shopify store that delivers a seamless shopping experience while effectively showcasing their wellness and skincare products. \nThe goal was to establish a strong digital presence, improve customer trust, optimize conversions, and create a scalable foundation for future growth.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "CLIENT",
+            "value": "Shop Defy"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Wellness & Longevity"
+            "value": "Beauty, Wellness & Skincare"
           },
           {
             "label": "REGION",
             "value": "Global"
           },
           {
-            "label": "SERVICES",
-            "value": "Shopify - E-Commerce - Branding"
+            "label": "Client Since",
+            "value": "2025"
           }
         ],
         "clientOverviewCards": [
           {
             "title": "AGE Defy",
-            "description": "Building scalable e-commerce stores designed to maximize sales, performance, and customer experience."
-          },
-          {
-            "title": "Shopify - E-Commerce - Branding",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "Shop Defy is a wellness and skincare brand focused on delivering innovative products that help customers achieve healthier and younger-looking skin."
           }
         ]
       },
@@ -7880,32 +8074,95 @@ export const INITIAL_PAGES = [
           {
             "title": "The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers.",
             "description": ""
+          },
+          {
+            "title": "The client wanted a clean and premium design that would highlight product quality while simplifying the customer decision-making process.",
+            "description": ""
+          },
+          {
+            "title": "The shopping experience needed to reduce friction throughout the customer journey and encourage visitors to complete purchases.",
+            "description": ""
           }
         ],
-        "technicalChallenges": []
+        "technicalChallenges": [
+          {
+            "title": "The store required high-quality product imagery and engaging content while maintaining fast loading speeds and excellent performance.",
+            "description": ""
+          },
+          {
+            "title": "With the majority of users shopping via mobile devices, ensuring a smooth and responsive experience across all screen sizes was essential.",
+            "description": ""
+          },
+          {
+            "title": "The client needed an easy-to-manage Shopify backend for updating products, collections, offers, and promotional content.",
+            "description": ""
+          }
+        ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Design & Customization",
+            "description": "The website features intuitive navigation, engaging product layouts, and a mobile-first experience that makes shopping effortless across all devices."
+          },
+          {
+            "number": "02",
+            "title": "SEO & Store Performance Optimization",
+            "description": "We implemented comprehensive on-page SEO practices, including optimized metadata, product structure, image optimization, and technical SEO enhancements."
+          },
+          {
+            "number": "03",
+            "title": "Flexibility & Scalability",
+            "description": "The Shopify store was built to support future business growth. The client can easily add new products and collections."
+          },
+          {
+            "number": "04",
+            "title": "Shopify",
+            "description": "Building scalable e-commerce stores designed to maximize sales, performance, and customer experience."
+          },
+          {
+            "number": "05",
+            "title": "UI/UX Design",
+            "description": "Designing intuitive user experiences that improve customer engagement and purchasing behavior."
+          },
+          {
+            "number": "06",
+            "title": "SEO & Performance Optimization",
+            "description": "Improving visibility, loading speeds, and overall store performance to support long-term growth."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Shopify Store Development",
-            "description": ""
+            "value": "01",
+            "label": "Improved Online Store Experience",
+            "description": "Delivered a modern Shopify storefront that enhances customer trust and provides a seamless shopping journey."
           },
           {
-            "title": "Product Page Design & Optimization",
-            "description": ""
+            "value": "02",
+            "label": "Increased Conversion Potential",
+            "description": "Optimized product pages, navigation, and user flows to encourage higher engagement and purchase completion."
           },
           {
-            "title": "Conversion Rate Optimization",
-            "description": ""
+            "value": "03",
+            "label": "High-Performance Store",
+            "description": "Created a fast, responsive, and mobile-friendly shopping experience optimized for all devices."
           },
           {
-            "title": "Third-Party App Integration",
-            "description": ""
+            "value": "04",
+            "label": "Scalable Growth Platform",
+            "description": "Built a flexible Shopify foundation that supports future product launches, marketing campaigns, and business expansion."
           }
         ]
       },
@@ -7950,16 +8207,20 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "Macwell",
+        "headingPrefix": "Macwell:Creating a Digital Experience That Reflects ",
+        "headingSerif": "Ambition and Growth",
         "headingSuffix": "",
         "description": "Building scalable, high-performance websites with advanced CMS functionality and responsive design.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "Client",
+            "value": "Macwell"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Creative Agency"
+            "value": "Creative Agency & Brand Strategy"
           },
           {
             "label": "REGION",
@@ -7973,36 +8234,108 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "Macwell",
-            "description": "Building scalable, high-performance websites with advanced CMS functionality and responsive design."
-          },
-          {
-            "title": "Web Design - WordPress - Performance",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "Macwell is a creative collective of strategists, storytellers, designers, and producers that partners with ambitious brands seeking growth and market impact. Their approach combines brand strategy, storytelling, creative production, and collaboration to create meaningful brand experiences that build momentum across global markets. \nFounded in 2006 and headquartered in Helsinki, Macwell serves international clients across technology, innovation, and enterprise sectors."
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "Macwell offers a combination of strategy, storytelling, creative production, and growth consulting. Presenting these interconnected services in a clear and compelling way required a carefully structured content strategy.",
+            "description": ""
+          },
+          {
+            "title": "The website needed to demonstrate Macwell's experience working with globally recognized brands while maintaining a modern and approachable brand personality.",
+            "description": ""
+          },
+          {
+            "title": "As a creative agency, the site needed to feel visually inspiring without sacrificing usability, navigation, or conversion opportunities.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The website required premium visuals, smooth interactions, and immersive storytelling while maintaining fast loading speeds and optimal performance.",
+            "description": ""
+          },
+          {
+            "title": "A flexible CMS structure was necessary to manage client work, success stories, and future case studies without requiring ongoing development support.",
+            "description": ""
+          },
+          {
+            "title": "The site needed to deliver a consistent premium experience across desktop, tablet, and mobile devices.",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Design & User Experience",
+            "description": "We created a sophisticated visual identity that reflects Macwell's positioning as an agency where ambition meets growth."
+          },
+          {
+            "number": "02",
+            "title": "Brand Storytelling Architecture",
+            "description": "To communicate Macwell's expertise effectively, we developed a content structure that guides visitors."
+          },
+          {
+            "number": "03",
+            "title": "Performance & Scalability",
+            "description": "We built the platform using Webflow's scalable infrastructure, ensuring fast page loading speeds."
+          },
+          {
+            "number": "04",
+            "title": "Webflow",
+            "description": "Building scalable, high-performance websites with advanced CMS functionality and responsive design."
+          },
+          {
+            "number": "05",
+            "title": "Figma",
+            "description": "Creating premium UI/UX designs and interactive prototypes aligned with brand strategy."
+          },
+          {
+            "number": "06",
+            "title": "SEO & Performance Optimization",
+            "description": "Implementing technical SEO best practices and performance enhancements for long-term visibility and growth."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Website Design & Development",
-            "description": ""
+            "value": "01",
+            "label": "Premium Brand Positioning",
+            "description": "Established a sophisticated digital presence that reflects Macwell's expertise in strategy, storytelling, and creative production."
           },
           {
-            "title": "Premium UI/UX Design",
-            "description": ""
+            "value": "02",
+            "label": "Enhanced Portfolio Presentation",
+            "description": "Created an engaging showcase for client success stories and enterprise-level creative work."
           },
           {
-            "title": "SEO Foundation Setup",
-            "description": ""
+            "value": "03",
+            "label": "High-Performance User Experience",
+            "description": "Delivered a fast, responsive website that maintains a premium feel across all devices."
           },
           {
-            "title": "Conversion-Focused Landing Pages",
-            "description": ""
+            "value": "04",
+            "label": "Scalable Growth Platform",
+            "description": "Built a future-ready Webflow solution that supports ongoing content expansion."
           }
         ]
       },
@@ -8047,67 +8380,162 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "Itinerary Insiders",
+        "headingPrefix": "Itinerary Insiders- ",
+        "headingSerif": "Personalized Travel Planning Platform",
         "headingSuffix": "",
-        "description": "Developed a fast, modern, and visually immersive travel website using Framer's advanced design and development capabilities.",
+        "description": "Itinerary Insiders is a travel-focused platform dedicated to helping travelers discover destinations, create customized itineraries, and plan memorable journeys with expert insights, travel tips, and destination guides.\nThe website was designed to provide travelers with an intuitive planning experience while showcasing curated travel content and personalized trip recommendations.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "CLIENT",
+            "value": "Itinerary Insiders"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Travel & Hospitality"
+            "value": "Travel & Tourism"
           },
           {
             "label": "REGION",
             "value": "Global"
           },
           {
-            "label": "SERVICES",
-            "value": "Web Development - UI/UX - CMS"
+            "label": "CLIENT SINCE",
+            "value": "2025"
           }
         ],
         "clientOverviewCards": [
           {
             "title": "Itinerary Insiders",
-            "description": "Developed a fast, modern, and visually immersive travel website using Framer's advanced design and development capabilities."
+            "description": "Itinerary Insiders aims to simplify travel planning by providing travelers with destination insights, curated itineraries, travel recommendations, and practical guidance for creating seamless travel experiences. The platform focuses on helping users explore destinations more efficiently while reducing the complexity of trip planning."
           },
           {
             "title": "Web Development - UI/UX - CMS",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "The goal was to create a modern travel platform that inspires users to discover new destinations, access valuable travel information, and engage with personalized itinerary content through an intuitive and visually engaging website experience. Travel planning platforms increasingly focus on personalized experiences and organized itinerary management, making usability and content accessibility critical factors."
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "Establish a trustworthy travel brand in a highly competitive market.",
+            "description": ""
+          },
+          {
+            "title": "Present travel itineraries and destination content in an engaging manner.",
+            "description": ""
+          },
+          {
+            "title": "Increase visitor engagement through compelling travel experiences.",
+            "description": ""
+          },
+          {
+            "title": "Create a scalable platform capable of supporting future destination content.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Build a high-performance website with rich visual travel content.",
+            "description": ""
+          },
+          {
+            "title": "Design a responsive experience across desktop, tablet, and mobile devices.",
+            "description": ""
+          },
+          {
+            "title": "Organize large volumes of destination and itinerary information effectively.",
+            "description": ""
+          },
+          {
+            "title": "Optimize website speed while maintaining an immersive user experience.",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Modern Travel-Focused Design",
+            "description": "Created a visually engaging interface that captures the excitement of travel while maintaining clarity and usability."
+          },
+          {
+            "number": "02",
+            "title": "Framer-Powered Development",
+            "description": "Built the entire website in Framer, leveraging modern animations, responsive layouts, and optimized performance."
+          },
+          {
+            "number": "03",
+            "title": "Structured Content Architecture",
+            "description": "Developed a scalable content framework for destinations, travel guides, itineraries, and future content expansion."
+          },
+          {
+            "number": "04",
+            "title": "SEO & Discoverability",
+            "description": "Implemented search-engine-friendly structures to improve visibility for destination and travel-related searches."
+          },
+          {
+            "number": "05",
+            "title": "Mobile-First Experience",
+            "description": "Designed seamless browsing experiences across all devices, enabling travelers to access information anytime, anywhere."
+          },
+          {
+            "number": "06",
+            "title": "Framer Development",
+            "description": "Developed a fast, modern, and visually immersive travel website using Framer's advanced design and development capabilities."
+          },
+          {
+            "number": "07",
+            "title": "Framer CMS",
+            "description": "Implemented a scalable CMS structure for managing destinations, travel blogs, itineraries, and travel resources."
+          },
+          {
+            "number": "08",
+            "title": "SEO Optimization",
+            "description": "Configured technical SEO best practices, metadata management, and content structures for improved organic visibility."
+          },
+          {
+            "number": "09",
+            "title": "Analytics & User Insights",
+            "description": "Integrated analytics tools to track user engagement, popular destinations, and traveler behavior patterns."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Travel Website Design",
-            "description": ""
+            "value": "01",
+            "label": "Enhanced Brand Presence",
+            "description": "Established a professional digital platform that strengthens trust among travelers and travel enthusiasts."
           },
           {
-            "title": "Framer Website Development",
-            "description": ""
+            "value": "02",
+            "label": "Improved User Engagement",
+            "description": "Created an intuitive user journey that encourages exploration of destinations and itinerary content."
           },
           {
-            "title": "CMS Implementation",
-            "description": ""
+            "value": "03",
+            "label": "Faster Website Performance",
+            "description": "Delivered a highly optimized browsing experience with improved loading speed and responsiveness."
           },
           {
-            "title": "SEO Optimization",
-            "description": ""
-          },
-          {
-            "title": "Performance Optimization",
-            "description": ""
-          },
-          {
-            "title": "Responsive UI/UX Design",
-            "description": ""
+            "value": "04",
+            "label": "Scalable Growth Foundation",
+            "description": "Built a future-ready platform capable of supporting new destinations, travel guides, and itinerary collections."
           }
         ]
       },
@@ -8152,20 +8580,24 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "Onhand Solution",
+        "headingPrefix": "OnHand Solution- ",
+        "headingSerif": "Digital Business Platform",
         "headingSuffix": "",
-        "description": "Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components.",
+        "description": "OnHand Solution is a technology-driven company providing modern software products and digital solutions that help businesses streamline operations, improve productivity, and accelerate growth. \nThe website was designed to establish credibility, showcase the company’s expertise, and create a strong digital presence for businesses seeking technology transformation solutions.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "label": "INDUSTRY",
+            "label": "CLIENT",
             "value": "Business Services"
           },
           {
+            "label": "INDUSTRY",
+            "value": "Technology & Software Solutions"
+          },
+          {
             "label": "REGION",
-            "value": "Global"
+            "value": "India"
           },
           {
             "label": "SERVICES",
@@ -8175,40 +8607,125 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "Onhand Solution",
-            "description": "Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components."
+            "description": "BOnHand Solution provides software products and digital solutions designed to help businesses modernize their operations through digital transformation, automation, and technology-driven innovation. The company focuses on delivering scalable solutions that improve business efficiency and support long-term growth."
           },
           {
             "title": "Web Development - Digitalization",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "The objective was to create a modern Framer website that communicates the company’s expertise, showcases its business solutions, highlights its journey and achievements, and generates qualified inquiries from potential clients seeking digital transformation services"
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "Establish a professional online presence that builds trust with prospective clients.",
+            "description": ""
+          },
+          {
+            "title": "Clearly communicate multiple software products and business solutions.",
+            "description": ""
+          },
+          {
+            "title": "Differentiate the company in a competitive technology market.",
+            "description": ""
+          },
+          {
+            "title": "Showcase company achievements, experience, and business value proposition.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Create a modern, responsive design experience across all devices.",
+            "description": ""
+          },
+          {
+            "title": "Maintain fast loading performance while presenting rich business content.",
+            "description": ""
+          },
+          {
+            "title": "Build a scalable content structure for future growth.",
+            "description": ""
+          },
+          {
+            "title": "Optimize website architecture for search engines and lead generation.",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Strategic Website Architecture",
+            "description": "Designed a clear content hierarchy to showcase company services, solutions, and business value effectively."
+          },
+          {
+            "number": "02",
+            "title": "Modern Framer Development",
+            "description": "Developed a high-performance website using Framer with responsive layouts and smooth interactions across all devices."
+          },
+          {
+            "number": "03",
+            "title": "Conversion-Focused User Experience",
+            "description": "Implemented strategic call-to-actions and user journeys to increase inquiry submissions and engagement."
+          },
+          {
+            "number": "04",
+            "title": "SEO & Performance Optimization",
+            "description": "Optimized website structure, metadata, and performance to improve search visibility and user experience."
+          },
+          {
+            "number": "05",
+            "title": "Scalable Content Management",
+            "description": "Created flexible content sections that allow future updates, service additions, and business expansion."
+          },
+          {
+            "number": "06",
+            "title": "Framer Development",
+            "description": "Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components."
+          },
+          {
+            "number": "07",
+            "title": "Framer CMS",
+            "description": "Implemented scalable content management capabilities for services, company updates, and future business growth."
+          },
+          {
+            "number": "08",
+            "title": "SEO Optimization",
+            "description": "Applied technical SEO best practices, metadata optimization, and search-friendly website architecture."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Framer Website Development",
-            "description": ""
+            "value": "01",
+            "label": "Enhanced Brand Credibility",
+            "description": "Established a professional digital presence that strengthens trust and authority."
           },
           {
-            "title": "Responsive Website Design",
-            "description": ""
+            "value": "02",
+            "label": "Improved User Experience",
+            "description": "Delivered a seamless browsing experience across desktop, tablet, and mobile devices."
           },
           {
-            "title": "SEO Optimization",
-            "description": ""
-          },
-          {
-            "title": "CMS Implementation",
-            "description": ""
-          },
-          {
-            "title": "Performance Optimization",
-            "description": ""
+            "value": "03",
+            "label": "Higher Engagement",
+            "description": "Created clear navigation and content structure that increases visitor interaction."
           }
         ]
       },
@@ -8253,59 +8770,130 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "Ezyrack",
+        "headingPrefix": "EzyRack: Creating a High-Converting Digital Storefront for a ",
+        "headingSerif": "Revolutionary Storage System",
         "headingSuffix": "",
-        "description": "Building scalable, high-performance websites with responsive layouts and advanced content management capabilities.",
+        "description": "EzyRack approached us with the goal of launching a premium modular storage brand through a modern Webflow website that would showcase its innovative storage solutions, educate customers, and drive product sales.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "Client",
+            "value": "EzyRack"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Home & Storage"
+            "value": "Storage Solutions & Home Organization"
           },
           {
             "label": "REGION",
-            "value": "Australia"
+            "value": "Global"
           },
           {
-            "label": "SERVICES",
-            "value": "Shopify - E-Commerce - UI/UX"
+            "label": "Client Since",
+            "value": "2025"
           }
         ],
         "clientOverviewCards": [
           {
             "title": "Ezyrack",
-            "description": "Building scalable, high-performance websites with responsive layouts and advanced content management capabilities."
+            "description": "EzyRack is a modular storage brand focused on helping homeowners, DIY enthusiasts, garage owners, and professionals create organized spaces through customizable wall-mounted storage systems. Their flagship storage solutions are designed to be durable, expandable, and adaptable to changing storage needs, offering users long-term flexibility rather than fixed shelving systems."
+          }
+        ]
+      },
+       {
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "As a new storage solution entering the market, EzyRack needed a website that could educate visitors about the benefits of modular storage while differentiating itself from traditional shelving products.",
+            "description": ""
           },
           {
-            "title": "Shopify - E-Commerce - UI/UX",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "title": "The storage system offers multiple configurations and customization options. Presenting these possibilities in a simple, user-friendly format was critical to helping customers understand the product's value.",
+            "description": ""
+          },
+          {
+            "title": "Visitors needed a clear path from product discovery to purchase, with compelling messaging and strategic calls-to-action throughout the website.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The website required visually engaging sections that clearly demonstrated how the modular storage system could be configured and expanded for different environments.",
+            "description": ""
+          },
+          {
+            "title": "High-quality product imagery, interactive sections, and conversion-focused animations needed to be balanced with fast loading speeds and excellent performance.",
+            "description": ""
+          },
+          {
+            "title": "The platform needed to support future product launches, accessories, content marketing initiatives, and ongoing business growth without requiring major redevelopment.",
+            "description": ""
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Design & User Experience",
+            "description": "The design emphasizes clarity, functionality, and trust while maintaining a clean and professional appearance."
+          },
+          {
+            "number": "02",
+            "title": "Product Showcase & Storytelling",
+            "description": "To help visitors understand the versatility of the storage system, we developed engaging product sections."
+          },
+          {
+            "number": "03",
+            "title": "SEO & Performance Optimization",
+            "description": "A website that delivers excellent user experience while supporting long-term organic growth."
+          },
+          {
+            "number": "04",
+            "title": "Webflow",
+            "description": "Building scalable, high-performance websites with responsive layouts and advanced content management capabilities."
+          },
+          {
+            "number": "05",
+            "title": "Figma",
+            "description": "Creating modern user experiences and interactive design prototypes."
+          },
+          {
+            "number": "06",
+            "title": "SEO & Analytics",
+            "description": "Implementing data-driven optimization strategies to improve visibility and conversion performance."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "E-Commerce Website Development",
-            "description": ""
+            "value": "01",
+            "label": "Improved Product Understanding",
+            "description": "Simplified complex storage solutions with clear product messaging and intuitive user journeys."
           },
           {
-            "title": "UI/UX Design & Conversion Optimization",
-            "description": ""
+            "value": "02",
+            "label": "High-Performance Website",
+            "description": "Delivered a fast, responsive, and mobile-optimized website for seamless browsing across all devices."
           },
           {
-            "title": "CMS Architecture & Content Management",
-            "description": ""
-          },
-          {
-            "title": "Analytics & Tracking Integration",
-            "description": ""
+            "value": "03",
+            "label": "Scalable E-Commerce Foundation",
+            "description": "Built a flexible Webflow platform designed to support future product growth and marketing initiatives."
           }
         ]
       },
@@ -8350,20 +8938,24 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "SIRO",
+        "headingPrefix": "Siro - Strategic Growth ",
+        "headingSerif": "Advisory Platform",
         "headingSuffix": "",
-        "description": "Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices.",
+        "description": "Siro is a premium strategic growth advisory firm helping enterprise leaders and growth-stage companies build institutional-grade revenue systems, private acquisition infrastructure, and scalable go-to-market strategies. The website was designed to communicate authority, showcase engagement outcomes, and generate qualified executive consultations.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "CLIENT",
+            "value": "Siro Holdings"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Consulting & Advisory"
+            "value": "Business Consulting & Strategic Advisory"
           },
           {
             "label": "REGION",
-            "value": "Global"
+            "value": "United States"
           },
           {
             "label": "SERVICES",
@@ -8373,11 +8965,120 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "SIRO",
-            "description": "Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices."
+            "description": "Siro required a sophisticated digital presence that reflected its position as a strategic growth advisory firm serving enterprise institutions, growth-stage companies, and premium operators."
           },
           {
             "title": "Web Design - Strategy - Development",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "The objective was to create a high-authority website capable of communicating expertise in revenue systems, market expansion, strategic partnerships, and corporate development while driving executive consultation requests."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "Establish credibility with enterprise decision-makers.",
+            "description": ""
+          },
+          {
+            "title": "Present complex advisory services in a clear and compelling format.",
+            "description": ""
+          },
+          {
+            "title": "Differentiate the firm from traditional consulting agencies.",
+            "description": ""
+          },
+          {
+            "title": "Communicate measurable business outcomes without publishing detailed client case studies.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Create a premium executive-level design experience.",
+            "description": ""
+          },
+          {
+            "title": "Optimize performance despite rich visual content.",
+            "description": ""
+          },
+          {
+            "title": "Build a scalable CMS for future engagement additions.",
+            "description": ""
+          },
+          {
+            "title": "Maintain excellent SEO foundations for organic visibility.",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Premium Executive-Level Website Design",
+            "description": "Created a sophisticated visual identity that reflects trust, authority, and strategic expertise."
+          },
+          {
+            "number": "02",
+            "title": "Service Architecture & Content Strategy",
+            "description": "Structured service offerings into clear advisory categories for improved user navigation."
+          },
+          {
+            "number": "03",
+            "title": "Lead Generation Infrastructure",
+            "description": "Implemented consultation-focused conversion paths throughout the website."
+          },
+          {
+            "number": "04",
+            "title": "Performance Optimization",
+            "description": "Optimized assets and page architecture for fast loading speeds and improved user experience."
+          },
+          {
+            "number": "05",
+            "title": "SEO Foundation",
+            "description": "Developed a search-engine-friendly framework to support long-term organic growth."
+          },
+          {
+            "number": "06",
+            "title": "Framer Development",
+            "description": "Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
+        "description": "",
+        "items": [
+          {
+            "value": "01",
+            "label": "Increased Executive Inquiries",
+            "description": "Improved quality and volume of consultation requests."
+          },
+          {
+            "value": "02",
+            "label": "Stronger Market Positioning",
+            "description": "Enhanced perception as a premium strategic growth advisory firm."
+          },
+          {
+            "value": "03",
+            "label": "Improved User Engagement",
+            "description": "Higher engagement through clearer service architecture and authority-driven messaging."
+          },
+          {
+            "value": "04",
+            "label": "Scalable Digital Infrastructure",
+            "description": "Flexible platform ready for future service expansion and content growth."
           }
         ]
       },
@@ -8410,8 +9111,8 @@ export const INITIAL_PAGES = [
         "__component": "sections.hero",
         "variant": "compact",
         "chip": "CASE STUDY",
-        "headlinePrefix": "AI Fitness Coaching Platform",
-        "headlineSerif": "Case Study",
+        "headlinePrefix": "AI Fitness Coaching Platform: Transforming Personal ",
+        "headlineSerif": "Training with Smart Technology",
         "headlineSuffix": "",
         "description": "",
         "primaryCtaLabel": "",
@@ -8425,56 +9126,132 @@ export const INITIAL_PAGES = [
         "headingPrefix": "Digital Solution for",
         "headingSerif": "AI Fitness Coaching Platform",
         "headingSuffix": "",
-        "description": "Building scalable, high-performance websites with modern design systems and flexible content management.",
+        "description": "Chairon approached us with a vision to revolutionize personal fitness training through AI-powered coaching. The goal was to create a high-performance digital platform that delivers personalized workouts, real-time form analysis, adaptive training plans, and advanced athlete insights—all within a seamless user experience.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
+           {
+            "label": "CLIENT",
+            "value": "Chairon"
+          },
           {
             "label": "INDUSTRY",
-            "value": "Fitness & AI"
+            "value": "Health & Fitness Technology"
           },
           {
             "label": "REGION",
             "value": "Global"
           },
           {
-            "label": "SERVICES",
-            "value": "Web Platform - AI Integration - UI/UX"
+            "label": "Client Since",
+            "value": "2025"
           }
         ],
         "clientOverviewCards": [
           {
             "title": "AI Fitness Coaching Platform",
-            "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
-          },
-          {
-            "title": "Web Platform - AI Integration - UI/UX",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "Chairon is redefining personal fitness training through AI-powered coaching. The platform provides users with adaptive workout programs, movement analysis, performance tracking, and personalized recommendations to improve results and reduce injury risks."
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "Chairon combines AI, computer vision, coaching, analytics, and adaptive training into one platform. Communicating this complex value proposition in a simple and engaging way was a significant challenge.",
+            "description": ""
+          },
+          {
+            "title": "Fitness users needed confidence that AI-generated coaching could provide meaningful guidance comparable to traditional personal trainers.",
+            "description": ""
+          },
+          {
+            "title": "The website had to educate visitors while encouraging app downloads and trial signups through a clear customer journey.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The platform required rich visuals, animations, feature demonstrations, and program showcases while maintaining fast loading speeds.",
+            "description": ""
+          },
+          {
+            "title": "Most users discover fitness platforms through mobile devices, making responsiveness and usability critical.",
+            "description": ""
+          },
+          {
+            "title": "Multiple training programs, AI features, educational content, and athlete-focused resources needed organized navigation and discoverability.",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Design & User Experience",
+            "description": "We created a modern, fitness-focused design that immediately communicates Chairon's mission of helping users achieve better fitness results through AI-powered coaching."
+          },
+          {
+            "number": "02",
+            "title": "SEO & Performance Optimization",
+            "description": "The result is a highly optimized website that delivers excellent user experience while supporting organic search visibility."
+          },
+          {
+            "number": "03",
+            "title": "Scalability & Content Management",
+            "description": "We developed a flexible CMS architecture that enables the Chairon team to easily manage and expand content."
+          },
+          {
+            "number": "04",
+            "title": "Webflow",
+            "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
+          },
+          {
+            "number": "05",
+            "title": "Figma",
+            "description": "Designing user-centered interfaces and creating interactive design prototypes."
+          },
+          {
+            "number": "06",
+            "title": "SEO & Analytics",
+            "description": "Implementing technical SEO and performance tracking for continuous optimization and growth."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Website Design & Development",
-            "description": ""
+            "value": "01",
+            "label": "Enhanced Brand Positioning",
+            "description": "Successfully transformed a complex AI fitness product into a clear, engaging, and professional digital experience."
           },
           {
-            "title": "UI/UX Design & User Journey Optimization",
-            "description": ""
+            "value": "02",
+            "label": "Improved User Experience",
+            "description": "Created an intuitive user journey that simplifies advanced AI coaching features and helps users quickly understand platform."
           },
           {
-            "title": "SEO Optimization (On-Page SEO Setup)",
-            "description": ""
+            "value": "03",
+            "label": "High Performance",
+            "description": "Delivered a fast-loading, responsive website optimized for mobile and desktop users while maintaining strong performance standards."
           },
           {
-            "title": "Analytics & Tracking Integration",
-            "description": ""
+            "value": "04",
+            "label": "Increased Conversion Opportunities",
+            "description": "Implemented strategic call-to-actions, content hierarchy, and user flows designed to increase app downloads, sign-ups, and overall engagement."
           }
         ]
       },
@@ -8519,16 +9296,20 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "Konduskar Kia",
+        "headingPrefix": "Fast Website Delivery: Building Online Presence ",
+        "headingSerif": "for Family Business",
         "headingSuffix": "",
-        "description": "Building custom, scalable WordPress websites tailored to business needs.",
+        "description": "In just two days, we successfully delivered a fully functional website for a family-run business, enabling them to establish a strong online presence, optimize their booking system, and enhance their digital visibility.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
+            "label": "Client",
+            "value": "Rapid Business Digitization"
+          },
+          {
             "label": "INDUSTRY",
-            "value": "Automotive"
+            "value": "Family Business (General Industry)"
           },
           {
             "label": "REGION",
@@ -8542,13 +9323,9 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "Konduskar Kia",
-            "description": "Building custom, scalable WordPress websites tailored to business needs."
-          },
-          {
-            "title": "Web Development - Fast Delivery",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "In just two days, we successfully delivered a fully functional website for a family-run business, enabling them to establish a strong online presence, optimize their booking system, and enhance their digital visibility."
           }
-        ]
+         ]
       },
       {
         "__component": "sections.cs-challenges",
@@ -8564,27 +9341,98 @@ export const INITIAL_PAGES = [
         "technicalChallenges": []
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
+          {
+            "title": "The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront.",
+            "description": ""
+          },
+          {
+            "title": "The tight 2-day deadline demanded rapid delivery, and the client expected a fully functional, modern, and optimized website within this limited timeframe.",
+            "description": ""
+          },
+          {
+            "title": "The client needed the website to be SEO-optimized and high-performing, ensuring they would achieve visibility in search results and maintain a professional image for their business.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The website had to be built using WordPress with Elementor, while still incorporating custom CSS, HTML, and JavaScript for unique cards and animations. This required careful balancing of performance and design flexibility.",
+            "description": ""
+          },
+          {
+            "title": "Page speed optimization was crucial, as the site had to load quickly, with the goal of achieving a 95+ Page Speed score, which required extensive performance tweaks and optimization of resources.",
+            "description": ""
+          },
+          {
+            "title": "Ensuring the website was fully responsive, performing well on both desktop and mobile devices, added an extra layer of complexity to the design and development process.",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Design & Customization",
+            "description": "We created a modern design featuring custom cards, animations, and a clean layout. The design was responsive, ensuring it looked great on both desktop and mobile devices. We focused on creating a user-friendly experience that would make future updates easy."
+          },
+          {
+            "number": "02",
+            "title": "SEO & Page Speed Optimization",
+            "description": "We implemented on-page SEO techniques, such as meta tags, header optimization, and image compression, while also optimizing the site's performance. The end result was a website with a Page Speed score of 95+ on Google PageSpeed Insights."
+          },
+          {
+            "number": "03",
+            "title": "Flexibility & Scalability",
+            "description": "The website is designed to be easily updated with new images, testimonials, and blog content. It can also grow with the business, adding new sections or features as needed."
+          },
+          {
+            "number": "04",
+            "title": "Wordpress",
+            "description": "Building custom, scalable WordPress websites tailored to business needs."
+          },
+          {
+            "number": "05",
+            "title": "Elementor",
+            "description": "Designing responsive, pixel-perfect layouts using Elementor."
+          },
+          {
+            "number": "06",
+            "title": "SQL, PHP",
+            "description": "Building dynamic backend functionality using PHP with efficient database handling through SQL."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "The ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "WordPress Website Development",
-            "description": ""
+            "value": "01",
+            "label": "On-Time Delivery",
+            "description": "Despite the short timeline, the project was delivered in two days, including SEO and Page Speed optimizations."
           },
           {
-            "title": "UI/UX Design using Elementor",
-            "description": ""
+            "value": "02",
+            "label": "Client Satisfaction",
+            "description": "The client was thrilled with the design and performance of the site. They appreciated the fast turnaround and immediate payment."
           },
           {
-            "title": "SEO Optimization (On-page SEO setup)",
-            "description": ""
-          },
-          {
-            "title": "Booking System Setup & Integration",
-            "description": ""
+            "value": "03",
+            "label": "Performance",
+            "description": "The website now performs with a Page Speed score of 95+ and has been optimized for both SEO and user experience."
           }
         ]
       },
@@ -8617,7 +9465,7 @@ export const INITIAL_PAGES = [
         "__component": "sections.hero",
         "variant": "compact",
         "chip": "CASE STUDY",
-        "headlinePrefix": "Top Tutors For Us",
+        "headlinePrefix": "Top Tutors Connect",
         "headlineSerif": "Case Study",
         "headlineSuffix": "",
         "description": "",
@@ -8629,13 +9477,17 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "Top Tutors Connect",
+        "headingPrefix": "Top Tutors Connect — ",
+        "headingSerif": "Intelligent Tutoring Platform",
         "headingSuffix": "",
-        "description": "A tutoring operations platform that streamlines tutor onboarding, matching, scheduling, communication, and performance tracking for schools and academic programs.",
+        "description": "Top Tutors Connect is a platform that streamlines tutoring by managing onboarding, matching, scheduling, and performance tracking, giving schools clear insights into student and tutor progress.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
+          {
+            "label": "CLIENT",
+            "value": "Top Tutors Connect"
+          },
           {
             "label": "INDUSTRY",
             "value": "Education / Tutoring & Student Success"
@@ -8652,11 +9504,19 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "Top Tutors Connect",
-            "description": "The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation."
+            "description": "Top Tutors Connect is a tutoring operations platform designed to help schools, districts, and academic programs efficiently connect students with qualified tutors."
           },
           {
             "title": "Web Platform - Marketplace - UI/UX",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "The platform manages the entire tutoring workflow, including onboarding tutors and students, matching, scheduling sessions, tracking attendance, and generating performance reports."
+          },
+           {
+            "title": "Top Tutors Connect",
+            "description": "It supports multiple stakeholders including administrators, coordinators, tutors, students, and parents, all working within one centralized system."
+          },
+          {
+            "title": "Web Platform - Marketplace - UI/UX",
+            "description": "The goal was to create a scalable and intelligent platform that simplifies tutoring program management while improving visibility into student progress and tutor performance."
           }
         ]
       },
@@ -8669,74 +9529,68 @@ export const INITIAL_PAGES = [
           {
             "title": "Tutoring programs often rely on spreadsheets, emails, and manual coordination to manage tutor assignments and schedules. As programs grow, managing students, tutors, and sessions becomes difficult and time-consuming.",
             "description": ""
+          },
+          {
+            "title": "Program administrators also need better visibility into attendance, tutor utilization, and student engagement to evaluate program success.",
+            "description": ""
           }
         ],
         "technicalChallenges": [
           {
-            "title": "The platform required a smart matching engine based on subject expertise, availability, and program requirements. Recurring sessions, multiple time zones, notifications, and large school-program data imports also required a scalable architecture.",
+            "title": "The system required a smart matching engine capable of pairing students with tutors based on subject expertise, availability, and program requirements.",
+            "description": ""
+          },
+          {
+            "title": "Handling recurring sessions, multiple time zones, notifications, and large data imports for school programs also required a scalable technical architecture.",
             "description": ""
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
-        "description": "",
-        "items": [
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
           {
-            "title": "Full-stack web application development",
-            "description": ""
+            "number": "01",
+            "title": "Intelligent Tutor Matching",
+            "description": "A rules-based engine automatically connects students with tutors based on subjects, grade levels, and availability."
           },
           {
-            "title": "Intelligent tutor-student matching engine",
-            "description": ""
+            "number": "02",
+            "title": "Scheduling & Session Management",
+            "description": "The platform allows coordinators to manage tutor availability, schedule sessions, and track attendance."
           },
           {
-            "title": "Scheduling and availability management",
-            "description": ""
+            "number": "03",
+            "title": "Communication & Notifications",
+            "description": "Automated reminders and notifications keep tutors, students, and coordinators informed through email and SMS."
           },
           {
-            "title": "Messaging and notification system",
-            "description": ""
+            "number": "04",
+            "title": "Dashboards & Reporting",
+            "description": "Interactive dashboards provide insights into tutor utilization, attendance rates, and overall program performance."
           },
           {
-            "title": "Reporting and analytics dashboards",
-            "description": ""
-          },
-          {
-            "title": "Bulk data import/export tools (CSV)",
-            "description": ""
-          },
-          {
-            "title": "Cloud and AI integrations",
-            "description": ""
-          }
-        ]
-      },
-      {
-        "__component": "sections.cs-capabilities",
-        "pill": "TECHNOLOGIES & TOOLS",
-        "headingPrefix": "Tools & ",
-        "headingSerif": "Technologies",
-        "description": "Technologies and working methods identified in the published case study.",
-        "items": [
-          {
+            "number": "05",
             "title": "Frontend",
-            "description": "Responsive and interactive user experience with seamless navigation."
+            "description": "The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation."
           },
           {
+            "number": "06",
             "title": "Backend",
-            "description": "Scalable server-side functionality for application workflows."
+            "description": "The backend powers the application with scalable, efficient, and real-time server-side functionality."
           },
           {
+            "number": "07",
             "title": "Database",
-            "description": "Secure and organized storage of application data."
+            "description": "The database ensures secure, reliable, and organized storage of all application data."
           },
           {
+            "number": "08",
             "title": "Integrations",
-            "description": "Connectivity for communication, automation, and external services."
+            "description": "Integrations enable smooth communication, automated workflows, and connectivity with external services."
           }
         ]
       },
@@ -8810,13 +9664,17 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "EcosTravel",
+        "headingPrefix": "Ecos Travel - ",
+        "headingSerif": "Travel Blog Website",
         "headingSuffix": "",
-        "description": "A travel blog platform designed to inspire readers with travel stories, photography, and adventure content through a modern, clean, and user-friendly website.",
+        "description": "Ecos Travel is a travel blog platform designed to inspire readers with engaging travel stories, photography, and adventure content, built with a modern, clean, and user-friendly design based on client references.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
+            {
+            "label": "CLIENT",
+            "value": "Ecos Travel"
+          },
           {
             "label": "INDUSTRY",
             "value": "Travel"
@@ -8833,11 +9691,11 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "EcosTravel",
-            "description": "Building custom, scalable WordPress websites tailored to business needs."
+            "description": "Ecos Travel is a travel blog platform created to inspire readers with travel experiences, adventure stories, photography, and motivational travel content."
           },
           {
             "title": "WordPress - Blog - SEO",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "The client provided three reference websites and wanted a new platform combining their best elements; our team designed and developed a modern, clean, and visually engaging site that is attractive and easy to navigate."
           }
         ]
       },
@@ -8848,39 +9706,62 @@ export const INITIAL_PAGES = [
         "headingSerif": "Growth",
         "businessChallenges": [
           {
-            "title": "The client needed a visually engaging travel blog to showcase stories and photography while keeping the reading experience clean and organized.",
+            "title": "TThe client wanted a visually appealing travel blog that could showcase inspiring stories and photography while maintaining a clean and organized structure for readers.",
             "description": ""
           }
         ],
         "technicalChallenges": [
           {
-            "title": "The site needed to combine elements from three reference websites into one cohesive experience while maintaining performance, usability, and scalability.",
+            "title": "The main challenge was combining design elements from multiple reference sites into a single cohesive design while maintaining performance, usability, and scalability.",
             "description": ""
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
-        "description": "",
-        "items": [
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
           {
-            "title": "WordPress Development",
+            "number": "01",
+            "title": "Custom Design And Layout Tailored To Travel Content",
             "description": ""
           },
           {
-            "title": "Web Design",
+            "number": "02",
+            "title": "Dynamic Blog Post Structure For Easy Content Publishing",
             "description": ""
           },
           {
-            "title": "SEO Optimization",
+            "number": "03",
+            "title": "SEO Optimization For Better Search Visibility",
             "description": ""
           },
           {
-            "title": "Page Speed Optimization",
+            "number": "04",
+            "title": "Page Speed Improvements For Smooth Browsing Experience",
             "description": ""
+          },
+          {
+            "number": "05",
+            "title": "Visually Engaging Design Elements For Storytelling",
+            "description": ""
+          },
+          {
+            "number": "06",
+            "title": "WordPress Developer",
+            "description": "Building custom, scalable WordPress websites tailored to business needs."
+          },
+          {
+            "number": "07",
+            "title": "Elementor",
+            "description": "Designing responsive, pixel-perfect layouts using Elementor."
+          },
+          {
+            "number": "08",
+            "title": "ACF (Advanced Custom Fields) / Manual Testing",
+            "description": "Using ACF to manage dynamic content efficiently and flexibly."
           }
         ]
       },
@@ -8969,13 +9850,16 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
-        "headingPrefix": "Digital Solution for",
-        "headingSerif": "RoverDent",
+        "headingPrefix": "RoverDent — AI-Powered Dental ",
+        "headingSerif": "Practice Management",
         "headingSuffix": "",
-        "description": "An intelligent dental practice management platform that unifies patient engagement, insurance management, billing, and communication for U.S. dental clinics, including the Zoe AI assistant.",
+        "description": "Walstar Technologies designed an intelligent platform unifying patient engagement, insurance management, billing, and communication for U.S. dental clinics , featuring Zoe, the AI assistant that never sleeps.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
-        "metaItems": [
+        "metaItems": [ {
+            "label": "CLIENT",
+            "value": "RoverDent"
+          },
           {
             "label": "INDUSTRY",
             "value": "Dental Practice Management"
@@ -8985,15 +9869,27 @@ export const INITIAL_PAGES = [
             "value": "North America, United States"
           },
           {
-            "label": "SERVICES",
-            "value": "Product UX Strategy | UI/UX Design | Workflow Automation"
+            "label": "CLIENT SINCE",
+            "value": "2024"
           }
         ],
         "clientOverviewCards": [
           {
             "title": "Web Development - E-Commerce",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "RoverDent is a modern dental practice management platform designed to streamline clinic operations through automation and centralized workflows."
+          },
+          {
+            "title": "Web Development - E-Commerce",
+            "description": "Many dental clinics rely on multiple systems to manage appointments, insurance verification, billing, treatment planning, and patient communication. This fragmented setup often leads to missed follow-ups, delayed payments, and increased administrative workload."
+          },{
+            "title": "Web Development - E-Commerce",
+            "description": "RoverDent solves this by bringing patient engagement, insurance management, billing, and communication into one unified platform."
+          },
+          {
+            "title": "Web Development - E-Commerce",
+            "description": "The system supports multiple roles within a clinic including front desk staff, dentists, billing teams, and practice owners. A key feature of the platform is Zoe, an AI-powered assistant that automates patient interactions across voice, SMS, email, and web chat."
           }
+
         ]
       },
       {
@@ -9015,47 +9911,88 @@ export const INITIAL_PAGES = [
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our",
-        "headingSerif": "Services",
-        "description": "",
-        "items": [
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding Back ",
+        "headingSerif": "Growth",
+        "businessChallenges": [
           {
-            "title": "Product UX strategy",
+            "title": "Dental clinics often struggled with low appointment confirmations due to missed reminders and delayed follow-ups.",
             "description": ""
           },
           {
-            "title": "End-to-end UI/UX design",
+            "title": "Revenue leakage was another issue caused by uncollected balances and limited visibility into insurance claims and payments.",
             "description": ""
           },
           {
-            "title": "Design system creation",
+            "title": "Clinics were also working with multiple disconnected tools for scheduling, billing, forms, and communication, which created inefficient workflows and increased workload for front desk teams.",
             "description": ""
           },
           {
-            "title": "Workflow optimization for front desk teams",
+            "title": "Practice owners lacked clear real-time insights into bookings, payments, and operational performance.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The platform needed to integrate multiple communication channels including SMS, Voice AI, Email, and Web Chat into one interface.",
             "description": ""
           },
           {
-            "title": "AI chat & voice assistant experience design",
+            "title": "Handling dental insurance data was also complex due to deductibles, coverage percentages, eligibility rules, and annual limits.",
             "description": ""
           },
           {
-            "title": "Insurance and billing dashboards",
+            "title": "The system required role-based workflows for different clinic teams as well as a flexible forms builder for patient intake and documentation.",
             "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Action-Driven Dashboard",
+            "description": "A centralized dashboard provides visibility into daily KPIs such as appointment confirmations, follow-ups, billing tasks, and form completions."
           },
           {
-            "title": "Treatment plan financial visualization",
-            "description": ""
+            "number": "02",
+            "title": "Patient 360 View",
+            "description": "The platform introduced a unified patient profile where staff can quickly access appointment history, insurance details, treatment plans, financial balances, and communication records."
           },
           {
-            "title": "Follow-up automation with Kanban workflow",
-            "description": ""
+            "number": "03",
+            "title": "AI Assistant - Zoe",
+            "description": "Zoe automates patient communication including appointment booking, reminders, insurance inquiries, and follow-ups across Voice, SMS, Email, and Web Chat."
           },
           {
-            "title": "Analytics and KPI dashboard design",
-            "description": ""
+            "number": "04",
+            "title": "Follow-Up Automation",
+            "description": "A Kanban-style workflow tracks patient interactions across stages like appointment requests, follow-ups, treatment planning, and payments."
+          },
+          {
+            "number": "05",
+            "title": "Forms & Billing Management",
+            "description": "Digital intake forms simplify patient documentation while financial dashboards clearly display insurance coverage, deductibles, treatment costs, and patient responsibility."
+          },
+          {
+            "number": "06",
+            "title": "Design",
+            "description": "Figma component-based design system, scalable UI grid and design tokens, and interactive prototypes."
+          },
+          {
+            "number": "07",
+            "title": "Research & Strategy",
+            "description": "Workflow mapping, role-based task analysis, and usability evaluation."
+          },
+          {
+            "number": "08",
+            "title": "Product Patterns",
+            "description": "KPI dashboards & Kanban workflow pipelines, financial data visualization, and conversational AI interface."
           }
         ]
       },
@@ -9088,24 +10025,24 @@ export const INITIAL_PAGES = [
         "description": "Project outcomes described in the published case study.",
         "items": [
           {
-            "value": "01",
-            "label": "Appointment Confirmations",
-            "description": "32% increase in appointment confirmations."
+            "value": "32%",
+            "label": "Increase In Appointment Confirmations",
+            "description": ""
           },
           {
-            "value": "02",
-            "label": "Follow-Up Workload",
-            "description": "45% reduction in manual follow-up workload."
+            "value": "45%",
+            "label": "Reduction In Manual Follow-Up Workload",
+            "description": ""
           },
           {
-            "value": "03",
-            "label": "Treatment Plan Acceptance",
-            "description": "28% increase in treatment plan acceptance."
+            "value": "28%",
+            "label": "Increase In Treatment Plan Acceptance",
+            "description": ""
           },
           {
-            "value": "04",
-            "label": "Pre-Visit Forms",
-            "description": "22% increase in pre-visit form completion."
+            "value": "22%",
+            "label": "Increase In Pre-Visit Form Completion",
+            "description": ""
           }
         ]
       },

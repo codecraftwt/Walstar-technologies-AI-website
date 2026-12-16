@@ -80,7 +80,12 @@ const DEFAULTS: CaseStudyDefaults = {
       {
         "icon": "briefcase",
         "title": "Business Challenges",
-        "description": "The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers."
+        "description": "• The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers.\n• The client wanted a clean and premium design that would highlight product quality while simplifying the customer decision-making process.\n• The shopping experience needed to reduce friction throughout the customer journey and encourage visitors to complete purchases."
+      },
+      {
+        "icon": "settings",
+        "title": "Technical Challenges",
+        "description": "• The store required high-quality product imagery and engaging content while maintaining fast loading speeds and excellent performance.\n• With the majority of users shopping via mobile devices, ensuring a smooth and responsive experience across all screen sizes was essential.\n• The client needed an easy-to-manage Shopify backend for updating products, collections, offers, and promotional content."
       }
     ]
   },
