@@ -240,14 +240,18 @@ export const PAGE_POPULATE = {
       'sections.cs-overview': {
         populate: ['image', 'metaItems', 'clientOverviewCards'],
       },
-      'sections.cs-challenges': true,
+      'sections.cs-challenges': {
+        populate: ['businessChallenges', 'technicalChallenges'],
+      },
       'sections.cs-solution': {
         populate: ['steps'],
       },
       'sections.cs-results': {
         populate: ['items'],
       },
-      'sections.cs-outcomes': true,
+      'sections.cs-outcomes': {
+        populate: ['businessImpact', 'technicalOutcomes'],
+      },
       'sections.cs-capabilities': {
         populate: ['items'],
       },

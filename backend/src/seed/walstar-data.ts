@@ -5884,8 +5884,42 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding\nBack ",
         "headingSerif": "Local Visibility",
-        "businessChallenges": " Low visibility in Google Maps and local search results\n Difficulty attracting nearby patients to the clinics\n Strong competition from established local clinics\n Limited inbound leads from organic traffic",
-        "technicalChallenges": " Poorly optimized Google Business Profile\n Inconsistent NAP (Name, Address, Phone) across the web\n Weak local SEO signals  reviews and citations\n Service pages not optimized for local search intent"
+        "businessChallenges": [
+          {
+            "title": "Low visibility in Google Maps and local search results",
+            "description": ""
+          },
+          {
+            "title": "Difficulty attracting nearby patients to the clinics",
+            "description": ""
+          },
+          {
+            "title": "Strong competition from established local clinics",
+            "description": ""
+          },
+          {
+            "title": "Limited inbound leads from organic traffic",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Poorly optimized Google Business Profile",
+            "description": ""
+          },
+          {
+            "title": "Inconsistent NAP (Name, Address, Phone) across the web",
+            "description": ""
+          },
+          {
+            "title": "Weak local SEO signals  reviews and citations",
+            "description": ""
+          },
+          {
+            "title": "Service pages not optimized for local search intent",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-solution",
@@ -6101,8 +6135,26 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding\nBack ",
         "headingSerif": "Visibility",
-        "businessChallenges": " Build SEO & Organic Traffic\n Establish AI Search Presence",
-        "technicalChallenges": " Cut Meta Ads CPA:  ? \n Stand Up a Profitable Google Ads Funnel"
+        "businessChallenges": [
+          {
+            "title": "Build SEO & Organic Traffic",
+            "description": ""
+          },
+          {
+            "title": "Establish AI Search Presence",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Cut Meta Ads CPA",
+            "description": "?"
+          },
+          {
+            "title": "Stand Up a Profitable Google Ads Funnel",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-solution",
@@ -6244,7 +6296,7 @@ export const INITIAL_PAGES = [
         "headingPrefix": "Terra Bella ",
         "headingSerif": "Flowers",
         "headingSuffix": "",
-        "description": "Terra Bella Flowers is an online floral business specializing in premium flower arrangements for various gifting occasions, including birthdays, anniversaries, and everyday celebrations.\nThe business depends largely on paid advertising to generate customer demand, particularly during high-demand gifting periods such as Valentines Day, birthdays, and anniversaries. As a result, Google Ads plays a crucial role in driving traffic, customer purchases, and overall revenue.",
+        "description": "  Terra Bella Flowers is an online floral brand offering premium flower arrangements for special occasions, including birthdays, anniversaries, and everyday gifting.\nThe Business primarily relies on paid advertising to attract customers and drive sales, particularly during seasonal and high-demand gifting periods such as Valentine's Day, birthdays, and anniversaries. Consequently, Google Ads serves as a key channel for generating website traffic, increasing purchases, and driving revenue.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
@@ -6281,102 +6333,124 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Challenges Behind ",
         "headingSerif": "Growth",
-        "businessChallenges": "Build a scalable ad funnel\nStructured campaigns and ad groups that could grow with demand.\n\nAlign ads with user intent\nMatched messaging and offers to each stage of the buyer journey.\n\nContinuous testing\nOngoing experimentation across creatives and audience segments.\n\nData-driven optimization\nWeekly performance reviews guided every budget and bid decision.",
-        "technicalChallenges": "Inconsistent ROAS\nReturn on ad spend fluctuated sharply from week to week, making budget planning difficult.\n\nRising Cost per Acquisition\nCPA crept upward as competition for floral & gifting keywords intensified.\n\nNo Structured Funnel\nCampaigns targeted all users the same way, with no clear path from awareness to purchase.\n\nLimited Scalability\nWithout a repeatable structure, the account couldnt scale spend without eroding efficiency."
+        "businessChallenges": [
+          {
+            "title": "Build a scalable ad funnel",
+            "description": "Structured campaigns and ad groups that could grow with demand."
+          },
+          {
+            "title": "Align ads with user intent",
+            "description": "Matched messaging and offers to each stage of the buyer journey."
+          },
+          {
+            "title": "Continuous testing",
+            "description": "Ongoing experimentation across creatives and audience segments."
+          },
+          {
+            "title": "Data-driven optimization",
+            "description": "Weekly performance reviews guided every budget and bid decision."
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Inconsistent ROAS",
+            "description": "Return on ad spend fluctuated sharply from week to week, making budget planning difficult."
+          },
+          {
+            "title": "Rising Cost per Acquisition",
+            "description": "CPA crept upward as competition for floral & gifting keywords intensified."
+          },
+          {
+            "title": "No Structured Funnel",
+            "description": "Campaigns targeted all users the same way, with no clear path from awareness to purchase."
+          },
+          {
+            "title": "Limited Scalability",
+            "description": "Without a repeatable structure, the account couldnt scale spend without eroding efficiency."
+          }
+        ]
       },
       {
         "__component": "sections.cs-solution",
-        "pill": "SOLUTION",
-        "headingPrefix": "A Full-Funnel ",
-        "headingSerif": "Growth Strategy",
+        "pill": "SOLUTION & TECHNOLOGIES",
+        "headingPrefix": "Full-Funnel Google Ads & ",
+        "headingSerif": "Analytics Execution",
         "steps": [
           {
             "number": "01",
             "title": "Awareness",
-            "description": "Broad-reach campaigns introducing Terra Bella Flowers to new, relevant audiences."
+            "description": "Built top-of-funnel campaigns to introduce Terra Bella Flowers to new floral gifting audiences."
           },
           {
             "number": "02",
-            "title": "Consideration &\nRetargeting",
-            "description": "Nurturing engaged visitors with tailored messaging and remarketing."
+            "title": "Consideration & Retargeting",
+            "description": "Re-engaged browsers and cart abandoners with tailored messaging across gifting occasions."
           },
           {
             "number": "03",
-            "title": "High-Intent\nConversions",
-            "description": "Capturing ready-to-buy shoppers with strong offers and clear CTAs."
+            "title": "High-Intent Conversions",
+            "description": "Captured ready-to-buy shoppers searching for premium flower arrangements and occasion gifting."
+          },
+          {
+            "number": "04",
+            "title": "Google Ads",
+            "description": "Creating and optimizing targeted Google Ads campaigns to drive qualified traffic, leads, and conversions."
+          },
+          {
+            "number": "05",
+            "title": "Google Analytics",
+            "description": "Tracking website performance, user behavior, traffic sources, and conversions using Google Analytics."
+          },
+          {
+            "number": "06",
+            "title": "Google Tag Manager",
+            "description": "Managing tracking tags, events, and conversion scripts efficiently through Google Tag Manager without frequent code changes."
           }
         ]
       },
       {
         "__component": "sections.cs-results",
-        "pill": "TECHNOLOGIES & RESULTS",
-        "headingPrefix": "Driving Growth Through ",
+        "pill": "RESULTS",
+        "headingPrefix": "Measurable Impact & ",
         "headingSerif": "Performance",
         "description": "By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.",
         "items": [
           {
-            "value": "01",
-            "label": "Google Ads",
-            "description": "Creating and optimizing targeted Google Ads campaigns to drive qualified traffic, leads, and conversions."
+            "value": "$224",
+            "label": "AD Spend",
+            "description": "A highly optimized campaign structure allowed the brand to generate meaningful sales."
           },
           {
-            "value": "02",
-            "label": "Google Analytics",
-            "description": "Tracking website performance, user behavior, traffic sources, and conversions using Google Analytics."
+            "value": "5,378.80%",
+            "label": "Actual ROAS",
+            "description": "The campaigns produced an outstanding return on advertising investment, demonstrating the impact of stronger targeting."
           },
           {
-            "value": "03",
-            "label": "Google Tag Manager",
-            "description": "Managing tracking tags, events, and conversion scripts efficiently through Google Tag Manager without frequent code changes."
+            "value": "71",
+            "label": "Purchases / Sales",
+            "description": "The strategy successfully converted high-intent shoppers into paying customers, generating consistent purchase activity."
           },
           {
-            "value": "04",
-            "label": "$224  Ad Spend",
-            "description": "Total advertising spend."
-          },
-          {
-            "value": "05",
-            "label": "5,378.80%  Actual ROAS",
-            "description": "Achieved actual return on ad spend."
-          },
-          {
-            "value": "06",
-            "label": "71  Purchases / Sales",
-            "description": "Total purchases and sales generated."
-          },
-          {
-            "value": "07",
-            "label": "$12K  Conversion Value",
-            "description": "Total conversion value generated."
-          },
-          {
-            "value": "08",
-            "label": "Significant Increase in Purchase Volume & Sales",
-            "description": "Significant increase in purchase volume and sales."
-          },
-          {
-            "value": "09",
-            "label": "Improved Conversion Value",
-            "description": "Improved conversion value, last 6 months vs. previous."
-          },
-          {
-            "value": "010",
-            "label": "Higher ROAS",
-            "description": "Higher ROAS driven by structured funnel targeting."
-          },
-          {
-            "value": "011",
-            "label": "Reduced Cost per Acquisition",
-            "description": "Reduced cost per acquisition (CPA)."
-          },
-          {
-            "value": "012",
-            "label": "Consistent, Scalable Performance",
-            "description": "More consistent, scalable performance month over month."
+            "value": "$12K",
+            "label": "Conversion Value",
+            "description": "Optimized campaigns generated approximately $12,000 in attributed conversion value, turning a small advertising investment."
           }
         ]
       },
       {
+        "__component": "sections.cs-capabilities",
+        "pill": "KEY CAPABILITIES",
+        "headingPrefix": "A Scalable, ",
+        "headingSerif": "High-ROAS Growth Engine.",
+        "description": "By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers' campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.",
+        "items": [
+          { "title": "Significant increase in purchase volume & sales", "description": "" },
+          { "title": "Improved conversion value, last 6 months vs. previous", "description": "" },
+          { "title": "Higher ROAS driven by structured funnel targeting", "description": "" },
+          { "title": "Reduced Cost per Acquisition (CPA)", "description": "" },
+          { "title": "More consistent, scalable performance month over month", "description": "" }
+        ]
+      },      {
         "__component": "sections.svc-cta",
         "pill": "LET'S TALK",
         "headingPrefix": "Let's Build Your ",
@@ -6458,8 +6532,58 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Challenges Behind ",
         "headingSerif": "Organic Growth",
-        "businessChallenges": "Low visibility for non-branded skincare keywords\nHeavy reliance on paid traffic\nLow organic customer acquisition\nLimited authority in competitive skincare niches\nNeed to build customer trust through educational content\nIncrease organic visibility and qualified website traffic",
-        "technicalChallenges": "Poor rankings for relevant non-branded keywords\nLimited topical coverage across key skincare categories\nOn-page SEO optimization gaps\nWeak internal linking and website content structure\nTechnical SEO and crawlability improvements required\nLimited search-engine accessibility and indexation opportunities"
+        "businessChallenges": [
+          {
+            "title": "Low visibility for non-branded skincare keywords",
+            "description": ""
+          },
+          {
+            "title": "Heavy reliance on paid traffic",
+            "description": ""
+          },
+          {
+            "title": "Low organic customer acquisition",
+            "description": ""
+          },
+          {
+            "title": "Limited authority in competitive skincare niches",
+            "description": ""
+          },
+          {
+            "title": "Need to build customer trust through educational content",
+            "description": ""
+          },
+          {
+            "title": "Increase organic visibility and qualified website traffic",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Poor rankings for relevant non-branded keywords",
+            "description": ""
+          },
+          {
+            "title": "Limited topical coverage across key skincare categories",
+            "description": ""
+          },
+          {
+            "title": "On-page SEO optimization gaps",
+            "description": ""
+          },
+          {
+            "title": "Weak internal linking and website content structure",
+            "description": ""
+          },
+          {
+            "title": "Technical SEO and crawlability improvements required",
+            "description": ""
+          },
+          {
+            "title": "Limited search-engine accessibility and indexation opportunities",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-solution",
@@ -6533,8 +6657,58 @@ export const INITIAL_PAGES = [
         "pill": "PROJECT OUTCOMES",
         "headingPrefix": "Business Impact & ",
         "headingSerif": "Technical Outcomes",
-        "businessImpact": "Strong organic traffic growth over 12 months\nIncreased visibility for non-branded skincare searches\nMore keywords achieving Google Page 1 rankings\nConsistent organic traffic from educational blog content\nImproved brand visibility across search and AI-powered answers\nReduced dependency on paid traffic through sustainable organic growth",
-        "technicalOutcomes": "Expanded keyword and topical coverage across skincare queries\nOptimized blog content for SEO and AEO\nImproved internal linking and content structure\nStrengthened on-page SEO across targeted pages\nImproved crawlability, indexing, and search visibility\nBuilt content structured for better AI search visibility"
+        "businessImpact": [
+          {
+            "title": "Strong organic traffic growth over 12 months",
+            "description": ""
+          },
+          {
+            "title": "Increased visibility for non-branded skincare searches",
+            "description": ""
+          },
+          {
+            "title": "More keywords achieving Google Page 1 rankings",
+            "description": ""
+          },
+          {
+            "title": "Consistent organic traffic from educational blog content",
+            "description": ""
+          },
+          {
+            "title": "Improved brand visibility across search and AI-powered answers",
+            "description": ""
+          },
+          {
+            "title": "Reduced dependency on paid traffic through sustainable organic growth",
+            "description": ""
+          }
+        ],
+        "technicalOutcomes": [
+          {
+            "title": "Expanded keyword and topical coverage across skincare queries",
+            "description": ""
+          },
+          {
+            "title": "Optimized blog content for SEO and AEO",
+            "description": ""
+          },
+          {
+            "title": "Improved internal linking and content structure",
+            "description": ""
+          },
+          {
+            "title": "Strengthened on-page SEO across targeted pages",
+            "description": ""
+          },
+          {
+            "title": "Improved crawlability, indexing, and search visibility",
+            "description": ""
+          },
+          {
+            "title": "Built content structured for better AI search visibility",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-capabilities",
@@ -6611,9 +6785,9 @@ export const INITIAL_PAGES = [
         "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Jockey Australia ",
-        "headingSerif": "E-commerce Revamp",
+        "headingSerif": "E-commerce Revamp & Mother’s Day Campaign",
         "headingSuffix": "",
-        "description": "Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.",
+        "description": "Jockey Australia is a well-established innerwear and lifestyle apparel brand catering to customers throughout Australia and New Zealand. It offers high-quality, comfort-driven products while prioritizing product excellence, everyday comfort, and a seamless, modern online shopping experience.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "",
         "metaItems": [
@@ -6658,16 +6832,128 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Challenges Behind ",
         "headingSerif": "The Revamp",
-        "businessChallenges": "Migrate from Magento to Shopify smoothly without impacting SEO rankings\nImprove customer engagement and shopping experience\nIncrease campaign visibility and seasonal conversions\nDeliver a premium mobile-first experience\nImprove product discoverability and navigation\nSupport scalable campaign launches and promotional activities\nCreate an emotionally engaging Mother's Day campaign landing experience aligned with the brand's premium identity",
-        "technicalChallenges": "Slow mobile loading speed\nInconsistent responsiveness across devices\nSEO migration and ranking preservation during Magento-to-Shopify transition\nPoor collection organization and navigation flow\nPerformance bottlenecks affecting engagement\nComplex management of campaigns and collections in the previous Magento setup\nBuild a scalable Shopify solution while maintaining existing search rankings and improving speed, usability, and digital performance"
+        "businessChallenges": [
+          {
+            "title": "Migrate from Magento to Shopify smoothly without impacting SEO rankings",
+            "description": ""
+          },
+          {
+            "title": "Improve customer engagement and shopping experience",
+            "description": ""
+          },
+          {
+            "title": "Increase campaign visibility and seasonal conversions",
+            "description": ""
+          },
+          {
+            "title": "Deliver a premium mobile-first experience",
+            "description": ""
+          },
+          {
+            "title": "Improve product discoverability and navigation",
+            "description": ""
+          },
+          {
+            "title": "Support scalable campaign launches and promotional activities",
+            "description": ""
+          },
+          {
+            "title": "The Mother’s Day campaign also required an emotionally engaging landing experience aligned with the brand’s premium identity.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Slow mobile loading speed",
+            "description": ""
+          },
+          {
+            "title": "Inconsistent responsiveness across devices",
+            "description": ""
+          },
+          {
+            "title": "SEO migration and ranking preservation during Magento-to-Shopify transition",
+            "description": ""
+          },
+          {
+            "title": "Poor collection organization and navigation flow",
+            "description": ""
+          },
+          {
+            "title": "Performance bottlenecks affecting engagement",
+            "description": ""
+          },
+          {
+            "title": "Complex management of campaigns and collections in the previous Magento setup",
+            "description": ""
+          },
+          {
+            "title": "The business required a scalable Shopify solution capable of maintaining existing search rankings while improving website speed, usability, scalability, and overall digital performance.",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-outcomes",
         "pill": "RESULTS",
         "headingPrefix": "Delivering Measurable ",
         "headingSerif": "Results",
-        "businessImpact": "Successful migration from Magento to Shopify without losing SEO rankings\nImproved mobile shopping experience\nBetter campaign engagement and visibility\nEnhanced customer browsing experience\nStronger premium digital presentation\nImproved product discoverability",
-        "technicalOutcomes": "Faster website performance\nImproved responsiveness across devices\nPreserved search engine rankings after migration\nEnhanced SEO structure and indexing\nOptimized Core Web Vitals\nBetter scalability for future campaigns\nResolution of multiple technical website issues"
+        "businessImpact": [
+          {
+            "title": "Successful migration from Magento to Shopify without losing SEO rankings",
+            "description": ""
+          },
+          {
+            "title": "Improved mobile shopping experience",
+            "description": ""
+          },
+          {
+            "title": "Better campaign engagement and visibility",
+            "description": ""
+          },
+          {
+            "title": "Enhanced customer browsing experience",
+            "description": ""
+          },
+          {
+            "title": "Stronger premium digital presentation",
+            "description": ""
+          },
+          {
+            "title": "Improved product discoverability",
+            "description": ""
+          }
+        ],
+        "technicalOutcomes": [
+          {
+            "title": "Faster website performance",
+            "description": ""
+          },
+          {
+            "title": "Improved responsiveness across devices",
+            "description": ""
+          },
+          {
+            "title": "Preserved search engine rankings after migration",
+            "description": ""
+          },
+          {
+            "title": "Enhanced SEO structure and indexing",
+            "description": ""
+          },
+          {
+            "title": "Optimized Core Web Vitals",
+            "description": ""
+          },
+          {
+            "title": "Better scalability for future campaigns",
+            "description": ""
+          },
+          {
+            "title": "Resolution of multiple technical website issues",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-platform",
@@ -6704,7 +6990,7 @@ export const INITIAL_PAGES = [
         "pill": "KEY CAPABILITIES",
         "headingPrefix": "What Fix Web Issue ",
         "headingSerif": "Delivers",
-        "description": "Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.",
+        "description": "Fix Web Issue is a website optimization and performance platform developed by Walstar Technologies to help businesses improve website speed, SEO performance, responsiveness, and user experience during website revamps and platform migrations, including Magento-to-Shopify migrations without affecting existing SEO rankings.",
         "items": [
           {
             "title": "Website Speed Optimization",
@@ -6813,8 +7099,46 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Challenges Behind ",
         "headingSerif": "Conversion",
-        "businessChallenges": "The website needed to explain a specialized financial product to both ophthalmology operators and business decision-makers in a concise way.\nThe messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.\nThe site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.\nMultiple proof points and calls-to-action needed to be organized without making the experience feel crowded.\nThe website needed to work seamlessly across desktop and mobile devices while remaining easy to update.",
-        "technicalChallenges": "Structuring complex product information into a simple, scannable user journey.\nCreating consistent responsive layouts across content sections, metrics, cards, navigation, and calls-to-action.\nMaintaining visual consistency while presenting multiple quantitative proof points such as approval rates, $0-down options, and longer payment terms.\nBuilding a flexible page structure that allows the client to update content and expand the platform story over time."
+        "businessChallenges": [
+          {
+            "title": "The website needed to explain a specialized financial product to both ophthalmology operators and business decision-makers in a concise way.",
+            "description": ""
+          },
+          {
+            "title": "The messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.",
+            "description": ""
+          },
+          {
+            "title": "The site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.",
+            "description": ""
+          },
+          {
+            "title": "Multiple proof points and calls-to-action needed to be organized without making the experience feel crowded.",
+            "description": ""
+          },
+          {
+            "title": "The website needed to work seamlessly across desktop and mobile devices while remaining easy to update.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Structuring complex product information into a simple, scannable user journey.",
+            "description": ""
+          },
+          {
+            "title": "Creating consistent responsive layouts across content sections, metrics, cards, navigation, and calls-to-action.",
+            "description": ""
+          },
+          {
+            "title": "Maintaining visual consistency while presenting multiple quantitative proof points such as approval rates, $0-down options, and longer payment terms.",
+            "description": ""
+          },
+          {
+            "title": "Building a flexible page structure that allows the client to update content and expand the platform story over time.",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-solution",
@@ -6841,23 +7165,19 @@ export const INITIAL_PAGES = [
       },
       {
         "__component": "sections.cs-capabilities",
-        "pill": "TECHNOLOGIES & TOOLS",
-        "headingPrefix": "Technology ",
-        "headingSerif": "Stack",
+        "pill": "KEY WEBSITE HIGHLIGHTS",
+        "headingPrefix": "Patient Financing ",
+        "headingSerif": "Advantages",
         "description": "",
         "items": [
-          {
-            "title": "WordPress",
-            "description": "Flexible CMS foundation for managing and expanding the website."
-          },
-          {
-            "title": "Elementor",
-            "description": "Responsive page construction and visual content management."
-          },
-          {
-            "title": "HTML / CSS / JavaScript",
-            "description": "Custom front-end enhancements and styling where required."
-          }
+          { "title": "~95% approval messaging", "description": "" },
+          { "title": "$0 down for qualified applicants", "description": "" },
+          { "title": "No-interest options", "description": "" },
+          { "title": "Lower merchant fees", "description": "" },
+          { "title": "Fast application and instant decision positioning", "description": "" },
+          { "title": "Payment terms up to five years", "description": "" },
+          { "title": "Ophthalmology-specific positioning", "description": "" },
+          { "title": "Demo-focused conversion path", "description": "" }
         ]
       },
       {
@@ -6948,7 +7268,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-{
+  {
     "title": "Fred.ai",
     "slug": "fred-ai-ai-strategy-automation-website",
     "caseStudyLayout": "layout_2",
@@ -6957,7 +7277,7 @@ export const INITIAL_PAGES = [
     "order": 24,
     "seo": {
       "metaTitle": "Fred.ai Case Study | Walstar Technologies",
-      "metaDescription": "Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems."
+      "metaDescription": "FRED.ai is an AI strategy and automation consultancy helping small and medium-sized businesses identify, implement, and scale practical AI solutions. The platform was designed to communicate expertise, simplify complex AI concepts, and generate qualified consultations from business owners looking to improve efficiency, reduce operational costs, and prepare for future growth."
     },
     "sections": [
       {
@@ -6979,7 +7299,7 @@ export const INITIAL_PAGES = [
         "headingPrefix": "Digital Solution for\n",
         "headingSerif": "Fred.ai",
         "headingSuffix": "",
-        "description": "Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.",
+        "description": "FRED.ai is an AI strategy and automation consultancy helping small and medium-sized businesses identify, implement, and scale practical AI solutions. The platform was designed to communicate expertise, simplify complex AI concepts, and generate qualified consultations from business owners looking to improve efficiency, reduce operational costs, and prepare for future growth.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
@@ -7003,11 +7323,11 @@ export const INITIAL_PAGES = [
         "clientOverviewCards": [
           {
             "title": "Fred.ai",
-            "description": "Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems."
+            "description": "FRED.ai helps small businesses understand where AI can create measurable business value through strategic audits, AI roadmaps, workflow automation, and ongoing support. The company focuses on practical implementation rather than technology hype, enabling businesses to make informed decisions about AI adoption.."
           },
           {
             "title": "Web Design  AI Strategy  Development",
-            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+            "description": "The objective was to create a modern digital platform that clearly communicates AI consulting services, builds trust with business owners, and converts visitors into consultation bookings through a clear, professional, and conversion-focused user experience."
           }
         ]
       },
@@ -7016,8 +7336,42 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding\nBack ",
         "headingSerif": "Growth",
-        "businessChallenges": " Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n Brand Positioning\n SEO Optimization",
-        "technicalChallenges": " CMS Implementation\n Performance Optimization\n Simplify complex AI concepts for non-technical business owners."
+        "businessChallenges": [
+          {
+            "title": "Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...",
+            "description": ""
+          },
+          {
+            "title": "Simplify complex AI concepts for non-technical business owners.",
+            "description": ""
+          },
+          {
+            "title": "Clearly communicate the value of AI strategy before implementation.",
+            "description": ""
+          },
+          {
+            "title": "Create trust through transparent messaging and clear service offerings.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "Build a fast and modern website that reflects innovation.",
+            "description": ""
+          },
+          {
+            "title": "Structure multiple AI services into an easy-to-navigate experience.",
+            "description": ""
+          },
+          {
+            "title": "Create scalable content management for future insights and case studies.",
+            "description": ""
+          },
+          {
+            "title": "Optimize performance while maintaining engaging visual design.",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-solution",
@@ -7027,107 +7381,67 @@ export const INITIAL_PAGES = [
         "steps": [
           {
             "number": "01",
-            "title": "Discovery &\nAudit",
-            "description": "Implemented a flexible content management structure for services, insights, FAQs, and future case studies."
+            "title": "Strategic Website Architecture",
+            "description": "Designed a content structure that guides visitors through AI opportunities, implementation processes, and business outcomes."
           },
           {
             "number": "02",
-            "title": "UX & Architecture\nPlanning",
-            "description": "Results Stronger Brand Authority Established a professional digital presence that positions FRED.ai as a trusted AI strategy partner. Improved User Engagement Created a streamlined user experience that simplifies complex topics and increases visitor interac..."
+            "title": "Modern Framer Development",
+            "description": "Developed a high-performance website in Framer with responsive layouts, smooth interactions, and optimized loading speeds."
           },
           {
             "number": "03",
-            "title": "Design &\nBranding",
-            "description": "Business Name"
+            "title": "Conversion-Focused User Experience",
+            "description": "Created clear consultation pathways, trust-building content sections, and compelling calls-to-action to encourage lead generation."
           },
           {
             "number": "04",
-            "title": "Core\nDevelopment",
-            "description": "Service Required Select Services Wordpress Shopify"
+            "title": "Scalable CMS Structure",
+            "description": "Implemented a flexible content framework to support future articles, insights, client success stories, and service updates."
           },
           {
             "number": "05",
-            "title": "SEO & Speed\nOptimization",
-            "description": "Project details"
+            "title": "SEO & Performance Optimization",
+            "description": "Optimized technical SEO, metadata, and page performance to improve visibility and user engagement."
           },
           {
             "number": "06",
-            "title": "QA & Launch\nSupport",
-            "description": "Conducted thorough cross-device testing and ensured a smooth production rollout."
+            "title": "Framer Development",
+            "description": "Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems."
+          },
+          {
+            "number": "07",
+            "title": "Framer CMS",
+            "description": "Implemented a flexible content management structure for services, insights, FAQs, and future case studies."
           }
         ]
       },
       {
-        "__component": "sections.cs-capabilities",
-        "pill": "KEY CAPABILITIES",
-        "headingPrefix": "What the Project ",
-        "headingSerif": "Delivers",
-        "description": "The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.",
-        "items": [
-          {
-            "title": "Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strate...",
-            "description": ""
-          },
-          {
-            "title": "Brand Positioning",
-            "description": ""
-          },
-          {
-            "title": "SEO Optimization",
-            "description": ""
-          },
-          {
-            "title": "CMS Implementation",
-            "description": ""
-          },
-          {
-            "title": "Performance Optimization",
-            "description": ""
-          },
-          {
-            "title": "Simplify complex AI concepts for non-technical business owners.",
-            "description": ""
-          },
-          {
-            "title": "Client Overview",
-            "description": ""
-          },
-          {
-            "title": "Business Challenges",
-            "description": ""
-          }
-        ]
-      },
-      {
-        "__component": "sections.cs-capabilities",
-        "pill": "SERVICES WE DELIVERED",
-        "headingPrefix": "Our ",
-        "headingSerif": "Services",
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "Results & ",
+        "headingSerif": "Impact",
         "description": "",
         "items": [
           {
-            "title": "Framer Website Development",
-            "description": "Development of a modern, responsive website using Framer."
+            "value": "01",
+            "title": "Stronger Brand Authority",
+            "description": "Established a professional digital presence that positions FRED.ai as a trusted AI strategy partner."
           },
           {
-            "title": "UI/UX Design",
-            "description": "User interface and experience design focused on usability and clear navigation."
+            "value": "02",
+            "title": "Improved User Engagement",
+            "description": "Created a streamlined user experience that simplifies complex topics and increases visitor interaction."
           },
           {
-            "title": "Brand Positioning",
-            "description": "Establishing a clear digital brand identity and positioning for FRED.ai."
+            "value": "03",
+            "title": "Enhanced Lead Generation",
+            "description": "Implemented clear consultation booking flows that support business inquiry growth."
           },
           {
-            "title": "SEO Optimization",
-            "description": "Search engine optimization to improve website visibility."
-          },
-          {
-            "title": "CMS Implementation",
-            "description": "Implementation of a content management structure for website content."
-          },
-          {
-            "title": "Performance Optimization",
-            "description": "Website performance optimization for a faster browsing experience."
+            "value": "04",
+            "title": "Scalable Digital Foundation",
+            "description": "Delivered a future-ready website capable of supporting ongoing content, service expansion, and business growth."
           }
         ]
       },
@@ -7144,7 +7458,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-{
+ {
     "title": "AlcoEaze",
     "slug": "building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand",
     "caseStudyLayout": "layout_2",
@@ -7175,7 +7489,7 @@ export const INITIAL_PAGES = [
         "headingPrefix": "Digital Solution for",
         "headingSerif": "AlcoEaze",
         "headingSuffix": "",
-        "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention.",
+        "description": "We partnered with AlcoEaze to build a conversion-focused Shopify store that effectively communicates the brand’s unique value proposition while creating a seamless customer experience. The goal was to showcase AlcoEaze’s hangover recovery gummies, educate customers on the science-backed ingredients, and establish a scalable e-commerce platform designed for long-term growth.",
         "ctaLabel": "Visit the website ↗",
         "ctaHref": "#footer-consultation",
         "metaItems": [
@@ -7208,8 +7522,13 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "businessChallenges": "Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.",
-        "technicalChallenges": ""
+        "businessChallenges": [
+          {
+            "title": "Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": []
       },
       {
         "__component": "sections.cs-capabilities",
@@ -7447,8 +7766,13 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "businessChallenges": "The brand's multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors.",
-        "technicalChallenges": ""
+        "businessChallenges": [
+          {
+            "title": "The brand's multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": []
       },
       {
         "__component": "sections.cs-capabilities",
@@ -7552,8 +7876,13 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "businessChallenges": "The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers.",
-        "technicalChallenges": ""
+        "businessChallenges": [
+          {
+            "title": "The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": []
       },
       {
         "__component": "sections.cs-capabilities",
@@ -8226,8 +8555,13 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "businessChallenges": "The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront.",
-        "technicalChallenges": ""
+        "businessChallenges": [
+          {
+            "title": "The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": []
       },
       {
         "__component": "sections.cs-capabilities",
@@ -8331,8 +8665,18 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "businessChallenges": "Tutoring programs often rely on spreadsheets, emails, and manual coordination to manage tutor assignments and schedules. As programs grow, managing students, tutors, and sessions becomes difficult and time-consuming.",
-        "technicalChallenges": "The platform required a smart matching engine based on subject expertise, availability, and program requirements. Recurring sessions, multiple time zones, notifications, and large school-program data imports also required a scalable architecture."
+        "businessChallenges": [
+          {
+            "title": "Tutoring programs often rely on spreadsheets, emails, and manual coordination to manage tutor assignments and schedules. As programs grow, managing students, tutors, and sessions becomes difficult and time-consuming.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The platform required a smart matching engine based on subject expertise, availability, and program requirements. Recurring sessions, multiple time zones, notifications, and large school-program data imports also required a scalable architecture.",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-capabilities",
@@ -8502,8 +8846,18 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "businessChallenges": "The client needed a visually engaging travel blog to showcase stories and photography while keeping the reading experience clean and organized.",
-        "technicalChallenges": "The site needed to combine elements from three reference websites into one cohesive experience while maintaining performance, usability, and scalability."
+        "businessChallenges": [
+          {
+            "title": "The client needed a visually engaging travel blog to showcase stories and photography while keeping the reading experience clean and organized.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The site needed to combine elements from three reference websites into one cohesive experience while maintaining performance, usability, and scalability.",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-capabilities",
@@ -8647,8 +9001,18 @@ export const INITIAL_PAGES = [
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "businessChallenges": "Dental clinics often face low appointment confirmations, revenue leakage, disconnected tools for scheduling and billing, and limited real-time visibility into bookings, payments, and operational performance.",
-        "technicalChallenges": "The platform needed to unify SMS, voice AI, email, and web chat; handle complex dental insurance rules; and support role-based workflows and flexible patient intake forms."
+        "businessChallenges": [
+          {
+            "title": "Dental clinics often face low appointment confirmations, revenue leakage, disconnected tools for scheduling and billing, and limited real-time visibility into bookings, payments, and operational performance.",
+            "description": ""
+          }
+        ],
+        "technicalChallenges": [
+          {
+            "title": "The platform needed to unify SMS, voice AI, email, and web chat; handle complex dental insurance rules; and support role-based workflows and flexible patient intake forms.",
+            "description": ""
+          }
+        ]
       },
       {
         "__component": "sections.cs-capabilities",

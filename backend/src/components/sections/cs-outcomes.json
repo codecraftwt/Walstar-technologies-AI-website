@@ -6,7 +6,15 @@
     "pill": { "type": "string", "default": "PROJECT OUTCOMES" },
     "headingPrefix": { "type": "string", "default": "Business Impact & " },
     "headingSerif": { "type": "string", "default": "Technical Outcomes" },
-    "businessImpact": { "type": "text" },
-    "technicalOutcomes": { "type": "text" }
+    "businessImpact": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.outcome-item"
+    },
+    "technicalOutcomes": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.outcome-item"
+    }
   }
 }

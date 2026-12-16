@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_case_study_challenge_items",
+  "info": { "displayName": "Case Study Challenge Item", "icon": "alertTriangle" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}

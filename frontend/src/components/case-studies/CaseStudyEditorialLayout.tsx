@@ -62,6 +62,30 @@ export interface CaseStudyEditorialProps {
   ctaSection: SvcCtaSection;
 }
 
+function renderChallengePoint(text: string) {
+  const nlIdx = text.indexOf('\n');
+  if (nlIdx > 0) {
+    const heading = text.slice(0, nlIdx).trim();
+    const desc = text.slice(nlIdx + 1).trim();
+    return (
+      <span>
+        <strong className="block font-semibold text-[#0b1d36]">{heading}</strong>
+        {desc ? <span className="mt-0.5 block text-[#4c5468]">{desc}</span> : null}
+      </span>
+    );
+  }
+  const colonMatch = text.match(/^([^:]{2,60}):\s+(.+)$/);
+  if (colonMatch) {
+    return (
+      <span>
+        <strong className="font-semibold text-[#0b1d36]">{colonMatch[1]}: </strong>
+        <span>{colonMatch[2]}</span>
+      </span>
+    );
+  }
+  return <span>{text}</span>;
+}
+
 export function CaseStudyEditorialLayout({
   data,
   heroSection,
@@ -98,6 +122,7 @@ export function CaseStudyEditorialLayout({
   const hasOutcomes = businessOutcomes.length > 0 || technicalOutcomes.length > 0;
   const hasHighlights = Boolean(highlightsSection && highlightsSection.items.length > 0);
   const hasCapabilities = capabilitiesList.length > 0 || capabilitiesSummary.trim().length > 0;
+  const hasPlatform = Boolean(platformSection);
 
   const toTitleCase = (str: string) =>
     str
@@ -114,6 +139,9 @@ export function CaseStudyEditorialLayout({
       ? [{ id: 'highlights', label: toTitleCase(highlightsSection?.pill || 'Key Highlights') }]
       : []),
     ...(hasCapabilities ? [{ id: 'capabilities', label: 'Key Capabilities & Outcomes' }] : []),
+    ...(hasPlatform
+      ? [{ id: 'platform', label: toTitleCase(platformSection?.pill || 'About the Platform') }]
+      : []),
   ];
 
   useEffect(() => {
@@ -273,7 +301,7 @@ export function CaseStudyEditorialLayout({
                     {businessChallenges.map((c, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E96D01]" />
-                        <span>{c}</span>
+                        {renderChallengePoint(c)}
                       </li>
                     ))}
                   </ul>
@@ -286,7 +314,7 @@ export function CaseStudyEditorialLayout({
                     {technicalChallenges.map((c, idx) => (
                       <li key={idx} className="flex items-start gap-2.5">
                         <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#41A3FF]" />
-                        <span>{c}</span>
+                        {renderChallengePoint(c)}
                       </li>
                     ))}
                   </ul>
@@ -461,47 +489,44 @@ export function CaseStudyEditorialLayout({
                 ) : null}
               </div>
             ) : null}
+            {/* About the Platform (inside scrollable column) */}
+            {platformSection ? (
+              <div id="platform" className="border-t border-[#cbd5e1] pt-10">
+                <span className="section-pill">{platformSection.pill || 'ABOUT THE PLATFORM'}</span>
+                {platformSection.heading ? (
+                  <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                    {platformSection.heading}
+                  </h2>
+                ) : null}
+                {platformSection.description ? (
+                  <p className="mt-3 font-['Poppins',system-ui,sans-serif] text-[15px] font-normal leading-[28px] text-[#4c5468]">
+                    {platformSection.description}
+                  </p>
+                ) : null}
+                {platformSection.cards && platformSection.cards.length > 0 ? (
+                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {platformSection.cards.map((card, idx) => (
+                      <div
+                        key={`${card.title || 'plat'}-${idx}`}
+                        className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:shadow-[0_12px_28px_rgba(0,25,48,0.07)]"
+                      >
+                        {card.title ? (
+                          <h3 className="text-sm font-semibold text-[#0b1d36]">{card.title}</h3>
+                        ) : null}
+                        <p className="mt-2 text-xs leading-relaxed text-[#5d6478]">
+                          {card.description}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
 
-      {/* Platform Section & CTA (when provided) */}
-      {platformSection ? (
-        <section className="w-full border-t border-[#cbd5e1] bg-[#f8fafd] py-14 sm:py-16">
-          <div className="section-container-80">
-            <span className="section-pill">{platformSection.pill || 'ABOUT THE PLATFORM'}</span>
-            {platformSection.heading ? (
-              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
-                {platformSection.heading}
-              </h2>
-            ) : null}
-            {platformSection.description ? (
-              <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[#4c5468] sm:text-base">
-                {platformSection.description}
-              </p>
-            ) : null}
-            {platformSection.cards && platformSection.cards.length > 0 ? (
-              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {platformSection.cards.map((card, idx) => (
-                  <div
-                    key={`${card.title || 'plat'}-${idx}`}
-                    className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_2px_10px_rgba(0,25,48,0.03)] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#41A3FF]/40 hover:shadow-[0_12px_28px_rgba(0,25,48,0.07)]"
-                  >
-                    {card.title ? (
-                      <h3 className="text-sm font-semibold text-[#0b1d36]">{card.title}</h3>
-                    ) : null}
-                    <p className="mt-2 text-xs leading-relaxed text-[#5d6478]">{card.description}</p>
-                  </div>
-                ))}
-              </div>
-            ) : null}
-          </div>
-        </section>
-      ) : null}
-
-      {platformCta ? <LetsTalkSection section={platformCta} /> : null}
-
-      <LetsTalkSection section={ctaSection} />
+      <LetsTalkSection section={platformCta ?? ctaSection} />
 
       <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
     </div>

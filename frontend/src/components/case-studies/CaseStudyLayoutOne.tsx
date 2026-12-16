@@ -89,6 +89,30 @@ export interface CaseStudyLayoutOneProps {
   ctaSection: SvcCtaSection;
 }
 
+function renderChallengePoint(text: string) {
+  const nlIdx = text.indexOf('\n');
+  if (nlIdx > 0) {
+    const heading = text.slice(0, nlIdx).trim();
+    const desc = text.slice(nlIdx + 1).trim();
+    return (
+      <span>
+        <strong className="block font-semibold text-[#0b1d36]">{heading}</strong>
+        {desc ? <span className="mt-0.5 block text-[#4c5468]">{desc}</span> : null}
+      </span>
+    );
+  }
+  const colonMatch = text.match(/^([^:]{2,60}):\s+(.+)$/);
+  if (colonMatch) {
+    return (
+      <span>
+        <strong className="font-semibold text-[#0b1d36]">{colonMatch[1]}: </strong>
+        <span>{colonMatch[2]}</span>
+      </span>
+    );
+  }
+  return <span>{text}</span>;
+}
+
 export function CaseStudyLayoutOne({
   data,
   heroSection,
@@ -304,7 +328,9 @@ export function CaseStudyLayoutOne({
                           idx === 0 ? 'bg-[#E96D01]' : 'bg-[#41A3FF]'
                         }`}
                       />
-                      <span>{point}</span>
+                        <span>
+                          {renderChallengePoint(point)}
+                        </span>
                     </li>
                   ))}
                 </ul>
@@ -480,7 +506,9 @@ export function CaseStudyLayoutOne({
                           >
                             ✓
                           </span>
-                          <span>{point}</span>
+                            <span>
+                          {renderChallengePoint(point)}
+                        </span>
                         </li>
                       ))}
                     </ul>

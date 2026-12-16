@@ -158,15 +158,15 @@ const CS_APPROACH: SvcApproachGridSection = {
   __component: 'sections.svc-approach-grid',
   pill: 'KEY CAPABILITIES',
   headingPrefix: 'A Scalable, ',
-  headingSerif: 'High-ROAS Growth Engine',
+  headingSerif: 'High-ROAS Growth Engine.',
   description:
-    'Terra Bella Flowers transitioned from fluctuating weekly ad performance to a repeatable, full-funnel Google Ads engine that scales efficiently through peak gifting seasons.',
+    "By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers' campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.",
   cards: [
     { icon: '✓', title: 'Significant increase in purchase volume & sales' },
-    { icon: '✓', title: 'Consistent, predictable week-over-week ROAS' },
-    { icon: '✓', title: 'Lower Cost per Acquisition (CPA)' },
-    { icon: '✓', title: 'Full-funnel Google Ads architecture' },
-    { icon: '✓', title: 'Weekly data-driven bid & budget optimization' },
+    { icon: '✓', title: 'Improved conversion value, last 6 months vs. previous' },
+    { icon: '✓', title: 'Higher ROAS driven by structured funnel targeting' },
+    { icon: '✓', title: 'Reduced Cost per Acquisition (CPA)' },
+    { icon: '✓', title: 'More consistent, scalable performance month over month' },
   ],
 };
 

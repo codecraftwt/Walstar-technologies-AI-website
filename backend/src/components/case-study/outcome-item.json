@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_case_study_outcome_items",
+  "info": { "displayName": "Case Study Outcome Item", "icon": "checkCircle" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}

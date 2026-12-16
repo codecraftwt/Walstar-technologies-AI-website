@@ -875,8 +875,8 @@ export interface CsChallengesSection {
   pill?: string | null;
   headingPrefix?: string | null;
   headingSerif?: string | null;
-  businessChallenges?: string | null;
-  technicalChallenges?: string | null;
+  businessChallenges?: { id?: number; title?: string | null; description?: string | null }[];
+  technicalChallenges?: { id?: number; title?: string | null; description?: string | null }[];
 }
 
 export interface CsSolutionSection {
@@ -904,8 +904,8 @@ export interface CsOutcomesSection {
   pill?: string | null;
   headingPrefix?: string | null;
   headingSerif?: string | null;
-  businessImpact?: string | null;
-  technicalOutcomes?: string | null;
+  businessImpact?: { id?: number; title?: string | null; description?: string | null }[];
+  technicalOutcomes?: { id?: number; title?: string | null; description?: string | null }[];
 }
 
 export interface CsCapabilitiesSection {

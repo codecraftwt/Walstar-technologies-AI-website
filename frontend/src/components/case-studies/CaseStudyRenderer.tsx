@@ -39,7 +39,23 @@ export interface CaseStudyDefaults {
 
 function parseBulletLines(raw?: string | null): string[] {
   if (!raw) return [];
-  return raw
+  const trimmed = raw.trim();
+  if (!trimmed) return [];
+
+  if (trimmed.includes('\n\n')) {
+    return trimmed
+      .split(/\n\s*\n/)
+      .map((block) =>
+        block
+          .split('\n')
+          .map((line) => line.replace(/^[•\-✓]\s*/, '').trim())
+          .filter(Boolean)
+          .join('\n')
+      )
+      .filter(Boolean);
+  }
+
+  return trimmed
     .split('\n')
     .map((line) => line.replace(/^[•\-✓]\s*/, '').trim())
     .filter(Boolean);
@@ -180,12 +196,31 @@ export function CaseStudyRenderer({
         : [];
   const overviewCards = rawOverviewCards;
 
+  const formatRepeatableItems = (
+    items?: { title?: string | null; description?: string | null }[] | string | null
+  ): string[] => {
+    if (typeof items === 'string') {
+      return parseBulletLines(items);
+    }
+    if (!Array.isArray(items)) {
+      return [];
+    }
+    return items
+      .map((item) => {
+        const t = (item.title || '').trim();
+        const d = (item.description || '').trim();
+        if (!t && !d) return '';
+        return d ? `${t}\n${d}` : t;
+      })
+      .filter(Boolean);
+  };
+
   const capItems = capabilitiesSection.capabilityItems ?? [];
   const businessPoints = csChallenges
-    ? parseBulletLines(csChallenges.businessChallenges)
+    ? formatRepeatableItems(csChallenges.businessChallenges)
     : parseBulletLines(capItems[0]?.description);
   const technicalPoints = csChallenges
-    ? parseBulletLines(csChallenges.technicalChallenges)
+    ? formatRepeatableItems(csChallenges.technicalChallenges)
     : parseBulletLines(capItems[1]?.description);
 
   const outcomeItems = outcomesSection?.capabilityItems ?? [];
@@ -195,12 +230,12 @@ export function CaseStudyRenderer({
     (csCapabilities && csCapHasDescriptions) || (!csCapabilities && outcomeItems.length > 2);
 
   const businessOutcomePoints = csOutcomes
-    ? parseBulletLines(csOutcomes.businessImpact)
+    ? formatRepeatableItems(csOutcomes.businessImpact)
     : isHighlightsGrid
       ? []
       : parseBulletLines(outcomeItems[0]?.description);
   const technicalOutcomePoints = csOutcomes
-    ? parseBulletLines(csOutcomes.technicalOutcomes)
+    ? formatRepeatableItems(csOutcomes.technicalOutcomes)
     : isHighlightsGrid
       ? []
       : parseBulletLines(outcomeItems[1]?.description);

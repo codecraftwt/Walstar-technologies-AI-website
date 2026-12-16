@@ -6,7 +6,15 @@
     "pill": { "type": "string", "default": "CHALLENGES" },
     "headingPrefix": { "type": "string", "default": "Business & " },
     "headingSerif": { "type": "string", "default": "Technical Challenges" },
-    "businessChallenges": { "type": "text" },
-    "technicalChallenges": { "type": "text" }
+    "businessChallenges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.challenge-item"
+    },
+    "technicalChallenges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.challenge-item"
+    }
   }
 }
