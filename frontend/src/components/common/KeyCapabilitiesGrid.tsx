@@ -16,7 +16,7 @@ export function KeyCapabilitiesGrid({
   const cards = section.cards ?? [];
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-8 sm:py-12">
+    <section className="w-full bg-[#F3F4F6] py-8 sm:py-12">
       <div className="section-container-90 rounded-[28px] bg-[#DCEEFF] py-12 md:rounded-[36px] md:py-16">
         <div className="section-container-80">
           <header className="mb-9 flex flex-col items-center text-center">

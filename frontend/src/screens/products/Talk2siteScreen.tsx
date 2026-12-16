@@ -242,7 +242,7 @@ export function Talk2siteScreen({
     ) as SvcCtaSection | undefined) ?? DEFAULT_TALK2SITE_LETS_TALK;
 
   return (
-    <div className="min-h-screen bg-[#f5f6f8] text-[#11142d]">
+    <div className="min-h-screen bg-[#F3F4F6] text-[#11142d]">
       <WalstarTopbar siteSetting={data.siteSetting} />
 
       <HeroBlock

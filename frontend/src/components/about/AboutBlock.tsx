@@ -80,7 +80,7 @@ export function AboutBlock({ section }: { section: AboutSection }) {
     section.stats && section.stats.length > 0 ? section.stats : DEFAULT_ABOUT_STATS;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-10 md:py-12" id="about">
+    <section className="w-full bg-[#F3F4F6] py-10 md:py-12" id="about">
       <div className="section-container-80 grid grid-cols-1 items-center gap-10 lg:grid-cols-[9fr_11fr] lg:gap-14">
         {/* Left - Image Composition */}
         <div
@@ -99,7 +99,7 @@ export function AboutBlock({ section }: { section: AboutSection }) {
           </div>
 
           {/* Team Image */}
-          <div className="absolute bottom-0 right-0 z-10 h-[180px] w-[180px] overflow-hidden rounded-xl border-[5px] border-[#f5f6f8] md:h-[225px] md:w-[225px]">
+          <div className="absolute bottom-0 right-0 z-10 h-[180px] w-[180px] overflow-hidden rounded-xl border-[5px] border-[#F3F4F6] md:h-[225px] md:w-[225px]">
             <Image
               src={secondaryImgUrl}
               alt={section.secondaryImage?.alternativeText || 'Team working in office'}

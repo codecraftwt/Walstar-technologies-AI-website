@@ -182,7 +182,7 @@ export function CaseStudyLayoutOne({
           : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4';
 
   return (
-    <div className="min-h-screen bg-[#f5f6f8] text-[#11142d]">
+    <div className="min-h-screen bg-[#F3F4F6] text-[#11142d]">
       <WalstarTopbar siteSetting={data.siteSetting} />
 
       <HeroBlock
@@ -244,7 +244,7 @@ export function CaseStudyLayoutOne({
 
       {/* Client Overview */}
       {overviewCards.length > 0 ? (
-        <section className="w-full bg-[#f5f6f8] py-14 sm:py-20">
+        <section className="w-full bg-[#F3F4F6] py-14 sm:py-20">
           <div className="section-container-80">
             <header className="mb-12 flex flex-col items-center text-center">
               <span className="section-pill">{cleanPill(clientOverviewPill)}</span>
@@ -400,7 +400,7 @@ export function CaseStudyLayoutOne({
 
       {/* Results Grid */}
       {results.length > 0 ? (
-        <section className="w-full bg-[#f5f6f8] py-14 sm:py-20">
+        <section className="w-full bg-[#F3F4F6] py-14 sm:py-20">
           <div className="section-container-80">
             <header className="mb-10 flex flex-col items-center text-center">
               <span className="section-pill">{cleanPill(resultsPill)}</span>
@@ -556,7 +556,7 @@ export function CaseStudyLayoutOne({
 
       {/* Key Capabilities (12-col asymmetric split) */}
       {deliverablesItems.length > 0 ? (
-        <section className="w-full bg-[#f5f6f8] py-14 sm:py-20">
+        <section className="w-full bg-[#F3F4F6] py-14 sm:py-20">
           <div className="section-container-80 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <span className="section-pill">{cleanPill(deliverablesPill)}</span>

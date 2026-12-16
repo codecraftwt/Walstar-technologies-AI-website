@@ -25,7 +25,7 @@ export function ServiceIntroSection({
   section,
   defaults,
   reverse = false,
-  bgClassName = 'bg-[#f5f6f8]',
+  bgClassName = 'bg-[#F3F4F6]',
 }: {
   section: SvcIntroSection;
   defaults?: ServiceIntroDefaults;

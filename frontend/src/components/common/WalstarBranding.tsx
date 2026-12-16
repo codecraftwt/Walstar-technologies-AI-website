@@ -225,12 +225,14 @@ export function WalstarHeaderNav({
   currentPath,
   services,
   products,
+  noTopPadding = false,
 }: {
   navbar?: NavbarData | null;
   siteSetting: SiteSetting;
   currentPath?: string;
   services?: ServiceItem[];
   products?: ProductItem[];
+  noTopPadding?: boolean;
 }) {
   const baseNavbar =
     navbar && Array.isArray(navbar.items)
@@ -241,7 +243,15 @@ export function WalstarHeaderNav({
     logoImage: baseNavbar.logoImage ?? siteSetting.siteLogo ?? null,
   };
 
-  return <Navbar data={resolvedNavbar} initialPath={currentPath} services={services} products={products} />;
+  return (
+    <Navbar
+      data={resolvedNavbar}
+      initialPath={currentPath}
+      services={services}
+      products={products}
+      noTopPadding={noTopPadding}
+    />
+  );
 }
 
 export function WalstarCompactHeader({

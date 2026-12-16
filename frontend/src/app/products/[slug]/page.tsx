@@ -109,7 +109,7 @@ export default function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen animate-pulse bg-[#f5f6f8]" />}>
+    <Suspense fallback={<div className="min-h-screen animate-pulse bg-[#F3F4F6]" />}>
       <ProductRouteContent params={params} />
     </Suspense>
   );

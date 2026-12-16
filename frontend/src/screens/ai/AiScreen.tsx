@@ -84,7 +84,7 @@ export function AiScreen({
   const middleSections = trailingCta ? sections.slice(0, -1) : sections;
 
   return (
-    <div className="min-h-screen bg-[#f5f6f8] text-[#001930]">
+    <div className="min-h-screen bg-[#F3F4F6] text-[#001930]">
       <WalstarTopbar siteSetting={data.siteSetting} />
 
       {!hasHeroFirst ? (

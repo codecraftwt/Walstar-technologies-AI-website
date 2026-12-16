@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { LetsTalkSection } from '@/components/common/LetsTalkSection';
+import { RelatedCaseStudiesSection } from '@/components/case-studies/RelatedCaseStudiesSection';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import type { HeroSection, LandingPayload, SvcCtaSection } from '@/types/strapi';
@@ -173,7 +174,7 @@ export function CaseStudyEditorialLayout({
     }`;
 
   return (
-    <div className="min-h-screen bg-white text-[#0b1d36]">
+    <div className="min-h-screen bg-[#F3F4F6] text-[#0b1d36]">
       <WalstarTopbar siteSetting={data.siteSetting} />
 
       <HeroBlock
@@ -186,7 +187,7 @@ export function CaseStudyEditorialLayout({
         pageType="case-studies"
       />
 
-      <section className="w-full bg-[#f5f6f8] pt-10">
+      <section className="w-full bg-[#F3F4F6] pt-10">
         <div className="section-container-80 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {meta.map((m, idx) => (
             <div
@@ -203,7 +204,7 @@ export function CaseStudyEditorialLayout({
       </section>
 
       {/* 2-Column Editorial Body */}
-      <section className="w-full bg-[#f5f6f8] pt-10 pb-6">
+      <section className="w-full bg-[#F3F4F6] pt-10 pb-6">
         <div className="section-container-80 grid grid-cols-1 gap-8 md:grid-cols-12 lg:gap-10">
           {/* Left Sticky Sidebar */}
           <aside className="space-y-10 md:sticky md:top-24 md:col-span-4 md:self-start lg:col-span-3">
@@ -244,7 +245,7 @@ export function CaseStudyEditorialLayout({
             {/* Overview */}
             <div id="overview">
               <span className="section-pill">CLIENT OVERVIEW</span>
-              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+              <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {overviewHeading}
               </h2>
               <div className="group mt-6 [perspective:1200px]">
@@ -274,7 +275,7 @@ export function CaseStudyEditorialLayout({
                     {cardsToShow.map((card, idx) => (
                       <div
                         key={idx}
-                        className="w-full rounded-r-2xl border-l-2 border-[#41A3FF] bg-[#f8fafd] p-5 text-sm leading-relaxed text-[#3d4659] transition-colors duration-200 hover:bg-[#f1f6fc]"
+                        className="w-full rounded-r-2xl border-l-3 border-[#41A3FF] bg-[#DDEFFF]/70 p-5 text-sm leading-relaxed text-[#3d4659] transition-colors duration-200 hover:bg-[#DDEFFF] hover:border-[#E96D01]"
                       >
                         <p>{card.description}</p>
                       </div>
@@ -288,7 +289,7 @@ export function CaseStudyEditorialLayout({
             {businessChallenges.length > 0 || technicalChallenges.length > 0 ? (
               <div id="challenges" className="border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">CHALLENGES</span>
-              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+              <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {challengesHeading}
               </h2>
 
@@ -327,7 +328,7 @@ export function CaseStudyEditorialLayout({
             {solutionSteps.length > 0 ? (
               <div id="solution" className="border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">SOLUTION &amp; TECHNOLOGIES</span>
-              <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+              <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {solutionHeading}
               </h2>
 
@@ -358,7 +359,7 @@ export function CaseStudyEditorialLayout({
             {results.length > 0 ? (
               <div id="results" className="border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">RESULTS</span>
-                <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                   Measurable Impact &amp; Performance
                 </h2>
 
@@ -391,7 +392,7 @@ export function CaseStudyEditorialLayout({
             {businessOutcomes.length > 0 || technicalOutcomes.length > 0 ? (
               <div id="outcomes" className="border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">PROJECT OUTCOMES</span>
-                <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                   {outcomesHeading}
                 </h2>
 
@@ -433,7 +434,7 @@ export function CaseStudyEditorialLayout({
                   {highlightsSection.pill || 'KEY WEBSITE HIGHLIGHTS'}
                 </span>
                 {highlightsSection.heading ? (
-                  <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                  <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                     {highlightsSection.heading}
                   </h2>
                 ) : null}
@@ -459,7 +460,7 @@ export function CaseStudyEditorialLayout({
               <div id="capabilities" className="border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">KEY CAPABILITIES</span>
                 {capabilitiesHeading ? (
-                  <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                  <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                     {capabilitiesHeading}
                   </h2>
                 ) : null}
@@ -494,7 +495,7 @@ export function CaseStudyEditorialLayout({
               <div id="platform" className="border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">{platformSection.pill || 'ABOUT THE PLATFORM'}</span>
                 {platformSection.heading ? (
-                  <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
+                  <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                     {platformSection.heading}
                   </h2>
                 ) : null}
@@ -525,6 +526,8 @@ export function CaseStudyEditorialLayout({
           </div>
         </div>
       </section>
+
+      <RelatedCaseStudiesSection caseStudies={data.caseStudies} />
 
       <LetsTalkSection section={platformCta ?? ctaSection} />
 

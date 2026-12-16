@@ -121,21 +121,22 @@ export function CaseStudyRenderer({
   const capSections = sections.filter(
     (s) => s.__component === 'sections.svc-capabilities'
   ) as SvcCapabilitiesSection[];
+  const hasStrapiSections = sections.length > 0;
   const capabilitiesSection =
     capSections.find((s) => s.pill?.toUpperCase().includes('CHALLENGE')) ??
     (capSections.length > 1 ? capSections[0] : undefined) ??
-    defaults.capabilities;
+    (!hasStrapiSections ? defaults.capabilities : undefined);
   const outcomesSection =
     capSections.find((s) => s !== capabilitiesSection && !s.pill?.toUpperCase().includes('CHALLENGE')) ??
     (capSections.length === 1 && !capSections[0].pill?.toUpperCase().includes('CHALLENGE')
       ? capSections[0]
       : undefined) ??
-    defaults.outcomes;
+    (!hasStrapiSections ? defaults.outcomes : undefined);
 
   const processSection =
     (sections.find(
       (s) => s.__component === 'sections.svc-process'
-    ) as SvcProcessSection | undefined) ?? defaults.process;
+    ) as SvcProcessSection | undefined) ?? (!hasStrapiSections ? defaults.process : undefined);
 
   const approachSections = sections.filter(
     (s) => s.__component === 'sections.svc-approach-grid'
@@ -143,9 +144,9 @@ export function CaseStudyRenderer({
   const resultsFromApproach = approachSections.find((s) =>
     s.pill?.toUpperCase().includes('RESULT')
   );
-  const resultsSection = resultsFromApproach ?? defaults.resultsSection;
+  const resultsSection = resultsFromApproach ?? (!hasStrapiSections ? defaults.resultsSection : undefined);
   const approachSection =
-    approachSections.find((s) => s !== resultsFromApproach) ?? defaults.approach;
+    approachSections.find((s) => s !== resultsFromApproach) ?? (!hasStrapiSections ? defaults.approach : undefined);
 
   const ctaSections = sections.filter(
     (s) => s.__component === 'sections.svc-cta'
@@ -215,7 +216,7 @@ export function CaseStudyRenderer({
       .filter(Boolean);
   };
 
-  const capItems = capabilitiesSection.capabilityItems ?? [];
+  const capItems = capabilitiesSection?.capabilityItems ?? [];
   const businessPoints = csChallenges
     ? formatRepeatableItems(csChallenges.businessChallenges)
     : parseBulletLines(capItems[0]?.description);
@@ -280,7 +281,9 @@ export function CaseStudyRenderer({
               description: c.description || '',
             };
           })
-        : (defaults.results ?? []);
+        : !hasStrapiSections
+          ? (defaults.results ?? [])
+          : [];
 
   const steps = (csSolution?.steps ?? processSection?.steps ?? []).map((s, idx) => ({
     number: s.number || `0${idx + 1}`,
@@ -330,7 +333,12 @@ export function CaseStudyRenderer({
           ' '
         )}
         overviewImage={{
-          url: getStrapiMediaUrl(activeIntroSource.image?.url) || '/images/placeholder.png',
+          url:
+            getStrapiMediaUrl(activeIntroSource.image?.url) ||
+            getStrapiMediaUrl(
+              data.caseStudies?.find((cs) => cs.slug === page?.slug)?.coverImage?.url
+            ) ||
+            '/images/placeholder.png',
           alternativeText:
             activeIntroSource.image?.alternativeText ||
             heroSection.headlinePrefix?.trim() ||
@@ -345,7 +353,7 @@ export function CaseStudyRenderer({
           title: c.title,
           description: c.description,
         }))}
-        challengesHeading={`${(csChallenges ?? capabilitiesSection).headingPrefix || ''}${(csChallenges ?? capabilitiesSection).headingSerif || ''}`.replace(
+        challengesHeading={`${(csChallenges ?? capabilitiesSection)?.headingPrefix || ''}${(csChallenges ?? capabilitiesSection)?.headingSerif || ''}`.replace(
           /\n/g,
           ' '
         )}
@@ -432,9 +440,9 @@ export function CaseStudyRenderer({
       clientOverviewHeadingPrefix={introSection.clientOverviewHeadingPrefix || 'Client '}
       clientOverviewHeadingSerif={introSection.clientOverviewHeadingSerif || 'Overview'}
       overviewCards={overviewCards}
-      challengesPill={(csChallenges ?? capabilitiesSection).pill || 'CHALLENGES'}
-      challengesHeadingPrefix={(csChallenges ?? capabilitiesSection).headingPrefix || 'The Problems Holding\nBack '}
-      challengesHeadingSerif={(csChallenges ?? capabilitiesSection).headingSerif || 'Growth'}
+      challengesPill={(csChallenges ?? capabilitiesSection)?.pill || 'CHALLENGES'}
+      challengesHeadingPrefix={(csChallenges ?? capabilitiesSection)?.headingPrefix || 'The Problems Holding\nBack '}
+      challengesHeadingSerif={(csChallenges ?? capabilitiesSection)?.headingSerif || 'Growth'}
       challengesColumns={[
         {
           badge: '01 • BUSINESS',

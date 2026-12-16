@@ -159,7 +159,7 @@ export default function CaseStudyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   return (
-    <Suspense fallback={<div className="min-h-screen animate-pulse bg-[#f5f6f8]" />}>
+    <Suspense fallback={<div className="min-h-screen animate-pulse bg-[#F3F4F6]" />}>
       <CaseStudyRouteContent params={params} />
     </Suspense>
   );

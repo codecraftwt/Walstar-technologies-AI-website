@@ -22,7 +22,7 @@ export function BenefitsSection({ section }: { section: SvcBenefitsSection }) {
   const pillText = cleanPill(section.pill) || 'Benefits';
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-6 sm:py-12">
+    <section className="w-full bg-[#F3F4F6] py-6 sm:py-12">
       <div className="section-container-80">
         <div className="mb-9 flex flex-col items-center text-center md:mb-12">
           <span className="section-pill">{pillText}</span>

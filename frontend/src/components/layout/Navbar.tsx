@@ -569,11 +569,13 @@ export function Navbar({
   initialPath = '',
   services,
   products,
+  noTopPadding = false,
 }: {
   data: NavbarData;
   initialPath?: string;
   services?: ServiceItem[];
   products?: ProductItem[];
+  noTopPadding?: boolean;
 }) {
   const [pathname, setPathname] = useState(initialPath);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -781,7 +783,11 @@ export function Navbar({
         className={cx(
           'flex items-center justify-between gap-4',
           NAV_CONTAINER,
-          scrolled ? 'min-h-[58px] py-2 pt-2' : 'min-h-[76px] py-3 pt-3 md:pt-8'
+          scrolled
+            ? 'min-h-[58px] py-2 pt-2'
+            : noTopPadding
+              ? 'min-h-[68px] py-3'
+              : 'min-h-[76px] py-3 pt-3 md:pt-8'
         )}
         aria-label={data.name || 'Primary navigation'}
       >

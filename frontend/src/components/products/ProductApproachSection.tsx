@@ -29,7 +29,7 @@ export function ProductApproachSection({
     imageAlt || section.headingPrefix?.trim() || 'Product highlights';
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-8 sm:py-12">
+    <section className="w-full bg-[#F3F4F6] py-8 sm:py-12">
       <div className="section-container-90 rounded-[28px] bg-[#DDEFFF] py-10 md:rounded-[36px] md:py-14">
         <div className="section-container-80 grid grid-cols-1 items-center gap-9 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
           <div className="flex flex-col items-start gap-4">

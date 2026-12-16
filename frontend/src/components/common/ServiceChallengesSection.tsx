@@ -38,7 +38,7 @@ export function ServiceChallengesSection({
   const description2 = section.description2 ?? section.bodyTwo;
 
   return (
-    <section className="w-full bg-[#f5f6f8] py-1">
+    <section className="w-full bg-[#F3F4F6] py-1">
       <div className="section-container-80 grid grid-cols-1 items-start gap-9 lg:grid-cols-[1.15fr_1fr] lg:gap-16 pb-8">
         <div className="flex flex-col items-start gap-4">
           <p className="section-pill">{pillText}</p>
