@@ -7338,7 +7338,7 @@ export const INITIAL_PAGES = [
         "headingSerif": "Growth",
         "businessChallenges": [
           {
-            "title": "Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...",
+            "title": "Simplify complex AI concepts for non-technical business owners.",
             "description": ""
           },
           {
