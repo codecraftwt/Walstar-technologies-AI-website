@@ -3,7 +3,6 @@ import type {
   HeroSection,
   LandingPayload,
   PageItem,
-  SvcApproachGridSection,
   SvcCapabilitiesSection,
   SvcCtaSection,
   SvcIntroSection,
@@ -57,12 +56,14 @@ const CS_CAPABILITIES: SvcCapabilitiesSection = {
     {
       icon: 'briefcase',
       title: 'Business Challenges',
-      description: '• Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai – AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n• Brand Positioning\n• SEO Optimization',
+      description:
+        '• Simplify complex AI concepts for non-technical business owners.\n• Clearly communicate the value of AI strategy before implementation.\n• Create trust through transparent messaging and clear service offerings.',
     },
     {
       icon: 'settings',
       title: 'Technical Challenges',
-      description: '• CMS Implementation\n• Performance Optimization\n• Simplify complex AI concepts for non-technical business owners.',
+      description:
+        '• Build a fast and modern website that reflects innovation.\n• Structure multiple AI services into an easy-to-navigate experience.\n• Create scalable content management for future insights and case studies.\n• Optimize performance while maintaining engaging visual design.',
     },
   ],
 };
@@ -73,72 +74,40 @@ const CS_PROCESS: SvcProcessSection = {
   headingPrefix: 'Built Around ',
   headingSerif: 'Measurable Results',
   steps: [
-    { number: '01', title: 'Discovery &\nAudit', description: 'Implemented a flexible content management structure for services, insights, FAQs, and future case studies.' },
-    { number: '02', title: 'UX & Architecture\nPlanning', description: 'Results Stronger Brand Authority Established a professional digital presence that positions FRED.ai as a trusted AI strategy partner. Improved User Engagement Created a streamlined user experience that simplifies complex topics and increases visitor interac...' },
-    { number: '03', title: 'Design &\nBranding', description: 'Business Name' },
-    { number: '04', title: 'Core\nDevelopment', description: 'Service Required Select Services Wordpress Shopify' },
-    { number: '05', title: 'SEO & Speed\nOptimization', description: 'Project details' },
-    { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
-  ],
-};
-
-const CS_APPROACH: SvcApproachGridSection = {
-  __component: 'sections.svc-approach-grid',
-  pill: 'KEY CAPABILITIES',
-  headingPrefix: 'What the Project ',
-  headingSerif: 'Delivers',
-  description:
-    'The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-  cards: [
-    { icon: '✓', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai – AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...' },
-    { icon: '✓', title: 'Brand Positioning' },
-    { icon: '✓', title: 'SEO Optimization' },
-    { icon: '✓', title: 'CMS Implementation' },
-    { icon: '✓', title: 'Performance Optimization' },
-    { icon: '✓', title: 'Simplify complex AI concepts for non-technical business owners.' },
-    { icon: '✓', title: 'Client Overview' },
-    { icon: '✓', title: 'Business Challenges' },
-  ],
-};
-
-const CS_SERVICES_DELIVERED: SvcCapabilitiesSection = {
-  __component: 'sections.svc-capabilities',
-  gridColumns: 'cols_3',
-  pill: 'SERVICES WE DELIVERED',
-  headingPrefix: 'Our ',
-  headingSerif: 'Services',
-  showCardCta: false,
-  capabilityItems: [
     {
-      icon: 'layout',
-      title: 'Framer Website Development',
-      description: 'Development of a modern, responsive website using Framer.',
+      number: '01',
+      title: 'Strategic Website Architecture',
+      description: 'Designed a content structure that guides visitors through AI opportunities, implementation processes, and business outcomes.',
     },
     {
-      icon: 'palette',
-      title: 'UI/UX Design',
-      description:
-        'User interface and experience design focused on usability and clear navigation.',
+      number: '02',
+      title: 'Modern Framer Development',
+      description: 'Developed a high-performance website in Framer with responsive layouts, smooth interactions, and optimized loading speeds.',
     },
     {
-      icon: 'target',
-      title: 'Brand Positioning',
-      description: 'Establishing a clear digital brand identity and positioning for FRED.ai.',
+      number: '03',
+      title: 'Conversion-Focused User Experience',
+      description: 'Created clear consultation pathways, trust-building content sections, and compelling calls-to-action to encourage lead generation.',
     },
     {
-      icon: 'search',
-      title: 'SEO Optimization',
-      description: 'Search engine optimization to improve website visibility.',
+      number: '04',
+      title: 'Scalable CMS Structure',
+      description: 'Implemented a flexible content framework to support future articles, insights, client success stories, and service updates.',
     },
     {
-      icon: 'layers',
-      title: 'CMS Implementation',
-      description: 'Implementation of a content management structure for website content.',
+      number: '05',
+      title: 'SEO & Performance Optimization',
+      description: 'Optimized technical SEO, metadata, and page performance to improve visibility and user engagement.',
     },
     {
-      icon: 'gauge',
-      title: 'Performance Optimization',
-      description: 'Website performance optimization for a faster browsing experience.',
+      number: '06',
+      title: 'Framer Development',
+      description: 'Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.',
+    },
+    {
+      number: '07',
+      title: 'Framer CMS',
+      description: 'Implemented a flexible content management structure for services, insights, FAQs, and future case studies.',
     },
   ],
 };
@@ -173,9 +142,7 @@ export function FredAiScreen({
         intro: CS_INTRO,
         meta: CS_META,
         capabilities: CS_CAPABILITIES,
-        outcomes: CS_SERVICES_DELIVERED,
         process: CS_PROCESS,
-        approach: CS_APPROACH,
         cta: CS_CTA,
       }}
     />

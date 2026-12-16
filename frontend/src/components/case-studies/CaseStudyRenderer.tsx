@@ -31,7 +31,7 @@ export interface CaseStudyDefaults {
   outcomes?: SvcCapabilitiesSection;
   process?: SvcProcessSection;
   resultsSection?: SvcApproachGridSection;
-  approach: SvcApproachGridSection;
+  approach?: SvcApproachGridSection;
   results?: CaseStudyResultItem[];
   platformCta?: SvcCtaSection;
   cta: SvcCtaSection;
@@ -291,7 +291,7 @@ export function CaseStudyRenderer({
   const deliverableItems =
     csCapabilities && !csCapHasDescriptions
       ? csCapItems.map((c) => c.title || '').filter(Boolean)
-      : (approachSection.cards ?? []).map((c) => c.title || '').filter(Boolean);
+      : (approachSection?.cards ?? []).map((c) => c.title || '').filter(Boolean);
 
   const stepDeliverables = steps
     .map((s) => s.title.replace(/\n/g, ' ').trim())
@@ -385,11 +385,11 @@ export function CaseStudyRenderer({
               }
             : undefined
         }
-        capabilitiesHeading={`${(csCapabilities ?? approachSection).headingPrefix || ''}${(csCapabilities ?? approachSection).headingSerif || ''}`.replace(
+        capabilitiesHeading={`${(csCapabilities ?? approachSection)?.headingPrefix || ''}${(csCapabilities ?? approachSection)?.headingSerif || ''}`.replace(
           /\n/g,
           ' '
         )}
-        capabilitiesSummary={(csCapabilities ?? approachSection).description || ''}
+        capabilitiesSummary={(csCapabilities ?? approachSection)?.description || ''}
         capabilitiesList={deliverableItems}
         platformSection={
           platformIntro
@@ -484,10 +484,10 @@ export function CaseStudyRenderer({
             }
           : undefined
       }
-      deliverablesPill={(csCapabilities ?? approachSection).pill || 'KEY CAPABILITIES'}
-      deliverablesHeadingPrefix={(csCapabilities ?? approachSection).headingPrefix || 'What the Project '}
-      deliverablesHeadingSerif={(csCapabilities ?? approachSection).headingSerif || 'Delivers'}
-      deliverablesDescription={(csCapabilities ?? approachSection).description || ''}
+      deliverablesPill={(csCapabilities ?? approachSection)?.pill || 'KEY CAPABILITIES'}
+      deliverablesHeadingPrefix={(csCapabilities ?? approachSection)?.headingPrefix || 'What the Project '}
+      deliverablesHeadingSerif={(csCapabilities ?? approachSection)?.headingSerif || 'Delivers'}
+      deliverablesDescription={(csCapabilities ?? approachSection)?.description || ''}
       deliverablesItems={deliverableItems}
       platformSection={
         platformIntro
