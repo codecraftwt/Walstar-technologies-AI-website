@@ -7425,22 +7425,22 @@ export const INITIAL_PAGES = [
         "items": [
           {
             "value": "01",
-            "title": "Stronger Brand Authority",
+            "label": "Stronger Brand Authority",
             "description": "Established a professional digital presence that positions FRED.ai as a trusted AI strategy partner."
           },
           {
             "value": "02",
-            "title": "Improved User Engagement",
+            "label": "Improved User Engagement",
             "description": "Created a streamlined user experience that simplifies complex topics and increases visitor interaction."
           },
           {
             "value": "03",
-            "title": "Enhanced Lead Generation",
+            "label": "Enhanced Lead Generation",
             "description": "Implemented clear consultation booking flows that support business inquiry growth."
           },
           {
             "value": "04",
-            "title": "Scalable Digital Foundation",
+            "label": "Scalable Digital Foundation",
             "description": "Delivered a future-ready website capable of supporting ongoing content, service expansion, and business growth."
           }
         ]
