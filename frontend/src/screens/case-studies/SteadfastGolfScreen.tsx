@@ -114,13 +114,48 @@ const DEFAULTS: CaseStudyDefaults = {
       }
     ]
   },
+  "resultsSection": {
+    "__component": "sections.svc-approach-grid",
+    "pill": "RESULTS",
+    "headingPrefix": "Measurable Impact & ",
+    "headingSerif": "Performance",
+    "description": "Steadfast Golf progressed from zero organic and AI presence in January 2026 to a cited source across Google AI Overviews and leading LLMs.",
+    "cards": [
+      {
+        "icon": "171",
+        "title": "AI Overview Appearances",
+        "description": "Steadfast Golf is now appearing across AI-powered search experiences, increasing the brand's visibility."
+      },
+      {
+        "icon": "815",
+        "title": "Organic Traffic",
+        "description": "A growing stream of organic visitors is discovering Steadfast Golf through relevant search queries."
+      },
+      {
+        "icon": "361",
+        "title": "Organic Keywords",
+        "description": "The website now ranks for hundreds of search terms related to golf shafts and custom fitting."
+      },
+      {
+        "icon": "455",
+        "title": "Referring Domains",
+        "description": "A strong backlink profile from hundreds of referring domains has helped strengthen Steadfast Golf's online authority."
+      }
+    ]
+  },
   "approach": {
     "__component": "sections.svc-approach-grid",
     "pill": "KEY CAPABILITIES",
-    "headingPrefix": "",
-    "headingSerif": "",
-    "description": "",
-    "cards": []
+    "headingPrefix": "What the Campaign ",
+    "headingSerif": "Delivers",
+    "description": "Steadfast Golf progressed from zero organic and AI presence in January 2026 to a cited source across Google AI Overviews and leading LLMs.",
+    "cards": [
+      { "icon": "✓", "title": "Improve organic search visibility and keyword rankings." },
+      { "icon": "✓", "title": "Create SEO-optimized blog content." },
+      { "icon": "✓", "title": "Optimize content for AI-driven search platforms." },
+      { "icon": "✓", "title": "Drive targeted traffic through Meta Ads." },
+      { "icon": "✓", "title": "Generate leads and conversions through Google Ads." }
+    ]
   },
   "cta": {
     "__component": "sections.svc-cta",

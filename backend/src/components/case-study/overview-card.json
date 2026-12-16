@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_case_study_overview_cards",
+  "info": { "displayName": "Case Study Overview Card", "icon": "file" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string" },
+    "description": { "type": "text", "required": true }
+  }
+}

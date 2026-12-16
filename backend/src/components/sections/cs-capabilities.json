@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_cs_capabilities",
+  "info": { "displayName": "Case Study Capabilities", "icon": "grid" },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "KEY CAPABILITIES" },
+    "headingPrefix": { "type": "string", "default": "What the Project " },
+    "headingSerif": { "type": "string", "default": "Delivers" },
+    "description": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.capability-item"
+    }
+  }
+}

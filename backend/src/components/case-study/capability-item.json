@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_case_study_capability_items",
+  "info": { "displayName": "Case Study Capability Item", "icon": "check" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}

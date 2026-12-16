@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_case_study_meta_items",
+  "info": { "displayName": "Case Study Meta Item", "icon": "tag" },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "value": { "type": "string", "required": true }
+  }
+}

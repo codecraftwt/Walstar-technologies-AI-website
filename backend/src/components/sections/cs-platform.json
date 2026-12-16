@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_cs_platforms",
+  "info": { "displayName": "Case Study Platform", "icon": "server" },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "ABOUT THE PLATFORM" },
+    "headingPrefix": { "type": "string" },
+    "headingSerif": { "type": "string" },
+    "description": { "type": "text" },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.overview-card"
+    },
+    "ctaHeadingPrefix": { "type": "string" },
+    "ctaHeadingSerif": { "type": "string" },
+    "ctaDescription": { "type": "text" },
+    "ctaLabel": { "type": "string" },
+    "ctaHref": { "type": "string" }
+  }
+}

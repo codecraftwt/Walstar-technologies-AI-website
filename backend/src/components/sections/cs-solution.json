@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_sections_cs_solutions",
+  "info": { "displayName": "Case Study Solution", "icon": "cogs" },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "SOLUTION & TECHNOLOGIES" },
+    "headingPrefix": { "type": "string", "default": "Our " },
+    "headingSerif": { "type": "string", "default": "Solution" },
+    "steps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.solution-step"
+    }
+  }
+}

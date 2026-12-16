@@ -34,6 +34,7 @@ export interface CaseStudyEditorialProps {
   overviewImage?: { url: string; alternativeText?: string };
   overviewParagraphs: string[];
   overviewCallout: string;
+  overviewCards?: { title?: string; description: string }[];
   challengesHeading: string;
   businessChallenges: string[];
   technicalChallenges: string[];
@@ -71,6 +72,7 @@ export function CaseStudyEditorialLayout({
   overviewImage,
   overviewParagraphs,
   overviewCallout,
+  overviewCards,
   challengesHeading,
   businessChallenges,
   technicalChallenges,
@@ -90,17 +92,33 @@ export function CaseStudyEditorialLayout({
 }: CaseStudyEditorialProps) {
   const [activeSection, setActiveSection] = useState<string>('overview');
 
-  useEffect(() => {
-    const sectionIds = [
-      'overview',
-      'challenges',
-      'solution',
-      ...(results.length > 0 ? ['results'] : []),
-      'capabilities',
-    ];
+  const hasChallenges = businessChallenges.length > 0 || technicalChallenges.length > 0;
+  const hasSolution = solutionSteps.length > 0;
+  const hasResults = results.length > 0;
+  const hasOutcomes = businessOutcomes.length > 0 || technicalOutcomes.length > 0;
+  const hasHighlights = Boolean(highlightsSection && highlightsSection.items.length > 0);
+  const hasCapabilities = capabilitiesList.length > 0 || capabilitiesSummary.trim().length > 0;
 
-    const elements = sectionIds
-      .map((id) => document.getElementById(id))
+  const toTitleCase = (str: string) =>
+    str
+      .toLowerCase()
+      .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+  const indexItems = [
+    { id: 'overview', label: 'Client Overview' },
+    ...(hasChallenges ? [{ id: 'challenges', label: 'Business & Technical Challenges' }] : []),
+    ...(hasSolution ? [{ id: 'solution', label: 'Solution & Technologies' }] : []),
+    ...(hasResults ? [{ id: 'results', label: 'Results' }] : []),
+    ...(hasOutcomes ? [{ id: 'outcomes', label: 'Project Outcomes' }] : []),
+    ...(hasHighlights
+      ? [{ id: 'highlights', label: toTitleCase(highlightsSection?.pill || 'Key Highlights') }]
+      : []),
+    ...(hasCapabilities ? [{ id: 'capabilities', label: 'Key Capabilities & Outcomes' }] : []),
+  ];
+
+  useEffect(() => {
+    const elements = indexItems
+      .map((item) => document.getElementById(item.id))
       .filter((el): el is HTMLElement => el !== null);
 
     if (elements.length === 0) return;
@@ -117,7 +135,7 @@ export function CaseStudyEditorialLayout({
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [results.length]);
+  }, [hasChallenges, hasSolution, hasResults, hasOutcomes, hasHighlights, hasCapabilities]);
 
   const indexLinkClass = (id: string) =>
     `block transition-colors ${
@@ -166,49 +184,31 @@ export function CaseStudyEditorialLayout({
                 CASE STUDY INDEX
               </p>
               <ul className="mt-3 space-y-2.5 text-[14px] font-medium">
-                <li>
-                  <a href="#overview" className={indexLinkClass('overview')}>
-                    1. Client Overview
-                  </a>
-                </li>
-                <li>
-                  <a href="#challenges" className={indexLinkClass('challenges')}>
-                    2. Business & Technical Challenges
-                  </a>
-                </li>
-                <li>
-                  <a href="#solution" className={indexLinkClass('solution')}>
-                    3. Solution &amp; Technologies
-                  </a>
-                </li>
-                {results.length > 0 ? (
-                  <li>
-                    <a href="#results" className={indexLinkClass('results')}>
-                      4. Results
+                {indexItems.map((item, idx) => (
+                  <li key={item.id}>
+                    <a href={`#${item.id}`} className={indexLinkClass(item.id)}>
+                      {idx + 1}. {item.label}
                     </a>
-                  </li>
-                ) : null}
-                <li>
-                  <a href="#capabilities" className={indexLinkClass('capabilities')}>
-                    {results.length > 0 ? '5.' : '4.'} Key Capabilities &amp; Outcomes
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_4px_16px_rgba(0,25,48,0.03)]">
-              <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-[#5d6478]">
-                {sidebarTitle}
-              </p>
-              <ul className="mt-3 space-y-2 text-[14px] text-[#3d4659]">
-                {sidebarItems.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E96D01]" />
-                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
+
+            {sidebarItems.length > 0 ? (
+              <div className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_4px_16px_rgba(0,25,48,0.03)]">
+                <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-[#5d6478]">
+                  {sidebarTitle}
+                </p>
+                <ul className="mt-3 space-y-2 text-[14px] text-[#3d4659]">
+                  {sidebarItems.map((item, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E96D01]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
           </aside>
 
           {/* Right Main Content */}
@@ -233,9 +233,27 @@ export function CaseStudyEditorialLayout({
                   <p key={idx}>{p}</p>
                 ))}
               </div>
-              <div className="mt-6 rounded-r-2xl border-l-2 border-[#41A3FF] bg-[#f8fafd] p-5 text-sm leading-relaxed text-[#3d4659]">
-                {overviewCallout}
-              </div>
+              {(() => {
+                const cardsToShow =
+                  overviewCards && overviewCards.length > 0
+                    ? overviewCards
+                    : overviewCallout
+                      ? [{ description: overviewCallout }]
+                      : [];
+                if (cardsToShow.length === 0) return null;
+                return (
+                  <div className="mt-6 space-y-3">
+                    {cardsToShow.map((card, idx) => (
+                      <div
+                        key={idx}
+                        className="w-full rounded-r-2xl border-l-2 border-[#41A3FF] bg-[#f8fafd] p-5 text-sm leading-relaxed text-[#3d4659] transition-colors duration-200 hover:bg-[#f1f6fc]"
+                      >
+                        <p>{card.description}</p>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Challenges */}

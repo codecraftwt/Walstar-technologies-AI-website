@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_case_study_result_items",
+  "info": { "displayName": "Case Study Result Item", "icon": "chartBubble" },
+  "options": {},
+  "attributes": {
+    "value": { "type": "string" },
+    "label": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}

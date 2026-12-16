@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_sections_cs_challenges",
+  "info": { "displayName": "Case Study Challenges", "icon": "shield" },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "CHALLENGES" },
+    "headingPrefix": { "type": "string", "default": "Business & " },
+    "headingSerif": { "type": "string", "default": "Technical Challenges" },
+    "businessChallenges": { "type": "text" },
+    "technicalChallenges": { "type": "text" }
+  }
+}

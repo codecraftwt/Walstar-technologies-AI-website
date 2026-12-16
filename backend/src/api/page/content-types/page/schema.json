@@ -108,7 +108,14 @@
         "sections.svc-flexibility",
         "sections.svc-cta",
         "sections.service-grid",
-        "sections.faq-section"
+        "sections.faq-section",
+        "sections.cs-overview",
+        "sections.cs-challenges",
+        "sections.cs-solution",
+        "sections.cs-results",
+        "sections.cs-outcomes",
+        "sections.cs-capabilities",
+        "sections.cs-platform"
       ]
     }
   }

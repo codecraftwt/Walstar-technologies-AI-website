@@ -5,6 +5,13 @@ import {
 } from '@/components/case-studies/CaseStudyLayoutOne';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
+  CsCapabilitiesSection,
+  CsChallengesSection,
+  CsOutcomesSection,
+  CsOverviewSection,
+  CsPlatformSection,
+  CsResultsSection,
+  CsSolutionSection,
   HeroSection,
   LandingPayload,
   PageItem,
@@ -55,11 +62,45 @@ export function CaseStudyRenderer({
   const heroSection =
     (sections.find((s) => s.__component === 'sections.hero') as HeroSection | undefined) ??
     defaults.hero;
+  const csOverview = sections.find(
+    (s) => s.__component === 'sections.cs-overview'
+  ) as CsOverviewSection | undefined;
+  const csChallenges = sections.find(
+    (s) => s.__component === 'sections.cs-challenges'
+  ) as CsChallengesSection | undefined;
+  const csSolution = sections.find(
+    (s) => s.__component === 'sections.cs-solution'
+  ) as CsSolutionSection | undefined;
+  const csResults = sections.find(
+    (s) => s.__component === 'sections.cs-results'
+  ) as CsResultsSection | undefined;
+  const csOutcomes = sections.find(
+    (s) => s.__component === 'sections.cs-outcomes'
+  ) as CsOutcomesSection | undefined;
+  const csCapabilities = sections.find(
+    (s) => s.__component === 'sections.cs-capabilities'
+  ) as CsCapabilitiesSection | undefined;
+  const csPlatform = sections.find(
+    (s) => s.__component === 'sections.cs-platform'
+  ) as CsPlatformSection | undefined;
+
   const introSections = sections.filter(
     (s) => s.__component === 'sections.svc-intro'
   ) as SvcIntroSection[];
   const introSection = introSections[0] ?? defaults.intro;
-  const platformIntro = introSections[1] ?? defaults.platformIntro;
+  const platformIntro: SvcIntroSection | undefined = csPlatform
+    ? {
+        __component: 'sections.svc-intro',
+        pill: csPlatform.pill,
+        headingPrefix: csPlatform.headingPrefix,
+        headingSerif: csPlatform.headingSerif,
+        description: csPlatform.description,
+        clientOverviewCards: (csPlatform.cards ?? []).map((c) => ({
+          title: c.title || '',
+          description: c.description || '',
+        })),
+      }
+    : (introSections[1] ?? defaults.platformIntro);
 
   const capSections = sections.filter(
     (s) => s.__component === 'sections.svc-capabilities'
@@ -93,66 +134,150 @@ export function CaseStudyRenderer({
   const ctaSections = sections.filter(
     (s) => s.__component === 'sections.svc-cta'
   ) as SvcCtaSection[];
-  const platformCta = ctaSections.length >= 2 ? ctaSections[0] : defaults.platformCta;
+  const platformCta: SvcCtaSection | undefined =
+    csPlatform && (csPlatform.ctaHeadingPrefix || csPlatform.ctaLabel)
+      ? {
+          __component: 'sections.svc-cta',
+          pill: csPlatform.pill,
+          headingPrefix: csPlatform.ctaHeadingPrefix,
+          headingSerif: csPlatform.ctaHeadingSerif,
+          description1: csPlatform.ctaDescription,
+          btn1Label: csPlatform.ctaLabel,
+          btn1Href: csPlatform.ctaHref,
+        }
+      : ctaSections.length >= 2
+        ? ctaSections[0]
+        : defaults.platformCta;
   const ctaSection =
     (ctaSections.length >= 2 ? ctaSections[1] : ctaSections[0]) ?? defaults.cta;
 
+  const csMeta = (csOverview?.metaItems ?? [])
+    .filter((m) => m.label?.trim() || m.value?.trim())
+    .map((m) => ({ title: m.label || '', description: m.value || '' }));
   const validMeta = (introSection.metaItems ?? []).filter(
     (m) => m.title?.trim() || m.description?.trim()
   );
-  const metaItems = validMeta.length > 0 ? validMeta : defaults.meta;
+  const metaItems = csMeta.length > 0 ? csMeta : validMeta.length > 0 ? validMeta : defaults.meta;
 
+  const activeIntroSource = csOverview ?? introSection;
   const rawOverviewCards =
-    introSection.clientOverviewCards && introSection.clientOverviewCards.length > 0
-      ? introSection.clientOverviewCards
+    activeIntroSource.clientOverviewCards && activeIntroSource.clientOverviewCards.length > 0
+      ? activeIntroSource.clientOverviewCards
           .filter((c) => Boolean(c.description?.trim()))
           .map((c, idx) => ({
             tag: idx === 0 ? 'CLIENT' : 'OBJECTIVE',
             title: c.title || '',
             description: c.description?.trim() || '',
           }))
-      : introSection.description?.trim()
+      : activeIntroSource.description?.trim()
         ? [
             {
               tag: 'CLIENT',
               title: heroSection.headlinePrefix?.trim() || 'Client Overview',
-              description: introSection.description.trim(),
+              description: activeIntroSource.description.trim(),
             },
           ]
         : [];
   const overviewCards = rawOverviewCards;
 
   const capItems = capabilitiesSection.capabilityItems ?? [];
-  const businessPoints = parseBulletLines(capItems[0]?.description);
-  const technicalPoints = parseBulletLines(capItems[1]?.description);
+  const businessPoints = csChallenges
+    ? parseBulletLines(csChallenges.businessChallenges)
+    : parseBulletLines(capItems[0]?.description);
+  const technicalPoints = csChallenges
+    ? parseBulletLines(csChallenges.technicalChallenges)
+    : parseBulletLines(capItems[1]?.description);
 
   const outcomeItems = outcomesSection?.capabilityItems ?? [];
-  const isHighlightsGrid = outcomeItems.length > 2;
-  const businessOutcomePoints = isHighlightsGrid ? [] : parseBulletLines(outcomeItems[0]?.description);
-  const technicalOutcomePoints = isHighlightsGrid ? [] : parseBulletLines(outcomeItems[1]?.description);
-  const highlightItems = isHighlightsGrid
-    ? outcomeItems.map((item) => ({
-        title: item.title || '',
-        description: item.description || '',
-      }))
-    : [];
+  const csCapItems = csCapabilities?.items ?? [];
+  const csCapHasDescriptions = csCapItems.some((i) => Boolean(i.description?.trim()));
+  const isHighlightsGrid =
+    (csCapabilities && csCapHasDescriptions) || (!csCapabilities && outcomeItems.length > 2);
+
+  const businessOutcomePoints = csOutcomes
+    ? parseBulletLines(csOutcomes.businessImpact)
+    : isHighlightsGrid
+      ? []
+      : parseBulletLines(outcomeItems[0]?.description);
+  const technicalOutcomePoints = csOutcomes
+    ? parseBulletLines(csOutcomes.technicalOutcomes)
+    : isHighlightsGrid
+      ? []
+      : parseBulletLines(outcomeItems[1]?.description);
+
+  const highlightItems =
+    csCapabilities && csCapHasDescriptions
+      ? csCapItems.map((item) => ({
+          title: item.title || '',
+          description: item.description || '',
+        }))
+      : isHighlightsGrid
+        ? outcomeItems.map((item) => ({
+            title: item.title || '',
+            description: item.description || '',
+          }))
+        : [];
 
   const mappedResults: CaseStudyResultItem[] =
-    resultsSection?.cards && resultsSection.cards.length > 0
-      ? resultsSection.cards.map((c, idx) => ({
-          value: `0${idx + 1}`,
-          label: c.title || '',
-          description: c.description || '',
+    csResults?.items && csResults.items.length > 0
+      ? csResults.items.map((item, idx) => ({
+          value: item.value?.trim() || `0${idx + 1}`,
+          label: item.label || '',
+          description: item.description || '',
         }))
-      : (defaults.results ?? []);
+      : resultsSection?.cards && resultsSection.cards.length > 0
+        ? resultsSection.cards.map((c, idx) => {
+            const rawIcon = (c.icon || '').trim();
+            const rawTitle = (c.title || '').trim();
+            const isMetricIcon = /^[$+]?\d[\d,.]*(?:%|k|K|m|M|\+)?$/.test(rawIcon);
+            const trailingNum = rawTitle.match(/^(.+?)\s+([$+]?\d[\d,.]*(?:%|k|K|m|M|\+)?)$/);
 
-  const steps = (processSection?.steps ?? []).map((s, idx) => ({
+            const value = isMetricIcon
+              ? rawIcon
+              : trailingNum
+                ? trailingNum[2]
+                : `0${idx + 1}`;
+            const label = trailingNum && !isMetricIcon ? trailingNum[1] : rawTitle;
+
+            return {
+              value,
+              label,
+              description: c.description || '',
+            };
+          })
+        : (defaults.results ?? []);
+
+  const steps = (csSolution?.steps ?? processSection?.steps ?? []).map((s, idx) => ({
     number: s.number || `0${idx + 1}`,
     title: s.title || '',
     description: s.description || '',
   }));
 
-  const deliverableItems = (approachSection.cards ?? []).map((c) => c.title || '').filter(Boolean);
+  const deliverableItems =
+    csCapabilities && !csCapHasDescriptions
+      ? csCapItems.map((c) => c.title || '').filter(Boolean)
+      : (approachSection.cards ?? []).map((c) => c.title || '').filter(Boolean);
+
+  const stepDeliverables = steps
+    .map((s) => s.title.replace(/\n/g, ' ').trim())
+    .filter(Boolean);
+  const metaDeliverables = metaItems
+    .filter((m) => /service|platform|project/i.test(m.title || ''))
+    .flatMap((m) =>
+      (m.description || '')
+        .split(/[•,|&]/)
+        .map((part) => part.trim())
+        .filter((part) => part.length > 2)
+    );
+  const highlightDeliverables = highlightItems.map((h) => h.title.trim()).filter(Boolean);
+
+  const distinctSidebarItems = (
+    stepDeliverables.length > 0
+      ? stepDeliverables
+      : metaDeliverables.length > 0
+        ? metaDeliverables
+        : highlightDeliverables
+  ).slice(0, 4);
 
   if (activeLayout === 'layout_2') {
     return (
@@ -164,27 +289,34 @@ export function CaseStudyRenderer({
           value: m.description || '',
         }))}
         sidebarTitle="KEY DELIVERABLES"
-        sidebarItems={deliverableItems.slice(0, 4)}
-        overviewHeading={`${introSection.headingPrefix || ''}${introSection.headingSerif || ''}${introSection.headingSuffix || ''}`.replace(
+        sidebarItems={distinctSidebarItems}
+        overviewHeading={`${activeIntroSource.headingPrefix || ''}${activeIntroSource.headingSerif || ''}${activeIntroSource.headingSuffix || ''}`.replace(
           /\n/g,
           ' '
         )}
         overviewImage={{
-          url: getStrapiMediaUrl(introSection.image?.url) || '/images/placeholder.png',
+          url: getStrapiMediaUrl(activeIntroSource.image?.url) || '/images/placeholder.png',
           alternativeText:
-            introSection.image?.alternativeText ||
+            activeIntroSource.image?.alternativeText ||
             heroSection.headlinePrefix?.trim() ||
             'Case Study Overview',
         }}
-        overviewParagraphs={[introSection.description || '']}
+        overviewParagraphs={(activeIntroSource.description || '')
+          .split('\n')
+          .map((p) => p.trim())
+          .filter(Boolean)}
         overviewCallout={overviewCards[0]?.description || introSection.description || ''}
-        challengesHeading={`${capabilitiesSection.headingPrefix || ''}${capabilitiesSection.headingSerif || ''}`.replace(
+        overviewCards={overviewCards.map((c) => ({
+          title: c.title,
+          description: c.description,
+        }))}
+        challengesHeading={`${(csChallenges ?? capabilitiesSection).headingPrefix || ''}${(csChallenges ?? capabilitiesSection).headingSerif || ''}`.replace(
           /\n/g,
           ' '
         )}
         businessChallenges={businessPoints}
         technicalChallenges={technicalPoints}
-        solutionHeading={`${processSection?.headingPrefix || ''}${processSection?.headingSerif || ''}`.replace(
+        solutionHeading={`${(csSolution ?? processSection)?.headingPrefix || ''}${(csSolution ?? processSection)?.headingSerif || ''}`.replace(
           /\n/g,
           ' '
         )}
@@ -195,20 +327,22 @@ export function CaseStudyRenderer({
         }))}
         results={mappedResults}
         outcomesHeading={
-          outcomesSection
-            ? `${outcomesSection.headingPrefix || ''}${outcomesSection.headingSerif || ''}`.replace(
-                /\n/g,
-                ' '
-              )
-            : undefined
+          csOutcomes
+            ? `${csOutcomes.headingPrefix || ''}${csOutcomes.headingSerif || ''}`.replace(/\n/g, ' ')
+            : outcomesSection
+              ? `${outcomesSection.headingPrefix || ''}${outcomesSection.headingSerif || ''}`.replace(
+                  /\n/g,
+                  ' '
+                )
+              : undefined
         }
         businessOutcomes={businessOutcomePoints}
         technicalOutcomes={technicalOutcomePoints}
         highlightsSection={
           isHighlightsGrid
             ? {
-                pill: outcomesSection?.pill || 'KEY WEBSITE HIGHLIGHTS',
-                heading: `${outcomesSection?.headingPrefix || ''}${outcomesSection?.headingSerif || ''}`.replace(
+                pill: (csCapabilities ?? outcomesSection)?.pill || 'KEY WEBSITE HIGHLIGHTS',
+                heading: `${(csCapabilities ?? outcomesSection)?.headingPrefix || ''}${(csCapabilities ?? outcomesSection)?.headingSerif || ''}`.replace(
                   /\n/g,
                   ' '
                 ),
@@ -216,11 +350,11 @@ export function CaseStudyRenderer({
               }
             : undefined
         }
-        capabilitiesHeading={`${approachSection.headingPrefix || ''}${approachSection.headingSerif || ''}`.replace(
+        capabilitiesHeading={`${(csCapabilities ?? approachSection).headingPrefix || ''}${(csCapabilities ?? approachSection).headingSerif || ''}`.replace(
           /\n/g,
           ' '
         )}
-        capabilitiesSummary={approachSection.description || ''}
+        capabilitiesSummary={(csCapabilities ?? approachSection).description || ''}
         capabilitiesList={deliverableItems}
         platformSection={
           platformIntro
@@ -248,13 +382,13 @@ export function CaseStudyRenderer({
     <CaseStudyLayoutOne
       data={data}
       heroSection={heroSection}
-      overviewPill={introSection.pill || 'OVERVIEW'}
-      overviewHeadingPrefix={introSection.headingPrefix || ''}
-      overviewHeadingSerif={introSection.headingSerif || ''}
-      overviewHeadingSuffix={introSection.headingSuffix || ''}
-      overviewDescription={introSection.description || ''}
-      overviewCtaLabel={introSection.ctaLabel || 'Discuss a Similar Project ↗'}
-      overviewCtaHref={introSection.ctaHref || '#footer-consultation'}
+      overviewPill={activeIntroSource.pill || 'OVERVIEW'}
+      overviewHeadingPrefix={activeIntroSource.headingPrefix || ''}
+      overviewHeadingSerif={activeIntroSource.headingSerif || ''}
+      overviewHeadingSuffix={activeIntroSource.headingSuffix || ''}
+      overviewDescription={activeIntroSource.description || ''}
+      overviewCtaLabel={activeIntroSource.ctaLabel || 'Discuss a Similar Project ↗'}
+      overviewCtaHref={activeIntroSource.ctaHref || '#footer-consultation'}
       metaItems={metaItems.map((m) => ({
         title: m.title || '',
         description: m.description || '',
@@ -263,9 +397,9 @@ export function CaseStudyRenderer({
       clientOverviewHeadingPrefix={introSection.clientOverviewHeadingPrefix || 'Client '}
       clientOverviewHeadingSerif={introSection.clientOverviewHeadingSerif || 'Overview'}
       overviewCards={overviewCards}
-      challengesPill={capabilitiesSection.pill || 'CHALLENGES'}
-      challengesHeadingPrefix={capabilitiesSection.headingPrefix || 'The Problems Holding\nBack '}
-      challengesHeadingSerif={capabilitiesSection.headingSerif || 'Growth'}
+      challengesPill={(csChallenges ?? capabilitiesSection).pill || 'CHALLENGES'}
+      challengesHeadingPrefix={(csChallenges ?? capabilitiesSection).headingPrefix || 'The Problems Holding\nBack '}
+      challengesHeadingSerif={(csChallenges ?? capabilitiesSection).headingSerif || 'Growth'}
       challengesColumns={[
         {
           badge: '01 • BUSINESS',
@@ -278,17 +412,17 @@ export function CaseStudyRenderer({
           points: technicalPoints,
         },
       ]}
-      solutionPill={processSection?.pill || 'STRATEGY'}
-      solutionHeadingPrefix={processSection?.headingPrefix || 'Built Around '}
-      solutionHeadingSerif={processSection?.headingSerif || 'Measurable Results'}
+      solutionPill={(csSolution ?? processSection)?.pill || 'STRATEGY'}
+      solutionHeadingPrefix={(csSolution ?? processSection)?.headingPrefix || 'Built Around '}
+      solutionHeadingSerif={(csSolution ?? processSection)?.headingSerif || 'Measurable Results'}
       solutionSteps={steps}
-      resultsPill={resultsSection?.pill || 'RESULTS'}
-      resultsHeadingPrefix={resultsSection?.headingPrefix || 'Measurable Impact &\n'}
-      resultsHeadingSerif={resultsSection?.headingSerif || 'Performance'}
+      resultsPill={(csResults ?? resultsSection)?.pill || 'RESULTS'}
+      resultsHeadingPrefix={(csResults ?? resultsSection)?.headingPrefix || 'Measurable Impact &\n'}
+      resultsHeadingSerif={(csResults ?? resultsSection)?.headingSerif || 'Performance'}
       results={mappedResults}
-      outcomesPill={outcomesSection?.pill || 'PROJECT OUTCOMES'}
-      outcomesHeadingPrefix={outcomesSection?.headingPrefix || 'Business Impact & '}
-      outcomesHeadingSerif={outcomesSection?.headingSerif || 'Technical Outcomes'}
+      outcomesPill={(csOutcomes ?? outcomesSection)?.pill || 'PROJECT OUTCOMES'}
+      outcomesHeadingPrefix={(csOutcomes ?? outcomesSection)?.headingPrefix || 'Business Impact & '}
+      outcomesHeadingSerif={(csOutcomes ?? outcomesSection)?.headingSerif || 'Technical Outcomes'}
       outcomesColumns={
         businessOutcomePoints.length > 0 || technicalOutcomePoints.length > 0
           ? [
@@ -315,10 +449,10 @@ export function CaseStudyRenderer({
             }
           : undefined
       }
-      deliverablesPill={approachSection.pill || 'KEY CAPABILITIES'}
-      deliverablesHeadingPrefix={approachSection.headingPrefix || 'What the Project '}
-      deliverablesHeadingSerif={approachSection.headingSerif || 'Delivers'}
-      deliverablesDescription={approachSection.description || ''}
+      deliverablesPill={(csCapabilities ?? approachSection).pill || 'KEY CAPABILITIES'}
+      deliverablesHeadingPrefix={(csCapabilities ?? approachSection).headingPrefix || 'What the Project '}
+      deliverablesHeadingSerif={(csCapabilities ?? approachSection).headingSerif || 'Delivers'}
+      deliverablesDescription={(csCapabilities ?? approachSection).description || ''}
       deliverablesItems={deliverableItems}
       platformSection={
         platformIntro

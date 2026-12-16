@@ -854,6 +854,85 @@ export interface ServiceGridSection {
   services?: ServiceItem[];
 }
 
+export interface CsOverviewSection {
+  id?: number;
+  __component: 'sections.cs-overview';
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  headingSuffix?: string | null;
+  description?: string | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+  image?: StrapiMedia | null;
+  metaItems?: { id?: number; label?: string | null; value?: string | null }[];
+  clientOverviewCards?: { id?: number; title?: string | null; description?: string | null }[];
+}
+
+export interface CsChallengesSection {
+  id?: number;
+  __component: 'sections.cs-challenges';
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  businessChallenges?: string | null;
+  technicalChallenges?: string | null;
+}
+
+export interface CsSolutionSection {
+  id?: number;
+  __component: 'sections.cs-solution';
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  steps?: { id?: number; number?: string | null; title?: string | null; description?: string | null }[];
+}
+
+export interface CsResultsSection {
+  id?: number;
+  __component: 'sections.cs-results';
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  description?: string | null;
+  items?: { id?: number; value?: string | null; label?: string | null; description?: string | null }[];
+}
+
+export interface CsOutcomesSection {
+  id?: number;
+  __component: 'sections.cs-outcomes';
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  businessImpact?: string | null;
+  technicalOutcomes?: string | null;
+}
+
+export interface CsCapabilitiesSection {
+  id?: number;
+  __component: 'sections.cs-capabilities';
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  description?: string | null;
+  items?: { id?: number; title?: string | null; description?: string | null }[];
+}
+
+export interface CsPlatformSection {
+  id?: number;
+  __component: 'sections.cs-platform';
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  description?: string | null;
+  cards?: { id?: number; title?: string | null; description?: string | null }[];
+  ctaHeadingPrefix?: string | null;
+  ctaHeadingSerif?: string | null;
+  ctaDescription?: string | null;
+  ctaLabel?: string | null;
+  ctaHref?: string | null;
+}
+
 export type PageSection =
   | HeroSection
   | PartnerStripSection
@@ -887,7 +966,14 @@ export type PageSection =
   | SvcFlexibilitySection
   | SvcCtaSection
   | ServiceGridSection
-  | FaqSectionData;
+  | FaqSectionData
+  | CsOverviewSection
+  | CsChallengesSection
+  | CsSolutionSection
+  | CsResultsSection
+  | CsOutcomesSection
+  | CsCapabilitiesSection
+  | CsPlatformSection;
 
 export type PageType = 'homepage' | 'about' | 'contact' | 'service' | 'standard';
 

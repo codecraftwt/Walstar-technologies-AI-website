@@ -237,6 +237,23 @@ export const PAGE_POPULATE = {
       'sections.faq-section': {
         populate: ['items', 'image'],
       },
+      'sections.cs-overview': {
+        populate: ['image', 'metaItems', 'clientOverviewCards'],
+      },
+      'sections.cs-challenges': true,
+      'sections.cs-solution': {
+        populate: ['steps'],
+      },
+      'sections.cs-results': {
+        populate: ['items'],
+      },
+      'sections.cs-outcomes': true,
+      'sections.cs-capabilities': {
+        populate: ['items'],
+      },
+      'sections.cs-platform': {
+        populate: ['cards'],
+      },
     },
   },
 } as const;

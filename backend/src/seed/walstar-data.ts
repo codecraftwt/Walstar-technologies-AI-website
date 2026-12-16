@@ -1079,7 +1079,7 @@ export const INITIAL_PAGES = [
         subtitle:
           'Selected technology projects built where clean engineering meets measurable business impact, reliability and data-led performance.',
         ctaLabel: 'View All Case Studies',
-        ctaHref: '#',
+        ctaHref: '/case-studies',
         showAllCaseStudies: true,
         ctaBannerTitle: "Let's Turn Your Idea Into Something Exceptional.",
         ctaBannerDescription:
@@ -5816,163 +5816,168 @@ export const INITIAL_PAGES = [
       },
     ],
   },
-  {
-    title: 'Rapid Recovery Clinic  Local Growth Campaign',
-    slug: 'rapid-recovery-clinic',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 18,
-    seo: {
-      metaTitle: 'Rapid Recovery Clinic Case Study | Walstar Technologies',
-      metaDescription:
-        'Dominating Google Maps for a Physiotherapy & Recovery Clinic in Australia.',
+{
+    "title": "Rapid Recovery Clinic  Local Growth Campaign",
+    "slug": "rapid-recovery-clinic",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 18,
+    "seo": {
+      "metaTitle": "Rapid Recovery Clinic Case Study | Walstar Technologies",
+      "metaDescription": "Dominating Google Maps for a Physiotherapy & Recovery Clinic in Australia."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Rapid Recovery Clinic\n',
-        headlineSerif: 'Local Growth Campaign',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Rapid Recovery Clinic\n",
+        "headlineSerif": "Local Growth Campaign",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'LOCAL SEO CASE STUDY',
-        headingPrefix: 'Dominating Google Maps for a\n',
-        headingSerif: 'Physiotherapy & Recovery\n',
-        headingSuffix: 'Clinic in Australia',
-        description:
-          'Most businesses lose time and leads to the same problems: slow replies, repeated manual tasks, scattered data and processes that depend on one person. AI can fix much of this, but only when it is built around how your business actually runs.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'Medical  Physiotherapy & Recovery' },
-          { title: 'REGION', description: 'Australia' },
-          { title: 'SERVICES', description: 'SEO  Local SEO  GMB  Blog Writing' },
-          { title: 'CLIENT SINCE', description: '3 Months' },
+        "__component": "sections.cs-overview",
+        "pill": "LOCAL SEO CASE STUDY",
+        "headingPrefix": "Dominating Google Maps for a\n",
+        "headingSerif": "Physiotherapy & Recovery\n",
+        "headingSuffix": "Clinic in Australia",
+        "description": "Most businesses lose time and leads to the same problems: slow replies, repeated manual tasks, scattered data and processes that depend on one person. AI can fix much of this, but only when it is built around how your business actually runs.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
+          {
+            "label": "INDUSTRY",
+            "value": "Medical  Physiotherapy & Recovery"
+          },
+          {
+            "label": "REGION",
+            "value": "Australia"
+          },
+          {
+            "label": "SERVICES",
+            "value": "SEO  Local SEO  GMB  Blog Writing"
+          },
+          {
+            "label": "CLIENT SINCE",
+            "value": "3 Months"
+          }
         ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "clientOverviewCards": [
           {
-            icon: 'heart',
-            title: 'Recovery & Wellness Care',
-            description:
-              'Rapid Recovery Clinic is a healthcare center offering physiotherapy, recovery treatments, and wellness services across multiple Australian locations.',
+            "title": "Recovery & Wellness Care",
+            "description": "Rapid Recovery Clinic is a healthcare center offering physiotherapy, recovery treatments, and wellness services across multiple Australian locations."
           },
           {
-            icon: 'globe',
-            title: 'Local SEO & Google Maps Visibility',
-            description:
-              'Bring important business processes into organized systems and reduce the complexity of managing multiple tools.',
-          },
-        ],
+            "title": "Local SEO & Google Maps Visibility",
+            "description": "Their growth depends heavily on local search visibility especially rankings in the Google Maps Local Pack to attract nearby patients searching for treatment."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Local Visibility',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description:
-              ' Low visibility in Google Maps and local search results\n Difficulty attracting nearby patients to the clinics\n Strong competition from established local clinics\n Limited inbound leads from organic traffic',
-          },
-          {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description:
-              ' Poorly optimized Google Business Profile\n Inconsistent NAP (Name, Address, Phone) across the web\n Weak local SEO signals  reviews and citations\n Service pages not optimized for local search intent',
-          },
-        ],
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding\nBack ",
+        "headingSerif": "Local Visibility",
+        "businessChallenges": " Low visibility in Google Maps and local search results\n Difficulty attracting nearby patients to the clinics\n Strong competition from established local clinics\n Limited inbound leads from organic traffic",
+        "technicalChallenges": " Poorly optimized Google Business Profile\n Inconsistent NAP (Name, Address, Phone) across the web\n Weak local SEO signals  reviews and citations\n Service pages not optimized for local search intent"
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'SOLUTION',
-        headingPrefix: "Built Around Google's\nLocal ",
-        headingSerif: 'Ranking Factors',
-        steps: [
+        "__component": "sections.cs-solution",
+        "pill": "SOLUTION",
+        "headingPrefix": "Built Around Google's\nLocal ",
+        "headingSerif": "Ranking Factors",
+        "steps": [
           {
-            number: '01',
-            title: 'Google Business Profile\nOptimization',
-            description:
-              'Complete profile audit, primary/secondary category alignment, service descriptions, and regular photo/post updates.',
+            "number": "01",
+            "title": "Google Business Profile\nOptimization",
+            "description": "Updated services, categories & descriptions; regular posts and updates to keep the profile active."
           },
           {
-            number: '02',
-            title: 'Local Keyword\nTargeting',
-            description:
-              'Targeted "physiotherapy near me" and location-based service keywords across pages.',
+            "number": "02",
+            "title": "Local Keyword\nTargeting",
+            "description": "Targeted \"physiotherapy near me\" and location-based service keywords across pages."
           },
           {
-            number: '03',
-            title: 'Citations & NAP\nConsistency',
-            description:
-              'Fixed Name, Address, Phone across directories and listed the clinic on relevant local platforms.',
+            "number": "03",
+            "title": "Citations & NAP\nConsistency",
+            "description": "Fixed Name, Address, Phone across directories and listed the clinic on relevant local platforms."
           },
           {
-            number: '04',
-            title: 'On-Page SEO\nImprovements',
-            description:
-              'Optimized titles, meta descriptions and headings; strengthened internal linking structure.',
+            "number": "04",
+            "title": "On-Page SEO\nImprovements",
+            "description": "Optimized titles, meta descriptions and headings; strengthened internal linking structure."
           },
           {
-            number: '05',
-            title: 'Review\nStrategy',
-            description:
-              'Systematically grew customer reviews to build trust signals and lift Map Pack rankings.',
+            "number": "05",
+            "title": "Review\nStrategy",
+            "description": "Systematically grew customer reviews to build trust signals and lift Map Pack rankings."
           },
           {
-            number: '06',
-            title: 'Content & Blog\nWriting',
-            description:
-              'Published locally relevant content to support service pages and local intent.',
-          },
-        ],
+            "number": "06",
+            "title": "Content & Blog\nWriting",
+            "description": "Published locally relevant content to support service pages and local intent."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Campaign ',
-        headingSerif: 'Covers',
-        description:
-          "Rapid Recovery Clinic's SEO strategy focuses on strengthening local search visibility, improving rankings for treatment and pain-related searches, increasing qualified organic traffic, and building a stronger digital presence across its Healesville, Seville, and Ferntree Gully clinics.",
-        cards: [
-          { icon: '✓', title: 'Local SEO and organic traffic growth' },
-          { icon: '✓', title: 'Location-based keyword visibility improvement' },
-          { icon: '✓', title: 'Keyword research and search-intent optimization' },
-          { icon: '✓', title: 'Technical SEO and on-page optimization' },
-          { icon: '✓', title: 'Service and treatment page optimization' },
-          { icon: '✓', title: 'Educational content and blog strategy' },
-          { icon: '✓', title: 'Local landing page optimization' },
-          { icon: '✓', title: 'Topical authority development' },
-        ],
+        "__component": "sections.cs-capabilities",
+        "pill": "KEY CAPABILITIES",
+        "headingPrefix": "What the Campaign ",
+        "headingSerif": "Covers",
+        "description": "Rapid Recovery Clinic's SEO strategy focuses on strengthening local search visibility, improving rankings for treatment and pain-related searches, increasing qualified organic traffic, and building a stronger digital presence across its Healesville, Seville, and Ferntree Gully clinics.",
+        "items": [
+          {
+            "title": "Local SEO and organic traffic growth",
+            "description": ""
+          },
+          {
+            "title": "Location-based keyword visibility improvement",
+            "description": ""
+          },
+          {
+            "title": "Keyword research and search-intent optimization",
+            "description": ""
+          },
+          {
+            "title": "Technical SEO and on-page optimization",
+            "description": ""
+          },
+          {
+            "title": "Service and treatment page optimization",
+            "description": ""
+          },
+          {
+            "title": "Educational content and blog strategy",
+            "description": ""
+          },
+          {
+            "title": "Local landing page optimization",
+            "description": ""
+          },
+          {
+            "title": "Topical authority development",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'More case studies',
-        btn2Href: '/#cases',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Digital Future",
+        "description1": "Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "More case studies",
+        "btn2Href": "/#cases"
+      }
+    ]
   },
   {
     title: 'Products',
@@ -6028,1341 +6033,1118 @@ export const INITIAL_PAGES = [
       },
     ],
   },
-  {
-    title: 'Steadfast Golf',
-    slug: 'steadfast-golf',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 19,
-    seo: {
-      metaTitle: 'Steadfast Golf Case Study | Walstar Technologies',
-      metaDescription:
-        'From zero organic and AI visibility to a cited source in Google AI Overviews and ChatGPT, Gemini, Perplexity & Copilot.',
+{
+    "title": "Steadfast Golf",
+    "slug": "steadfast-golf",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 19,
+    "seo": {
+      "metaTitle": "Steadfast Golf Case Study | Walstar Technologies",
+      "metaDescription": "From zero organic and AI visibility to a cited source in Google AI Overviews and ChatGPT, Gemini, Perplexity & Copilot."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'AIO & AEO CASE STUDY',
-        headlinePrefix: 'Steadfast Golf\n',
-        headlineSerif: 'AI Search Visibility Program',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "AIO & AEO CASE STUDY",
+        "headlinePrefix": "Steadfast Golf\n",
+        "headlineSerif": "AI Search Visibility Program",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CLIENT OVERVIEW',
-        headingPrefix: 'From Zero Organic & AI Visibility to\n',
-        headingSerif: 'Cited AI Search Source',
-        headingSuffix: '',
-        description:
-          'Steadfast Golf is an eCommerce brand specializing in custom and carbon fiber golf shafts, helping golfers fit their driver, iron, and wedge shafts to their exact swing profile.\nGolf equipment shoppers research heavily before buyingcomparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'eCommerce  Custom Golf Shafts & Equipment' },
-          { title: 'REGION', description: 'United States' },
-          { title: 'SERVICES', description: 'SEO  Meta Ads  Google Ads' },
-          { title: 'CLIENT SINCE', description: 'January 2026  starting from zero organic & AI presence' },
+        "__component": "sections.cs-overview",
+        "pill": "CLIENT OVERVIEW",
+        "headingPrefix": "From Zero Organic & AI Visibility to\n",
+        "headingSerif": "Cited AI Search Source",
+        "headingSuffix": "",
+        "description": "Steadfast Golf is an eCommerce brand focused on premium custom and carbon fiber golf shafts, enabling golfers to find the ideal driver, iron, and wedge shafts based on their individual swing characteristics.\nBefore making a purchase, golf enthusiasts conduct extensive research, comparing shaft materials, flex options, and performance specifications through Google and increasingly through AI-powered platforms such as ChatGPT and Gemini, often before visiting a brands website.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
+          {
+            "label": "INDUSTRY",
+            "value": "eCommerce  Custom Golf Shafts & Equipment"
+          },
+          {
+            "label": "REGION",
+            "value": "United States"
+          },
+          {
+            "label": "SERVICES",
+            "value": "SEO  Meta Ads  Google Ads"
+          },
+          {
+            "label": "CLIENT SINCE",
+            "value": "January 2026  starting from zero organic & AI presence"
+          }
         ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "clientOverviewCards": [
           {
-            icon: 'heart',
-            title: 'Custom & Carbon Fiber Golf Shafts',
-            description:
-              'Steadfast Golf is an eCommerce brand specializing in custom and carbon fiber golf shafts, helping golfers fit their driver, iron, and wedge shafts to their exact swing profile.',
+            "title": "Custom & Carbon Fiber Golf Shafts",
+            "description": "Steadfast Golf is an eCommerce brand specializing in custom and carbon fiber golf shafts, helping golfers fit their driver, iron, and wedge shafts to their exact swing profile."
           },
           {
-            icon: 'globe',
-            title: 'AI & Search-Driven Buyer Research',
-            description:
-              'Golf equipment shoppers research heavily before buyingcomparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site.',
-          },
-        ],
+            "title": "AI & Search-Driven Buyer Research",
+            "description": "Golf equipment shoppers research heavily before buyingcomparing shafts, flex ratings, and materials on Google and, increasingly, on AI tools like ChatGPT and Gemini before ever visiting a site."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Visibility',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: ' Build SEO & Organic Traffic\n Establish AI Search Presence',
-          },
-          {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description:
-              ' Cut Meta Ads CPA:  ? \n Stand Up a Profitable Google Ads Funnel',
-          },
-        ],
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding\nBack ",
+        "headingSerif": "Visibility",
+        "businessChallenges": " Build SEO & Organic Traffic\n Establish AI Search Presence",
+        "technicalChallenges": " Cut Meta Ads CPA:  ? \n Stand Up a Profitable Google Ads Funnel"
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'SOLUTION & TECHNOLOGIES',
-        headingPrefix: 'AIO, AEO & Paid ',
-        headingSerif: 'Growth Execution',
-        steps: [
+        "__component": "sections.cs-solution",
+        "pill": "SOLUTION & TECHNOLOGIES",
+        "headingPrefix": "AIO, AEO & Paid ",
+        "headingSerif": "Growth Execution",
+        "steps": [
           {
-            number: '01',
-            title: 'Content & Topical\nAuthority',
-            description:
-              'Built structured golf shaft and equipment content to establish topical authority.',
+            "number": "01",
+            "title": "Content & Topical\nAuthority",
+            "description": "A dedicated blog strategy built around real buyer questions carbon fiber shafts, flex, custom fitting — to earn rankings and establish Steadfast Golf as a trusted voice in the category."
           },
           {
-            number: '02',
-            title: 'Answer Engine\nOptimization',
-            description:
-              'Optimized content and entity signals for Google AI Overviews, ChatGPT, Gemini, Perplexity & Copilot.',
+            "number": "02",
+            "title": "Answer Engine\nOptimization",
+            "description": "Structuring that content answer-first writing, schema markup, and clear fact blocks so Google AI Overviews and AI chat tools can find it, trust it, and cite it directly."
           },
           {
-            number: '03',
-            title: 'Ahrefs  Site Explorer\n& Brand Radar',
-            description:
-              'Analyzed organic visibility, backlinks, competitors, and brand mentions across search and AI-driven platforms.',
+            "number": "03",
+            "title": "Ahrefs  Site Explorer\n& Brand Radar",
+            "description": "Analyzed organic visibility, backlinks, competitors, and brand mentions across search and AI-driven platforms."
           },
           {
-            number: '04',
-            title: 'Google Search\nConsole',
-            description:
-              'Monitored search performance, indexing, keyword visibility, and technical SEO health.',
+            "number": "04",
+            "title": "Google Search\nConsole",
+            "description": "Monitored search performance, indexing, keyword visibility, and technical SEO health."
           },
           {
-            number: '05',
-            title: 'Schema / Structured\nData Markup',
-            description:
-              'Implemented structured data to help search engines better understand and display website content.',
+            "number": "05",
+            "title": "Schema / Structured\nData Markup",
+            "description": "Implemented structured data to help search engines better understand and display website content."
           },
           {
-            number: '06',
-            title: 'AI Overview & LLM\nCitation Tracking',
-            description:
-              'Tracked brand visibility and citations across AI search results and large language model responses.',
-          },
-        ],
+            "number": "06",
+            "title": "AI Overview & LLM\nCitation Tracking",
+            "description": "Tracked brand visibility and citations across AI search results and large language model responses."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'RESULTS & CAPABILITIES',
-        headingPrefix: 'What the Campaign ',
-        headingSerif: 'Delivers',
-        description:
-          'Steadfast Golf progressed from zero organic and AI presence in January 2026 to a cited source across Google AI Overviews and leading LLMs, while cutting Meta Ads CPA from  to .',
-        cards: [
-          { icon: '✦', title: 'Build SEO & Organic Traffic' },
-          { icon: '✦', title: 'Establish AI Search Presence' },
-          { icon: '✦', title: 'Cut Meta Ads CPA:  ? ' },
-          { icon: '✦', title: 'Stand Up a Profitable Google Ads Funnel' },
-          { icon: '✦', title: 'Content & Topical Authority' },
-          { icon: '✦', title: 'Answer Engine Optimization' },
-          { icon: '✦', title: 'Schema / Structured Data Markup' },
-          { icon: '✦', title: 'AI Overview & LLM Citation Tracking' },
-        ],
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "Measurable Impact & ",
+        "headingSerif": "Performance",
+        "description": "Steadfast Golf progressed from zero organic and AI presence in January 2026 to a cited source across Google AI Overviews and leading LLMs.",
+        "items": [
+          {
+            "value": "171",
+            "label": "AI Overview Appearances",
+            "description": "Steadfast Golf is now appearing across AI-powered search experiences, increasing the brand's visibility."
+          },
+          {
+            "value": "815",
+            "label": "Organic Traffic",
+            "description": "A growing stream of organic visitors is discovering Steadfast Golf through relevant search queries."
+          },
+          {
+            "value": "361",
+            "label": "Organic Keywords",
+            "description": "The website now ranks for hundreds of search terms related to golf shafts and custom fitting."
+          },
+          {
+            "value": "455",
+            "label": "Referring Domains",
+            "description": "A strong backlink profile from hundreds of referring domains has helped strengthen Steadfast Golf's online authority."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to grow your organic, AI search, and paid acquisition performance? Let our team craft a tailored strategy.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+        "__component": "sections.cs-capabilities",
+        "pill": "KEY CAPABILITIES",
+        "headingPrefix": "What the Campaign ",
+        "headingSerif": "Delivers",
+        "description": "Steadfast Golf progressed from zero organic and AI presence in January 2026 to a cited source across Google AI Overviews and leading LLMs.",
+        "items": [
+          {
+            "title": "Improve organic search visibility and keyword rankings.",
+            "description": ""
+          },
+          {
+            "title": "Create SEO-optimized blog content.",
+            "description": ""
+          },
+          {
+            "title": "Optimize content for AI-driven search platforms.",
+            "description": ""
+          },
+          {
+            "title": "Drive targeted traffic through Meta Ads.",
+            "description": ""
+          },
+          {
+            "title": "Generate leads and conversions through Google Ads.",
+            "description": ""
+          }
+        ]
       },
-    ],
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to grow your organic, AI search, and paid acquisition performance? Let our team craft a tailored strategy.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
 {
-  title: 'Terra Bella Flowers',
-  slug: 'terra-bella-flowers',
-  caseStudyLayout: 'layout_2',
-  pageType: 'standard',
-  isHomepage: false,
-  order: 20,
-
-  seo: {
-    metaTitle: 'Terra Bella Flowers Case Study | Walstar Technologies',
-    metaDescription:
-      'Discover how Walstar Technologies transformed Terra Bella Flowers into a scalable, high-ROAS growth engine through a full-funnel Google Ads strategy.',
+    "title": "Terra Bella Flowers",
+    "slug": "terra-bella-flowers",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 20,
+    "seo": {
+      "metaTitle": "Terra Bella Flowers Case Study | Walstar Technologies",
+      "metaDescription": "Discover how Walstar Technologies transformed Terra Bella Flowers into a scalable, high-ROAS growth engine through a full-funnel Google Ads strategy."
+    },
+    "sections": [
+      {
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Terra Bella Flowers\n",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "Turning a floral gifting brand into a scalable, high-ROAS growth engine",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
+      },
+      {
+        "__component": "sections.cs-overview",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Terra Bella ",
+        "headingSerif": "Flowers",
+        "headingSuffix": "",
+        "description": "Terra Bella Flowers is an online floral business specializing in premium flower arrangements for various gifting occasions, including birthdays, anniversaries, and everyday celebrations.\nThe business depends largely on paid advertising to generate customer demand, particularly during high-demand gifting periods such as Valentines Day, birthdays, and anniversaries. As a result, Google Ads plays a crucial role in driving traffic, customer purchases, and overall revenue.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
+          {
+            "label": "INDUSTRY",
+            "value": "eCommerce  Floral & Gifting"
+          },
+          {
+            "label": "REGION",
+            "value": "Global"
+          },
+          {
+            "label": "SERVICES DELIVERED",
+            "value": "Google Ads Strategy & Management"
+          },
+          {
+            "label": "CLIENT SINCE",
+            "value": "1 Year"
+          }
+        ],
+        "clientOverviewCards": [
+          {
+            "title": "A Premium Floral Gifting Brand",
+            "description": "Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations."
+          },
+          {
+            "title": "Advertising-Driven Business",
+            "description": "The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentines Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Challenges Behind ",
+        "headingSerif": "Growth",
+        "businessChallenges": "Build a scalable ad funnel\nStructured campaigns and ad groups that could grow with demand.\n\nAlign ads with user intent\nMatched messaging and offers to each stage of the buyer journey.\n\nContinuous testing\nOngoing experimentation across creatives and audience segments.\n\nData-driven optimization\nWeekly performance reviews guided every budget and bid decision.",
+        "technicalChallenges": "Inconsistent ROAS\nReturn on ad spend fluctuated sharply from week to week, making budget planning difficult.\n\nRising Cost per Acquisition\nCPA crept upward as competition for floral & gifting keywords intensified.\n\nNo Structured Funnel\nCampaigns targeted all users the same way, with no clear path from awareness to purchase.\n\nLimited Scalability\nWithout a repeatable structure, the account couldnt scale spend without eroding efficiency."
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "SOLUTION",
+        "headingPrefix": "A Full-Funnel ",
+        "headingSerif": "Growth Strategy",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Awareness",
+            "description": "Broad-reach campaigns introducing Terra Bella Flowers to new, relevant audiences."
+          },
+          {
+            "number": "02",
+            "title": "Consideration &\nRetargeting",
+            "description": "Nurturing engaged visitors with tailored messaging and remarketing."
+          },
+          {
+            "number": "03",
+            "title": "High-Intent\nConversions",
+            "description": "Capturing ready-to-buy shoppers with strong offers and clear CTAs."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "TECHNOLOGIES & RESULTS",
+        "headingPrefix": "Driving Growth Through ",
+        "headingSerif": "Performance",
+        "description": "By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.",
+        "items": [
+          {
+            "value": "01",
+            "label": "Google Ads",
+            "description": "Creating and optimizing targeted Google Ads campaigns to drive qualified traffic, leads, and conversions."
+          },
+          {
+            "value": "02",
+            "label": "Google Analytics",
+            "description": "Tracking website performance, user behavior, traffic sources, and conversions using Google Analytics."
+          },
+          {
+            "value": "03",
+            "label": "Google Tag Manager",
+            "description": "Managing tracking tags, events, and conversion scripts efficiently through Google Tag Manager without frequent code changes."
+          },
+          {
+            "value": "04",
+            "label": "$224  Ad Spend",
+            "description": "Total advertising spend."
+          },
+          {
+            "value": "05",
+            "label": "5,378.80%  Actual ROAS",
+            "description": "Achieved actual return on ad spend."
+          },
+          {
+            "value": "06",
+            "label": "71  Purchases / Sales",
+            "description": "Total purchases and sales generated."
+          },
+          {
+            "value": "07",
+            "label": "$12K  Conversion Value",
+            "description": "Total conversion value generated."
+          },
+          {
+            "value": "08",
+            "label": "Significant Increase in Purchase Volume & Sales",
+            "description": "Significant increase in purchase volume and sales."
+          },
+          {
+            "value": "09",
+            "label": "Improved Conversion Value",
+            "description": "Improved conversion value, last 6 months vs. previous."
+          },
+          {
+            "value": "010",
+            "label": "Higher ROAS",
+            "description": "Higher ROAS driven by structured funnel targeting."
+          },
+          {
+            "value": "011",
+            "label": "Reduced Cost per Acquisition",
+            "description": "Reduced cost per acquisition (CPA)."
+          },
+          {
+            "value": "012",
+            "label": "Consistent, Scalable Performance",
+            "description": "More consistent, scalable performance month over month."
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Digital Future",
+        "description1": "Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
 
-  sections: [
-    {
-      __component: 'sections.hero',
-      variant: 'compact',
-      chip: 'CASE STUDY',
-      headlinePrefix: 'Terra Bella Flowers\n',
-      headlineSerif: 'Case Study',
-      headlineSuffix: '',
-      description:
-        'Turning a floral gifting brand into a scalable, high-ROAS growth engine',
-      primaryCtaLabel: '',
-      primaryCtaHref: '',
-      secondaryCtaLabel: '',
-      secondaryCtaHref: '',
+{
+    "title": "Mirai Clinical Organic Growth",
+    "slug": "mirai-clinical-organic-growth",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 21,
+    "seo": {
+      "metaTitle": "Mirai Clinical Organic Growth Case Study | Walstar Technologies",
+      "metaDescription": "Mirai Clinicals SEO + AEO strategy helped strengthen organic search visibility, increase non-branded traffic, improve Google rankings, and build long-term digital authority through educational content and technical optimization."
     },
-
-    {
-      __component: 'sections.svc-intro',
-      pill: 'CASE STUDY OVERVIEW',
-      headingPrefix: 'Terra Bella ',
-      headingSerif: 'Flowers',
-      headingSuffix: '',
-      description:
-        'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.\n\nThe business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentines Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
-      ctaLabel: 'Visit the website ↗',
-      ctaHref: '#footer-consultation',
-
-      metaItems: [
-        {
-          title: 'INDUSTRY',
-          description: 'eCommerce  Floral & Gifting',
-        },
-        {
-          title: 'REGION',
-          description: 'Global',
-        },
-        {
-          title: 'SERVICES DELIVERED',
-          description: 'Google Ads Strategy & Management',
-        },
-        {
-          title: 'CLIENT SINCE',
-          description: '1 Year',
-        },
-      ],
-
-      clientOverviewPill: 'CLIENT OVERVIEW',
-      clientOverviewHeadingPrefix: 'About ',
-      clientOverviewHeadingSerif: 'Terra Bella Flowers',
-
-      clientOverviewCards: [
-        {
-          icon: 'flower-2',
-          title: 'A Premium Floral Gifting Brand',
-          description:
-            'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.',
-        },
-        {
-          icon: 'chart-no-axes-combined',
-          title: 'Advertising-Driven Business',
-          description:
-            'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentines Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
-        },
-      ],
-    },
-
-    {
-      __component: 'sections.svc-capabilities',
-      gridColumns: 'cols_2',
-      pill: 'CHALLENGES',
-      headingPrefix: 'The Challenges Behind ',
-      headingSerif: 'Growth',
-      showCardCta: false,
-
-      capabilityItems: [
-        {
-          icon: 'chart-no-axes-combined',
-          title: 'Business Challenges',
-          description:
-            'Build a scalable ad funnel\nStructured campaigns and ad groups that could grow with demand.\n\nAlign ads with user intent\nMatched messaging and offers to each stage of the buyer journey.\n\nContinuous testing\nOngoing experimentation across creatives and audience segments.\n\nData-driven optimization\nWeekly performance reviews guided every budget and bid decision.',
-        },
-        {
-          icon: 'triangle-alert',
-          title: 'Technical Challenges',
-          description:
-            'Inconsistent ROAS\nReturn on ad spend fluctuated sharply from week to week, making budget planning difficult.\n\nRising Cost per Acquisition\nCPA crept upward as competition for floral & gifting keywords intensified.\n\nNo Structured Funnel\nCampaigns targeted all users the same way, with no clear path from awareness to purchase.\n\nLimited Scalability\nWithout a repeatable structure, the account couldnt scale spend without eroding efficiency.',
-        },
-      ],
-    },
-
-    {
-      __component: 'sections.svc-process',
-      pill: 'SOLUTION',
-      headingPrefix: 'A Full-Funnel ',
-      headingSerif: 'Growth Strategy',
-
-      steps: [
-        {
-          number: '01',
-          title: 'Awareness',
-          description:
-            'Broad-reach campaigns introducing Terra Bella Flowers to new, relevant audiences.',
-        },
-        {
-          number: '02',
-          title: 'Consideration &\nRetargeting',
-          description:
-            'Nurturing engaged visitors with tailored messaging and remarketing.',
-        },
-        {
-          number: '03',
-          title: 'High-Intent\nConversions',
-          description:
-            'Capturing ready-to-buy shoppers with strong offers and clear CTAs.',
-        },
-      ],
-    },
-
-    {
-      __component: 'sections.svc-approach-grid',
-      pill: 'TECHNOLOGIES & RESULTS',
-      headingPrefix: 'Driving Growth Through ',
-      headingSerif: 'Performance',
-      description:
-        'By implementing a full-funnel Google Ads strategy, we transformed Terra Bella Flowers campaigns into a scalable, high-ROAS growth engine reducing costs while increasing revenue.',
-
-      cards: [
-        {
-          icon: 'target',
-          title: 'Google Ads',
-          description:
-            'Creating and optimizing targeted Google Ads campaigns to drive qualified traffic, leads, and conversions.',
-        },
-        {
-          icon: 'chart-no-axes-combined',
-          title: 'Google Analytics',
-          description:
-            'Tracking website performance, user behavior, traffic sources, and conversions using Google Analytics.',
-        },
-        {
-          icon: 'tags',
-          title: 'Google Tag Manager',
-          description:
-            'Managing tracking tags, events, and conversion scripts efficiently through Google Tag Manager without frequent code changes.',
-        },
-        {
-          icon: 'dollar-sign',
-          title: '$224  Ad Spend',
-          description:
-            'Total advertising spend.',
-        },
-        {
-          icon: 'trending-up',
-          title: '5,378.80%  Actual ROAS',
-          description:
-            'Achieved actual return on ad spend.',
-        },
-        {
-          icon: 'shopping-cart',
-          title: '71  Purchases / Sales',
-          description:
-            'Total purchases and sales generated.',
-        },
-        {
-          icon: 'wallet',
-          title: '$12K  Conversion Value',
-          description:
-            'Total conversion value generated.',
-        },
-        {
-          icon: 'trending-up',
-          title: 'Significant Increase in Purchase Volume & Sales',
-          description:
-            'Significant increase in purchase volume and sales.',
-        },
-        {
-          icon: 'chart-no-axes-combined',
-          title: 'Improved Conversion Value',
-          description:
-            'Improved conversion value, last 6 months vs. previous.',
-        },
-        {
-          icon: 'target',
-          title: 'Higher ROAS',
-          description:
-            'Higher ROAS driven by structured funnel targeting.',
-        },
-        {
-          icon: 'arrow-down',
-          title: 'Reduced Cost per Acquisition',
-          description:
-            'Reduced cost per acquisition (CPA).',
-        },
-        {
-          icon: 'activity',
-          title: 'Consistent, Scalable Performance',
-          description:
-            'More consistent, scalable performance month over month.',
-        },
-      ],
-    },
-
-    {
-      __component: 'sections.svc-cta',
-      pill: "LET'S TALK",
-      headingPrefix: "Let's Build Your ",
-      headingSerif: 'Digital Future',
-      description1:
-        'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-      btn1Label: 'Connect Us ↗',
-      btn1Href: '#footer-consultation',
-      btn2Label: 'Get a free consultation ↗',
-      btn2Href: '/contact',
-    },
-  ],
+    "sections": [
+      {
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Mirai Clinical Organic Growth\n",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "eCommerce  Skincare & Wellness",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
+      },
+      {
+        "__component": "sections.cs-overview",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Mirai Clinical Organic Growth",
+        "headingSerif": "",
+        "headingSuffix": "",
+        "description": "Aging is a privilege that not everyone gets to experience. Mirai Clinical (mr  ai) celebrates it by helping you feel fresh and confident.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "https://miraiclinical.com/",
+        "metaItems": [
+          {
+            "label": "PROJECT NAME",
+            "value": "Mirai Clinical Organic Growth"
+          },
+          {
+            "label": "REGION",
+            "value": "Global"
+          },
+          {
+            "label": "INDUSTRY",
+            "value": "eCommerce (Skincare & Wellness)"
+          },
+          {
+            "label": "PLATFORM USED",
+            "value": "Ahrefs, Google Search Console, Google Analytics, Surfer SEO, Shopify, AEO Content Structuring"
+          }
+        ],
+        "clientOverviewCards": [
+          {
+            "title": "Japanese-Inspired Skincare & Wellness",
+            "description": "Mirai Clinical is a Japanese-inspired skincare and wellness brand focused on natural solutions for aging concerns, especially body odor (nonenal)."
+          },
+          {
+            "title": "Premium Products & Educational Content",
+            "description": "The brand combines premium products with educational content, making SEO and content marketing key growth channels."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Challenges Behind ",
+        "headingSerif": "Organic Growth",
+        "businessChallenges": "Low visibility for non-branded skincare keywords\nHeavy reliance on paid traffic\nLow organic customer acquisition\nLimited authority in competitive skincare niches\nNeed to build customer trust through educational content\nIncrease organic visibility and qualified website traffic",
+        "technicalChallenges": "Poor rankings for relevant non-branded keywords\nLimited topical coverage across key skincare categories\nOn-page SEO optimization gaps\nWeak internal linking and website content structure\nTechnical SEO and crawlability improvements required\nLimited search-engine accessibility and indexation opportunities"
+      },
+      {
+        "__component": "sections.cs-solution",
+        "pill": "OUR SOLUTION",
+        "headingPrefix": "A Combined ",
+        "headingSerif": "SEO + AEO Strategy",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Keyword Mapping",
+            "description": "Keyword mapping for blogs + product pages."
+          },
+          {
+            "number": "02",
+            "title": "Intent Content",
+            "description": "SEO blog content targeting search intent."
+          },
+          {
+            "number": "03",
+            "title": "AI Optimization",
+            "description": "Optimization for featured snippets & AI answers."
+          },
+          {
+            "number": "04",
+            "title": "Conversational Content",
+            "description": "FAQ-style and conversational content structure."
+          },
+          {
+            "number": "05",
+            "title": "Internal Linking",
+            "description": "Improved internal linking for authority flow."
+          },
+          {
+            "number": "06",
+            "title": "Local SEO",
+            "description": "Optimization for location-based searches and clinic visibility."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "Driving Measurable ",
+        "headingSerif": "Organic Growth",
+        "description": "The SEO + AEO strategy strengthened Mirai Clinical's organic search presence through improved keyword targeting, educational content optimization, and increased visibility across search engines.",
+        "items": [
+          {
+            "value": "01",
+            "label": "Strong Organic Traffic Growth",
+            "description": "Organic traffic showed a sustained upward trend over 12 months, helping Mirai Clinical attract more visitors through organic search."
+          },
+          {
+            "value": "02",
+            "label": "Page 1 Rankings",
+            "description": "Multiple educational blogs achieved Google Page 1 rankings, increasing the brand's visibility across competitive search queries."
+          },
+          {
+            "value": "03",
+            "label": "Increased Non-Branded Visibility",
+            "description": "Improved keyword targeting and content optimization expanded Mirai Clinical's presence across non-branded skincare searches."
+          },
+          {
+            "value": "04",
+            "label": "Consistent Blog Traffic",
+            "description": "Strategically optimized blog content continues to generate steady inbound traffic."
+          }
+        ]
+      },
+      {
+        "__component": "sections.cs-outcomes",
+        "pill": "PROJECT OUTCOMES",
+        "headingPrefix": "Business Impact & ",
+        "headingSerif": "Technical Outcomes",
+        "businessImpact": "Strong organic traffic growth over 12 months\nIncreased visibility for non-branded skincare searches\nMore keywords achieving Google Page 1 rankings\nConsistent organic traffic from educational blog content\nImproved brand visibility across search and AI-powered answers\nReduced dependency on paid traffic through sustainable organic growth",
+        "technicalOutcomes": "Expanded keyword and topical coverage across skincare queries\nOptimized blog content for SEO and AEO\nImproved internal linking and content structure\nStrengthened on-page SEO across targeted pages\nImproved crawlability, indexing, and search visibility\nBuilt content structured for better AI search visibility"
+      },
+      {
+        "__component": "sections.cs-capabilities",
+        "pill": "KEY CAPABILITIES",
+        "headingPrefix": "Organic Growth Through Search & ",
+        "headingSerif": "Answer Engine Optimization",
+        "description": "Mirai Clinical is a skincare and wellness brand that partnered with Walstar Technologies to strengthen its organic search visibility, increase non-branded traffic, and build long-term digital authority through a strategic SEO + AEO approach.",
+        "items": [
+          {
+            "title": "Organic Traffic Growth & SEO Optimization",
+            "description": ""
+          },
+          {
+            "title": "Non-Branded Keyword Visibility Improvement",
+            "description": ""
+          },
+          {
+            "title": "Keyword Research & Search-Intent Optimization",
+            "description": ""
+          },
+          {
+            "title": "Technical SEO & On-Page Optimization",
+            "description": ""
+          },
+          {
+            "title": "Educational Content & Blog Strategy",
+            "description": ""
+          },
+          {
+            "title": "Topical Authority Development",
+            "description": ""
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Digital Future",
+        "description1": "Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
-
-  {
-    title: 'Terra Bella Flowers',
-    slug: 'terra-bella-flowers',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 20,
-    seo: {
-      metaTitle: 'Terra Bella Flowers Case Study | Walstar Technologies',
-      metaDescription:
-        'Turning a floral gifting brand into a scalable, high-ROAS growth engine with Google Ads Strategy & Management.',
+{
+    "title": "Jockey",
+    "slug": "jockey-australia-e-commerce-website-revamp-mothers-day-campaign",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 22,
+    "seo": {
+      "metaTitle": "Jockey E-commerce Website Case Study | Walstar Technologies",
+      "metaDescription": "Explore how Walstar Technologies helped Jockey Australia migrate from Magento to Shopify, preserve SEO rankings, improve website performance, and deliver a mobile-first e-commerce experience for its Mother's Day campaign."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Terra Bella Flowers\n',
-        headlineSerif: 'Google Ads Strategy & Management',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Jockey\n",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "Jockey Australia. E-commerce Website Revamp & Mother's Day Campaign",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CLIENT OVERVIEW',
-        headingPrefix: 'Turning a Floral Gifting Brand Into a\n',
-        headingSerif: 'Scalable, High-ROAS Growth Engine',
-        headingSuffix: '',
-        description:
-          'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'eCommerce  Floral & Gifting' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Google Ads Strategy & Management' },
-          { title: 'CLIENT SINCE', description: '1 Year' },
+        "__component": "sections.cs-overview",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Jockey Australia ",
+        "headingSerif": "E-commerce Revamp",
+        "headingSuffix": "",
+        "description": "Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "",
+        "metaItems": [
+          {
+            "label": "PLATFORM USED",
+            "value": "Shopify, Fix Web Issue & Website Optimization Platform"
+          },
+          {
+            "label": "REGION",
+            "value": "Australia & New Zealand"
+          },
+          {
+            "label": "INDUSTRY",
+            "value": "Fashion & Apparel / Innerwear & Lifestyle"
+          },
+          {
+            "label": "CLIENT SINCE",
+            "value": "2024"
+          }
         ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
+        "clientOverviewCards": [
           {
-            icon: 'heart',
-            title: 'Online Floral Gifting Brand',
-            description:
-              'Terra Bella Flowers is an online floral brand offering premium flower arrangements for gifting occasions from birthdays and anniversaries to everyday celebrations.',
+            "title": "Premium Innerwear & Lifestyle Brand",
+            "description": "Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences."
           },
           {
-            icon: 'globe',
-            title: 'Paid Advertising & Peak Season Demand',
-            description:
-              'The business relies heavily on paid advertising to drive demand, especially during peak gifting seasons like Valentines Day, birthdays, and anniversaries making Google Ads performance a direct driver of revenue.',
+            "title": "Magento to Shopify Migration",
+            "description": "As part of its digital transformation strategy, Jockey Australia migrated its existing Magento website to Shopify to create a faster, more scalable, and mobile-first e-commerce experience without losing existing SEO rankings and search visibility."
           },
-        ],
+          {
+            "title": "Fix Web Issue Integration",
+            "description": "To support the migration and improve website performance during the revamp and Mother's Day campaign launch, the brand utilized Fix Web Issue, a website optimization and performance platform developed by Walstar Technologies."
+          },
+          {
+            "title": "Project Objective",
+            "description": "The project focused on preserving SEO rankings during the Magento-to-Shopify migration while improving website performance, responsiveness, user experience, and campaign scalability across all devices."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'Business & Technical\n',
-        headingSerif: 'Challenges',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description:
-              ' Build a scalable ad funnel: Structured campaigns and ad groups that could grow with demand.\n Align ads with user intent: Matched messaging and offers to each stage of the buyer journey.\n Continuous testing: Ongoing experimentation across creatives and audience segments.\n Data-driven optimization: Weekly performance reviews guided every budget and bid decision.',
-          },
-          {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description:
-              ' Inconsistent ROAS: Return on ad spend fluctuated sharply from week to week, making budget planning difficult.\n Rising Cost per Acquisition: CPA crept upward as competition for floral & gifting keywords intensified.\n No Structured Funnel: Campaigns targeted all users the same way, with no clear path from awareness to purchase.\n Limited Scalability: Without a repeatable structure, the account couldnt scale spend without eroding efficiency.',
-          },
-        ],
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Challenges Behind ",
+        "headingSerif": "The Revamp",
+        "businessChallenges": "Migrate from Magento to Shopify smoothly without impacting SEO rankings\nImprove customer engagement and shopping experience\nIncrease campaign visibility and seasonal conversions\nDeliver a premium mobile-first experience\nImprove product discoverability and navigation\nSupport scalable campaign launches and promotional activities\nCreate an emotionally engaging Mother's Day campaign landing experience aligned with the brand's premium identity",
+        "technicalChallenges": "Slow mobile loading speed\nInconsistent responsiveness across devices\nSEO migration and ranking preservation during Magento-to-Shopify transition\nPoor collection organization and navigation flow\nPerformance bottlenecks affecting engagement\nComplex management of campaigns and collections in the previous Magento setup\nBuild a scalable Shopify solution while maintaining existing search rankings and improving speed, usability, and digital performance"
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'SOLUTION & TECHNOLOGIES',
-        headingPrefix: 'Full-Funnel Google Ads & ',
-        headingSerif: 'Analytics Execution',
-        steps: [
-          {
-            number: '01',
-            title: 'Awareness',
-            description:
-              'Built top-of-funnel campaigns to introduce Terra Bella Flowers to new floral gifting audiences.',
-          },
-          {
-            number: '02',
-            title: 'Consideration &\nRetargeting',
-            description:
-              'Re-engaged browsers and cart abandoners with tailored messaging across gifting occasions.',
-          },
-          {
-            number: '03',
-            title: 'High-Intent\nConversions',
-            description:
-              'Captured ready-to-buy shoppers searching for premium flower arrangements and occasion gifting.',
-          },
-          {
-            number: '04',
-            title: 'Google Ads',
-            description:
-              'Creating and optimizing targeted Google Ads campaigns to drive qualified traffic, leads, and conversions.',
-          },
-          {
-            number: '05',
-            title: 'Google Analytics',
-            description:
-              'Tracking website performance, user behavior, traffic sources, and conversions using Google Analytics.',
-          },
-          {
-            number: '06',
-            title: 'Google Tag Manager',
-            description:
-              'Managing tracking tags, events, and conversion scripts efficiently through Google Tag Manager without frequent code changes.',
-          },
-        ],
+        "__component": "sections.cs-outcomes",
+        "pill": "RESULTS",
+        "headingPrefix": "Delivering Measurable ",
+        "headingSerif": "Results",
+        "businessImpact": "Successful migration from Magento to Shopify without losing SEO rankings\nImproved mobile shopping experience\nBetter campaign engagement and visibility\nEnhanced customer browsing experience\nStronger premium digital presentation\nImproved product discoverability",
+        "technicalOutcomes": "Faster website performance\nImproved responsiveness across devices\nPreserved search engine rankings after migration\nEnhanced SEO structure and indexing\nOptimized Core Web Vitals\nBetter scalability for future campaigns\nResolution of multiple technical website issues"
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'RESULTS',
-        headingPrefix: 'A Scalable, High-ROAS ',
-        headingSerif: 'Growth Engine',
-        description:
-          'Terra Bella Flowers transitioned from fluctuating weekly ad performance to a repeatable, full-funnel Google Ads engine that scales efficiently through peak gifting seasons.',
-        cards: [
-          { icon: '✦', title: 'Significant increase in purchase volume & sales' },
-          { icon: '✦', title: 'Improved conversion value, last 6 months vs. previous' },
-          { icon: '✦', title: 'Higher ROAS driven by structured funnel targeting' },
-          { icon: '✦', title: 'Reduced cost per acquisition (CPA)' },
-          { icon: '✦', title: 'More consistent, scalable performance month over month' },
+        "__component": "sections.cs-platform",
+        "pill": "ABOUT THE PLATFORM",
+        "headingPrefix": "About ",
+        "headingSerif": "Fix Web Issue",
+        "description": "Fix Web Issue is a website optimization and performance platform developed by Walstar Technologies to help businesses improve website speed, SEO performance, responsiveness, and user experience during website revamps and platform migrations, including Magento-to-Shopify migrations without affecting existing SEO rankings.",
+        "cards": [
+          {
+            "title": "Technical Issue Identification",
+            "description": "The platform helps identify technical website issues that affect speed, performance, usability, and search visibility."
+          },
+          {
+            "title": "Core Web Vitals Optimization",
+            "description": "Supports Core Web Vitals improvements and helps deliver faster, more responsive website experiences."
+          },
+          {
+            "title": "Mobile Performance",
+            "description": "Improves mobile performance and responsiveness across different devices."
+          },
+          {
+            "title": "SEO Visibility Preservation",
+            "description": "Helps preserve SEO visibility during website migrations and supports technical SEO improvements."
+          }
         ],
+        "ctaHeadingPrefix": "Optimize Your Website ",
+        "ctaHeadingSerif": "Performance",
+        "ctaDescription": "Identify technical issues, improve Core Web Vitals, boost SEO performance, and create faster digital experiences with Fix Web Issue. Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.",
+        "ctaLabel": "Start Optimizing Your Website Today",
+        "ctaHref": "/contact"
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to scale your paid acquisition and achieve consistent ROAS? Let our team craft a tailored strategy.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
+        "__component": "sections.cs-capabilities",
+        "pill": "KEY CAPABILITIES",
+        "headingPrefix": "What Fix Web Issue ",
+        "headingSerif": "Delivers",
+        "description": "Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.",
+        "items": [
+          {
+            "title": "Website Speed Optimization",
+            "description": ""
+          },
+          {
+            "title": "Core Web Vitals Improvement",
+            "description": ""
+          },
+          {
+            "title": "Mobile Responsiveness Enhancement",
+            "description": ""
+          },
+          {
+            "title": "Technical SEO Optimization",
+            "description": ""
+          },
+          {
+            "title": "Frontend Performance Monitoring",
+            "description": ""
+          },
+          {
+            "title": "Landing Page and Campaign Optimization",
+            "description": ""
+          },
+          {
+            "title": "Ongoing Website Issue Resolution",
+            "description": ""
+          }
+        ]
       },
-    ],
+      {
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Digital Future",
+        "description1": "Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "/contact",
+        "btn2Label": "",
+        "btn2Href": ""
+      }
+    ]
   },
-  {
-    title: 'Mirai Clinical Organic Growth',
-    slug: 'mirai-clinical-organic-growth',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 21,
-    seo: {
-      metaTitle: 'Mirai Clinical Organic Growth Case Study | Walstar Technologies',
-      metaDescription:
-        'Mirai Clinicals SEO + AEO strategy helped strengthen organic search visibility, increase non-branded traffic, improve Google rankings, and build long-term digital authority through educational content and technical optimization.',
+{
+    "title": "Patient Capital",
+    "slug": "building-a-high-conversion-patient-financing-website-for-ophthalmology",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 23,
+    "seo": {
+      "metaTitle": "Patient Capital Case Study | Walstar Technologies",
+      "metaDescription": "Explore how Walstar Technologies developed a high-conversion patient financing website for LH Patient Capital, presenting its ophthalmology-focused financing platform, business benefits, and demo-request journey."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Mirai Clinical Organic Growth\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: 'eCommerce  Skincare & Wellness',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Patient Capital\n",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "Building a High-Conversion Patient Financing Website for Ophthalmology",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Mirai Clinical Organic Growth',
-        headingSerif: '',
-        headingSuffix: '',
-        description:
-          'Aging is a privilege that not everyone gets to experience. Mirai Clinical (mr  ai) celebrates it by helping you feel fresh and confident.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: 'https://miraiclinical.com/',
-        metaItems: [
-          { title: 'PROJECT NAME', description: 'Mirai Clinical Organic Growth' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'INDUSTRY', description: 'eCommerce (Skincare & Wellness)' },
+        "__component": "sections.cs-overview",
+        "pill": "CLIENT OVERVIEW",
+        "headingPrefix": "Digital Solution for\n",
+        "headingSerif": "Patient Capital",
+        "headingSuffix": "",
+        "description": "LH Patient Capital is a purpose-built digital platform for improving patient access, approvals, and practice revenue. The website communicates a clear value proposition: helping ophthalmology practices convert more patients into treated patients while improving approval rates, reducing financing friction, and keeping more revenue within the practice.",
+        "ctaLabel": "",
+        "ctaHref": "",
+        "metaItems": [
           {
-            title: 'PLATFORM USED',
-            description:
-              'Ahrefs, Google Search Console, Google Analytics, Surfer SEO, Shopify, AEO Content Structuring',
+            "label": "CLIENT",
+            "value": "LCG (Leon Capital Group)"
           },
+          {
+            "label": "REGION",
+            "value": "United States"
+          },
+          {
+            "label": "INDUSTRY",
+            "value": "Healthcare / Patient Financing / Ophthalmology"
+          },
+          {
+            "label": "PROJECT TYPE",
+            "value": "B2B SaaS / Financial Services Website"
+          }
         ],
-        clientOverviewPill: 'CLIENT OVERVIEW',
-        clientOverviewHeadingPrefix: 'About ',
-        clientOverviewHeadingSerif: 'Mirai Clinical',
-        clientOverviewCards: [
+        "clientOverviewCards": [
           {
-            icon: 'heart',
-            title: 'Japanese-Inspired Skincare & Wellness',
-            description:
-              'Mirai Clinical is a Japanese-inspired skincare and wellness brand focused on natural solutions for aging concerns, especially body odor (nonenal).',
-          },
-          {
-            icon: 'globe',
-            title: 'Premium Products & Educational Content',
-            description:
-              'The brand combines premium products with educational content, making SEO and content marketing key growth channels.',
-          },
-        ],
+            "title": "LH Patient Capital",
+            "description": "LH Patient Capital is a patient financing platform built specifically for ophthalmology practices. The website presents the platform, its advantages, proof points, case study content, team credibility, FAQs, and a strong demo-request journey."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Challenges Behind ',
-        headingSerif: 'Organic Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description:
-              'Low visibility for non-branded skincare keywords\nHeavy reliance on paid traffic\nLow organic customer acquisition\nLimited authority in competitive skincare niches\nNeed to build customer trust through educational content\nIncrease organic visibility and qualified website traffic',
-          },
-          {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description:
-              'Poor rankings for relevant non-branded keywords\nLimited topical coverage across key skincare categories\nOn-page SEO optimization gaps\nWeak internal linking and website content structure\nTechnical SEO and crawlability improvements required\nLimited search-engine accessibility and indexation opportunities',
-          },
-        ],
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Challenges Behind ",
+        "headingSerif": "Conversion",
+        "businessChallenges": "The website needed to explain a specialized financial product to both ophthalmology operators and business decision-makers in a concise way.\nThe messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.\nThe site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.\nMultiple proof points and calls-to-action needed to be organized without making the experience feel crowded.\nThe website needed to work seamlessly across desktop and mobile devices while remaining easy to update.",
+        "technicalChallenges": "Structuring complex product information into a simple, scannable user journey.\nCreating consistent responsive layouts across content sections, metrics, cards, navigation, and calls-to-action.\nMaintaining visual consistency while presenting multiple quantitative proof points such as approval rates, $0-down options, and longer payment terms.\nBuilding a flexible page structure that allows the client to update content and expand the platform story over time."
       },
       {
-        __component: 'sections.svc-process',
-        pill: 'OUR SOLUTION',
-        headingPrefix: 'A Combined ',
-        headingSerif: 'SEO + AEO Strategy',
-        steps: [
-          { number: '01', title: 'Keyword Mapping', description: 'Keyword mapping for blogs + product pages.' },
-          { number: '02', title: 'Intent Content', description: 'SEO blog content targeting search intent.' },
-          { number: '03', title: 'AI Optimization', description: 'Optimization for featured snippets & AI answers.' },
-          { number: '04', title: 'Conversational Content', description: 'FAQ-style and conversational content structure.' },
-          { number: '05', title: 'Internal Linking', description: 'Improved internal linking for authority flow.' },
-          { number: '06', title: 'Local SEO', description: 'Optimization for location-based searches and clinic visibility.' },
-        ],
+        "__component": "sections.cs-solution",
+        "pill": "OUR SOLUTION",
+        "headingPrefix": "A Conversion-Focused ",
+        "headingSerif": "Digital Experience",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Design &\nCustomization",
+            "description": "The interface uses a modern B2B healthcare/fintech presentation with strong headlines, benefit-led sections, metric-driven content blocks, and clear calls-to-action. Responsive implementation ensures the same messaging hierarchy remains effective across desktop and mobile."
+          },
+          {
+            "number": "02",
+            "title": "Conversion-Focused\nExperience",
+            "description": "The website consistently reinforces the primary business outcome  converting more patients and capturing more revenue. Key proof points are surfaced early, while the platform, case study, advantage, team, and FAQ sections provide supporting information for users who need more confidence before requesting a demo."
+          },
+          {
+            "number": "03",
+            "title": "Flexibility &\nScalability",
+            "description": "The content architecture is organized into reusable sections that can support future product updates, additional case studies, testimonials, resources, and conversion campaigns without requiring a complete redesign."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'RESULTS',
-        headingPrefix: 'Driving Measurable ',
-        headingSerif: 'Organic Growth',
-        description:
-          "The SEO + AEO strategy strengthened Mirai Clinical's organic search presence through improved keyword targeting, educational content optimization, and increased visibility across search engines.",
-        cards: [
+        "__component": "sections.cs-capabilities",
+        "pill": "TECHNOLOGIES & TOOLS",
+        "headingPrefix": "Technology ",
+        "headingSerif": "Stack",
+        "description": "",
+        "items": [
           {
-            icon: 'trending-up',
-            title: 'Strong Organic Traffic Growth',
-            description:
-              'Organic traffic showed a sustained upward trend over 12 months, helping Mirai Clinical attract more visitors through organic search.',
+            "title": "WordPress",
+            "description": "Flexible CMS foundation for managing and expanding the website."
           },
           {
-            icon: 'search',
-            title: 'Page 1 Rankings',
-            description:
-              "Multiple educational blogs achieved Google Page 1 rankings, increasing the brand's visibility across competitive search queries.",
+            "title": "Elementor",
+            "description": "Responsive page construction and visual content management."
           },
           {
-            icon: 'globe',
-            title: 'Increased Non-Branded Visibility',
-            description:
-              "Improved keyword targeting and content optimization expanded Mirai Clinical's presence across non-branded skincare searches.",
-          },
-          {
-            icon: 'book-open',
-            title: 'Consistent Blog Traffic',
-            description: 'Strategically optimized blog content continues to generate steady inbound traffic.',
-          },
-        ],
+            "title": "HTML / CSS / JavaScript",
+            "description": "Custom front-end enhancements and styling where required."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'PROJECT OUTCOMES',
-        headingPrefix: 'Business Impact & ',
-        headingSerif: 'Technical Outcomes',
-        showCardCta: false,
-        capabilityItems: [
+        "__component": "sections.cs-results",
+        "pill": "RESULTS",
+        "headingPrefix": "Creating a Stronger ",
+        "headingSerif": "Conversion Journey",
+        "description": "The Patient Capital website brings together focused product positioning, strategic conversion pathways, business proof points, and responsive design to create a scalable digital experience for ophthalmology practices.",
+        "items": [
           {
-            icon: 'chart-no-axes-combined',
-            title: 'Business Impact',
-            description:
-              'Strong organic traffic growth over 12 months\nIncreased visibility for non-branded skincare searches\nMore keywords achieving Google Page 1 rankings\nConsistent organic traffic from educational blog content\nImproved brand visibility across search and AI-powered answers\nReduced dependency on paid traffic through sustainable organic growth',
+            "value": "01",
+            "label": "Clearer Product Positioning",
+            "description": "The website presents patient financing in a focused, ophthalmology-specific context."
           },
           {
-            icon: 'settings',
-            title: 'Technical Outcomes',
-            description:
-              'Expanded keyword and topical coverage across skincare queries\nOptimized blog content for SEO and AEO\nImproved internal linking and content structure\nStrengthened on-page SEO across targeted pages\nImproved crawlability, indexing, and search visibility\nBuilt content structured for better AI search visibility',
+            "value": "02",
+            "label": "Stronger Conversion Journey",
+            "description": "Strategic calls-to-action guide qualified visitors toward requesting a demo."
           },
-        ],
+          {
+            "value": "03",
+            "label": "Credibility Through Proof",
+            "description": "Business metrics, operator experience, case study results, and team credentials are integrated into the experience."
+          },
+          {
+            "value": "04",
+            "label": "Responsive Experience",
+            "description": "The site is structured for consistent usability across desktop and mobile screens."
+          },
+          {
+            "value": "05",
+            "label": "Scalable Foundation",
+            "description": "The modular content structure can accommodate future product, marketing, and proof-point expansion."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'Organic Growth Through Search & ',
-        headingSerif: 'Answer Engine Optimization',
-        description:
-          'Mirai Clinical is a skincare and wellness brand that partnered with Walstar Technologies to strengthen its organic search visibility, increase non-branded traffic, and build long-term digital authority through a strategic SEO + AEO approach.',
-        cards: [
-          { icon: 'trending-up', title: 'Organic Traffic Growth & SEO Optimization' },
-          { icon: 'search', title: 'Non-Branded Keyword Visibility Improvement' },
-          { icon: 'target', title: 'Keyword Research & Search-Intent Optimization' },
-          { icon: 'settings', title: 'Technical SEO & On-Page Optimization' },
-          { icon: 'book-open', title: 'Educational Content & Blog Strategy' },
-          { icon: 'award', title: 'Topical Authority Development' },
-        ],
+        "__component": "sections.cs-capabilities",
+        "pill": "KEY WEBSITE HIGHLIGHTS",
+        "headingPrefix": "Patient Financing ",
+        "headingSerif": "Advantages",
+        "description": "",
+        "items": [
+          {
+            "title": "High Approval Rate",
+            "description": "Approximately 95% approval messaging."
+          },
+          {
+            "title": "$0 Down Options",
+            "description": "$0 down for qualified applicants."
+          },
+          {
+            "title": "No-Interest Options",
+            "description": "No-interest financing options."
+          },
+          {
+            "title": "Lower Merchant Fees",
+            "description": "Lower merchant fees presented as a platform advantage."
+          },
+          {
+            "title": "Fast Application & Instant Decisions",
+            "description": "Fast application and instant decision positioning."
+          },
+          {
+            "title": "Extended Payment Terms",
+            "description": "Payment terms of up to five years."
+          },
+          {
+            "title": "Ophthalmology-Specific Positioning",
+            "description": "Patient financing positioning specifically focused on ophthalmology practices."
+          },
+          {
+            "title": "Demo-Focused Conversion Path",
+            "description": "A demo-focused journey guides qualified visitors toward requesting a demo."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Digital Future",
+        "description1": "Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.",
+        "btn1Label": "Connect Us",
+        "btn1Href": "/contact",
+        "btn2Label": "",
+        "btn2Href": ""
+      }
+    ]
   },
-  {
-    title: 'Jockey',
-    slug: 'jockey-australia-e-commerce-website-revamp-mothers-day-campaign',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 22,
-    seo: {
-      metaTitle: 'Jockey E-commerce Website Case Study | Walstar Technologies',
-      metaDescription:
-        "Explore how Walstar Technologies helped Jockey Australia migrate from Magento to Shopify, preserve SEO rankings, improve website performance, and deliver a mobile-first e-commerce experience for its Mother's Day campaign.",
+{
+    "title": "Fred.ai",
+    "slug": "fred-ai-ai-strategy-automation-website",
+    "caseStudyLayout": "layout_2",
+    "pageType": "standard",
+    "isHomepage": false,
+    "order": 24,
+    "seo": {
+      "metaTitle": "Fred.ai Case Study | Walstar Technologies",
+      "metaDescription": "Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems."
     },
-    sections: [
+    "sections": [
       {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Jockey\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: "Jockey Australia. E-commerce Website Revamp & Mother's Day Campaign",
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "CASE STUDY",
+        "headlinePrefix": "Fred.ai\n",
+        "headlineSerif": "Case Study",
+        "headlineSuffix": "",
+        "description": "",
+        "primaryCtaLabel": "",
+        "primaryCtaHref": "",
+        "secondaryCtaLabel": "",
+        "secondaryCtaHref": ""
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Jockey Australia ',
-        headingSerif: 'E-commerce Revamp',
-        headingSuffix: '',
-        description:
-          'Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '',
-        metaItems: [
-          { title: 'PLATFORM USED', description: 'Shopify, Fix Web Issue & Website Optimization Platform' },
-          { title: 'REGION', description: 'Australia & New Zealand' },
-          { title: 'INDUSTRY', description: 'Fashion & Apparel / Innerwear & Lifestyle' },
-          { title: 'CLIENT SINCE', description: '2024' },
+        "__component": "sections.cs-overview",
+        "pill": "CASE STUDY OVERVIEW",
+        "headingPrefix": "Digital Solution for\n",
+        "headingSerif": "Fred.ai",
+        "headingSuffix": "",
+        "description": "Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.",
+        "ctaLabel": "Visit the website ↗",
+        "ctaHref": "#footer-consultation",
+        "metaItems": [
+          {
+            "label": "INDUSTRY",
+            "value": "AI & Automation"
+          },
+          {
+            "label": "REGION",
+            "value": "Global"
+          },
+          {
+            "label": "SERVICES",
+            "value": "Web Design  AI Strategy  Development"
+          },
+          {
+            "label": "STATUS",
+            "value": "Delivered"
+          }
         ],
-        clientOverviewPill: 'CLIENT OVERVIEW',
-        clientOverviewHeadingPrefix: 'About ',
-        clientOverviewHeadingSerif: 'Jockey Australia',
-        clientOverviewCards: [
+        "clientOverviewCards": [
           {
-            icon: 'heart',
-            title: 'Premium Innerwear & Lifestyle Brand',
-            description:
-              'Jockey Australia is a globally recognized innerwear and lifestyle apparel brand serving customers across Australia and New Zealand. The brand is known for delivering premium comfort-focused products with a strong focus on quality, comfort, and modern shopping experiences.',
+            "title": "Fred.ai",
+            "description": "Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems."
           },
           {
-            icon: 'globe',
-            title: 'Magento to Shopify Migration',
-            description:
-              'As part of its digital transformation strategy, Jockey Australia migrated its existing Magento website to Shopify to create a faster, more scalable, and mobile-first e-commerce experience without losing existing SEO rankings and search visibility.',
-          },
-          {
-            icon: 'settings',
-            title: 'Fix Web Issue Integration',
-            description:
-              "To support the migration and improve website performance during the revamp and Mother's Day campaign launch, the brand utilized Fix Web Issue, a website optimization and performance platform developed by Walstar Technologies.",
-          },
-          {
-            icon: 'target',
-            title: 'Project Objective',
-            description:
-              'The project focused on preserving SEO rankings during the Magento-to-Shopify migration while improving website performance, responsiveness, user experience, and campaign scalability across all devices.',
-          },
-        ],
+            "title": "Web Design  AI Strategy  Development",
+            "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Challenges Behind ',
-        headingSerif: 'The Revamp',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description:
-              "Migrate from Magento to Shopify smoothly without impacting SEO rankings\nImprove customer engagement and shopping experience\nIncrease campaign visibility and seasonal conversions\nDeliver a premium mobile-first experience\nImprove product discoverability and navigation\nSupport scalable campaign launches and promotional activities\nCreate an emotionally engaging Mother's Day campaign landing experience aligned with the brand's premium identity",
-          },
-          {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description:
-              'Slow mobile loading speed\nInconsistent responsiveness across devices\nSEO migration and ranking preservation during Magento-to-Shopify transition\nPoor collection organization and navigation flow\nPerformance bottlenecks affecting engagement\nComplex management of campaigns and collections in the previous Magento setup\nBuild a scalable Shopify solution while maintaining existing search rankings and improving speed, usability, and digital performance',
-          },
-        ],
+        "__component": "sections.cs-challenges",
+        "pill": "CHALLENGES",
+        "headingPrefix": "The Problems Holding\nBack ",
+        "headingSerif": "Growth",
+        "businessChallenges": " Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n Brand Positioning\n SEO Optimization",
+        "technicalChallenges": " CMS Implementation\n Performance Optimization\n Simplify complex AI concepts for non-technical business owners."
       },
       {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'RESULTS',
-        headingPrefix: 'Delivering Measurable ',
-        headingSerif: 'Results',
-        showCardCta: false,
-        capabilityItems: [
+        "__component": "sections.cs-solution",
+        "pill": "STRATEGY",
+        "headingPrefix": "Built Around ",
+        "headingSerif": "Measurable Results",
+        "steps": [
           {
-            icon: 'trending-up',
-            title: 'Business Impact',
-            description:
-              'Successful migration from Magento to Shopify without losing SEO rankings\nImproved mobile shopping experience\nBetter campaign engagement and visibility\nEnhanced customer browsing experience\nStronger premium digital presentation\nImproved product discoverability',
+            "number": "01",
+            "title": "Discovery &\nAudit",
+            "description": "Implemented a flexible content management structure for services, insights, FAQs, and future case studies."
           },
           {
-            icon: 'settings',
-            title: 'Technical Outcomes',
-            description:
-              'Faster website performance\nImproved responsiveness across devices\nPreserved search engine rankings after migration\nEnhanced SEO structure and indexing\nOptimized Core Web Vitals\nBetter scalability for future campaigns\nResolution of multiple technical website issues',
+            "number": "02",
+            "title": "UX & Architecture\nPlanning",
+            "description": "Results Stronger Brand Authority Established a professional digital presence that positions FRED.ai as a trusted AI strategy partner. Improved User Engagement Created a streamlined user experience that simplifies complex topics and increases visitor interac..."
           },
-        ],
+          {
+            "number": "03",
+            "title": "Design &\nBranding",
+            "description": "Business Name"
+          },
+          {
+            "number": "04",
+            "title": "Core\nDevelopment",
+            "description": "Service Required Select Services Wordpress Shopify"
+          },
+          {
+            "number": "05",
+            "title": "SEO & Speed\nOptimization",
+            "description": "Project details"
+          },
+          {
+            "number": "06",
+            "title": "QA & Launch\nSupport",
+            "description": "Conducted thorough cross-device testing and ensured a smooth production rollout."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-intro',
-        pill: 'ABOUT THE PLATFORM',
-        headingPrefix: 'About ',
-        headingSerif: 'Fix Web Issue',
-        headingSuffix: '',
-        description:
-          'Fix Web Issue is a website optimization and performance platform developed by Walstar Technologies to help businesses improve website speed, SEO performance, responsiveness, and user experience during website revamps and platform migrations, including Magento-to-Shopify migrations without affecting existing SEO rankings.',
-        ctaLabel: '',
-        ctaHref: '',
-        metaItems: [],
-        clientOverviewPill: 'PLATFORM OVERVIEW',
-        clientOverviewHeadingPrefix: 'Built for ',
-        clientOverviewHeadingSerif: 'Website Performance',
-        clientOverviewCards: [
+        "__component": "sections.cs-capabilities",
+        "pill": "KEY CAPABILITIES",
+        "headingPrefix": "What the Project ",
+        "headingSerif": "Delivers",
+        "description": "The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.",
+        "items": [
           {
-            icon: 'activity',
-            title: 'Technical Issue Identification',
-            description:
-              'The platform helps identify technical website issues that affect speed, performance, usability, and search visibility.',
+            "title": "Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strate...",
+            "description": ""
           },
           {
-            icon: 'gauge',
-            title: 'Core Web Vitals Optimization',
-            description:
-              'Supports Core Web Vitals improvements and helps deliver faster, more responsive website experiences.',
+            "title": "Brand Positioning",
+            "description": ""
           },
           {
-            icon: 'smartphone',
-            title: 'Mobile Performance',
-            description: 'Improves mobile performance and responsiveness across different devices.',
+            "title": "SEO Optimization",
+            "description": ""
           },
           {
-            icon: 'search',
-            title: 'SEO Visibility Preservation',
-            description:
-              'Helps preserve SEO visibility during website migrations and supports technical SEO improvements.',
+            "title": "CMS Implementation",
+            "description": ""
           },
-        ],
+          {
+            "title": "Performance Optimization",
+            "description": ""
+          },
+          {
+            "title": "Simplify complex AI concepts for non-technical business owners.",
+            "description": ""
+          },
+          {
+            "title": "Client Overview",
+            "description": ""
+          },
+          {
+            "title": "Business Challenges",
+            "description": ""
+          }
+        ]
       },
       {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What Fix Web Issue ',
-        headingSerif: 'Delivers',
-        description:
-          'Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
-        cards: [
-          { icon: 'gauge', title: 'Website Speed Optimization' },
-          { icon: 'activity', title: 'Core Web Vitals Improvement' },
-          { icon: 'smartphone', title: 'Mobile Responsiveness Enhancement' },
-          { icon: 'search', title: 'Technical SEO Optimization' },
-          { icon: 'monitor', title: 'Frontend Performance Monitoring' },
-          { icon: 'target', title: 'Landing Page and Campaign Optimization' },
-          { icon: 'settings', title: 'Ongoing Website Issue Resolution' },
-        ],
+        "__component": "sections.cs-capabilities",
+        "pill": "SERVICES WE DELIVERED",
+        "headingPrefix": "Our ",
+        "headingSerif": "Services",
+        "description": "",
+        "items": [
+          {
+            "title": "Framer Website Development",
+            "description": "Development of a modern, responsive website using Framer."
+          },
+          {
+            "title": "UI/UX Design",
+            "description": "User interface and experience design focused on usability and clear navigation."
+          },
+          {
+            "title": "Brand Positioning",
+            "description": "Establishing a clear digital brand identity and positioning for FRED.ai."
+          },
+          {
+            "title": "SEO Optimization",
+            "description": "Search engine optimization to improve website visibility."
+          },
+          {
+            "title": "CMS Implementation",
+            "description": "Implementation of a content management structure for website content."
+          },
+          {
+            "title": "Performance Optimization",
+            "description": "Website performance optimization for a faster browsing experience."
+          }
+        ]
       },
       {
-        __component: 'sections.svc-cta',
-        pill: 'FIX WEB ISSUE',
-        headingPrefix: 'Optimize Your Website ',
-        headingSerif: 'Performance',
-        description1:
-          'Identify technical issues, improve Core Web Vitals, boost SEO performance, and create faster digital experiences with Fix Web Issue. Fix Web Issue helps businesses create faster, user-friendly, and high-performing websites that improve customer engagement and support long-term digital growth.',
-        btn1Label: 'Start Optimizing Your Website Today',
-        btn1Href: '/contact',
-        btn2Label: '',
-        btn2Href: '',
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '/contact',
-        btn2Label: '',
-        btn2Href: '',
-      },
-    ],
+        "__component": "sections.svc-cta",
+        "pill": "LET'S TALK",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Digital Future",
+        "description1": "Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.",
+        "btn1Label": "Connect Us ↗",
+        "btn1Href": "#footer-consultation",
+        "btn2Label": "Get a free consultation ↗",
+        "btn2Href": "/contact"
+      }
+    ]
   },
-  {
-    title: 'Patient Capital',
-    slug: 'building-a-high-conversion-patient-financing-website-for-ophthalmology',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 23,
-    seo: {
-      metaTitle: 'Patient Capital Case Study | Walstar Technologies',
-      metaDescription:
-        'Explore how Walstar Technologies developed a high-conversion patient financing website for LH Patient Capital, presenting its ophthalmology-focused financing platform, business benefits, and demo-request journey.',
-    },
-    sections: [
-      {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Patient Capital\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description:
-          'Building a High-Conversion Patient Financing Website for Ophthalmology',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
-      },
-      {
-        __component: 'sections.svc-intro',
-        pill: 'CLIENT OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Patient Capital',
-        headingSuffix: '',
-        description:
-          'LH Patient Capital is a purpose-built digital platform for improving patient access, approvals, and practice revenue. The website communicates a clear value proposition: helping ophthalmology practices convert more patients into treated patients while improving approval rates, reducing financing friction, and keeping more revenue within the practice.',
-        ctaLabel: '',
-        ctaHref: '',
-        metaItems: [
-          { title: 'CLIENT', description: 'LCG (Leon Capital Group)' },
-          { title: 'REGION', description: 'United States' },
-          {
-            title: 'INDUSTRY',
-            description: 'Healthcare / Patient Financing / Ophthalmology',
-          },
-          {
-            title: 'PROJECT TYPE',
-            description: 'B2B SaaS / Financial Services Website',
-          },
-        ],
-        clientOverviewPill: 'CLIENT OVERVIEW',
-        clientOverviewHeadingPrefix: 'About ',
-        clientOverviewHeadingSerif: 'Patient Capital',
-        clientOverviewCards: [
-          {
-            icon: 'heart',
-            title: 'LH Patient Capital',
-            description:
-              'LH Patient Capital is a patient financing platform built specifically for ophthalmology practices. The website presents the platform, its advantages, proof points, case study content, team credibility, FAQs, and a strong demo-request journey.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Challenges Behind ',
-        headingSerif: 'Conversion',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description:
-              'The website needed to explain a specialized financial product to both ophthalmology operators and business decision-makers in a concise way.\nThe messaging had to balance patient benefits with measurable practice outcomes such as approval rates, fees, conversion, and revenue.\nThe site required a polished B2B healthcare/fintech visual experience that builds trust and credibility.\nMultiple proof points and calls-to-action needed to be organized without making the experience feel crowded.\nThe website needed to work seamlessly across desktop and mobile devices while remaining easy to update.',
-          },
-          {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description:
-              'Structuring complex product information into a simple, scannable user journey.\nCreating consistent responsive layouts across content sections, metrics, cards, navigation, and calls-to-action.\nMaintaining visual consistency while presenting multiple quantitative proof points such as approval rates, $0-down options, and longer payment terms.\nBuilding a flexible page structure that allows the client to update content and expand the platform story over time.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-process',
-        pill: 'OUR SOLUTION',
-        headingPrefix: 'A Conversion-Focused ',
-        headingSerif: 'Digital Experience',
-        steps: [
-          {
-            number: '01',
-            title: 'Design &\nCustomization',
-            description:
-              'The interface uses a modern B2B healthcare/fintech presentation with strong headlines, benefit-led sections, metric-driven content blocks, and clear calls-to-action. Responsive implementation ensures the same messaging hierarchy remains effective across desktop and mobile.',
-          },
-          {
-            number: '02',
-            title: 'Conversion-Focused\nExperience',
-            description:
-              'The website consistently reinforces the primary business outcome  converting more patients and capturing more revenue. Key proof points are surfaced early, while the platform, case study, advantage, team, and FAQ sections provide supporting information for users who need more confidence before requesting a demo.',
-          },
-          {
-            number: '03',
-            title: 'Flexibility &\nScalability',
-            description:
-              'The content architecture is organized into reusable sections that can support future product updates, additional case studies, testimonials, resources, and conversion campaigns without requiring a complete redesign.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_3',
-        pill: 'TECHNOLOGIES & TOOLS',
-        headingPrefix: 'Technology ',
-        headingSerif: 'Stack',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'globe',
-            title: 'WordPress',
-            description:
-              'Flexible CMS foundation for managing and expanding the website.',
-          },
-          {
-            icon: 'layout',
-            title: 'Elementor',
-            description:
-              'Responsive page construction and visual content management.',
-          },
-          {
-            icon: 'code',
-            title: 'HTML / CSS / JavaScript',
-            description:
-              'Custom front-end enhancements and styling where required.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-approach-grid',
-        pill: 'RESULTS',
-        headingPrefix: 'Creating a Stronger ',
-        headingSerif: 'Conversion Journey',
-        description:
-          'The Patient Capital website brings together focused product positioning, strategic conversion pathways, business proof points, and responsive design to create a scalable digital experience for ophthalmology practices.',
-        cards: [
-          {
-            icon: 'target',
-            title: 'Clearer Product Positioning',
-            description:
-              'The website presents patient financing in a focused, ophthalmology-specific context.',
-          },
-          {
-            icon: 'trending-up',
-            title: 'Stronger Conversion Journey',
-            description:
-              'Strategic calls-to-action guide qualified visitors toward requesting a demo.',
-          },
-          {
-            icon: 'award',
-            title: 'Credibility Through Proof',
-            description:
-              'Business metrics, operator experience, case study results, and team credentials are integrated into the experience.',
-          },
-          {
-            icon: 'smartphone',
-            title: 'Responsive Experience',
-            description:
-              'The site is structured for consistent usability across desktop and mobile screens.',
-          },
-          {
-            icon: 'layers',
-            title: 'Scalable Foundation',
-            description:
-              'The modular content structure can accommodate future product, marketing, and proof-point expansion.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'KEY WEBSITE HIGHLIGHTS',
-        headingPrefix: 'Patient Financing ',
-        headingSerif: 'Advantages',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'check-circle',
-            title: 'High Approval Rate',
-            description: 'Approximately 95% approval messaging.',
-          },
-          {
-            icon: 'wallet',
-            title: '$0 Down Options',
-            description: '$0 down for qualified applicants.',
-          },
-          {
-            icon: 'percent',
-            title: 'No-Interest Options',
-            description: 'No-interest financing options.',
-          },
-          {
-            icon: 'trending-down',
-            title: 'Lower Merchant Fees',
-            description: 'Lower merchant fees presented as a platform advantage.',
-          },
-          {
-            icon: 'zap',
-            title: 'Fast Application & Instant Decisions',
-            description: 'Fast application and instant decision positioning.',
-          },
-          {
-            icon: 'calendar-clock',
-            title: 'Extended Payment Terms',
-            description: 'Payment terms of up to five years.',
-          },
-          {
-            icon: 'eye',
-            title: 'Ophthalmology-Specific Positioning',
-            description:
-              'Patient financing positioning specifically focused on ophthalmology practices.',
-          },
-          {
-            icon: 'mouse-pointer-click',
-            title: 'Demo-Focused Conversion Path',
-            description:
-              'A demo-focused journey guides qualified visitors toward requesting a demo.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-        btn1Label: 'Connect Us',
-        btn1Href: '/contact',
-        btn2Label: '',
-        btn2Href: '',
-      },
-    ],
-  },
-  {
-    title: 'Fred.ai',
-    slug: 'fred-ai-ai-strategy-automation-website',
-    caseStudyLayout: 'layout_2',
-    pageType: 'standard',
-    isHomepage: false,
-    order: 24,
-    seo: {
-      metaTitle: 'Fred.ai Case Study | Walstar Technologies',
-      metaDescription: 'Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.',
-    },
-    sections: [
-      {
-        __component: 'sections.hero',
-        variant: 'compact',
-        chip: 'CASE STUDY',
-        headlinePrefix: 'Fred.ai\n',
-        headlineSerif: 'Case Study',
-        headlineSuffix: '',
-        description: '',
-        primaryCtaLabel: '',
-        primaryCtaHref: '',
-        secondaryCtaLabel: '',
-        secondaryCtaHref: '',
-      },
-      {
-        __component: 'sections.svc-intro',
-        pill: 'CASE STUDY OVERVIEW',
-        headingPrefix: 'Digital Solution for\n',
-        headingSerif: 'Fred.ai',
-        headingSuffix: '',
-        description: 'Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.',
-        ctaLabel: 'Visit the website ↗',
-        ctaHref: '#footer-consultation',
-        metaItems: [
-          { title: 'INDUSTRY', description: 'AI & Automation' },
-          { title: 'REGION', description: 'Global' },
-          { title: 'SERVICES', description: 'Web Design  AI Strategy  Development' },
-          { title: 'STATUS', description: 'Delivered' },
-        ],
-        clientOverviewPill: 'OVERVIEW',
-        clientOverviewHeadingPrefix: 'Client ',
-        clientOverviewHeadingSerif: 'Overview',
-        clientOverviewCards: [
-          {
-            icon: 'heart',
-            title: 'Fred.ai',
-            description: 'Developed a modern, responsive website with fast performance, smooth interactions, and scalable design systems.',
-          },
-          {
-            icon: 'globe',
-            title: 'Web Design  AI Strategy  Development',
-            description:
-              'Delivered a tailored digital solution focused on performance, usability, and measurable business growth.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_2',
-        pill: 'CHALLENGES',
-        headingPrefix: 'The Problems Holding\nBack ',
-        headingSerif: 'Growth',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'briefcase',
-            title: 'Business Challenges',
-            description: ' Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strategy and automation consultancy helping small and medium-sized...\n Brand Positioning\n SEO Optimization',
-          },
-          {
-            icon: 'settings',
-            title: 'Technical Challenges',
-            description: ' CMS Implementation\n Performance Optimization\n Simplify complex AI concepts for non-technical business owners.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-process',
-        pill: 'STRATEGY',
-        headingPrefix: 'Built Around ',
-        headingSerif: 'Measurable Results',
-        steps: [
-          { number: '01', title: 'Discovery &\nAudit', description: 'Implemented a flexible content management structure for services, insights, FAQs, and future case studies.' },
-          { number: '02', title: 'UX & Architecture\nPlanning', description: 'Results Stronger Brand Authority Established a professional digital presence that positions FRED.ai as a trusted AI strategy partner. Improved User Engagement Created a streamlined user experience that simplifies complex topics and increases visitor interac...' },
-          { number: '03', title: 'Design &\nBranding', description: 'Business Name' },
-          { number: '04', title: 'Core\nDevelopment', description: 'Service Required Select Services Wordpress Shopify' },
-          { number: '05', title: 'SEO & Speed\nOptimization', description: 'Project details' },
-          { number: '06', title: 'QA & Launch\nSupport', description: 'Conducted thorough cross-device testing and ensured a smooth production rollout.' },
-        ],
-      },
-      {
-        __component: 'sections.svc-approach-grid',
-        pill: 'KEY CAPABILITIES',
-        headingPrefix: 'What the Project ',
-        headingSerif: 'Delivers',
-        description:
-          'The Fred.ai engagement focused on delivering a high-performing, user-centric digital experience that drives measurable business outcomes.',
-        cards: [
-          { icon: '✦', title: 'Fred.ai - Walstar Technologies Skip to content We Do Things That Matters Fred.ai Artificial Intelligence & Business Consulting FRED.ai  AI Integration & Automation Platform FRED.ai is an AI strate...' },
-          { icon: '✦', title: 'Brand Positioning' },
-          { icon: '✦', title: 'SEO Optimization' },
-          { icon: '✦', title: 'CMS Implementation' },
-          { icon: '✦', title: 'Performance Optimization' },
-          { icon: '✦', title: 'Simplify complex AI concepts for non-technical business owners.' },
-          { icon: '✦', title: 'Client Overview' },
-          { icon: '✦', title: 'Business Challenges' },
-        ],
-      },
-      {
-        __component: 'sections.svc-capabilities',
-        gridColumns: 'cols_3',
-        pill: 'SERVICES WE DELIVERED',
-        headingPrefix: 'Our ',
-        headingSerif: 'Services',
-        showCardCta: false,
-        capabilityItems: [
-          {
-            icon: 'layout',
-            title: 'Framer Website Development',
-            description: 'Development of a modern, responsive website using Framer.',
-          },
-          {
-            icon: 'palette',
-            title: 'UI/UX Design',
-            description:
-              'User interface and experience design focused on usability and clear navigation.',
-          },
-          {
-            icon: 'target',
-            title: 'Brand Positioning',
-            description: 'Establishing a clear digital brand identity and positioning for FRED.ai.',
-          },
-          {
-            icon: 'search',
-            title: 'SEO Optimization',
-            description: 'Search engine optimization to improve website visibility.',
-          },
-          {
-            icon: 'layers',
-            title: 'CMS Implementation',
-            description: 'Implementation of a content management structure for website content.',
-          },
-          {
-            icon: 'gauge',
-            title: 'Performance Optimization',
-            description: 'Website performance optimization for a faster browsing experience.',
-          },
-        ],
-      },
-      {
-        __component: 'sections.svc-cta',
-        pill: "LET'S TALK",
-        headingPrefix: "Let's Build Your ",
-        headingSerif: 'Digital Future',
-        description1:
-          'Ready to elevate your digital presence and drive real results - Let our team craft a tailored solution.',
-        btn1Label: 'Connect Us ↗',
-        btn1Href: '#footer-consultation',
-        btn2Label: 'Get a free consultation ↗',
-        btn2Href: '/contact',
-      },
-    ],
-  },
-  {
+{
     "title": "AlcoEaze",
     "slug": "building-a-high-converting-shopify-store-for-a-fast-growing-wellness-brand",
     "caseStudyLayout": "layout_2",
@@ -7388,7 +7170,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "AlcoEaze",
@@ -7398,104 +7180,87 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Health & Wellness"
+            "label": "INDUSTRY",
+            "value": "Health & Wellness"
           },
           {
-            "title": "REGION",
-            "description": "United States"
+            "label": "REGION",
+            "value": "United States"
           },
           {
-            "title": "SERVICES",
-            "description": "Shopify - CRO - E-Commerce"
+            "label": "SERVICES",
+            "value": "Shopify - CRO - E-Commerce"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "AlcoEaze",
             "description": "Building scalable e-commerce experiences optimized for customer acquisition and retention."
           },
           {
-            "icon": "globe",
             "title": "Shopify - CRO - E-Commerce",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_2",
+        "__component": "sections.cs-challenges",
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "showCardCta": false,
-        "capabilityItems": [
-          {
-            "icon": "briefcase",
-            "title": "Business Challenges",
-            "description": "Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits."
-          }
-        ]
+        "businessChallenges": "Many visitors were unfamiliar with recovery gummies and needed clear explanations about how the product works, its ingredients, and its benefits.",
+        "technicalChallenges": ""
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Custom Shopify Store Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Conversion Rate Optimization (CRO)",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "Mobile-First Responsive Development",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Speed & Performance Optimization",
             "description": ""
           }
         ]
       },
       {
-        "__component": "sections.svc-approach-grid",
+        "__component": "sections.cs-results",
         "pill": "RESULTS",
         "headingPrefix": "The",
         "headingSerif": "Impact",
         "description": "Project outcomes described in the published case study.",
-        "cards": [
+        "items": [
           {
-            "icon": "award",
-            "title": "Strong Brand Positioning",
+            "value": "01",
+            "label": "Strong Brand Positioning",
             "description": "Established a modern wellness brand presence through product storytelling and premium visual design."
           },
           {
-            "icon": "shopping-cart",
-            "title": "Improved Conversion Experience",
+            "value": "02",
+            "label": "Improved Conversion Experience",
             "description": "Optimized product pages and subscription flows to create a smoother purchasing journey."
           },
           {
-            "icon": "gauge",
-            "title": "High-Performance Shopify Store",
+            "value": "03",
+            "label": "High-Performance Shopify Store",
             "description": "Delivered a fast, responsive, mobile-optimized shopping experience."
           },
           {
-            "icon": "layers",
-            "title": "Scalable E-Commerce Foundation",
+            "value": "04",
+            "label": "Scalable E-Commerce Foundation",
             "description": "Built a flexible Shopify platform to support future product launches and marketing campaigns."
           }
         ]
@@ -7513,7 +7278,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "NAMA",
     "slug": "elevating-a-premium-activewear-brand-through-modern-e-commerce-experiences",
     "caseStudyLayout": "layout_2",
@@ -7539,7 +7304,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "NAMA",
@@ -7549,69 +7314,57 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Activewear & Fashion"
+            "label": "INDUSTRY",
+            "value": "Activewear & Fashion"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Shopify - UI/UX - E-Commerce"
+            "label": "SERVICES",
+            "value": "Shopify - UI/UX - E-Commerce"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "NAMA",
             "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
           },
           {
-            "icon": "globe",
             "title": "Shopify - UI/UX - E-Commerce",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Shopify Store Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "UX/UI Design Optimization",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "E-Commerce Conversion Optimization",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Product Catalog Architecture",
             "description": ""
           },
           {
-            "icon": "layers",
             "title": "Mobile Experience Enhancement",
             "description": ""
           },
           {
-            "icon": "gauge",
             "title": "SEO & Organic Growth Strategy",
             "description": ""
           }
@@ -7630,7 +7383,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "Ever by X",
     "slug": "building-a-luxury-shopify-experience-for-a-global-fashion-brand",
     "caseStudyLayout": "layout_2",
@@ -7656,7 +7409,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Ever by X",
@@ -7666,74 +7419,57 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Luxury Fashion"
+            "label": "INDUSTRY",
+            "value": "Luxury Fashion"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Shopify Plus - Custom Theme - UI/UX"
+            "label": "SERVICES",
+            "value": "Shopify Plus - Custom Theme - UI/UX"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "Ever by X",
             "description": "Building scalable and high-performing e-commerce stores optimized for fashion brands."
           },
           {
-            "icon": "globe",
             "title": "Shopify Plus - Custom Theme - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_2",
+        "__component": "sections.cs-challenges",
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "showCardCta": false,
-        "capabilityItems": [
-          {
-            "icon": "briefcase",
-            "title": "Business Challenges",
-            "description": "The brand's multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors."
-          }
-        ]
+        "businessChallenges": "The brand's multiwear garments offer numerous styling possibilities. The challenge was presenting these features clearly without overwhelming visitors.",
+        "technicalChallenges": ""
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Shopify Store Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Mobile-First Responsive Design",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "Shopify App Integration",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Speed & Performance Optimization",
             "description": ""
           }
@@ -7752,7 +7488,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "AGE Defy",
     "slug": "building-a-premium-e-commerce-experience-for-a-modern-wellness-brand",
     "caseStudyLayout": "layout_2",
@@ -7778,7 +7514,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "AGE Defy",
@@ -7788,74 +7524,57 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Wellness & Longevity"
+            "label": "INDUSTRY",
+            "value": "Wellness & Longevity"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Shopify - E-Commerce - Branding"
+            "label": "SERVICES",
+            "value": "Shopify - E-Commerce - Branding"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "AGE Defy",
             "description": "Building scalable e-commerce stores designed to maximize sales, performance, and customer experience."
           },
           {
-            "icon": "globe",
             "title": "Shopify - E-Commerce - Branding",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_2",
+        "__component": "sections.cs-challenges",
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "showCardCta": false,
-        "capabilityItems": [
-          {
-            "icon": "briefcase",
-            "title": "Business Challenges",
-            "description": "The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers."
-          }
-        ]
+        "businessChallenges": "The wellness and skincare industry is highly competitive. The website needed to establish credibility and clearly communicate product benefits to convert first-time visitors into customers.",
+        "technicalChallenges": ""
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Shopify Store Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Product Page Design & Optimization",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "Conversion Rate Optimization",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Third-Party App Integration",
             "description": ""
           }
@@ -7874,7 +7593,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "Macwell",
     "slug": "building-a-premium-brand-presence-for-a-global-creative-agency",
     "caseStudyLayout": "layout_2",
@@ -7900,7 +7619,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Macwell",
@@ -7910,59 +7629,49 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Creative Agency"
+            "label": "INDUSTRY",
+            "value": "Creative Agency"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Web Design - WordPress - Performance"
+            "label": "SERVICES",
+            "value": "Web Design - WordPress - Performance"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "Macwell",
             "description": "Building scalable, high-performance websites with advanced CMS functionality and responsive design."
           },
           {
-            "icon": "globe",
             "title": "Web Design - WordPress - Performance",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Website Design & Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Premium UI/UX Design",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "SEO Foundation Setup",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Conversion-Focused Landing Pages",
             "description": ""
           }
@@ -7981,7 +7690,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "Itinerary Insiders",
     "slug": "itinerary-insiders-travel-planning-itinerary-website",
     "caseStudyLayout": "layout_2",
@@ -8007,7 +7716,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Itinerary Insiders",
@@ -8017,69 +7726,57 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Travel & Hospitality"
+            "label": "INDUSTRY",
+            "value": "Travel & Hospitality"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Web Development - UI/UX - CMS"
+            "label": "SERVICES",
+            "value": "Web Development - UI/UX - CMS"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "Itinerary Insiders",
             "description": "Developed a fast, modern, and visually immersive travel website using Framer's advanced design and development capabilities."
           },
           {
-            "icon": "globe",
             "title": "Web Development - UI/UX - CMS",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Travel Website Design",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Framer Website Development",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "CMS Implementation",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "SEO Optimization",
             "description": ""
           },
           {
-            "icon": "layers",
             "title": "Performance Optimization",
             "description": ""
           },
           {
-            "icon": "gauge",
             "title": "Responsive UI/UX Design",
             "description": ""
           }
@@ -8098,7 +7795,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "Onhand Solution",
     "slug": "onhand-solution-business-digitalization-website",
     "caseStudyLayout": "layout_2",
@@ -8124,7 +7821,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Onhand Solution",
@@ -8134,64 +7831,53 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Business Services"
+            "label": "INDUSTRY",
+            "value": "Business Services"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Web Development - Digitalization"
+            "label": "SERVICES",
+            "value": "Web Development - Digitalization"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "Onhand Solution",
             "description": "Built a modern, responsive, and high-performance website using Framer with optimized layouts and interactive components."
           },
           {
-            "icon": "globe",
             "title": "Web Development - Digitalization",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Framer Website Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Responsive Website Design",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "SEO Optimization",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "CMS Implementation",
             "description": ""
           },
           {
-            "icon": "layers",
             "title": "Performance Optimization",
             "description": ""
           }
@@ -8210,7 +7896,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "Ezyrack",
     "slug": "building-a-modern-e-commerce-experience-for-modular-storage-solutions",
     "caseStudyLayout": "layout_2",
@@ -8236,7 +7922,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Ezyrack",
@@ -8246,59 +7932,49 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Home & Storage"
+            "label": "INDUSTRY",
+            "value": "Home & Storage"
           },
           {
-            "title": "REGION",
-            "description": "Australia"
+            "label": "REGION",
+            "value": "Australia"
           },
           {
-            "title": "SERVICES",
-            "description": "Shopify - E-Commerce - UI/UX"
+            "label": "SERVICES",
+            "value": "Shopify - E-Commerce - UI/UX"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "Ezyrack",
             "description": "Building scalable, high-performance websites with responsive layouts and advanced content management capabilities."
           },
           {
-            "icon": "globe",
             "title": "Shopify - E-Commerce - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "E-Commerce Website Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "UI/UX Design & Conversion Optimization",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "CMS Architecture & Content Management",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Analytics & Tracking Integration",
             "description": ""
           }
@@ -8317,7 +7993,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "SIRO",
     "slug": "siro-strategic-growth-advisory-website",
     "caseStudyLayout": "layout_2",
@@ -8343,7 +8019,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "SIRO",
@@ -8353,29 +8029,24 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Consulting & Advisory"
+            "label": "INDUSTRY",
+            "value": "Consulting & Advisory"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Web Design - Strategy - Development"
+            "label": "SERVICES",
+            "value": "Web Design - Strategy - Development"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "SIRO",
             "description": "Designed and developed a modern, high-performance website using Framer, enabling rapid deployment, responsive layouts, and seamless user experiences across all devices."
           },
           {
-            "icon": "globe",
             "title": "Web Design - Strategy - Development",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
@@ -8394,7 +8065,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "AI Fitness Coaching Platform",
     "slug": "ai-fitness-coaching-platform-transforming-personal-training-with-smart-technology",
     "caseStudyLayout": "layout_2",
@@ -8420,7 +8091,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "AI Fitness Coaching Platform",
@@ -8430,59 +8101,49 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Fitness & AI"
+            "label": "INDUSTRY",
+            "value": "Fitness & AI"
           },
           {
-            "title": "REGION",
-            "description": "Global"
+            "label": "REGION",
+            "value": "Global"
           },
           {
-            "title": "SERVICES",
-            "description": "Web Platform - AI Integration - UI/UX"
+            "label": "SERVICES",
+            "value": "Web Platform - AI Integration - UI/UX"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "AI Fitness Coaching Platform",
             "description": "Building scalable, high-performance websites with modern design systems and flexible content management."
           },
           {
-            "icon": "globe",
             "title": "Web Platform - AI Integration - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Website Design & Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "UI/UX Design & User Journey Optimization",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "SEO Optimization (On-Page SEO Setup)",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Analytics & Tracking Integration",
             "description": ""
           }
@@ -8501,7 +8162,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "Konduskar Kia",
     "slug": "fast-website-delivery-building-online-presence-for-family-business",
     "caseStudyLayout": "layout_2",
@@ -8527,7 +8188,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Konduskar Kia",
@@ -8537,74 +8198,57 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Automotive"
+            "label": "INDUSTRY",
+            "value": "Automotive"
           },
           {
-            "title": "REGION",
-            "description": "India"
+            "label": "REGION",
+            "value": "India"
           },
           {
-            "title": "SERVICES",
-            "description": "Web Development - Fast Delivery"
+            "label": "SERVICES",
+            "value": "Web Development - Fast Delivery"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "Konduskar Kia",
             "description": "Building custom, scalable WordPress websites tailored to business needs."
           },
           {
-            "icon": "globe",
             "title": "Web Development - Fast Delivery",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_2",
+        "__component": "sections.cs-challenges",
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "showCardCta": false,
-        "capabilityItems": [
-          {
-            "icon": "briefcase",
-            "title": "Business Challenges",
-            "description": "The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront."
-          }
-        ]
+        "businessChallenges": "The client provided minimal content and no clear design direction or references. This made it difficult to establish a defined aesthetic and content layout upfront.",
+        "technicalChallenges": ""
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "WordPress Website Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "UI/UX Design using Elementor",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "SEO Optimization (On-page SEO setup)",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Booking System Setup & Integration",
             "description": ""
           }
@@ -8623,7 +8267,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "Top Tutors Connect",
     "slug": "top-tutors-connect",
     "caseStudyLayout": "layout_2",
@@ -8649,7 +8293,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "Top Tutors Connect",
@@ -8659,153 +8303,124 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Education / Tutoring & Student Success"
+            "label": "INDUSTRY",
+            "value": "Education / Tutoring & Student Success"
           },
           {
-            "title": "REGION",
-            "description": "United States"
+            "label": "REGION",
+            "value": "United States"
           },
           {
-            "title": "SERVICES",
-            "description": "Full-Stack Web Application | Matching | Scheduling | Analytics"
+            "label": "SERVICES",
+            "value": "Full-Stack Web Application | Matching | Scheduling | Analytics"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "Top Tutors Connect",
             "description": "The frontend delivers a responsive and interactive user experience with visually appealing designs and seamless navigation."
           },
           {
-            "icon": "globe",
             "title": "Web Platform - Marketplace - UI/UX",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_2",
+        "__component": "sections.cs-challenges",
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "showCardCta": false,
-        "capabilityItems": [
-          {
-            "icon": "briefcase",
-            "title": "Business Challenges",
-            "description": "Tutoring programs often rely on spreadsheets, emails, and manual coordination to manage tutor assignments and schedules. As programs grow, managing students, tutors, and sessions becomes difficult and time-consuming."
-          },
-          {
-            "icon": "settings",
-            "title": "Technical Challenges",
-            "description": "The platform required a smart matching engine based on subject expertise, availability, and program requirements. Recurring sessions, multiple time zones, notifications, and large school-program data imports also required a scalable architecture."
-          }
-        ]
+        "businessChallenges": "Tutoring programs often rely on spreadsheets, emails, and manual coordination to manage tutor assignments and schedules. As programs grow, managing students, tutors, and sessions becomes difficult and time-consuming.",
+        "technicalChallenges": "The platform required a smart matching engine based on subject expertise, availability, and program requirements. Recurring sessions, multiple time zones, notifications, and large school-program data imports also required a scalable architecture."
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Full-stack web application development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Intelligent tutor-student matching engine",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "Scheduling and availability management",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Messaging and notification system",
             "description": ""
           },
           {
-            "icon": "layers",
             "title": "Reporting and analytics dashboards",
             "description": ""
           },
           {
-            "icon": "gauge",
             "title": "Bulk data import/export tools (CSV)",
             "description": ""
           },
           {
-            "icon": "workflow",
             "title": "Cloud and AI integrations",
             "description": ""
           }
         ]
       },
       {
-        "__component": "sections.svc-approach-grid",
+        "__component": "sections.cs-capabilities",
         "pill": "TECHNOLOGIES & TOOLS",
         "headingPrefix": "Tools & ",
         "headingSerif": "Technologies",
         "description": "Technologies and working methods identified in the published case study.",
-        "cards": [
+        "items": [
           {
-            "icon": "monitor",
             "title": "Frontend",
             "description": "Responsive and interactive user experience with seamless navigation."
           },
           {
-            "icon": "server",
             "title": "Backend",
             "description": "Scalable server-side functionality for application workflows."
           },
           {
-            "icon": "database",
             "title": "Database",
             "description": "Secure and organized storage of application data."
           },
           {
-            "icon": "plug",
             "title": "Integrations",
             "description": "Connectivity for communication, automation, and external services."
           }
         ]
       },
       {
-        "__component": "sections.svc-approach-grid",
+        "__component": "sections.cs-results",
         "pill": "RESULTS",
         "headingPrefix": "The",
         "headingSerif": "Impact",
         "description": "Project outcomes described in the published case study.",
-        "cards": [
+        "items": [
           {
-            "icon": "workflow",
-            "title": "Reduced Manual Coordination",
+            "value": "01",
+            "label": "Reduced Manual Coordination",
             "description": "Automated tutor-student matching reduced manual coordination."
           },
           {
-            "icon": "calendar-check",
-            "title": "Centralized Scheduling",
+            "value": "02",
+            "label": "Centralized Scheduling",
             "description": "Centralized scheduling and communication streamlined operations."
           },
           {
-            "icon": "chart-no-axes-combined",
-            "title": "Improved Program Visibility",
+            "value": "03",
+            "label": "Improved Program Visibility",
             "description": "Improved visibility into attendance, tutor performance, and program outcomes."
           },
           {
-            "icon": "building-2",
-            "title": "Scalable Platform",
+            "value": "04",
+            "label": "Scalable Platform",
             "description": "A scalable system designed to support large school and district deployments."
           }
         ]
@@ -8823,7 +8438,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "EcosTravel",
     "slug": "ecostravel-blog-website",
     "caseStudyLayout": "layout_2",
@@ -8849,7 +8464,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "EcosTravel",
@@ -8859,128 +8474,103 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Travel"
+            "label": "INDUSTRY",
+            "value": "Travel"
           },
           {
-            "title": "REGION",
-            "description": "India"
+            "label": "REGION",
+            "value": "India"
           },
           {
-            "title": "SERVICES",
-            "description": "WordPress Development | Web Design | SEO | Page Speed Optimization"
+            "label": "SERVICES",
+            "value": "WordPress Development | Web Design | SEO | Page Speed Optimization"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
             "title": "EcosTravel",
             "description": "Building custom, scalable WordPress websites tailored to business needs."
           },
           {
-            "icon": "globe",
             "title": "WordPress - Blog - SEO",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_2",
+        "__component": "sections.cs-challenges",
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "showCardCta": false,
-        "capabilityItems": [
-          {
-            "icon": "briefcase",
-            "title": "Business Challenges",
-            "description": "The client needed a visually engaging travel blog to showcase stories and photography while keeping the reading experience clean and organized."
-          },
-          {
-            "icon": "settings",
-            "title": "Technical Challenges",
-            "description": "The site needed to combine elements from three reference websites into one cohesive experience while maintaining performance, usability, and scalability."
-          }
-        ]
+        "businessChallenges": "The client needed a visually engaging travel blog to showcase stories and photography while keeping the reading experience clean and organized.",
+        "technicalChallenges": "The site needed to combine elements from three reference websites into one cohesive experience while maintaining performance, usability, and scalability."
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "WordPress Development",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "Web Design",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "SEO Optimization",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Page Speed Optimization",
             "description": ""
           }
         ]
       },
       {
-        "__component": "sections.svc-approach-grid",
+        "__component": "sections.cs-capabilities",
         "pill": "TECHNOLOGIES & TOOLS",
         "headingPrefix": "Tools & ",
         "headingSerif": "Technologies",
         "description": "Technologies and working methods identified in the published case study.",
-        "cards": [
+        "items": [
           {
-            "icon": "wordpress",
             "title": "WordPress Developer",
             "description": "Building a custom, scalable WordPress website."
           },
           {
-            "icon": "layout",
             "title": "Elementor",
             "description": "Creating responsive page layouts with Elementor."
           },
           {
-            "icon": "database",
             "title": "ACF (Advanced Custom Fields)",
             "description": "Managing dynamic content with flexible custom fields."
           }
         ]
       },
       {
-        "__component": "sections.svc-approach-grid",
+        "__component": "sections.cs-results",
         "pill": "RESULTS",
         "headingPrefix": "The",
         "headingSerif": "Impact",
         "description": "Project outcomes described in the published case study.",
-        "cards": [
+        "items": [
           {
-            "icon": "clock",
-            "title": "On-Time Delivery",
+            "value": "01",
+            "label": "On-Time Delivery",
             "description": "The project was completed within the planned timeline."
           },
           {
-            "icon": "heart",
-            "title": "Client Satisfaction",
+            "value": "02",
+            "label": "Client Satisfaction",
             "description": "The client was highly satisfied with the design and overall user experience."
           },
           {
-            "icon": "gauge",
-            "title": "Performance",
+            "value": "03",
+            "label": "Performance",
             "description": "Improved page speed and SEO readiness."
           }
         ]
@@ -8998,7 +8588,7 @@ export const INITIAL_PAGES = [
       }
     ]
   },
-  {
+{
     "title": "RoverDent",
     "slug": "roverdent",
     "caseStudyLayout": "layout_2",
@@ -9023,7 +8613,7 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": ""
       },
       {
-        "__component": "sections.svc-intro",
+        "__component": "sections.cs-overview",
         "pill": "CASE STUDY OVERVIEW",
         "headingPrefix": "Digital Solution for",
         "headingSerif": "RoverDent",
@@ -9033,157 +8623,124 @@ export const INITIAL_PAGES = [
         "ctaHref": "#footer-consultation",
         "metaItems": [
           {
-            "title": "INDUSTRY",
-            "description": "Dental Practice Management"
+            "label": "INDUSTRY",
+            "value": "Dental Practice Management"
           },
           {
-            "title": "REGION",
-            "description": "North America, United States"
+            "label": "REGION",
+            "value": "North America, United States"
           },
           {
-            "title": "SERVICES",
-            "description": "Product UX Strategy | UI/UX Design | Workflow Automation"
+            "label": "SERVICES",
+            "value": "Product UX Strategy | UI/UX Design | Workflow Automation"
           }
         ],
-        "clientOverviewPill": "OVERVIEW",
-        "clientOverviewHeadingPrefix": "Client",
-        "clientOverviewHeadingSerif": "Overview",
         "clientOverviewCards": [
           {
-            "icon": "heart",
-            "title": "RoverDent"
-          },
-          {
-            "icon": "globe",
             "title": "Web Development - E-Commerce",
             "description": "Delivered a tailored digital solution focused on performance, usability, and measurable business growth."
           }
         ]
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_2",
+        "__component": "sections.cs-challenges",
         "pill": "CHALLENGES",
         "headingPrefix": "The Problems Holding Back",
         "headingSerif": "Growth",
-        "showCardCta": false,
-        "capabilityItems": [
-          {
-            "icon": "briefcase",
-            "title": "Business Challenges",
-            "description": "Dental clinics often face low appointment confirmations, revenue leakage, disconnected tools for scheduling and billing, and limited real-time visibility into bookings, payments, and operational performance."
-          },
-          {
-            "icon": "settings",
-            "title": "Technical Challenges",
-            "description": "The platform needed to unify SMS, voice AI, email, and web chat; handle complex dental insurance rules; and support role-based workflows and flexible patient intake forms."
-          }
-        ]
+        "businessChallenges": "Dental clinics often face low appointment confirmations, revenue leakage, disconnected tools for scheduling and billing, and limited real-time visibility into bookings, payments, and operational performance.",
+        "technicalChallenges": "The platform needed to unify SMS, voice AI, email, and web chat; handle complex dental insurance rules; and support role-based workflows and flexible patient intake forms."
       },
       {
-        "__component": "sections.svc-capabilities",
-        "gridColumns": "cols_3",
+        "__component": "sections.cs-capabilities",
         "pill": "SERVICES WE DELIVERED",
         "headingPrefix": "Our",
         "headingSerif": "Services",
-        "showCardCta": false,
-        "capabilityItems": [
+        "description": "",
+        "items": [
           {
-            "icon": "layout",
             "title": "Product UX strategy",
             "description": ""
           },
           {
-            "icon": "palette",
             "title": "End-to-end UI/UX design",
             "description": ""
           },
           {
-            "icon": "target",
             "title": "Design system creation",
             "description": ""
           },
           {
-            "icon": "search",
             "title": "Workflow optimization for front desk teams",
             "description": ""
           },
           {
-            "icon": "layers",
             "title": "AI chat & voice assistant experience design",
             "description": ""
           },
           {
-            "icon": "gauge",
             "title": "Insurance and billing dashboards",
             "description": ""
           },
           {
-            "icon": "workflow",
             "title": "Treatment plan financial visualization",
             "description": ""
           },
           {
-            "icon": "chart-no-axes-combined",
             "title": "Follow-up automation with Kanban workflow",
             "description": ""
           },
           {
-            "icon": "cloud",
             "title": "Analytics and KPI dashboard design",
             "description": ""
           }
         ]
       },
       {
-        "__component": "sections.svc-approach-grid",
+        "__component": "sections.cs-capabilities",
         "pill": "TECHNOLOGIES & TOOLS",
         "headingPrefix": "Tools & ",
         "headingSerif": "Technologies",
         "description": "Technologies and working methods identified in the published case study.",
-        "cards": [
+        "items": [
           {
-            "icon": "figma",
             "title": "Design",
             "description": "Figma component-based design system, scalable UI grid, design tokens, and interactive prototypes."
           },
           {
-            "icon": "workflow",
             "title": "Research & Strategy",
             "description": "Workflow mapping, role-based task analysis, and usability evaluation."
           },
           {
-            "icon": "chart-no-axes-combined",
             "title": "Product Patterns",
             "description": "KPI dashboards, Kanban workflow pipelines, financial data visualization, and conversational AI interface."
           }
         ]
       },
       {
-        "__component": "sections.svc-approach-grid",
+        "__component": "sections.cs-results",
         "pill": "RESULTS",
         "headingPrefix": "The",
         "headingSerif": "Impact",
         "description": "Project outcomes described in the published case study.",
-        "cards": [
+        "items": [
           {
-            "icon": "calendar-check",
-            "title": "Appointment Confirmations",
+            "value": "01",
+            "label": "Appointment Confirmations",
             "description": "32% increase in appointment confirmations."
           },
           {
-            "icon": "workflow",
-            "title": "Follow-Up Workload",
+            "value": "02",
+            "label": "Follow-Up Workload",
             "description": "45% reduction in manual follow-up workload."
           },
           {
-            "icon": "trending-up",
-            "title": "Treatment Plan Acceptance",
+            "value": "03",
+            "label": "Treatment Plan Acceptance",
             "description": "28% increase in treatment plan acceptance."
           },
           {
-            "icon": "clipboard-check",
-            "title": "Pre-Visit Forms",
+            "value": "04",
+            "label": "Pre-Visit Forms",
             "description": "22% increase in pre-visit form completion."
           }
         ]

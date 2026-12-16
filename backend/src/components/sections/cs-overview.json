@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_sections_cs_overviews",
+  "info": { "displayName": "Case Study Overview", "icon": "feather" },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "CASE STUDY OVERVIEW" },
+    "headingPrefix": { "type": "string" },
+    "headingSerif": { "type": "string" },
+    "headingSuffix": { "type": "string" },
+    "description": { "type": "text" },
+    "ctaLabel": { "type": "string", "default": "Visit the website ↗" },
+    "ctaHref": { "type": "string", "default": "#footer-consultation" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "metaItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.meta-item"
+    },
+    "clientOverviewCards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.overview-card"
+    }
+  }
+}

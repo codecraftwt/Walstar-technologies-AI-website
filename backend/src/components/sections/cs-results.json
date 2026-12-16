@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_cs_results",
+  "info": { "displayName": "Case Study Results", "icon": "chartPie" },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "RESULTS" },
+    "headingPrefix": { "type": "string", "default": "Measurable Impact & " },
+    "headingSerif": { "type": "string", "default": "Performance" },
+    "description": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "case-study.result-item"
+    }
+  }
+}
