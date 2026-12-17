@@ -64,20 +64,7 @@ function Dash() {
   );
 }
 function Reveal({ children, className = '' }: { children: ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(false);
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setShown(true); io.disconnect(); }
-    }, { threshold: 0.12 });
-    if (ref.current) io.observe(ref.current);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={`${className} transition duration-1000 ease-out motion-reduce:transition-none ${shown ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100'}`}>
-      {children}
-    </div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 const TESTIMONIALS = [
@@ -238,7 +225,7 @@ export function DoctorsAndHospitalsScreen({
               </div>
               <ol>
                 {STEPS.map(([title, text, img], i) => (
-                  <li key={title} data-step className={`flex flex-col justify-center py-6 transition-opacity duration-500 lg:min-h-[34vh] ${i === step ? '' : 'lg:opacity-30'}`}>
+                  <li key={title} data-step className={`flex flex-col justify-center rounded-2xl border px-6 py-6 transition-all duration-500 lg:min-h-[34vh] ${i === step ? 'border-[#43a3ff]/40 bg-white/10 opacity-100' : 'border-transparent lg:opacity-65'}`}>
                     <span className="font-[var(--font-heading)] text-3xl font-light text-[var(--color-orange)]">{i + 1}</span>
                     <h3 className="mt-2 font-[var(--font-heading)] text-xl font-semibold">{title}</h3>
                     <p className="mt-2 max-w-[44ch] text-sm leading-relaxed text-white/70">{text}</p>
@@ -285,7 +272,7 @@ export function DoctorsAndHospitalsScreen({
           </div>
         </section>
 
-      <section id="plans" className="py-16 lg:py-20">
+      <section id="plans" className="pt-8 pb-10 lg:pt-10 lg:pb-12">
   <Reveal className="mx-auto w-[90%] max-w-[1040px]">
     <div className="mx-auto max-w-[46ch] text-center">
       <h2 className="font-[var(--font-heading)] text-[clamp(1.6rem,2.6vw,2.25rem)] font-semibold leading-[1.15] tracking-[-0.02em] text-[var(--color-navy)]">
@@ -368,7 +355,7 @@ export function DoctorsAndHospitalsScreen({
   </Reveal>
 </section>
 
-        <section aria-label="Client testimonial" className="bg-[#f3f4f6] py-12 md:py-16">
+        <section aria-label="Client testimonial" className="bg-[#f3f4f6] pt-4 pb-12 md:pt-6 md:pb-14">
           <Reveal className={WRAP}>
             <div className="mb-6 text-center">
               <p className="section-pill">TESTIMONIALS</p>

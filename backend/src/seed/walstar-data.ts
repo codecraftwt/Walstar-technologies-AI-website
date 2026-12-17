@@ -10117,64 +10117,45 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-        "__component": "sections.capabilities",
-        "pill": "CHALLENGES",
-        "headingPrefix": "Why Businesses",
-        "headingSerif": "Leave Drupal",
-        "descriptionTwo": "Helping businesses migrate from Drupal to WordPress with minimal downtime and complete Data Security.",
-        "gridColumns": "cols_3",
-        "showCardCta": false,
-        "showOverlapBanner": false,
-        "services": [
-          {
-            "slug": "complex-website-management",
-            "title": "Complex Website Management",
-            "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
-            "icon": "settings",
-            "themeVariant": "a",
-            "order": 1
-          },
-          {
-            "slug": "expensive-maintenance-development",
-            "title": "Expensive Maintenance & Development",
-            "description": "Drupal websites often require ongoing developer support, custom maintenance, and technical expertise, increasing long-term operational costs.",
-            "icon": "wallet",
-            "themeVariant": "a",
-            "order": 2
-          },
-          {
-            "slug": "seo-performance-optimization-limitations",
-            "title": "SEO & Performance Optimization Limitations",
-            "description": "While Drupal supports SEO functionality, businesses often move to WordPress for easier SEO management, plugin flexibility, and streamlined optimization workflows.",
-            "icon": "search",
-            "themeVariant": "a",
-            "order": 3
-          },
-          {
-            "slug": "scalability-upgrade-challenges",
-            "title": "Scalability & Upgrade Challenges",
-            "description": "Major Drupal version upgrades and custom module compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
-            "icon": "layers",
-            "themeVariant": "a",
-            "order": 4
-          },
-          {
-            "slug": "limited-flexibility-for-marketing-teams",
-            "title": "Limited Flexibility For Marketing Teams",
-            "description": "Marketing and content teams may find Drupal less intuitive for managing landing pages, publishing workflows, and day-to-day website updates.",
-            "icon": "megaphone",
-            "themeVariant": "a",
-            "order": 5
-          },
-          {
-            "slug": "ongoing-support-maintenance",
-            "title": "Ongoing Support & Maintenance",
-            "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
-            "icon": "headphones",
-            "themeVariant": "a",
-            "order": 6
-          }
-        ]
+              "__component": "sections.svc-capabilities",
+              "pill": "CHALLENGES",
+              "headingPrefix": "Why Businesses",
+              "headingSerif": "Leave Drupal",
+              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
+              "gridColumns": "cols_3",
+              "showCardCta": false,
+              "capabilityItems": [
+                      {
+                              "title": "Complex Website Management",
+                              "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
+                              "icon": "settings"
+                      },
+                      {
+                              "title": "Expensive Maintenance & Development",
+                              "description": "Drupal websites often require ongoing developer support, custom maintenance, and technical expertise, increasing long-term operational costs.",
+                              "icon": "wallet"
+                      },
+                      {
+                              "title": "SEO & Performance Optimization Limitations",
+                              "description": "While Drupal supports SEO functionality, businesses often move to WordPress for easier SEO management, plugin flexibility, and streamlined optimization workflows.",
+                              "icon": "search"
+                      },
+                      {
+                              "title": "Scalability & Upgrade Challenges",
+                              "description": "Major Drupal version upgrades and custom module compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
+                              "icon": "layers"
+                      },
+                      {
+                              "title": "Limited Flexibility For Marketing Teams",
+                              "description": "Marketing and content teams may find Drupal less intuitive for managing landing pages, publishing workflows, and day-to-day website updates.",
+                              "icon": "megaphone"
+                      },
+                      {
+                              "title": "Ongoing Support & Maintenance",
+                              "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
+                              "icon": "headphones"
+                      }
+              ]
       },
       {
         "__component": "sections.svc-benefits",
@@ -10449,64 +10430,45 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-        "__component": "sections.capabilities",
-        "pill": "CHALLENGES",
-        "headingPrefix": "Why Businesses",
-        "headingSerif": "Leave Joomla",
-        "descriptionTwo": "Helping businesses migrate from Joomla to WordPress with minimal downtime and complete Data Security.",
-        "gridColumns": "cols_3",
-        "showCardCta": false,
-        "showOverlapBanner": false,
-        "services": [
-          {
-            "slug": "complex-website-management",
-            "title": "Complex Website Management",
-            "description": "Managing articles, categories, ACL permissions, and backend workflows in Joomla can become difficult for non-technical teams and growing businesses.",
-            "icon": "settings",
-            "themeVariant": "a",
-            "order": 1
-          },
-          {
-            "slug": "expensive-maintenance-development",
-            "title": "Expensive Maintenance & Development",
-            "description": "Joomla websites often require ongoing developer support, custom extension maintenance, and technical expertise, increasing long-term operational costs.",
-            "icon": "wallet",
-            "themeVariant": "a",
-            "order": 2
-          },
-          {
-            "slug": "seo-performance-optimization-limitations",
-            "title": "SEO & Performance Optimization Limitations",
-            "description": "While Joomla supports SEO functionality, businesses often move to WordPress for easier SEO management, plugin flexibility, and streamlined optimization workflows.",
-            "icon": "search",
-            "themeVariant": "a",
-            "order": 3
-          },
-          {
-            "slug": "scalability-upgrade-challenges",
-            "title": "Scalability & Upgrade Challenges",
-            "description": "Major Joomla version upgrades and third-party extension compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
-            "icon": "layers",
-            "themeVariant": "a",
-            "order": 4
-          },
-          {
-            "slug": "limited-flexibility-for-marketing-teams",
-            "title": "Limited Flexibility For Marketing Teams",
-            "description": "Marketing and content teams may find Joomla less intuitive for managing landing pages, publishing workflows, and day-to-day website updates.",
-            "icon": "megaphone",
-            "themeVariant": "a",
-            "order": 5
-          },
-          {
-            "slug": "ongoing-support-maintenance",
-            "title": "Ongoing Support & Maintenance",
-            "description": "Finding specialized Joomla developers and maintaining legacy templates or extensions becomes harder as your digital presence scales.",
-            "icon": "headphones",
-            "themeVariant": "a",
-            "order": 6
-          }
-        ]
+              "__component": "sections.svc-capabilities",
+              "pill": "CHALLENGES",
+              "headingPrefix": "Why Businesses",
+              "headingSerif": "Leave Joomla",
+              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
+              "gridColumns": "cols_3",
+              "showCardCta": false,
+              "capabilityItems": [
+                      {
+                              "title": "Complex Website Management",
+                              "description": "Managing articles, categories, ACL permissions, and backend workflows in Joomla can become difficult for non-technical teams and growing businesses.",
+                              "icon": "settings"
+                      },
+                      {
+                              "title": "Expensive Maintenance & Development",
+                              "description": "Joomla websites often require ongoing developer support, custom extension maintenance, and technical expertise, increasing long-term operational costs.",
+                              "icon": "wallet"
+                      },
+                      {
+                              "title": "SEO & Performance Optimization Limitations",
+                              "description": "While Joomla supports SEO functionality, businesses often move to WordPress for easier SEO management, plugin flexibility, and streamlined optimization workflows.",
+                              "icon": "search"
+                      },
+                      {
+                              "title": "Scalability & Upgrade Challenges",
+                              "description": "Major Joomla version upgrades and third-party extension compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
+                              "icon": "layers"
+                      },
+                      {
+                              "title": "Limited Flexibility For Marketing Teams",
+                              "description": "Marketing and content teams may find Joomla less intuitive for managing landing pages, publishing workflows, and day-to-day website updates.",
+                              "icon": "megaphone"
+                      },
+                      {
+                              "title": "Ongoing Support & Maintenance",
+                              "description": "Finding specialized Joomla developers and maintaining legacy templates or extensions becomes harder as your digital presence scales.",
+                              "icon": "headphones"
+                      }
+              ]
       },
       {
         "__component": "sections.svc-benefits",
@@ -10781,64 +10743,45 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-        "__component": "sections.capabilities",
-        "pill": "CHALLENGES",
-        "headingPrefix": "Why Businesses",
-        "headingSerif": "Leave HubSpot CMS",
-        "descriptionTwo": "Helping businesses migrate from HubSpot to WordPress with minimal downtime and complete Data Security.",
-        "gridColumns": "cols_3",
-        "showCardCta": false,
-        "showOverlapBanner": false,
-        "services": [
-          {
-            "slug": "high-recurring-licensing-costs",
-            "title": "High Recurring Licensing Costs",
-            "description": "HubSpot CMS tier upgrades and contact-based pricing can quickly become expensive as your website traffic and marketing database grow.",
-            "icon": "wallet",
-            "themeVariant": "a",
-            "order": 1
-          },
-          {
-            "slug": "limited-design-code-flexibility",
-            "title": "Limited Design & Code Flexibility",
-            "description": "HubSpot’s proprietary HubL templating and module restrictions can slow down custom layouts, animations, and bespoke frontend experiences.",
-            "icon": "settings",
-            "themeVariant": "a",
-            "order": 2
-          },
-          {
-            "slug": "seo-performance-optimization-limitations",
-            "title": "SEO & Performance Optimization Limitations",
-            "description": "Businesses often move to WordPress for deeper technical SEO control, schema flexibility, and faster Core Web Vitals optimization.",
-            "icon": "search",
-            "themeVariant": "a",
-            "order": 3
-          },
-          {
-            "slug": "platform-lock-in-ownership",
-            "title": "Platform Lock-In & Ownership",
-            "description": "With HubSpot CMS, your website lives inside a closed ecosystem. Moving to WordPress gives you full ownership of your code, data, and hosting.",
-            "icon": "layers",
-            "themeVariant": "a",
-            "order": 4
-          },
-          {
-            "slug": "plugin-integration-constraints",
-            "title": "Plugin & Integration Constraints",
-            "description": "WordPress offers thousands of open-source plugins and integrations, whereas HubSpot CMS relies on a smaller marketplace or costly custom apps.",
-            "icon": "megaphone",
-            "themeVariant": "a",
-            "order": 5
-          },
-          {
-            "slug": "ongoing-support-scaling",
-            "title": "Ongoing Support & Scaling",
-            "description": "Finding specialized HubL developers for custom CMS work is harder and costlier than scaling with WordPress’s global developer ecosystem.",
-            "icon": "headphones",
-            "themeVariant": "a",
-            "order": 6
-          }
-        ]
+              "__component": "sections.svc-capabilities",
+              "pill": "CHALLENGES",
+              "headingPrefix": "Why Businesses",
+              "headingSerif": "Leave HubSpot CMS",
+              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
+              "gridColumns": "cols_3",
+              "showCardCta": false,
+              "capabilityItems": [
+                      {
+                              "title": "High Recurring Licensing Costs",
+                              "description": "HubSpot CMS tier upgrades and contact-based pricing can quickly become expensive as your website traffic and marketing database grow.",
+                              "icon": "wallet"
+                      },
+                      {
+                              "title": "Limited Design & Code Flexibility",
+                              "description": "HubSpot’s proprietary HubL templating and module restrictions can slow down custom layouts, animations, and bespoke frontend experiences.",
+                              "icon": "settings"
+                      },
+                      {
+                              "title": "SEO & Performance Optimization Limitations",
+                              "description": "Businesses often move to WordPress for deeper technical SEO control, schema flexibility, and faster Core Web Vitals optimization.",
+                              "icon": "search"
+                      },
+                      {
+                              "title": "Platform Lock-In & Ownership",
+                              "description": "With HubSpot CMS, your website lives inside a closed ecosystem. Moving to WordPress gives you full ownership of your code, data, and hosting.",
+                              "icon": "layers"
+                      },
+                      {
+                              "title": "Plugin & Integration Constraints",
+                              "description": "WordPress offers thousands of open-source plugins and integrations, whereas HubSpot CMS relies on a smaller marketplace or costly custom apps.",
+                              "icon": "megaphone"
+                      },
+                      {
+                              "title": "Ongoing Support & Scaling",
+                              "description": "Finding specialized HubL developers for custom CMS work is harder and costlier than scaling with WordPress’s global developer ecosystem.",
+                              "icon": "headphones"
+                      }
+              ]
       },
       {
         "__component": "sections.svc-benefits",
@@ -11113,64 +11056,45 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-        "__component": "sections.capabilities",
-        "pill": "CHALLENGES",
-        "headingPrefix": "Why Businesses",
-        "headingSerif": "Leave Squarespace",
-        "descriptionTwo": "Helping businesses migrate from Squarespace to WordPress with minimal downtime and complete Data Security.",
-        "gridColumns": "cols_3",
-        "showCardCta": false,
-        "showOverlapBanner": false,
-        "services": [
-          {
-            "slug": "limited-design-layout-control",
-            "title": "Limited Design & Layout Control",
-            "description": "Squarespace’s grid and template constraints make it difficult to build custom layouts, bespoke animations, or unique brand experiences.",
-            "icon": "settings",
-            "themeVariant": "a",
-            "order": 1
-          },
-          {
-            "slug": "restricted-plugin-feature-ecosystem",
-            "title": "Restricted Plugin & Feature Ecosystem",
-            "description": "Squarespace offers a closed set of built-in extensions, whereas WordPress gives you thousands of plugins for SEO, CRM, and eCommerce.",
-            "icon": "wallet",
-            "themeVariant": "a",
-            "order": 2
-          },
-          {
-            "slug": "seo-performance-optimization-limitations",
-            "title": "SEO & Performance Optimization Limitations",
-            "description": "Businesses often move to WordPress for deeper technical SEO control, custom schema markup, and faster Core Web Vitals optimization.",
-            "icon": "search",
-            "themeVariant": "a",
-            "order": 3
-          },
-          {
-            "slug": "platform-lock-in-ownership",
-            "title": "Platform Lock-In & Ownership",
-            "description": "With Squarespace, you rent your website on a closed platform. Moving to WordPress gives you full ownership of your code, data, and hosting.",
-            "icon": "layers",
-            "themeVariant": "a",
-            "order": 4
-          },
-          {
-            "slug": "scalability-constraints",
-            "title": "Scalability Constraints",
-            "description": "As your content, traffic, or custom functionality grows, Squarespace’s rigid structure can slow down expansion and marketing agility.",
-            "icon": "megaphone",
-            "themeVariant": "a",
-            "order": 5
-          },
-          {
-            "slug": "ecommerce-integration-limits",
-            "title": "eCommerce & Integration Limits",
-            "description": "WooCommerce and WordPress integrations provide far greater flexibility for custom checkouts, memberships, and third-party APIs.",
-            "icon": "headphones",
-            "themeVariant": "a",
-            "order": 6
-          }
-        ]
+              "__component": "sections.svc-capabilities",
+              "pill": "CHALLENGES",
+              "headingPrefix": "Why Businesses",
+              "headingSerif": "Leave Squarespace",
+              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
+              "gridColumns": "cols_3",
+              "showCardCta": false,
+              "capabilityItems": [
+                      {
+                              "title": "Limited Design & Layout Control",
+                              "description": "Squarespace’s grid and template constraints make it difficult to build custom layouts, bespoke animations, or unique brand experiences.",
+                              "icon": "settings"
+                      },
+                      {
+                              "title": "Restricted Plugin & Feature Ecosystem",
+                              "description": "Squarespace offers a closed set of built-in extensions, whereas WordPress gives you thousands of plugins for SEO, CRM, and eCommerce.",
+                              "icon": "wallet"
+                      },
+                      {
+                              "title": "SEO & Performance Optimization Limitations",
+                              "description": "Businesses often move to WordPress for deeper technical SEO control, custom schema markup, and faster Core Web Vitals optimization.",
+                              "icon": "search"
+                      },
+                      {
+                              "title": "Platform Lock-In & Ownership",
+                              "description": "With Squarespace, you rent your website on a closed platform. Moving to WordPress gives you full ownership of your code, data, and hosting.",
+                              "icon": "layers"
+                      },
+                      {
+                              "title": "Scalability Constraints",
+                              "description": "As your content, traffic, or custom functionality grows, Squarespace’s rigid structure can slow down expansion and marketing agility.",
+                              "icon": "megaphone"
+                      },
+                      {
+                              "title": "eCommerce & Integration Limits",
+                              "description": "WooCommerce and WordPress integrations provide far greater flexibility for custom checkouts, memberships, and third-party APIs.",
+                              "icon": "headphones"
+                      }
+              ]
       },
       {
         "__component": "sections.svc-benefits",
@@ -11445,64 +11369,45 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-        "__component": "sections.capabilities",
-        "pill": "CHALLENGES",
-        "headingPrefix": "Why Brands",
-        "headingSerif": "Leave Magento",
-        "descriptionTwo": "Helping eCommerce brands migrate from Magento to Shopify with minimal downtime and complete Data Security.",
-        "gridColumns": "cols_3",
-        "showCardCta": false,
-        "showOverlapBanner": false,
-        "services": [
-          {
-            "slug": "high-maintenance-server-costs",
-            "title": "High Maintenance & Server Costs",
-            "description": "Magento requires dedicated server infrastructure, security patches, and specialized developers, driving up total cost of ownership.",
-            "icon": "wallet",
-            "themeVariant": "a",
-            "order": 1
-          },
-          {
-            "slug": "complex-upgrades-patching",
-            "title": "Complex Upgrades & Patching",
-            "description": "Major Magento version upgrades and extension conflicts often cause downtime and require costly re-engineering.",
-            "icon": "settings",
-            "themeVariant": "a",
-            "order": 2
-          },
-          {
-            "slug": "slow-checkout-performance",
-            "title": "Slow Checkout & Performance",
-            "description": "Heavy Magento storefronts can struggle with Core Web Vitals and mobile checkout conversion compared to Shopify’s optimized checkout.",
-            "icon": "search",
-            "themeVariant": "a",
-            "order": 3
-          },
-          {
-            "slug": "developer-dependency-merchandising",
-            "title": "Developer Dependency for Merchandising",
-            "description": "Marketing and merchandising teams often rely on developers for landing pages, promotions, and catalog updates.",
-            "icon": "megaphone",
-            "themeVariant": "a",
-            "order": 4
-          },
-          {
-            "slug": "security-pci-compliance-overhead",
-            "title": "Security & PCI Compliance Overhead",
-            "description": "Self-hosted Magento stores carry ongoing PCI compliance, security patching, and server monitoring responsibilities.",
-            "icon": "layers",
-            "themeVariant": "a",
-            "order": 5
-          },
-          {
-            "slug": "scaling-during-peak-traffic",
-            "title": "Scaling During Peak Traffic",
-            "description": "Flash sales and seasonal spikes require manual server scaling on Magento, whereas Shopify scales automatically.",
-            "icon": "headphones",
-            "themeVariant": "a",
-            "order": 6
-          }
-        ]
+              "__component": "sections.svc-capabilities",
+              "pill": "CHALLENGES",
+              "headingPrefix": "Why Brands",
+              "headingSerif": "Leave Magento",
+              "description": "Helping eCommerce brands migrate with minimal downtime and complete Data Security.",
+              "gridColumns": "cols_3",
+              "showCardCta": false,
+              "capabilityItems": [
+                      {
+                              "title": "High Maintenance & Server Costs",
+                              "description": "Magento requires dedicated server infrastructure, security patches, and specialized developers, driving up total cost of ownership.",
+                              "icon": "wallet"
+                      },
+                      {
+                              "title": "Complex Upgrades & Patching",
+                              "description": "Major Magento version upgrades and extension conflicts often cause downtime and require costly re-engineering.",
+                              "icon": "settings"
+                      },
+                      {
+                              "title": "Slow Checkout & Performance",
+                              "description": "Heavy Magento storefronts can struggle with Core Web Vitals and mobile checkout conversion compared to Shopify’s optimized checkout.",
+                              "icon": "search"
+                      },
+                      {
+                              "title": "Developer Dependency for Merchandising",
+                              "description": "Marketing and merchandising teams often rely on developers for landing pages, promotions, and catalog updates.",
+                              "icon": "megaphone"
+                      },
+                      {
+                              "title": "Security & PCI Compliance Overhead",
+                              "description": "Self-hosted Magento stores carry ongoing PCI compliance, security patching, and server monitoring responsibilities.",
+                              "icon": "layers"
+                      },
+                      {
+                              "title": "Scaling During Peak Traffic",
+                              "description": "Flash sales and seasonal spikes require manual server scaling on Magento, whereas Shopify scales automatically.",
+                              "icon": "headphones"
+                      }
+              ]
       },
       {
         "__component": "sections.svc-benefits",
@@ -11777,64 +11682,45 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-        "__component": "sections.capabilities",
-        "pill": "CHALLENGES",
-        "headingPrefix": "Why Brands",
-        "headingSerif": "Leave BigCommerce",
-        "descriptionTwo": "Helping eCommerce brands migrate from BigCommerce to Shopify with minimal downtime and complete Data Security.",
-        "gridColumns": "cols_3",
-        "showCardCta": false,
-        "showOverlapBanner": false,
-        "services": [
-          {
-            "slug": "smaller-app-integration-ecosystem",
-            "title": "Smaller App & Integration Ecosystem",
-            "description": "BigCommerce has a smaller app marketplace, often requiring custom API work for subscriptions, loyalty, and marketing tools.",
-            "icon": "settings",
-            "themeVariant": "a",
-            "order": 1
-          },
-          {
-            "slug": "revenue-based-plan-upgrades",
-            "title": "Revenue-Based Plan Upgrades",
-            "description": "BigCommerce automatically bumps stores into higher-priced tiers as annual GMV crosses fixed thresholds.",
-            "icon": "wallet",
-            "themeVariant": "a",
-            "order": 2
-          },
-          {
-            "slug": "checkout-conversion-limitations",
-            "title": "Checkout & Conversion Limitations",
-            "description": "Shopify’s one-page checkout and Shop Pay ecosystem consistently outperform BigCommerce in mobile checkout conversion.",
-            "icon": "search",
-            "themeVariant": "a",
-            "order": 3
-          },
-          {
-            "slug": "theme-merchandising-flexibility",
-            "title": "Theme & Merchandising Flexibility",
-            "description": "BigCommerce Stencil themes can be rigid for marketing teams compared to Shopify Online Store 2.0’s modular sections.",
-            "icon": "megaphone",
-            "themeVariant": "a",
-            "order": 4
-          },
-          {
-            "slug": "multi-channel-social-commerce",
-            "title": "Multi-Channel & Social Commerce",
-            "description": "Shopify offers deeper native integrations with TikTok, Instagram, Google, and B2B/POS channels.",
-            "icon": "layers",
-            "themeVariant": "a",
-            "order": 5
-          },
-          {
-            "slug": "developer-agency-availability",
-            "title": "Developer & Agency Availability",
-            "description": "Finding experienced Shopify Plus and Liquid developers is faster and more cost-effective than sourcing Stencil specialists.",
-            "icon": "headphones",
-            "themeVariant": "a",
-            "order": 6
-          }
-        ]
+              "__component": "sections.svc-capabilities",
+              "pill": "CHALLENGES",
+              "headingPrefix": "Why Brands",
+              "headingSerif": "Leave BigCommerce",
+              "description": "Helping eCommerce brands migrate with minimal downtime and complete Data Security.",
+              "gridColumns": "cols_3",
+              "showCardCta": false,
+              "capabilityItems": [
+                      {
+                              "title": "Smaller App & Integration Ecosystem",
+                              "description": "BigCommerce has a smaller app marketplace, often requiring custom API work for subscriptions, loyalty, and marketing tools.",
+                              "icon": "settings"
+                      },
+                      {
+                              "title": "Revenue-Based Plan Upgrades",
+                              "description": "BigCommerce automatically bumps stores into higher-priced tiers as annual GMV crosses fixed thresholds.",
+                              "icon": "wallet"
+                      },
+                      {
+                              "title": "Checkout & Conversion Limitations",
+                              "description": "Shopify’s one-page checkout and Shop Pay ecosystem consistently outperform BigCommerce in mobile checkout conversion.",
+                              "icon": "search"
+                      },
+                      {
+                              "title": "Theme & Merchandising Flexibility",
+                              "description": "BigCommerce Stencil themes can be rigid for marketing teams compared to Shopify Online Store 2.0’s modular sections.",
+                              "icon": "megaphone"
+                      },
+                      {
+                              "title": "Multi-Channel & Social Commerce",
+                              "description": "Shopify offers deeper native integrations with TikTok, Instagram, Google, and B2B/POS channels.",
+                              "icon": "layers"
+                      },
+                      {
+                              "title": "Developer & Agency Availability",
+                              "description": "Finding experienced Shopify Plus and Liquid developers is faster and more cost-effective than sourcing Stencil specialists.",
+                              "icon": "headphones"
+                      }
+              ]
       },
       {
         "__component": "sections.svc-benefits",
