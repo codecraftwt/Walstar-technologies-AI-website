@@ -258,6 +258,27 @@ export const PAGE_POPULATE = {
       'sections.cs-platform': {
         populate: ['cards'],
       },
+      'sections.migration-intro': {
+        populate: ['features'],
+      },
+      'sections.migration-audit': {
+        populate: ['image'],
+      },
+      'sections.migration-comparison': {
+        populate: ['cards'],
+      },
+      'sections.migration-results': {
+        populate: ['metrics'],
+      },
+      'sections.comparison-table': {
+        populate: ['rows'],
+      },
+      'sections.migration-stats': {
+        populate: ['stats'],
+      },
+      'sections.what-we-migrate': {
+        populate: ['items'],
+      },
     },
   },
 } as const;

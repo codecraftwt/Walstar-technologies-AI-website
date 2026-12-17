@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_migration_stats",
+  "info": {
+    "displayName": "Migration Stats"
+  },
+  "options": {},
+  "attributes": {
+    "headingPrefix": {
+      "type": "string"
+    },
+    "headingSerif": {
+      "type": "string"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "migration.stat-item"
+    }
+  }
+}

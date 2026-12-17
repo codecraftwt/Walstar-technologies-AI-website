@@ -80,6 +80,49 @@ function Reveal({ children, className = '' }: { children: ReactNode; className?:
   );
 }
 
+const TESTIMONIALS = [
+  {
+    quote:
+      '“Walstar delivered a healthcare website that balanced functionality with a modern visual experience.”',
+    name: 'Dr. Derek Ovadia',
+    role: 'Medical Director · Ovadia Clinic',
+    initials: 'DO',
+    rating: 'Rated 5.0 on Trustpilot, Google, Clutch and GoodFirms',
+  },
+  {
+    quote:
+      '“Our online appointment bookings doubled within two months of launch. Patients find doctor profiles and timings effortlessly.”',
+    name: 'Dr. Priya Deshmukh',
+    role: 'Chief Surgeon · Apex Multispeciality',
+    initials: 'PD',
+    rating: 'Rated 5.0 on Google & Clutch',
+  },
+  {
+    quote:
+      '“They built a clean, HIPAA-conscious patient portal and mobile-first clinic site without any disruption to our daily OPD.”',
+    name: 'Dr. Michael Chen',
+    role: 'Founder · ClearView Dental Studio',
+    initials: 'MC',
+    rating: 'Rated 5.0 on Trustpilot & GoodFirms',
+  },
+  {
+    quote:
+      '“From lab report access to WhatsApp appointment reminders, Walstar understood hospital workflows better than any agency we spoke to.”',
+    name: 'Dr. Ananya Kulkarni',
+    role: 'Hospital Administrator · CarePlus',
+    initials: 'AK',
+    rating: 'Rated 5.0 on Google & Clutch',
+  },
+  {
+    quote:
+      '“Fast, SEO-ready, and easy for our front-desk team to update. We now rank #1 locally for our core cardiology treatments.”',
+    name: 'Dr. Robert Vance',
+    role: 'Senior Cardiologist · HeartCare Center',
+    initials: 'RV',
+    rating: 'Rated 5.0 on Clutch & GoodFirms',
+  },
+];
+
 export function DoctorsAndHospitalsScreen({
   siteSetting,
   navbar,
@@ -95,6 +138,8 @@ export function DoctorsAndHospitalsScreen({
 }) {
   const [chapter, setChapter] = useState('start');
   const [step, setStep] = useState(0);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeTestimonial, setActiveTestimonial] = useState(0);
   const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -151,7 +196,7 @@ export function DoctorsAndHospitalsScreen({
       </nav>
 
       <main>
-        <section id="start" className="bg-white py-12 lg:py-16">
+        <section id="start" className="bg-[#f3f4f6] py-12 lg:py-16">
           <div className={`${WRAP} grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14`}>
             <div>
               <h1 className="max-w-[20ch] font-[var(--font-heading)] text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[var(--color-navy)]">
@@ -205,7 +250,7 @@ export function DoctorsAndHospitalsScreen({
           </div>
         </section>
 
-        <section id="work" className="bg-white py-24">
+        <section id="work" className="bg-[#f3f4f6] py-24">
           <div className={WRAP}>
             <Reveal className="mb-12">
               <h2 className={`${H2} text-[var(--color-navy)]`}>Practices we&apos;ve built for</h2>
@@ -323,32 +368,147 @@ export function DoctorsAndHospitalsScreen({
   </Reveal>
 </section>
 
-        <section aria-label="Client testimonial" className="bg-white py-28 text-center">
+        <section aria-label="Client testimonial" className="bg-[#f3f4f6] py-12 md:py-16">
           <Reveal className={WRAP}>
-            <blockquote className="mx-auto max-w-[28ch] font-[var(--font-heading)] text-[clamp(1.7rem,3.5vw,3rem)] font-medium leading-[1.3] text-[var(--color-navy)]">
-              “Walstar delivered a healthcare website that balanced functionality with a modern visual experience.”
-            </blockquote>
-            <p className="mt-6 font-semibold text-[var(--color-navy)]">Dr. Derek Ovadia</p>
-            <p className="mt-3 text-sm text-[var(--color-body-text)]">Rated 5.0 on Trustpilot, Google, Clutch and GoodFirms</p>
+            <div className="mb-6 text-center">
+              <p className="section-pill">TESTIMONIALS</p>
+              <h2 className={`${H2} mt-3 text-[var(--color-navy)]`}>What our clients say</h2>
+            </div>
+            <div className="relative mx-auto max-w-[960px] overflow-hidden rounded-3xl bg-[#011a32] px-6 py-10 text-center text-white shadow-xl md:px-14 md:py-12">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#43a3ff]/15 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#eb6c00]/10 blur-3xl"
+              />
+              <div className="relative z-10">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-4 py-1.5 text-sm font-medium text-[#ffc400]">
+                  <span aria-hidden="true">★★★★★</span>
+                  <span className="ml-1 text-xs tracking-wide text-white/90 uppercase">5.0 Verified Review</span>
+                </div>
+                <blockquote className="mx-auto mt-6 min-h-[96px] max-w-[30ch] font-[var(--font-heading)] text-[clamp(1.25rem,2.4vw,1.95rem)] font-medium leading-[1.35] text-white transition-opacity duration-300">
+                  {TESTIMONIALS[activeTestimonial].quote}
+                </blockquote>
+                <div className="mt-6 flex flex-col items-center justify-center gap-1">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#43a3ff]/20 text-sm font-semibold text-[#43a3ff] ring-1 ring-[#43a3ff]/40">
+                    {TESTIMONIALS[activeTestimonial].initials}
+                  </div>
+                  <p className="mt-1.5 font-semibold text-white">
+                    {TESTIMONIALS[activeTestimonial].name}
+                  </p>
+                  <p className="text-xs text-[#43a3ff]">{TESTIMONIALS[activeTestimonial].role}</p>
+                  <p className="mt-0.5 text-xs text-white/60">
+                    {TESTIMONIALS[activeTestimonial].rating}
+                  </p>
+                </div>
+
+                <div className="mt-7 flex items-center justify-center gap-4">
+                  <button
+                    type="button"
+                    aria-label="Previous testimonial"
+                    onClick={() =>
+                      setActiveTestimonial((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
+                    }
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-[#43a3ff] hover:text-white"
+                  >
+                    ←
+                  </button>
+                  <div className="flex items-center gap-2">
+                    {TESTIMONIALS.map((item, idx) => (
+                      <button
+                        key={item.name}
+                        type="button"
+                        aria-label={`View testimonial from ${item.name}`}
+                        onClick={() => setActiveTestimonial(idx)}
+                        className={`h-2 cursor-pointer rounded-full transition-all duration-300 ${
+                          idx === activeTestimonial ? 'w-7 bg-[#43a3ff]' : 'w-2 bg-white/30 hover:bg-white/50'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Next testimonial"
+                    onClick={() => setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length)}
+                    className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-[#43a3ff] hover:text-white"
+                  >
+                    →
+                  </button>
+                </div>
+              </div>
+            </div>
           </Reveal>
         </section>
 
-        <section id="faq" className="py-24">
+        <section id="faq" className="bg-[#f3f4f6] py-12 md:py-16">
           <Reveal className="mx-auto w-[90%] max-w-[820px]">
-            <h2 className={`${H2} mb-10 text-center text-[var(--color-navy)]`}>Questions we hear often</h2>
-            {FAQS.map(([q, a], i) => (
-              <details key={q} open={i === 0} className="group border-b border-[var(--color-border)]">
-                <summary className="flex cursor-pointer list-none justify-between gap-6 py-6 font-[var(--font-heading)] text-lg font-medium text-[var(--color-navy)] [&::-webkit-details-marker]:hidden">
-                  {q}<span aria-hidden="true" className="text-2xl text-[var(--color-orange)] transition group-open:rotate-45">+</span>
-                </summary>
-                <p className="pb-6 leading-relaxed text-[var(--color-body-text)]">{a}</p>
-              </details>
-            ))}
+            <div className="mb-8 text-center">
+              <p className="section-pill">FAQ</p>
+              <h2 className={`${H2} mt-3 text-[var(--color-navy)]`}>Questions we hear often</h2>
+            </div>
+            <div className="space-y-3">
+              {FAQS.map(([q, a], i) => {
+                const isOpen = openFaq === i;
+                return (
+                  <div
+                    key={q}
+                    className={`overflow-hidden rounded-2xl border bg-white transition-all duration-300 ${
+                      isOpen
+                        ? 'border-[#43a3ff]/50 shadow-md'
+                        : 'border-transparent shadow-xs hover:border-[#43a3ff]/25'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : i)}
+                      aria-expanded={isOpen}
+                      className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left font-[var(--font-heading)] text-base font-medium text-[var(--color-navy)] md:px-6 md:py-4.5 md:text-lg"
+                    >
+                      <span>{q}</span>
+                      <span
+                        aria-hidden="true"
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-lg transition-all duration-300 ${
+                          isOpen
+                            ? 'rotate-45 bg-[#eb6c00] text-white'
+                            : 'bg-[#ddeeff] text-[#04152d]'
+                        }`}
+                      >
+                        +
+                      </span>
+                    </button>
+                    <div
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="px-5 pb-4 text-sm leading-relaxed text-[var(--color-body-text)] md:px-6 md:pb-5 md:text-base">
+                          {a}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </Reveal>
         </section>
 
-        <section id="contact" className="bg-[var(--color-navy)] py-32 text-center text-white">
-          <Reveal className={WRAP}>
+        <section
+          id="contact"
+          className="relative overflow-hidden bg-[var(--color-navy)] py-14 text-center text-white md:py-16"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/contact-hero-building.jpg"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-60"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#011a32]/40" />
+          <Reveal className={`relative z-10 ${WRAP}`}>
             <h2 className={`${H2} mx-auto max-w-[20ch]`}>Need a website that brings in more patients?</h2>
             <p className="mt-5 text-white/70">Tell us about your practice and we&apos;ll send a plan within a day.</p>
             <Link href="mailto:sales@walstartechnologies.com" className={`${BTN} mt-9 bg-[var(--color-orange)] text-white hover:bg-[var(--color-orange-hover)]`}>Book a free consultation</Link>

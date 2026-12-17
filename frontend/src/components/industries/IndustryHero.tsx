@@ -37,47 +37,24 @@ export function IndustryHero({
   secondaryCtaHref,
   highlights = [],
 }: IndustryHeroProps) {
-  const [smoothY, setSmoothY] = useState(0);
+  // Only used to give the fixed navbar a solid background once the page scrolls
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    let targetY = window.scrollY;
-    let currentY = targetY;
-    let rafId = 0;
-
-    const onScroll = () => {
-      targetY = window.scrollY;
-    };
-
-    const tick = () => {
-      currentY += (targetY - currentY) * 0.1;
-      if (Math.abs(targetY - currentY) > 0.1) {
-        setSmoothY(currentY);
-      } else if (currentY !== targetY) {
-        currentY = targetY;
-        setSmoothY(currentY);
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(rafId);
-    };
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const progress = Math.min(smoothY / 600, 1);
-  const parallaxOffset = smoothY * 0.28;
-  const bgScale = 1.04 + progress * 0.12;
-  const contentTranslateY = smoothY * 0.14;
-  const contentRotateX = progress * 6;
-  const contentOpacity = Math.max(0, 1 - progress * 0.85);
 
   return (
     <>
       {siteSetting && (
-        <div className="absolute inset-x-0 top-0 z-50">
+        <div
+          className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+            scrolled ? 'bg-[var(--color-navy)]/95 shadow-lg backdrop-blur' : 'bg-transparent'
+          }`}
+        >
           <WalstarHeaderNav
             navbar={navbar}
             siteSetting={siteSetting}
@@ -88,18 +65,9 @@ export function IndustryHero({
         </div>
       )}
 
-      <section
-        className="sticky top-0 z-0 flex min-h-screen w-full items-center overflow-hidden bg-[var(--color-navy)] text-white"
-        style={{ perspective: '1200px' }}
-      >
-        {/* Full-bleed background image with smooth 3D scroll parallax & zoom */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 will-change-transform"
-          style={{
-            transform: `translate3d(0, ${parallaxOffset}px, 0) scale(${bgScale})`,
-          }}
-        >
+      <section className="sticky top-0 z-0 flex min-h-[85vh] w-full items-center overflow-hidden bg-[var(--color-navy)] text-white">
+        {/* Static background image (no parallax / zoom) */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
           <img
             src={backgroundImage}
             alt=""
@@ -107,7 +75,7 @@ export function IndustryHero({
           />
         </div>
 
-        {/* Classy editorial dark gradient overlay */}
+        {/* Dark gradient overlay */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
@@ -117,38 +85,31 @@ export function IndustryHero({
           }}
         />
 
-        {/* Content with smooth 3D depth on scroll */}
-        <div
-          className="relative z-10 mx-auto w-[90%] max-w-[1440px] pt-28 pb-20 will-change-transform md:pt-32 md:pb-28"
-          style={{
-            transform: `translate3d(0, ${contentTranslateY}px, 0) rotateX(${contentRotateX}deg)`,
-            opacity: contentOpacity,
-            transformStyle: 'preserve-3d',
-          }}
-        >
-          <div className="max-w-[780px]">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+        {/* Content */}
+        <div className="relative z-10 mx-auto w-[90%] max-w-[1120px] pt-24 pb-14 md:pt-28 md:pb-16">
+          <div className="max-w-[680px]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-orange)]" />
               {badge}
             </span>
 
-            <h1 className="mt-5 font-[var(--font-heading)] text-[clamp(2.5rem,5.2vw,4.6rem)] font-bold leading-[1.06] tracking-[-0.025em] text-white">
+            <h1 className="mt-4 font-[var(--font-heading)] text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.1] tracking-[-0.02em] text-white">
               {title}
             </h1>
 
-            <p className="mt-6 max-w-[54ch] text-[clamp(1rem,1.25vw,1.2rem)] leading-[1.65] text-white/85">
+            <p className="mt-4 max-w-[54ch] text-[clamp(0.9rem,1.05vw,1.05rem)] leading-[1.6] text-white/85">
               {description}
             </p>
 
             {highlights.length > 0 && (
-              <div className="mt-7 flex flex-wrap gap-2.5">
+              <div className="mt-5 flex flex-wrap gap-2">
                 {highlights.map((item) => (
                   <span
                     key={item}
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[0.85rem] font-medium text-white backdrop-blur-sm"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[0.78rem] font-medium text-white backdrop-blur-sm"
                   >
                     <span className="font-bold text-[var(--color-orange)]">
-                      <svg className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                     </span>
@@ -158,10 +119,10 @@ export function IndustryHero({
               </div>
             )}
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={primaryCtaHref}
-                className="inline-flex items-center justify-center rounded-full bg-[var(--color-orange)] px-8 py-4 text-[0.95rem] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[var(--color-orange-hover)]"
+                className="inline-flex items-center justify-center rounded-full bg-[var(--color-orange)] px-6 py-3 text-[13px] font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-[var(--color-orange-hover)]"
               >
                 {primaryCtaLabel}
               </a>
@@ -169,7 +130,7 @@ export function IndustryHero({
               {secondaryCtaLabel && secondaryCtaHref && (
                 <a
                   href={secondaryCtaHref}
-                  className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-8 py-4 text-[0.95rem] font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/20"
+                  className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/10 px-6 py-3 text-[13px] font-semibold text-white backdrop-blur-sm transition hover:border-white hover:bg-white/20"
                 >
                   {secondaryCtaLabel}
                 </a>
@@ -178,14 +139,14 @@ export function IndustryHero({
           </div>
         </div>
 
-        {/* Lodisna-inspired bottom scroll indicator */}
+        {/* Bottom scroll indicator */}
         <a
           href="#about"
           aria-label="Scroll to explore"
-          className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-white/75 transition hover:text-white"
+          className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white/75 transition hover:text-white"
         >
           <span>Scroll</span>
-          <span className="h-8 w-[1px] bg-gradient-to-b from-white to-transparent" />
+          <span className="h-6 w-[1px] bg-gradient-to-b from-white to-transparent" />
         </a>
       </section>
     </>

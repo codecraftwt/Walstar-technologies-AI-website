@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_comparison_tables",
+  "info": {
+    "displayName": "Comparison Table"
+  },
+  "options": {},
+  "attributes": {
+    "badgeText": {
+      "type": "string"
+    },
+    "headingPrefix": {
+      "type": "string"
+    },
+    "headingSerif": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "leftColumnLabel": {
+      "type": "string"
+    },
+    "rightColumnLabel": {
+      "type": "string"
+    },
+    "rows": {
+      "type": "component",
+      "repeatable": true,
+      "component": "migration.comparison-row"
+    }
+  }
+}

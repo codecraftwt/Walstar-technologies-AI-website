@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_migration_intros",
+  "info": {
+    "displayName": "Migration Intro"
+  },
+  "options": {},
+  "attributes": {
+    "badgeText": {
+      "type": "string"
+    },
+    "headingPrefix": {
+      "type": "string"
+    },
+    "headingSerif": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "migration.feature-item"
+    },
+    "formTitle": {
+      "type": "string"
+    },
+    "formSubmitLabel": {
+      "type": "string"
+    }
+  }
+}

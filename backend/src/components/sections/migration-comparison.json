@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sections_migration_comparisons",
+  "info": {
+    "displayName": "Migration Comparison"
+  },
+  "options": {},
+  "attributes": {
+    "badgeText": {
+      "type": "string"
+    },
+    "headingPrefix": {
+      "type": "string"
+    },
+    "headingSerif": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "migration.comparison-card"
+    }
+  }
+}

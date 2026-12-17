@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_migration_comparison_cards",
+  "info": {
+    "displayName": "Comparison Card"
+  },
+  "options": {},
+  "attributes": {
+    "problemTitle": {
+      "type": "string",
+      "required": true
+    },
+    "problemDescription": {
+      "type": "text",
+      "required": true
+    },
+    "problemIcon": {
+      "type": "string"
+    },
+    "solutionTitle": {
+      "type": "string",
+      "required": true
+    },
+    "solutionDescription": {
+      "type": "text",
+      "required": true
+    },
+    "solutionIcon": {
+      "type": "string"
+    }
+  }
+}

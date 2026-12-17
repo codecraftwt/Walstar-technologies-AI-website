@@ -55,7 +55,7 @@ const FAQS = [
 ];
 
 const WRAP = 'mx-auto w-[90%] max-w-[1280px]';
-const SECTION = 'py-20 lg:py-28';
+const SECTION = 'py-6 lg:py-12';
 const H2 = 'font-[var(--font-heading)] text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.1] tracking-[-0.025em]';
 const BODY = 'leading-relaxed text-[var(--color-body-text)]';
 const BTN = 'inline-flex items-center justify-center rounded-full px-7 py-3.5 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-orange)]';
@@ -215,7 +215,7 @@ export function HospitalityTravelScreen({
           </div>
         </section>
 
-        <section id="contact" className="bg-white pb-24">
+        <section id="contact" className="bg-[#f3f4f6] pb-1">
           <div className={WRAP}>
             <div className="relative overflow-hidden rounded-3xl bg-[var(--color-navy)] px-8 py-16 text-center text-white lg:py-24">
               <img src={`${UP}travel-trip-vacation-holiday-journey-tourism-2048x1293.webp`} alt="" className="absolute inset-0 h-full w-full object-cover opacity-20" />
@@ -231,7 +231,9 @@ export function HospitalityTravelScreen({
         </section>
       </main>
 
-      <WalstarFooter footer={footer ?? undefined} siteSetting={siteSetting ?? undefined} />
+      <div className="relative z-10 bg-[#f3f4f6] pt-2">
+        <WalstarFooter footer={footer ?? undefined} siteSetting={siteSetting ?? undefined} />
+      </div>
     </div>
   );
 }

@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sections_what_we_migrates",
+  "info": {
+    "displayName": "What We Migrate"
+  },
+  "options": {},
+  "attributes": {
+    "badgeText": {
+      "type": "string"
+    },
+    "headingPrefix": {
+      "type": "string"
+    },
+    "headingSerif": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "migration.migrate-item"
+    }
+  }
+}

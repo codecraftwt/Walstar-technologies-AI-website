@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_migration_migrate_items",
+  "info": {
+    "displayName": "Migrate Item"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "background": {
+      "type": "string"
+    },
+    "iconName": {
+      "type": "string"
+    }
+  }
+}

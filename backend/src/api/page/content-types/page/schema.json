@@ -115,7 +115,14 @@
         "sections.cs-results",
         "sections.cs-outcomes",
         "sections.cs-capabilities",
-        "sections.cs-platform"
+        "sections.cs-platform",
+        "sections.migration-intro",
+        "sections.migration-audit",
+        "sections.migration-comparison",
+        "sections.migration-results",
+        "sections.comparison-table",
+        "sections.migration-stats",
+        "sections.what-we-migrate"
       ]
     }
   }

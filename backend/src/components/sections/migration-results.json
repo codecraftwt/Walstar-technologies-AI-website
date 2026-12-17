@@ -1,0 +1,59 @@
+{
+  "collectionName": "components_sections_migration_results",
+  "info": {
+    "displayName": "Migration Results"
+  },
+  "options": {},
+  "attributes": {
+    "badgeText": {
+      "type": "string"
+    },
+    "headingPrefix": {
+      "type": "string"
+    },
+    "headingSerif": {
+      "type": "string"
+    },
+    "quote": {
+      "type": "text"
+    },
+    "authorName": {
+      "type": "string"
+    },
+    "authorRole": {
+      "type": "string"
+    },
+    "highlights": {
+      "type": "json"
+    },
+    "metrics": {
+      "type": "component",
+      "repeatable": true,
+      "component": "migration.result-metric"
+    },
+    "beforeLabel": {
+      "type": "string"
+    },
+    "beforePlatform": {
+      "type": "string"
+    },
+    "beforeScore": {
+      "type": "string"
+    },
+    "beforeStatus": {
+      "type": "string"
+    },
+    "afterLabel": {
+      "type": "string"
+    },
+    "afterPlatform": {
+      "type": "string"
+    },
+    "afterScore": {
+      "type": "string"
+    },
+    "afterStatus": {
+      "type": "string"
+    }
+  }
+}

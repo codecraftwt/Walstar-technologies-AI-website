@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_migration_comparison_rows",
+  "info": {
+    "displayName": "Comparison Row"
+  },
+  "options": {},
+  "attributes": {
+    "feature": {
+      "type": "string",
+      "required": true
+    },
+    "leftValue": {
+      "type": "text",
+      "required": true
+    },
+    "rightValue": {
+      "type": "text",
+      "required": true
+    }
+  }
+}
