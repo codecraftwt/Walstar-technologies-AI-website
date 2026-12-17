@@ -10062,7 +10062,7 @@ export const INITIAL_PAGES = [
   {
     "title": "Drupal to WordPress Migration",
     "slug": "drupal-to-wordpress",
-    "pageType": "product",
+    "pageType": "service",
     "seoTitle": "Drupal to WordPress Migration | Walstar Technologies",
     "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Drupal to WordPress Migration Handled by Experienced WordPress Experts.",
     "sections": [
@@ -10375,7 +10375,7 @@ export const INITIAL_PAGES = [
   {
     "title": "Joomla to WordPress Migration",
     "slug": "joomla-to-wordpress",
-    "pageType": "product",
+    "pageType": "service",
     "seoTitle": "Joomla to WordPress Migration | Walstar Technologies",
     "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Joomla to WordPress Migration Handled by Experienced WordPress Experts.",
     "sections": [
@@ -10688,7 +10688,7 @@ export const INITIAL_PAGES = [
   {
     "title": "HubSpot to WordPress Migration",
     "slug": "hubspot-to-wordpress",
-    "pageType": "product",
+    "pageType": "service",
     "seoTitle": "HubSpot to WordPress Migration | Walstar Technologies",
     "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime HubSpot CMS to WordPress Migration Handled by Experienced WordPress Experts.",
     "sections": [
@@ -11001,7 +11001,7 @@ export const INITIAL_PAGES = [
   {
     "title": "Squarespace to WordPress Migration",
     "slug": "squarespace-to-wordpress",
-    "pageType": "product",
+    "pageType": "service",
     "seoTitle": "Squarespace to WordPress Migration | Walstar Technologies",
     "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Squarespace to WordPress Migration Handled by Experienced WordPress Experts.",
     "sections": [
@@ -11314,7 +11314,7 @@ export const INITIAL_PAGES = [
   {
     "title": "Magento to Shopify Migration",
     "slug": "magento-to-shopify",
-    "pageType": "product",
+    "pageType": "service",
     "seoTitle": "Magento to Shopify Migration | Walstar Technologies",
     "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Magento to Shopify Migration Handled by Experienced eCommerce Experts.",
     "sections": [
@@ -11627,7 +11627,7 @@ export const INITIAL_PAGES = [
   {
     "title": "BigCommerce to Shopify Migration",
     "slug": "bigcommerce-to-shopify",
-    "pageType": "product",
+    "pageType": "service",
     "seoTitle": "BigCommerce to Shopify Migration | Walstar Technologies",
     "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify Migration Handled by Experienced eCommerce Experts.",
     "sections": [
