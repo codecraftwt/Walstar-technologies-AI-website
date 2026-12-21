@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_industry_portfolios",
+  "info": {
+    "displayName": "Industry Portfolio"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Selected Work" },
+    "headingPrefix": { "type": "string" },
+    "headingAccent": { "type": "string" },
+    "intro": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "industry.portfolio-item"
+    }
+  }
+}

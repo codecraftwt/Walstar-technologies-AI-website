@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_industry_packages",
+  "info": {
+    "displayName": "Industry Pricing Packages"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Pricing & Packages" },
+    "headingPrefix": { "type": "string" },
+    "headingAccent": { "type": "string" },
+    "intro": { "type": "text" },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "industry.pricing-package"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_industry_package_features",
+  "info": {
+    "displayName": "Package Feature"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "included": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

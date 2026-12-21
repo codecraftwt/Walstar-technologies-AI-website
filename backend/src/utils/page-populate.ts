@@ -188,6 +188,8 @@ export const PAGE_POPULATE = {
       },
       'sections.svc-capabilities': {
         populate: {
+          collagePrimaryImage: true,
+          collageSecondaryImage: true,
           capabilityItems: {
             populate: ['iconImage'],
           },
@@ -262,13 +264,13 @@ export const PAGE_POPULATE = {
         populate: ['features'],
       },
       'sections.migration-audit': {
-        populate: ['image'],
+        populate: ['image', 'items'],
       },
       'sections.migration-comparison': {
         populate: ['cards'],
       },
       'sections.migration-results': {
-        populate: ['metrics'],
+        populate: ['metrics', 'highlights'],
       },
       'sections.comparison-table': {
         populate: ['rows'],
@@ -280,6 +282,23 @@ export const PAGE_POPULATE = {
         populate: {
           items: {
             populate: ['iconImage'],
+          },
+        },
+      },
+      'sections.industry-highlights': {
+        populate: ['heroPoints', 'stats', 'showcaseImage'],
+      },
+      'sections.industry-portfolio': {
+        populate: {
+          items: {
+            populate: ['image'],
+          },
+        },
+      },
+      'sections.industry-packages': {
+        populate: {
+          items: {
+            populate: ['features'],
           },
         },
       },

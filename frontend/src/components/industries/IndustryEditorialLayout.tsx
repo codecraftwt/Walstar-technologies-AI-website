@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   FooterData,
   HeroSection,
@@ -35,13 +36,43 @@ export interface IndustryScreenContent {
     backgroundImageAlt: string;
   };
   heroPoints: string[];
+  showcase?: {
+    pill?: string;
+    headingPrefix?: string;
+    headingAccent?: string;
+    description?: string;
+    frameLabel?: string;
+    frameMeta?: string;
+    imageUrl?: string;
+    imageAlt?: string;
+    spec1Title?: string;
+    spec1Desc?: string;
+    spec2Title?: string;
+    spec2Desc?: string;
+  };
+  collage?: {
+    primaryImageUrl?: string;
+    primaryImageAlt?: string;
+    primaryLabel?: string;
+    primaryTag?: string;
+    secondaryImageUrl?: string;
+    secondaryImageAlt?: string;
+    plaqueLabel?: string;
+    plaqueText?: string;
+  };
   stats: { index: string; value: string; unit: string; label: string }[];
   capabilities: {
     pill: string;
     headingPrefix: string;
     headingAccent: string;
     intro: string;
-    items: { index: string; title: string; desc: string; icon: IndustryIconName }[];
+    items: {
+      index: string;
+      title: string;
+      desc: string;
+      icon: IndustryIconName;
+      iconImageUrl?: string | null;
+    }[];
   };
   challenges: {
     pill: string;
@@ -61,6 +92,7 @@ export interface IndustryScreenContent {
       subtitle: string;
       platform: string;
       image: string;
+      href?: string;
     }[];
   };
   workflow: {
@@ -294,8 +326,283 @@ function SectionHeading({
  * LAYOUT COMPONENT
  * ===================================================================== */
 
+type StrapiDynamicSection = Record<string, unknown> & { __component?: string };
+
+function asIconName(val: unknown, fallback: IndustryIconName): IndustryIconName {
+  if (val === 'layout' || val === 'bag' || val === 'shield' || val === 'boxes') return val;
+  return fallback;
+}
+
+export function mergeIndustryContentFromStrapi(
+  base: IndustryScreenContent,
+  sections?: StrapiDynamicSection[] | null
+): IndustryScreenContent {
+  if (!sections || sections.length === 0) return base;
+  const find = (name: string) => sections.find((s) => s.__component === name);
+
+  const highlights = find('sections.industry-highlights');
+  const capabilities = find('sections.svc-capabilities');
+  const challenges = find('sections.svc-challenges');
+  const portfolio = find('sections.industry-portfolio');
+  const process = find('sections.svc-process');
+  const packages = find('sections.industry-packages');
+  const faq = find('sections.faq-section');
+  const cta = find('sections.svc-cta');
+
+  const rawPoints = highlights?.heroPoints;
+  const heroPoints =
+    Array.isArray(rawPoints) && rawPoints.length > 0
+      ? rawPoints
+          .map((p: unknown) =>
+            typeof p === 'string'
+              ? p.trim()
+              : p && typeof p === 'object' && 'text' in p && typeof (p as { text?: unknown }).text === 'string'
+                ? (p as { text: string }).text.trim()
+                : ''
+          )
+          .filter((p) => p.length > 0)
+      : base.heroPoints;
+
+  const rawStats = highlights?.stats;
+  const stats =
+    Array.isArray(rawStats) && rawStats.length > 0
+      ? rawStats.map((s: any, idx: number) => ({
+          index: String(s.index || String(idx + 1).padStart(2, '0')),
+          value: String(s.value ?? ''),
+          unit: String(s.unit ?? ''),
+          label: String(s.label ?? ''),
+        }))
+      : base.stats;
+
+  const rawCapItems = capabilities?.capabilityItems;
+  const capItems =
+    Array.isArray(rawCapItems) && rawCapItems.length > 0
+      ? rawCapItems.map((c: any, idx: number) => ({
+          index: String(idx + 1).padStart(2, '0'),
+          title: String(c.title ?? ''),
+          desc: String(c.description ?? ''),
+          icon: asIconName(c.icon, base.capabilities.items[idx % base.capabilities.items.length]?.icon ?? 'layout'),
+          iconImageUrl: getStrapiMediaUrl(c.iconImage?.url),
+        }))
+      : base.capabilities.items;
+
+  const rawChallengeItems = challenges?.challengeItems;
+  const challengeItems =
+    Array.isArray(rawChallengeItems) && rawChallengeItems.length > 0
+      ? rawChallengeItems.map((c: any, idx: number) => ({
+          num: String(idx + 1).padStart(2, '0'),
+          tag: String(c.icon || base.challenges.items[idx]?.tag || 'Challenge'),
+          problem: String(c.title ?? ''),
+          solution: String(c.description ?? ''),
+        }))
+      : base.challenges.items;
+
+  const rawPortfolioItems = portfolio?.items;
+  const portfolioItems =
+    Array.isArray(rawPortfolioItems) && rawPortfolioItems.length > 0
+      ? rawPortfolioItems.map((p: any, idx: number) => ({
+          index: String(p.index || String(idx + 1).padStart(2, '0')),
+          title: String(p.title ?? ''),
+          subtitle: String(p.subtitle ?? ''),
+          platform: String(p.platform ?? ''),
+          href: typeof p.href === 'string' && p.href.trim() ? p.href.trim() : base.portfolio.items[idx]?.href,
+          image:
+            getStrapiMediaUrl(p.image?.url) ||
+            (typeof p.imageUrl === 'string' && p.imageUrl.trim()) ||
+            base.portfolio.items[idx]?.image ||
+            '/images/placeholder.png',
+        }))
+      : base.portfolio.items;
+
+  const rawSteps = process?.steps;
+  const workflowSteps =
+    Array.isArray(rawSteps) && rawSteps.length > 0
+      ? rawSteps.map((s: any, idx: number) => ({
+          step: String(s.number || String(idx + 1).padStart(2, '0')),
+          phase: base.workflow.steps[idx]?.phase || `Step ${idx + 1}`,
+          title: String(s.title ?? ''),
+          desc: String(s.description ?? ''),
+        }))
+      : base.workflow.steps;
+
+  const rawPackages = packages?.items;
+  const packageItems =
+    Array.isArray(rawPackages) && rawPackages.length > 0
+      ? rawPackages.map((p: any) => ({
+          tier: String(p.tier ?? ''),
+          name: String(p.name ?? ''),
+          price: String(p.price ?? ''),
+          unit: String(p.unit ?? ''),
+          sub: String(p.sub ?? ''),
+          popular: Boolean(p.popular),
+          cta: String(p.cta ?? 'Get Started'),
+          features: Array.isArray(p.features)
+            ? p.features.map((f: any) => ({
+                label: String(f.label ?? f),
+                included: typeof f === 'object' && f !== null && 'included' in f ? Boolean(f.included) : true,
+              }))
+            : [],
+        }))
+      : base.packages.items;
+
+  const rawFaqs = faq?.items;
+  const faqItems =
+    Array.isArray(rawFaqs) && rawFaqs.length > 0
+      ? rawFaqs.map((f: any) => ({
+          q: String(f.question ?? ''),
+          a: String(f.answer ?? ''),
+        }))
+      : base.faqs.items;
+
+  const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
+  const mediaUrl = (v: unknown) =>
+    v && typeof v === 'object' && 'url' in v ? getStrapiMediaUrl((v as { url?: string | null }).url) : null;
+
+  const showcase = highlights
+    ? {
+        ...base.showcase,
+        pill: str(highlights.showcasePill) ?? base.showcase?.pill,
+        headingPrefix: str(highlights.showcaseHeadingPrefix) ?? base.showcase?.headingPrefix,
+        headingAccent: str(highlights.showcaseHeadingAccent) ?? base.showcase?.headingAccent,
+        description: str(highlights.showcaseDescription) ?? base.showcase?.description,
+        frameLabel: str(highlights.showcaseFrameLabel) ?? base.showcase?.frameLabel,
+        frameMeta: str(highlights.showcaseFrameMeta) ?? base.showcase?.frameMeta,
+        imageUrl:
+          mediaUrl(highlights.showcaseImage) ||
+          str(highlights.showcaseImageUrl) ||
+          base.showcase?.imageUrl,
+        spec1Title: str(highlights.showcaseSpec1Title) ?? base.showcase?.spec1Title,
+        spec1Desc: str(highlights.showcaseSpec1Desc) ?? base.showcase?.spec1Desc,
+        spec2Title: str(highlights.showcaseSpec2Title) ?? base.showcase?.spec2Title,
+        spec2Desc: str(highlights.showcaseSpec2Desc) ?? base.showcase?.spec2Desc,
+      }
+    : base.showcase;
+
+  const collage = capabilities
+    ? {
+        ...base.collage,
+        primaryImageUrl:
+          mediaUrl(capabilities.collagePrimaryImage) ||
+          str(capabilities.collagePrimaryImageUrl) ||
+          base.collage?.primaryImageUrl,
+        primaryLabel: str(capabilities.collagePrimaryLabel) ?? base.collage?.primaryLabel,
+        primaryTag: str(capabilities.collagePrimaryTag) ?? base.collage?.primaryTag,
+        secondaryImageUrl:
+          mediaUrl(capabilities.collageSecondaryImage) ||
+          str(capabilities.collageSecondaryImageUrl) ||
+          base.collage?.secondaryImageUrl,
+        plaqueLabel: str(capabilities.collagePlaqueLabel) ?? base.collage?.plaqueLabel,
+        plaqueText: str(capabilities.collagePlaqueText) ?? base.collage?.plaqueText,
+      }
+    : base.collage;
+
+  return {
+    ...base,
+    heroPoints,
+    showcase,
+    collage,
+    stats,
+    capabilities: {
+      pill: typeof capabilities?.pill === 'string' && capabilities.pill ? capabilities.pill : base.capabilities.pill,
+      headingPrefix:
+        typeof capabilities?.headingPrefix === 'string' && capabilities.headingPrefix
+          ? capabilities.headingPrefix
+          : base.capabilities.headingPrefix,
+      headingAccent:
+        typeof capabilities?.headingSerif === 'string' && capabilities.headingSerif
+          ? capabilities.headingSerif
+          : base.capabilities.headingAccent,
+      intro:
+        typeof capabilities?.description === 'string' && capabilities.description
+          ? capabilities.description
+          : base.capabilities.intro,
+      items: capItems,
+    },
+    challenges: {
+      pill: typeof challenges?.pill === 'string' && challenges.pill ? challenges.pill : base.challenges.pill,
+      headingPrefix:
+        typeof challenges?.headingPrefix === 'string' && challenges.headingPrefix
+          ? challenges.headingPrefix
+          : base.challenges.headingPrefix,
+      headingAccent:
+        typeof challenges?.headingSerif === 'string' && challenges.headingSerif
+          ? challenges.headingSerif
+          : base.challenges.headingAccent,
+      intro:
+        typeof challenges?.description1 === 'string' && challenges.description1
+          ? challenges.description1
+          : base.challenges.intro,
+      items: challengeItems,
+    },
+    portfolio: {
+      pill: typeof portfolio?.pill === 'string' && portfolio.pill ? portfolio.pill : base.portfolio.pill,
+      headingPrefix:
+        typeof portfolio?.headingPrefix === 'string' && portfolio.headingPrefix
+          ? portfolio.headingPrefix
+          : base.portfolio.headingPrefix,
+      headingAccent:
+        typeof portfolio?.headingAccent === 'string' && portfolio.headingAccent
+          ? portfolio.headingAccent
+          : base.portfolio.headingAccent,
+      intro: typeof portfolio?.intro === 'string' && portfolio.intro ? portfolio.intro : base.portfolio.intro,
+      items: portfolioItems,
+    },
+    workflow: {
+      pill: typeof process?.pill === 'string' && process.pill ? process.pill : base.workflow.pill,
+      headingPrefix:
+        typeof process?.headingPrefix === 'string' && process.headingPrefix
+          ? process.headingPrefix
+          : base.workflow.headingPrefix,
+      headingAccent:
+        typeof process?.headingSerif === 'string' && process.headingSerif
+          ? process.headingSerif
+          : base.workflow.headingAccent,
+      intro:
+        typeof process?.description === 'string' && process.description
+          ? process.description
+          : base.workflow.intro,
+      steps: workflowSteps,
+    },
+    packages: {
+      pill: typeof packages?.pill === 'string' && packages.pill ? packages.pill : base.packages.pill,
+      headingPrefix:
+        typeof packages?.headingPrefix === 'string' && packages.headingPrefix
+          ? packages.headingPrefix
+          : base.packages.headingPrefix,
+      headingAccent:
+        typeof packages?.headingAccent === 'string' && packages.headingAccent
+          ? packages.headingAccent
+          : base.packages.headingAccent,
+      intro: typeof packages?.intro === 'string' && packages.intro ? packages.intro : base.packages.intro,
+      items: packageItems,
+    },
+    faqs: {
+      ...base.faqs,
+      pill: typeof faq?.badgeText === 'string' && faq.badgeText ? faq.badgeText : base.faqs.pill,
+      headingPrefix: typeof faq?.heading === 'string' && faq.heading ? faq.heading : base.faqs.headingPrefix,
+      headingAccent:
+        typeof faq?.headingAccent === 'string' && faq.headingAccent ? faq.headingAccent : base.faqs.headingAccent,
+      items: faqItems,
+    },
+    cta: {
+      pill: typeof cta?.pill === 'string' && cta.pill ? cta.pill : base.cta.pill,
+      headingPrefix:
+        typeof cta?.headingPrefix === 'string' && cta.headingPrefix ? cta.headingPrefix : base.cta.headingPrefix,
+      headingAccent:
+        typeof cta?.headingSerif === 'string' && cta.headingSerif ? cta.headingSerif : base.cta.headingAccent,
+      description:
+        typeof cta?.description1 === 'string' && cta.description1 ? cta.description1 : base.cta.description,
+      primaryLabel:
+        typeof cta?.btn1Label === 'string' && cta.btn1Label ? cta.btn1Label : base.cta.primaryLabel,
+      secondaryLabel:
+        typeof cta?.btn2Label === 'string' && cta.btn2Label ? cta.btn2Label : base.cta.secondaryLabel,
+    },
+  };
+}
+
 export function IndustryEditorialLayout({
-  content,
+  content: rawContent,
+  strapiSections,
   siteSetting,
   navbar,
   services,
@@ -304,6 +611,7 @@ export function IndustryEditorialLayout({
   heroSection,
 }: {
   content: IndustryScreenContent;
+  strapiSections?: StrapiDynamicSection[] | null;
   siteSetting: SiteSetting | null;
   navbar?: NavbarData | null;
   services?: ServiceItem[] | null;
@@ -311,6 +619,7 @@ export function IndustryEditorialLayout({
   footer?: FooterData | null;
   heroSection?: HeroSection | null;
 }) {
+  const content = mergeIndustryContentFromStrapi(rawContent, strapiSections);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [portfolioProgress, setPortfolioProgress] = useState(0);
   const [portfolioTranslate, setPortfolioTranslate] = useState(0);
@@ -419,94 +728,266 @@ export function IndustryEditorialLayout({
         <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f7faff] to-[var(--color-page-bg)] pb-20 pt-14 md:pb-24 md:pt-16">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(46,143,234,0.10),transparent)] blur-2xl"
+            className="pointer-events-none absolute -right-40 -top-40 h-[620px] w-[780px] rounded-full opacity-55 blur-[120px]"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(0,115,222,0.16) 0%, rgba(124,192,255,0.08) 50%, transparent 75%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-60 [background-image:linear-gradient(to_right,rgba(0,26,51,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,26,51,0.035)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_top_right,black_15%,transparent_72%)]"
           />
 
-          <div className={cx(WRAP, 'relative')}>
-            <ul
-              aria-label="Key website features"
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {content.heroPoints.map((point) => (
-                <li
-                  key={point}
-                  className="flex items-center gap-3 rounded-2xl border border-[var(--color-navy)]/10 bg-white px-5 py-4 text-[0.95rem] font-medium text-[var(--color-navy)] shadow-[0_12px_28px_-20px_rgba(0,26,51,0.18)]"
-                >
-                  <span className="grid h-6 w-6 flex-none place-items-center rounded-full bg-[var(--color-brand-blue)]/10 text-[var(--color-brand-blue)]">
-                    <CheckIcon className="h-3.5 w-3.5" />
-                  </span>
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+          <div
+            className={cx(
+              WRAP,
+              'relative grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16'
+            )}
+          >
+            <div>
+              <Pill>{content.showcase?.pill || content.hero.chip}</Pill>
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-10 border-t border-[var(--color-navy)]/10 pt-10 lg:grid-cols-4">
-              {content.stats.map((s) => (
+              <h2 className="section-heading mt-4 tracking-[-0.025em]">
+                {content.showcase?.headingPrefix || 'Built for'}{' '}
+                <Accent>{content.showcase?.headingAccent || 'High-Conversion'}</Accent> Growth
+              </h2>
+
+              <p className="section-description mt-4 max-w-[52ch] leading-relaxed">
+                {content.showcase?.description || content.hero.description}
+              </p>
+
+              <ul
+                aria-label="Key website features"
+                className="mt-8 grid max-w-[600px] grid-cols-1 border-y border-[var(--color-navy)]/10 sm:grid-cols-2"
+              >
+                {content.heroPoints.map((item, idx) => (
+                  <li
+                    key={item}
+                    className={cx(
+                      'flex items-center gap-3 py-3.5 text-[0.9rem] font-medium text-[var(--color-navy)]/90',
+                      idx % 2 === 0
+                        ? 'sm:pr-6'
+                        : 'sm:border-l sm:border-[var(--color-navy)]/10 sm:pl-6',
+                      idx >= 2 && 'border-t border-[var(--color-navy)]/10'
+                    )}
+                  >
+                    <span className="grid h-5 w-5 flex-none place-items-center rounded-full border border-[var(--color-brand-blue)]/25 bg-[var(--color-brand-blue)]/[0.07] text-[var(--color-brand-blue)]">
+                      <CheckIcon className="h-3 w-3" />
+                    </span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="relative">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-[36px] bg-gradient-to-tr from-[var(--color-brand-blue)]/14 via-white/40 to-[var(--color-orange)]/10 blur-2xl"
+              />
+
+              <div className="relative overflow-hidden rounded-[28px] border border-white/90 bg-white/70 p-3 shadow-[0_36px_90px_-36px_rgba(0,26,51,0.28),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-[var(--color-navy)]/[0.08] backdrop-blur-xl">
+                <div className="flex items-center justify-between px-3 pb-3 pt-1 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-[var(--color-muted)]">
+                  <span className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-brand-blue)]" />
+                    {content.showcase?.frameLabel || 'Flagship Architecture'}
+                  </span>
+                  <span className="tabular-nums">
+                    {content.showcase?.frameMeta || '01 / Overview'}
+                  </span>
+                </div>
+
+                <div className="relative overflow-hidden rounded-[20px] bg-[var(--color-page-bg)]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={
+                      content.showcase?.imageUrl ||
+                      content.portfolio.items[0]?.image ||
+                      '/images/contact-hero-building.jpg'
+                    }
+                    alt={content.showcase?.imageAlt || `${content.hero.chip} showcase`}
+                    className="h-auto w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[var(--color-navy)]/45 via-[var(--color-navy)]/10 to-transparent"
+                  />
+                </div>
+
+                <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="flex items-center gap-3.5 rounded-[18px] border border-[var(--color-navy)]/[0.07] bg-white/85 px-4 py-3.5 backdrop-blur-md">
+                    <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-[var(--color-sky-soft)] text-[var(--color-brand-blue)]">
+                      <CapabilityIcon name="shield" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[0.86rem] font-semibold text-[var(--color-navy)]">
+                        {content.showcase?.spec1Title || 'Secure & Reliable'}
+                      </p>
+                      <p className="truncate text-xs text-[var(--color-body-text)]">
+                        {content.showcase?.spec1Desc || 'Enterprise-grade architecture'}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3.5 rounded-[18px] border border-[var(--color-navy)]/[0.07] bg-white/85 px-4 py-3.5 backdrop-blur-md">
+                    <span className="grid h-10 w-10 flex-none place-items-center rounded-xl bg-[var(--color-navy)]/[0.05] text-[var(--color-navy)]">
+                      <CapabilityIcon name="bag" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[0.86rem] font-semibold text-[var(--color-navy)]">
+                        {content.showcase?.spec2Title || 'Built to Scale'}
+                      </p>
+                      <p className="truncate text-xs text-[var(--color-body-text)]">
+                        {content.showcase?.spec2Desc || 'Fast, mobile-first & SEO-ready'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ============================ STATS LEDGER ============================ */}
+        <section
+          aria-label="Key delivery metrics"
+          className="border-y border-[var(--color-navy)]/10 bg-[#f3f4f6]"
+        >
+          <div className={WRAP}>
+            <dl className="grid grid-cols-2 divide-[var(--color-navy)]/10 max-md:divide-y md:grid-cols-4 md:divide-x">
+              {content.stats.map((s, idx) => (
                 <div
                   key={s.label}
-                  className="group relative flex flex-col justify-between border-l border-[var(--color-navy)]/10 pl-5 first:border-l-0 first:pl-0 sm:pl-6"
+                  className={cx(
+                    'group relative px-5 py-8 transition-colors duration-300 hover:bg-[#f8fbff] md:px-8 md:py-10',
+                    idx % 2 === 1 && 'max-md:border-l max-md:border-[var(--color-navy)]/10'
+                  )}
                 >
-                  <dt className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">
-                    {s.index} — Metric
-                  </dt>
-                  <dd className="mt-4 flex items-baseline gap-2">
-                    <span className="font-[family-name:var(--font-heading)] text-[clamp(2rem,3.6vw,2.75rem)] font-semibold leading-none tracking-[-0.04em] text-[var(--color-navy)] tabular-nums">
-                      {s.value}
-                    </span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-brand-blue)]">
-                      {s.unit}
-                    </span>
+                  <div className="flex items-center justify-between text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">
+                    <span className="tabular-nums">{s.index}</span>
+                    <span className="text-[var(--color-brand-blue)]">{s.unit}</span>
+                  </div>
+                  <dd className="mt-4 font-[family-name:var(--font-heading)] text-[clamp(2.2rem,3.4vw,3.2rem)] font-semibold leading-none tracking-[-0.04em] text-[var(--color-navy)] tabular-nums">
+                    {s.value}
                   </dd>
-                  <p className="mt-2.5 text-[0.88rem] leading-snug text-[var(--color-body-text)]">
+                  <dt className="mt-3 text-[0.86rem] leading-snug text-[var(--color-body-text)]">
                     {s.label}
-                  </p>
+                  </dt>
                 </div>
               ))}
             </dl>
           </div>
         </section>
 
-        {/* ============================ CAPABILITIES ============================ */}
-        <section className="border-t border-[var(--color-navy)]/10 bg-[#f3f4f6] py-[var(--section-py)]">
-          <div className={WRAP}>
-            <SectionHeading
-              pill={content.capabilities.pill}
-              title={
-                <>
-                  {content.capabilities.headingPrefix}{' '}
-                  <Accent>{content.capabilities.headingAccent}</Accent>
-                </>
-              }
-              intro={content.capabilities.intro}
-            />
+        {/* ======================= PLATFORM / CAPABILITIES ======================= */}
+        <section className="py-[var(--section-py)]">
+          <div
+            className={cx(
+              WRAP,
+              'grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20'
+            )}
+          >
+            <div>
+              <SectionHeading
+                pill={content.capabilities.pill}
+                title={
+                  <>
+                    {content.capabilities.headingPrefix}{' '}
+                    <Accent>{content.capabilities.headingAccent}</Accent>
+                  </>
+                }
+                intro={content.capabilities.intro}
+              />
 
-            <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {content.capabilities.items.map((c) => (
-                <article
-                  key={c.title}
-                  className="group relative flex flex-col justify-between rounded-[24px] border border-[var(--color-navy)]/10 bg-[var(--color-page-bg)] p-7 transition duration-300 hover:-translate-y-1 hover:border-[var(--color-brand-blue)]/40 hover:bg-white hover:shadow-[0_24px_48px_-28px_rgba(0,26,51,0.22)] motion-reduce:transform-none"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="grid h-12 w-12 place-items-center rounded-2xl border border-[var(--color-brand-blue)]/20 bg-white text-[var(--color-brand-blue)] shadow-xs transition duration-300 group-hover:border-[var(--color-brand-blue)] group-hover:bg-[var(--color-brand-blue)] group-hover:text-white">
-                        <CapabilityIcon name={c.icon} />
-                      </span>
-                      <span className="font-[family-name:var(--font-heading)] text-xs font-semibold tracking-[0.14em] text-[var(--color-muted)] tabular-nums">
-                        {c.index}
-                      </span>
+              <div className="mt-11 overflow-hidden rounded-[24px] border border-[var(--color-navy)]/10 bg-white shadow-[0_24px_60px_-42px_rgba(0,26,51,0.22)]">
+                <div className="grid grid-cols-1 divide-y divide-[var(--color-navy)]/10 sm:grid-cols-2 sm:divide-y-0">
+                  {content.capabilities.items.map((cap, idx) => (
+                    <div
+                      key={cap.title}
+                      className={cx(
+                        'group relative p-7 transition-colors duration-300 hover:bg-[#f7faff]',
+                        idx % 2 === 1 && 'sm:border-l sm:border-[var(--color-navy)]/10',
+                        idx >= 2 && 'sm:border-t sm:border-[var(--color-navy)]/10'
+                      )}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-0 h-[2px] w-0 bg-[var(--color-brand-blue)] transition-all duration-500 group-hover:w-full"
+                      />
+                      <div className="flex items-center justify-between">
+                        <span className="grid h-11 w-11 place-items-center rounded-xl border border-[var(--color-navy)]/10 bg-[var(--color-page-bg)] text-[var(--color-brand-blue)] transition duration-300 group-hover:border-[var(--color-brand-blue)] group-hover:bg-[var(--color-brand-blue)] group-hover:text-white">
+                          {cap.iconImageUrl ? (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={cap.iconImageUrl} alt="" className="h-5 w-5 object-contain" />
+                          ) : (
+                            <CapabilityIcon name={cap.icon} />
+                          )}
+                        </span>
+                        <span className="font-[family-name:var(--font-heading)] text-xs font-medium tracking-[0.14em] text-[var(--color-muted)] tabular-nums">
+                          {cap.index}
+                        </span>
+                      </div>
+                      <h3 className="mt-6 text-[1.04rem] font-semibold tracking-[-0.01em] text-[var(--color-navy)]">
+                        {cap.title}
+                      </h3>
+                      <p className="mt-2.5 text-[0.89rem] leading-relaxed text-[var(--color-body-text)]">
+                        {cap.desc}
+                      </p>
                     </div>
+                  ))}
+                </div>
+              </div>
+            </div>
 
-                    <h3 className="mt-7 font-[family-name:var(--font-heading)] text-[1.14rem] font-semibold tracking-[-0.015em] text-[var(--color-navy)]">
-                      {c.title}
-                    </h3>
-                    <p className="mt-2.5 text-[0.92rem] leading-relaxed text-[var(--color-body-text)]">
-                      {c.desc}
+            <div className="relative">
+              <div className="grid grid-cols-12 items-start gap-4">
+                <figure className="col-span-7 m-0 overflow-hidden rounded-[24px] border border-[var(--color-navy)]/10 bg-white p-2 shadow-[0_32px_60px_-34px_rgba(0,26,51,0.3)]">
+                  <div className="overflow-hidden rounded-[18px]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        content.collage?.primaryImageUrl ||
+                        content.portfolio.items[1]?.image ||
+                        '/images/contact-hero-building.jpg'
+                      }
+                      alt={content.collage?.primaryImageAlt || `${content.hero.chip} experience`}
+                      className="h-[25rem] w-full object-cover transition duration-700 hover:scale-[1.03] md:h-[29rem]"
+                    />
+                  </div>
+                  <figcaption className="flex items-center justify-between px-3 pb-1.5 pt-3 text-[0.72rem] font-medium uppercase tracking-[0.12em] text-[var(--color-muted)]">
+                    <span>{content.collage?.primaryLabel || content.hero.chip}</span>
+                    <span>{content.collage?.primaryTag || 'Experience'}</span>
+                  </figcaption>
+                </figure>
+
+                <div className="col-span-5 flex flex-col gap-4 pt-12">
+                  <figure className="m-0 overflow-hidden rounded-[24px] border border-[var(--color-navy)]/10 bg-white p-2 shadow-[0_32px_60px_-34px_rgba(0,26,51,0.3)]">
+                    <div className="overflow-hidden rounded-[18px]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={
+                          content.collage?.secondaryImageUrl ||
+                          content.portfolio.items[2]?.image ||
+                          '/images/contact-keyboard.jpg'
+                        }
+                        alt={content.collage?.secondaryImageAlt || `${content.hero.chip} concept`}
+                        className="h-[15rem] w-full object-cover transition duration-700 hover:scale-[1.03] md:h-[18rem]"
+                      />
+                    </div>
+                  </figure>
+
+                  <div className="rounded-[22px] border border-[var(--color-navy)]/10 bg-white/85 p-5 shadow-[0_24px_50px_-32px_rgba(0,26,51,0.25)] backdrop-blur-xl">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-brand-blue)]">
+                      {content.collage?.plaqueLabel || 'End-to-End Delivery'}
+                    </p>
+                    <p className="mt-2 font-[family-name:var(--font-heading)] text-[1.02rem] font-semibold leading-snug text-[var(--color-navy)]">
+                      {content.collage?.plaqueText ||
+                        'Design to deployment, engineered as one cohesive system.'}
                     </p>
                   </div>
-
-                  <div className="mt-6 h-[2px] w-8 rounded-full bg-[var(--color-navy)]/15 transition-all duration-300 group-hover:w-14 group-hover:bg-[var(--color-brand-blue)]" />
-                </article>
-              ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -651,8 +1132,14 @@ export function IndustryEditorialLayout({
                       <p className="mt-1 text-sm text-[var(--color-body-text)]">{item.subtitle}</p>
                     </div>
                     <a
-                      href="#contact"
-                      aria-label={`Inquire about a project similar to ${item.title}`}
+                      href={item.href || '#contact'}
+                      target={item.href ? '_blank' : undefined}
+                      rel={item.href ? 'noopener noreferrer' : undefined}
+                      aria-label={
+                        item.href
+                          ? `Visit ${item.title}`
+                          : `Inquire about a project similar to ${item.title}`
+                      }
                       className="grid h-11 w-11 flex-none place-items-center rounded-full border border-[var(--color-navy)]/15 bg-white text-[var(--color-navy)] transition duration-300 group-hover:border-[var(--color-navy)] group-hover:bg-[var(--color-navy)] group-hover:text-white"
                     >
                       <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

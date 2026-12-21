@@ -33,6 +33,31 @@ const ECOMMERCE_CONTENT: IndustryScreenContent = {
     'Fast Loading & Scalable Infrastructure',
     'Inventory Management Support',
   ],
+  showcase: {
+    pill: 'eCommerce & Retail Studio',
+    headingPrefix: 'Built for',
+    headingAccent: 'High-Conversion',
+    description:
+      'From mobile-first storefronts to secure global checkout, every build is engineered for speed, scalability, and measurable revenue impact.',
+    frameLabel: 'Flagship Storefront Architecture',
+    frameMeta: '01 / Commerce',
+    imageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Retail-Business-1024x819.webp',
+    imageAlt: 'eCommerce and Retail website showcase',
+    spec1Title: 'Secure Checkout',
+    spec1Desc: 'Trusted global payment gateways',
+    spec2Title: 'Shopify & WordPress',
+    spec2Desc: 'Built for your catalog scale',
+  },
+  collage: {
+    primaryImageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/full-shot-woman-looking-clothes-thrift-shop.webp',
+    primaryImageAlt: 'Retail shopping experience',
+    primaryLabel: 'Retail Experience',
+    primaryTag: 'Omnichannel',
+    secondaryImageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/online-shopping-cart-e-commers-concept-1024x692.webp',
+    secondaryImageAlt: 'Online shopping cart e-commerce concept',
+    plaqueLabel: 'End-to-End Delivery',
+    plaqueText: 'Storefront to checkout, engineered as one cohesive system.',
+  },
   stats: [
     { index: '01', value: '5–21', unit: 'Days', label: 'From kickoff to live launch' },
     { index: '02', value: '02', unit: 'Platforms', label: 'Shopify & WordPress ecosystems' },
@@ -111,6 +136,7 @@ const ECOMMERCE_CONTENT: IndustryScreenContent = {
         title: 'Bubly',
         subtitle: 'Retail & eCommerce',
         platform: 'Custom Storefront',
+        href: 'https://bubly.co.uk/',
         image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/bubly-1024x491.png',
       },
       {
@@ -118,6 +144,7 @@ const ECOMMERCE_CONTENT: IndustryScreenContent = {
         title: 'UvenGames',
         subtitle: 'Retail & eCommerce',
         platform: 'Digital Catalog',
+        href: 'https://uven.com/',
         image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/uven-1024x491.png',
       },
       {
@@ -125,6 +152,7 @@ const ECOMMERCE_CONTENT: IndustryScreenContent = {
         title: 'Tumbleweed Houses',
         subtitle: 'Retail & eCommerce',
         platform: 'Brand Commerce',
+        href: 'https://tumbleweedhouses.com/',
         image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/tumbleweedhouses-1024x491.png',
       },
       {
@@ -132,6 +160,7 @@ const ECOMMERCE_CONTENT: IndustryScreenContent = {
         title: 'Myriam Shope Hemp',
         subtitle: 'Retail & eCommerce',
         platform: 'DTC Flagship',
+        href: 'https://www.myriamshopehemp.com/',
         image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/myriamshopehemp-1024x491.png',
       },
     ],
@@ -285,6 +314,7 @@ export function EcommerceRetailScreen({
   products,
   footer,
   heroSection,
+  strapiSections,
 }: {
   siteSetting: SiteSetting | null;
   navbar?: NavbarData | null;
@@ -292,10 +322,12 @@ export function EcommerceRetailScreen({
   products?: ProductItem[] | null;
   footer?: FooterData | null;
   heroSection?: HeroSection | null;
+  strapiSections?: Array<Record<string, unknown> & { __component?: string }> | null;
 }) {
   return (
     <IndustryEditorialLayout
       content={ECOMMERCE_CONTENT}
+      strapiSections={strapiSections}
       siteSetting={siteSetting}
       navbar={navbar}
       services={services}

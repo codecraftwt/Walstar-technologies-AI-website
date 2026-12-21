@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_industry_pricing_packages",
+  "info": {
+    "displayName": "Industry Pricing Package"
+  },
+  "options": {},
+  "attributes": {
+    "tier": { "type": "string" },
+    "name": { "type": "string", "required": true },
+    "price": { "type": "string", "required": true },
+    "unit": { "type": "string" },
+    "sub": { "type": "string" },
+    "popular": { "type": "boolean", "default": false },
+    "cta": { "type": "string" },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "industry.package-feature"
+    }
+  }
+}

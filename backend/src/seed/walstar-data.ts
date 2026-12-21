@@ -10107,12 +10107,12 @@ export const INITIAL_PAGES = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration :",
         "items": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
-          ],
+          { "text": "500+ Projects Delivered" },
+          { "text": "8+ Years Web Development Experience" },
+          { "text": "SEO-Safe Migration Process" },
+          { "text": "Dedicated Migration Expert" },
+          { "text": "Post-Migration Support Included" }
+        ],
         "ctaLabel": "Request Free Drupal Migration Audit",
         "ctaHref": "#migration-enquiry"
       },
@@ -10226,11 +10226,11 @@ export const INITIAL_PAGES = [
         "authorName": "Brian Stark",
         "authorRole": "Client",
         "highlights": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          { "text": "500+ Projects Delivered" },
+          { "text": "8+ Years Web Development Experience" },
+          { "text": "SEO-Safe Migration Process" },
+          { "text": "Dedicated Migration Expert" },
+          { "text": "Post-Migration Support Included" }
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -10420,11 +10420,11 @@ export const INITIAL_PAGES = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration :",
         "items": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          { "text": "500+ Projects Delivered" },
+          { "text": "8+ Years Web Development Experience" },
+          { "text": "SEO-Safe Migration Process" },
+          { "text": "Dedicated Migration Expert" },
+          { "text": "Post-Migration Support Included" }
         ],
         "ctaLabel": "Request Free Joomla Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -10539,12 +10539,12 @@ export const INITIAL_PAGES = [
         "authorName": "Pat Dolan",
         "authorRole": "CEO",
         "highlights": [
-          "Website Performance Score Improved Significantly",
-          "SEO Rankings & Search Visibility Successfully Preserved",
-          "Faster Website Speed & Better Core Web Vitals",
-          "Existing Website Design Maintained During Migration",
-          "Improved Content Management & Publishing Workflow",
-          "Scalable WordPress Architecture for Future Growth"
+          { "text": "Website Performance Score Improved Significantly" },
+          { "text": "SEO Rankings & Search Visibility Successfully Preserved" },
+          { "text": "Faster Website Speed & Better Core Web Vitals" },
+          { "text": "Existing Website Design Maintained During Migration" },
+          { "text": "Improved Content Management & Publishing Workflow" },
+          { "text": "Scalable WordPress Architecture for Future Growth" }
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -10743,11 +10743,11 @@ export const INITIAL_PAGES = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          { "text": "500+ Projects Delivered" },
+          { "text": "8+ Years Web Development Experience" },
+          { "text": "SEO-Safe Migration Process" },
+          { "text": "Dedicated Migration Expert" },
+          { "text": "Post-Migration Support Included" }
         ],
         "ctaLabel": "Request Free HubSpot Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -10862,12 +10862,12 @@ export const INITIAL_PAGES = [
         "authorName": "Brent Suen",
         "authorRole": "Client",
         "highlights": [
-          "Website Performance Improved Significantly",
-          "SEO Rankings & Search Visibility Successfully Preserved",
-          "Faster Website Speed & Better Core Web Vitals",
-          "Existing Website Design Maintained During Migration",
-          "Easier Content Management & Publishing Workflow",
-          "Scalable WordPress Architecture for Future Growth"
+          { "text": "Website Performance Improved Significantly" },
+          { "text": "SEO Rankings & Search Visibility Successfully Preserved" },
+          { "text": "Faster Website Speed & Better Core Web Vitals" },
+          { "text": "Existing Website Design Maintained During Migration" },
+          { "text": "Easier Content Management & Publishing Workflow" },
+          { "text": "Scalable WordPress Architecture for Future Growth" }
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -11071,11 +11071,11 @@ export const INITIAL_PAGES = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          { "text": "500+ Projects Delivered" },
+          { "text": "8+ Years Web Development Experience" },
+          { "text": "SEO-Safe Migration Process" },
+          { "text": "Dedicated Migration Expert" },
+          { "text": "Post-Migration Support Included" }
         ],
         "ctaLabel": "Request Free Squarespace Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -11185,12 +11185,12 @@ export const INITIAL_PAGES = [
         "authorName": "Kit Sadgrove",
         "authorRole": "Client",
         "highlights": [
-          "Website Performance Score Improved Significantly",
-          "SEO Rankings & Search Visibility Successfully Preserved",
-          "Faster Website Speed & Better Core Web Vitals",
-          "Existing Website Design Maintained During Migration",
-          "Improved Content Management & Publishing Workflow",
-          "Scalable WordPress Architecture for Future Growth"
+          { "text": "Website Performance Score Improved Significantly" },
+          { "text": "SEO Rankings & Search Visibility Successfully Preserved" },
+          { "text": "Faster Website Speed & Better Core Web Vitals" },
+          { "text": "Existing Website Design Maintained During Migration" },
+          { "text": "Improved Content Management & Publishing Workflow" },
+          { "text": "Scalable WordPress Architecture for Future Growth" }
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -11385,11 +11385,11 @@ export const INITIAL_PAGES = [
         "description": "Share your Magento store details with our migration experts. We’ll analyze your current setup and recommend the safest, most scalable migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          "500+ Ecommerce Projects Delivered",
-          "8+ Years Ecommerce Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Shopify Migration Experts",
-          "Post-Migration Support Included"
+          { "text": "500+ Ecommerce Projects Delivered" },
+          { "text": "8+ Years Ecommerce Development Experience" },
+          { "text": "SEO-Safe Migration Process" },
+          { "text": "Dedicated Shopify Migration Experts" },
+          { "text": "Post-Migration Support Included" }
         ],
         "ctaLabel": "Request Free Magento Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -11504,12 +11504,12 @@ export const INITIAL_PAGES = [
         "authorName": "Walter M.",
         "authorRole": "Client",
         "highlights": [
-          "Performance score improved from 52 to 95",
-          "Faster mobile shopping experience",
-          "Reduced maintenance and hosting costs",
-          "Improved checkout conversion rate",
-          "Existing SEO rankings successfully retained",
-          "Migration completed with zero order disruption"
+          { "text": "Performance score improved from 52 to 95" },
+          { "text": "Faster mobile shopping experience" },
+          { "text": "Reduced maintenance and hosting costs" },
+          { "text": "Improved checkout conversion rate" },
+          { "text": "Existing SEO rankings successfully retained" },
+          { "text": "Migration completed with zero order disruption" }
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -11709,11 +11709,11 @@ export const INITIAL_PAGES = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          { "text": "500+ Projects Delivered" },
+          { "text": "8+ Years Web Development Experience" },
+          { "text": "SEO-Safe Migration Process" },
+          { "text": "Dedicated Migration Expert" },
+          { "text": "Post-Migration Support Included" }
         ],
         "ctaLabel": "Request Free Shopify Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -11828,12 +11828,12 @@ export const INITIAL_PAGES = [
         "authorName": "Michael R.",
         "authorRole": "Client",
         "highlights": [
-          "Performance score improved from 51 to 96",
-          "Noticeably faster mobile shopping experience",
-          "Simplified store management and reduced complexity",
-          "Higher checkout completion rate",
-          "SEO rankings preserved after migration",
-          "Smooth migration with zero order disruption"
+          { "text": "Performance score improved from 51 to 96" },
+          { "text": "Noticeably faster mobile shopping experience" },
+          { "text": "Simplified store management and reduced complexity" },
+          { "text": "Higher checkout completion rate" },
+          { "text": "SEO rankings preserved after migration" },
+          { "text": "Smooth migration with zero order disruption" }
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -12004,6 +12004,270 @@ export const INITIAL_PAGES = [
         "primaryCtaHref": "#contact",
         "secondaryCtaLabel": "View Portfolio",
         "secondaryCtaHref": "#work"
+      },
+      {
+        "__component": "sections.industry-highlights",
+        "heroPoints": [
+          { "text": "Mobile-Friendly Shopping Experience" },
+          { "text": "Secure Payment Gateway Integration" },
+          { "text": "Fast Loading & Scalable Infrastructure" },
+          { "text": "Inventory Management Support" }
+        ],
+        "stats": [
+          { "index": "01", "value": "5–21", "unit": "Days", "label": "From kickoff to live launch" },
+          { "index": "02", "value": "02", "unit": "Platforms", "label": "Shopify & WordPress ecosystems" },
+          { "index": "03", "value": "100", "unit": "SKUs", "label": "Products uploaded in our top tier" },
+          { "index": "04", "value": "30", "unit": "Days", "label": "Dedicated post-launch support" }
+        ],
+        "showcasePill": "eCommerce & Retail Studio",
+        "showcaseHeadingPrefix": "Built for",
+        "showcaseHeadingAccent": "High-Conversion",
+        "showcaseDescription": "From mobile-first storefronts to secure global checkout, every build is engineered for speed, scalability, and measurable revenue impact.",
+        "showcaseFrameLabel": "Flagship Storefront Architecture",
+        "showcaseFrameMeta": "01 / Commerce",
+        "showcaseImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Retail-Business-1024x819.webp",
+        "showcaseSpec1Title": "Secure Checkout",
+        "showcaseSpec1Desc": "Trusted global payment gateways",
+        "showcaseSpec2Title": "Shopify & WordPress",
+        "showcaseSpec2Desc": "Built for your catalog scale"
+      },
+      {
+        "__component": "sections.svc-capabilities",
+        "pill": "Capabilities",
+        "headingPrefix": "Everything your retail store needs to",
+        "headingSerif": "sell at scale",
+        "description": "Purpose-built storefronts engineered for conversion, reliability, and effortless catalog management.",
+        "gridColumns": "cols_4",
+        "showCardCta": false,
+        "collagePrimaryImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/full-shot-woman-looking-clothes-thrift-shop.webp",
+        "collagePrimaryLabel": "Retail Experience",
+        "collagePrimaryTag": "Omnichannel",
+        "collageSecondaryImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/online-shopping-cart-e-commers-concept-1024x692.webp",
+        "collagePlaqueLabel": "End-to-End Delivery",
+        "collagePlaqueText": "Storefront to checkout, engineered as one cohesive system.",
+        "capabilityItems": [
+          {
+            "title": "Custom Storefront UI/UX",
+            "description": "Conversion-focused product pages, intuitive navigation, and mobile-first checkout flows.",
+            "icon": "layout"
+          },
+          {
+            "title": "WordPress & Shopify Builds",
+            "description": "Flexible WooCommerce or Shopify architectures tailored to your catalog size and growth goals.",
+            "icon": "bag"
+          },
+          {
+            "title": "Secure Payment Gateways",
+            "description": "Seamless integration with trusted global payment providers for safe, friction-free checkout.",
+            "icon": "shield"
+          },
+          {
+            "title": "Inventory & Category Setup",
+            "description": "Structured product collections, SKU management, and real-time stock tracking.",
+            "icon": "boxes"
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-challenges",
+        "pill": "Challenges & Solutions",
+        "headingPrefix": "Built to solve modern",
+        "headingSerif": "retail bottlenecks",
+        "description1": "The three friction points we encounter most often in growing online stores — and the architecture that resolves each one.",
+        "challengeItems": [
+          {
+            "title": "High cart abandonment on mobile",
+            "description": "Streamlined mobile-responsive checkout with fast page loads and clear CTAs.",
+            "icon": "Mobile Conversion"
+          },
+          {
+            "title": "Disconnected inventory & orders",
+            "description": "Centralized catalog, SKU tracking, and order notifications built into your admin.",
+            "icon": "Operations"
+          },
+          {
+            "title": "Low buyer trust at payment step",
+            "description": "SSL security, verified payment badges, and trusted global payment gateways.",
+            "icon": "Buyer Confidence"
+          }
+        ]
+      },
+      {
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our eCommerce & Retail",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore flagship retail storefronts we've designed and engineered for growing brands and modern online stores.",
+        "items": [
+          {
+            "index": "01",
+            "title": "Bubly",
+            "subtitle": "Retail & eCommerce",
+            "platform": "Custom Storefront",
+            "href": "https://bubly.co.uk/",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/bubly-1024x491.png"
+          },
+          {
+            "index": "02",
+            "title": "UvenGames",
+            "subtitle": "Retail & eCommerce",
+            "platform": "Digital Catalog",
+            "href": "https://uven.com/",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/uven-1024x491.png"
+          },
+          {
+            "index": "03",
+            "title": "Tumbleweed Houses",
+            "subtitle": "Retail & eCommerce",
+            "platform": "Brand Commerce",
+            "href": "https://tumbleweedhouses.com/",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/tumbleweedhouses-1024x491.png"
+          },
+          {
+            "index": "04",
+            "title": "Myriam Shope Hemp",
+            "subtitle": "Retail & eCommerce",
+            "platform": "DTC Flagship",
+            "href": "https://www.myriamshopehemp.com/",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/myriamshopehemp-1024x491.png"
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-process",
+        "pill": "How We Work",
+        "headingPrefix": "From store concept to",
+        "headingSerif": "live checkout",
+        "description": "Four disciplined stages, one dedicated team, and transparent milestones from day one.",
+        "steps": [
+          {
+            "number": "01",
+            "title": "Strategy & Planning",
+            "description": "Define your catalog, target buyers, and growth roadmap before writing a line of code."
+          },
+          {
+            "number": "02",
+            "title": "Design & Architecture",
+            "description": "Craft high-converting product pages, intuitive category navigation, and responsive UI."
+          },
+          {
+            "number": "03",
+            "title": "Development & Testing",
+            "description": "Build on WordPress or Shopify with payment gateways, tax rules, and full QA testing."
+          },
+          {
+            "number": "04",
+            "title": "Deploy & Scale",
+            "description": "Go live smoothly with speed optimization, security hardening, and ongoing support."
+          }
+        ]
+      },
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Packages sized for",
+        "headingAccent": "every retail stage",
+        "intro": "Transparent, fixed-scope builds with clear deliverables and zero surprise fees.",
+        "items": [
+          {
+            "tier": "Tier 01",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "One-time",
+            "sub": "Up to 15 products, delivered in 5–7 days",
+            "popular": false,
+            "cta": "Start with Starter",
+            "features": [
+              { "label": "Mobile Responsive", "included": true },
+              { "label": "Basic SEO", "included": true },
+              { "label": "15 Products Upload", "included": true },
+              { "label": "5 Categories Setup", "included": true },
+              { "label": "Standard Payment Gateway", "included": true },
+              { "label": "Inventory Management", "included": false },
+              { "label": "SEO Optimization Plus", "included": false },
+              { "label": "Security & Backup", "included": true },
+              { "label": "1 Revision Round, 7 Days Support", "included": true }
+            ]
+          },
+          {
+            "tier": "Tier 02 · Recommended",
+            "name": "Business",
+            "price": "$499",
+            "unit": "One-time",
+            "sub": "Up to 50 products, delivered in 10–14 days",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              { "label": "Mobile Responsive", "included": true },
+              { "label": "Basic SEO", "included": true },
+              { "label": "50 Products Upload", "included": true },
+              { "label": "15 Categories Setup", "included": true },
+              { "label": "Multi-Payment Gateway", "included": true },
+              { "label": "Inventory Management", "included": true },
+              { "label": "SEO Optimization Plus", "included": false },
+              { "label": "Security & Backup", "included": true },
+              { "label": "2 Revision Rounds, 15 Days Support", "included": true }
+            ]
+          },
+          {
+            "tier": "Tier 03",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "One-time",
+            "sub": "Up to 100 products, delivered in 14–21 days",
+            "popular": false,
+            "cta": "Go Professional",
+            "features": [
+              { "label": "Mobile Responsive", "included": true },
+              { "label": "SEO Optimization Plus", "included": true },
+              { "label": "100 Products Upload", "included": true },
+              { "label": "30 Categories Setup", "included": true },
+              { "label": "Multi-Payment Gateway", "included": true },
+              { "label": "Inventory Management", "included": true },
+              { "label": "Security & Backup", "included": true },
+              { "label": "3 Revision Rounds, 30 Days Support", "included": true }
+            ]
+          }
+        ]
+      },
+      {
+        "__component": "sections.faq-section",
+        "badgeText": "FAQ",
+        "heading": "Frequently asked",
+        "headingAccent": "questions",
+        "items": [
+          {
+            "question": "Which platforms do you use for eCommerce websites?",
+            "answer": "We build eCommerce websites using WordPress (WooCommerce) and Shopify, depending on your business needs and scalability requirements."
+          },
+          {
+            "question": "Can you integrate payment gateways into my online store?",
+            "answer": "Yes, we integrate secure and trusted payment gateways so customers can complete transactions smoothly and safely."
+          },
+          {
+            "question": "Will my eCommerce store be mobile-friendly?",
+            "answer": "Yes, all our eCommerce websites are fully responsive and optimized for seamless shopping across mobile, tablet, and desktop devices."
+          },
+          {
+            "question": "Do you provide product upload and inventory setup?",
+            "answer": "Yes, we help set up your products, categories, pricing, and inventory management system based on your selected package."
+          },
+          {
+            "question": "Can I scale my store as my business grows?",
+            "answer": "Absolutely. Our eCommerce websites are built to support growing product catalogs, increasing traffic, and future feature additions."
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "Start Your Build",
+        "headingPrefix": "Ready to launch or scale your",
+        "headingSerif": "eCommerce store?",
+        "description1": "Tell us about your products and goals, and we'll send a tailored plan within one business day.",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "mailto:sales@walstartechnologies.com",
+        "btn2Label": "Compare Packages",
+        "btn2Href": "#plans"
       }
     ]
   },

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_sections_industry_highlights",
+  "info": {
+    "displayName": "Industry Highlights & Metrics"
+  },
+  "options": {},
+  "attributes": {
+    "heroPoints": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item"
+    },
+    "stats": {
+      "type": "component",
+      "repeatable": true,
+      "component": "industry.metric-item"
+    },
+    "showcasePill": { "type": "string" },
+    "showcaseHeadingPrefix": { "type": "string" },
+    "showcaseHeadingAccent": { "type": "string" },
+    "showcaseDescription": { "type": "text" },
+    "showcaseFrameLabel": { "type": "string" },
+    "showcaseFrameMeta": { "type": "string" },
+    "showcaseImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "showcaseImageUrl": { "type": "string" },
+    "showcaseSpec1Title": { "type": "string" },
+    "showcaseSpec1Desc": { "type": "string" },
+    "showcaseSpec2Title": { "type": "string" },
+    "showcaseSpec2Desc": { "type": "string" }
+  }
+}

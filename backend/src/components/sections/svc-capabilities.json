@@ -23,6 +23,22 @@
       "type": "component",
       "repeatable": true,
       "component": "service.capability-item"
-    }
+    },
+    "collagePrimaryImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "collagePrimaryImageUrl": { "type": "string" },
+    "collagePrimaryLabel": { "type": "string" },
+    "collagePrimaryTag": { "type": "string" },
+    "collageSecondaryImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "collageSecondaryImageUrl": { "type": "string" },
+    "collagePlaqueLabel": { "type": "string" },
+    "collagePlaqueText": { "type": "text" }
   }
 }

@@ -122,7 +122,10 @@
         "sections.migration-results",
         "sections.comparison-table",
         "sections.migration-stats",
-        "sections.what-we-migrate"
+        "sections.what-we-migrate",
+        "sections.industry-highlights",
+        "sections.industry-portfolio",
+        "sections.industry-packages"
       ]
     }
   }

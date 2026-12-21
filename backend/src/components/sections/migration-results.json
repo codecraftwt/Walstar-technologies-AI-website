@@ -24,7 +24,9 @@
       "type": "string"
     },
     "highlights": {
-      "type": "json"
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item"
     },
     "metrics": {
       "type": "component",
