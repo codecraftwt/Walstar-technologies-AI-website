@@ -180,10 +180,20 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
 
     // Never modify or overwrite pages that already exist in Strapi.
     if (!existing) {
-      await pageDoc.create({
-        data: item as never,
-        status: 'published',
-      });
+      try {
+        await pageDoc.create({
+          data: item as never,
+          status: 'published',
+        });
+        if (process.env.FORCE_SEED_SYNC === 'true') {
+          strapi.log.info(`[SEED SYNC] Created page "${item.slug}"`);
+        }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const wrapped = new Error(`[page:create "${item.slug}"] ${msg}`);
+        if (err instanceof Error && err.stack) wrapped.stack = `${wrapped.message}\n${err.stack}`;
+        throw wrapped;
+      }
       continue;
     }
 
@@ -268,18 +278,25 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
     const forceSync = process.env.FORCE_SEED_SYNC === 'true';
 
     if (existingSections.length === 0 || forceSync) {
-      await pageDoc.update({
-        documentId: existing.documentId,
-        data: {
-          title: item.title,
-          isHomepage: item.isHomepage,
-          pageType: item.pageType,
-          order: item.order,
-          seo: item.seo,
-          sections: preserveSectionMedia(item.sections ?? [], existingSections),
-        } as never,
-        status: 'published',
-      });
+      try {
+        await pageDoc.update({
+          documentId: existing.documentId,
+          data: {
+            title: item.title,
+            isHomepage: item.isHomepage,
+            pageType: item.pageType,
+            order: item.order,
+            seo: item.seo,
+            sections: preserveSectionMedia(item.sections ?? [], existingSections),
+          } as never,
+          status: 'published',
+        });
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        const wrapped = new Error(`[page:update "${item.slug}"] ${msg}`);
+        if (err instanceof Error && err.stack) wrapped.stack = `${wrapped.message}\n${err.stack}`;
+        throw wrapped;
+      }
       if (forceSync) {
         strapi.log.info(`[SEED SYNC] Synced page "${item.slug}"`);
       }
@@ -843,7 +860,7 @@ export default {
       strapi.log.error(
         `[SEED SYNC] Bootstrap seed failed: ${
           error instanceof Error ? error.message : String(error)
-        }${details ? ` | details: ${JSON.stringify(details)}` : ''}`
+        }${details ? ` | details: ${JSON.stringify(details)}` : ''}${error instanceof Error && error.stack ? `\n${error.stack.split('\n').slice(0, 12).join('\n')}` : ''}`
       );
     }
 
