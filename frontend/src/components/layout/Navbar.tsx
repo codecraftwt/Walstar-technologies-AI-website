@@ -14,6 +14,7 @@ import {
 import { createPortal } from 'react-dom';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { resolveCmsRoute } from '@/lib/cms-routes';
+import { ALL_INDUSTRIES } from '@/components/industries/IndustryGrid';
 import { DEFAULT_PRODUCTS } from '@/lib/default-landing';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { NavItem, NavbarData, ProductItem, SubNavItem, ServiceItem } from '@/types/strapi';
@@ -381,11 +382,28 @@ function MegaPanel({
   const [hovered, setHovered] = useState<number | null>(null);
 
   // Reset the preview whenever the panel closes
+  const [activeTab, setActiveTab] = useState<MegaTabKey>('services');
+  const isWhatWeDo = label.trim().toLowerCase() === 'what we do';
+
+  const tabs: { key: MegaTabKey; label: string; items: (SubNavItem & WithFeatured)[] }[] = [
+    { key: 'services', label: 'SERVICES', items: subItems },
+    { key: 'products', label: 'PRODUCTS', items: productsToSubNavItems(undefined) },
+    { key: 'industries', label: 'INDUSTRIES', items: industriesToSubNavItems() },
+    { key: 'migration', label: 'PLATFORM MIGRATION', items: MIGRATION_SUB_ITEMS },
+  ];
+
+  const activeItems = isWhatWeDo
+    ? tabs.find((t) => t.key === activeTab)?.items ?? subItems
+    : subItems;
+  const activeTabLabel = isWhatWeDo
+    ? tabs.find((t) => t.key === activeTab)?.label ?? label
+    : label;
+
   useEffect(() => {
     if (!isOpen) setHovered(null);
   }, [isOpen]);
 
-  const hoveredSub = hovered !== null ? subItems[hovered] : null;
+  const hoveredSub = hovered !== null ? activeItems[hovered] : activeItems[0] ?? null;
   const hoveredImage = hoveredSub
     ? getStrapiMediaUrl((hoveredSub as WithFeatured).featuredImage?.url)
     : null;
@@ -435,19 +453,45 @@ function MegaPanel({
             className="grid gap-5 p-5 lg:grid-cols-[minmax(0,1fr)_300px] lg:p-6"
             style={{ maxHeight: `calc(100vh - ${top + 28}px)` }}
           >
-            {/* ---------- LEFT: heading + link list ---------- */}
+            {/* ---------- LEFT: tabs (for What We Do) or heading + link list ---------- */}
             <div className="min-w-0 overflow-y-auto pr-1 [scrollbar-color:rgba(255,255,255,0.2)_transparent] [scrollbar-width:thin]">
-              <p className="mb-3 px-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white/55">
-                {label}
-              </p>
+              {isWhatWeDo ? (
+                <div className="mb-4 inline-flex flex-wrap items-center gap-1.5 rounded-full border border-white/10 bg-[#05081f]/70 p-1.5">
+                  {tabs.map((tab) => {
+                    const selected = activeTab === tab.key;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(tab.key);
+                          setHovered(0);
+                        }}
+                        className={cx(
+                          'rounded-full px-4 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors',
+                          selected
+                            ? 'bg-[#e96d01] text-white shadow-sm'
+                            : 'text-[#63a9ff] hover:text-white'
+                        )}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="mb-3 px-3 text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-white/55">
+                  {label}
+                </p>
+              )}
 
               <div
                 className={cx(
                   'grid content-start gap-x-2 gap-y-0.5',
-                  twoCols ? 'grid-cols-2' : 'grid-cols-1'
+                  twoCols || isWhatWeDo ? 'grid-cols-2' : 'grid-cols-1'
                 )}
               >
-                {subItems.map((sub, i) => {
+                {activeItems.map((sub, i) => {
                   const subHref = resolveRoute(sub.route, sub.page);
                   const subActive = isRouteActive(pathname, subHref);
 
@@ -538,8 +582,8 @@ function MegaPanel({
               />
 
               <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 p-5">
-                <span className="text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-[#ffb48a]">
-                  {label}
+                <span className="inline-flex w-fit rounded-full border border-white/20 bg-white/10 px-3 py-0.5 text-[0.68rem] font-medium capitalize text-[#ffb48a] backdrop-blur-sm">
+                  {activeTabLabel.toLowerCase()}
                 </span>
                 <span className="text-lg font-semibold leading-snug text-white">
                   {card.title}
@@ -549,7 +593,7 @@ function MegaPanel({
                     {card.description}
                   </span>
                 ) : null}
-                <span className="mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-white transition-transform group-hover/card:translate-x-0.5">
+                <span className="mt-2 inline-flex items-center gap-1.5 border-t border-[#e96d01]/70 pt-2.5 text-sm font-medium text-white transition-transform group-hover/card:translate-x-0.5">
                   Explore <ArrowRightIcon size={14} />
                 </span>
               </div>
@@ -560,6 +604,57 @@ function MegaPanel({
     </div>
   );
 }
+
+const MIGRATION_SUB_ITEMS: (SubNavItem & WithFeatured)[] = [
+  {
+    label: 'Drupal to WordPress',
+    description: 'Zero-downtime, SEO-safe Drupal to WordPress migration.',
+    route: '/drupal-to-wordpress',
+    openInNewTab: false,
+  },
+  {
+    label: 'Joomla to WordPress',
+    description: 'Migrate Joomla sites to WordPress without losing rankings.',
+    route: '/joomla-to-wordpress',
+    openInNewTab: false,
+  },
+  {
+    label: 'HubSpot to WordPress',
+    description: 'Upgrade your HubSpot CMS website to WordPress.',
+    route: '/hubspot-to-wordpress',
+    openInNewTab: false,
+  },
+  {
+    label: 'Squarespace to WordPress',
+    description: 'Move from Squarespace to WordPress for better control.',
+    route: '/squarespace-to-wordpress',
+    openInNewTab: false,
+  },
+  {
+    label: 'Magento to Shopify',
+    description: 'Migrate your Magento store to Shopify without data loss.',
+    route: '/magento-to-shopify',
+    openInNewTab: false,
+  },
+  {
+    label: 'BigCommerce to Shopify',
+    description: 'Seamless BigCommerce to Shopify store migration.',
+    route: '/bigcommerce-to-shopify',
+    openInNewTab: false,
+  },
+];
+
+function industriesToSubNavItems(): (SubNavItem & WithFeatured)[] {
+  return ALL_INDUSTRIES.map((ind) => ({
+    label: ind.name,
+    description: ind.description,
+    route: ind.href,
+    openInNewTab: false,
+    featuredImage: ind.imageUrl ? { url: ind.imageUrl, alternativeText: ind.name } : null,
+  }));
+}
+
+type MegaTabKey = 'services' | 'products' | 'industries' | 'migration';
 
 /* =====================================================================
  * NAVBAR
@@ -819,7 +914,9 @@ export function Navbar({
           {(data.items ?? []).map((item, idx) => {
             const itemKey = `${item.label}-${item.id ?? idx}`;
             const itemHref = resolveRoute(item.route, item.page);
-            const isServicesItem = item.label?.trim().toLowerCase() === 'services';
+            const isServicesItem =
+              item.label?.trim().toLowerCase() === 'services' ||
+              item.label?.trim().toLowerCase() === 'what we do';
             const isProductsItem = item.label?.trim().toLowerCase() === 'products';
             const subItems = isServicesItem && services?.length
               ? servicesToSubNavItems(services)
@@ -1019,7 +1116,9 @@ export function Navbar({
           ? createPortal(
               <>
                 {(data.items ?? []).map((item, idx) => {
-                  const isServicesItem = item.label?.trim().toLowerCase() === 'services';
+                  const isServicesItem =
+              item.label?.trim().toLowerCase() === 'services' ||
+              item.label?.trim().toLowerCase() === 'what we do';
                   const isProductsItem = item.label?.trim().toLowerCase() === 'products';
                   const subItems = isServicesItem && services?.length
                     ? servicesToSubNavItems(services)
@@ -1160,7 +1259,9 @@ export function Navbar({
                       {(data.items ?? []).map((item, idx) => {
                         const itemKey = `${item.label}-${item.id ?? idx}`;
                         const itemHref = resolveRoute(item.route, item.page);
-                        const isServicesItem = item.label?.trim().toLowerCase() === 'services';
+                        const isServicesItem =
+              item.label?.trim().toLowerCase() === 'services' ||
+              item.label?.trim().toLowerCase() === 'what we do';
                         const isProductsItem = item.label?.trim().toLowerCase() === 'products';
                         const subItems = isServicesItem && services?.length
                           ? servicesToSubNavItems(services)

@@ -2752,7 +2752,7 @@ export const DEFAULT_NAVBAR: NavbarData = {
       subItems: [],
     },
     {
-      label: 'Services',
+      label: 'What We Do',
       route: '/services',
       hasDropdown: true,
       isHighlighted: false,
