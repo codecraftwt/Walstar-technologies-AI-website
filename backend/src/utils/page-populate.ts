@@ -277,7 +277,11 @@ export const PAGE_POPULATE = {
         populate: ['stats'],
       },
       'sections.what-we-migrate': {
-        populate: ['items'],
+        populate: {
+          items: {
+            populate: ['iconImage'],
+          },
+        },
       },
     },
   },

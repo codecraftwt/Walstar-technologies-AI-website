@@ -5,17 +5,17 @@ import { DetailShell } from '@/components/common/DetailShell';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
-import { AiScreen } from '@/screens/ai/AiScreen';
-import { AmazonEbcScreen } from '@/screens/amazon-ebc/AmazonEbcScreen';
-import { CloudDevopsScreen } from '@/screens/cloud-devops/CloudDevopsScreen';
-import { CustomSoftwareScreen } from '@/screens/custom-software/CustomSoftwareScreen';
-import { CybersecurityScreen } from '@/screens/cybersecurity/CybersecurityScreen';
-import { DigitalMarketingScreen } from '@/screens/digital-marketing/DigitalMarketingScreen';
-import { EcommerceScreen } from '@/screens/ecommerce/EcommerceScreen';
-import { MobileScreen } from '@/screens/mobile/MobileScreen';
-import { UIUXScreen } from '@/screens/ui-ux/UIUXScreen';
-import { WebSaasScreen } from '@/screens/web-saas/WebSaasScreen';
-import { WhiteLabelScreen } from '@/screens/white-label/WhiteLabelScreen';
+import { AiScreen } from '@/screens/services/ai/AiScreen';
+import { AmazonEbcScreen } from '@/screens/services/amazon-ebc/AmazonEbcScreen';
+import { CloudDevopsScreen } from '@/screens/services/cloud-devops/CloudDevopsScreen';
+import { CustomSoftwareScreen } from '@/screens/services/custom-software/CustomSoftwareScreen';
+import { CybersecurityScreen } from '@/screens/services/cybersecurity/CybersecurityScreen';
+import { DigitalMarketingScreen } from '@/screens/services/digital-marketing/DigitalMarketingScreen';
+import { EcommerceScreen } from '@/screens/services/ecommerce/EcommerceScreen';
+import { MobileScreen } from '@/screens/services/mobile/MobileScreen';
+import { UIUXScreen } from '@/screens/services/ui-ux/UIUXScreen';
+import { WebSaasScreen } from '@/screens/services/web-saas/WebSaasScreen';
+import { WhiteLabelScreen } from '@/screens/services/white-label/WhiteLabelScreen';
 import {
   CANONICAL_SERVICE_PAGE_SLUGS,
   resolveCanonicalServiceSlug,

@@ -3,7 +3,8 @@ import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { HospitalityTravelScreen } from '@/screens/industries/HospitalityTravelScreen';
-import { getLandingData } from '@/lib/strapi';
+import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
+import type { HeroSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
   title: 'Walstar Technologies | Hospitality & Travel Web Solutions',
@@ -13,7 +14,14 @@ export const metadata: Metadata = {
 
 async function HospitalityTravelContent() {
   await connection();
-  const { data } = await getLandingData();
+  const [{ data }, pageRes] = await Promise.all([
+    getLandingData(),
+    getResolvedPageBySlug('hospitality-and-travel-web-solution'),
+  ]);
+  const sections = pageRes.data?.page?.sections ?? [];
+  const heroFromStrapi = sections.find(
+    (s): s is HeroSection => s.__component === 'sections.hero'
+  );
   return (
     <HospitalityTravelScreen
       siteSetting={data.siteSetting}
@@ -21,6 +29,7 @@ async function HospitalityTravelContent() {
       services={data.services}
       products={data.products}
       footer={data.footer}
+      heroSection={heroFromStrapi ?? null}
     />
   );
 }

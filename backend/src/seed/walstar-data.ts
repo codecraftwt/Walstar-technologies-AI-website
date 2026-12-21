@@ -12006,6 +12006,50 @@ export const INITIAL_PAGES = [
         "secondaryCtaHref": "#work"
       }
     ]
+  },
+  {
+    "title": "Healthcare Websites for Doctors & Hospitals",
+    "slug": "doctors-and-hospitals-websites",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Healthcare Websites for Doctors & Hospitals",
+    "seoDescription": "We design and build secure, fast websites for doctors, clinics and hospitals, with online booking, SEO and WhatsApp built in.",
+    "sections": [
+      {
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "Healthcare & Medical",
+        "headlinePrefix": "Build Patient Trust & Grow",
+        "headlineSerif": "Clinic Bookings",
+        "headlineSuffix": "With a Modern Medical Website",
+        "description": "Custom-built websites for doctors, clinics, and hospitals designed to attract patients, simplify appointment scheduling, and establish clinical credibility.",
+        "primaryCtaLabel": "Speak With Our Team",
+        "primaryCtaHref": "#contact",
+        "secondaryCtaLabel": "View Portfolio",
+        "secondaryCtaHref": "#work"
+      }
+    ]
+  },
+  {
+    "title": "Hospitality & Travel Web Solutions",
+    "slug": "hospitality-and-travel-web-solution",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Hospitality & Travel Web Solutions",
+    "seoDescription": "Attract more travelers, showcase your destinations, and grow your travel business with modern, fast, and conversion-focused travel websites.",
+    "sections": [
+      {
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "Hospitality & Travel",
+        "headlinePrefix": "Increase Bookings & Build",
+        "headlineSerif": "Traveler Trust",
+        "headlineSuffix": "With a Modern Travel Website",
+        "description": "Attract more travelers, showcase your destinations, and grow your travel business with modern, fast, and conversion-focused travel websites.",
+        "primaryCtaLabel": "Speak With Our Team",
+        "primaryCtaHref": "#contact",
+        "secondaryCtaLabel": "View Portfolio",
+        "secondaryCtaHref": "#work"
+      }
+    ]
   }
 ];
 
@@ -12038,6 +12082,26 @@ export const INITIAL_NAVBAR = {
       isHighlighted: false,
       openInNewTab: false,
       subItems: [],
+    },
+    {
+      label: 'Industries',
+      route: '/all-industries',
+      hasDropdown: true,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [
+        { label: 'Healthcare & Medical', description: 'Doctors, clinics & hospitals', route: '/industries/doctors-and-hospitals-websites', openInNewTab: false },
+        { label: 'eCommerce & Retail', description: 'Online stores & retail brands', route: '/industries/ecommerce-retail', openInNewTab: false },
+        { label: 'Hospitality & Travel', description: 'Hotels, resorts & tour operators', route: '/industries/hospitality-and-travel-web-solution', openInNewTab: false },
+        { label: 'Fashion & Apparel', description: 'Lookbooks & D2C storefronts', route: '/industries/shopify-websites-for-fashion-and-clothing-brands', openInNewTab: false },
+        { label: 'Logistics & Transportation', description: 'Fleet, freight & supply chain', route: '/industries/logistic-and-transportation', openInNewTab: false },
+        { label: 'Education & E-Learning', description: 'Schools, EdTech & courses', route: '/industries/education-web-solution', openInNewTab: false },
+        { label: 'Real Estate & Property', description: 'Developers, brokers & listings', route: '/industries/real-estate', openInNewTab: false },
+        { label: 'SaaS & Technology', description: 'Software & AI products', route: '/industries/saas-technology', openInNewTab: false },
+        { label: 'Manufacturing & Industrial', description: 'B2B catalogs & RFQ portals', route: '/industries/manufacturing-industry', openInNewTab: false },
+        { label: 'Finance & Business Services', description: 'Advisory, accounting & FinTech', route: '/industries/finance-business-services', openInNewTab: false },
+        { label: 'Legal Services', description: 'Law firms & attorneys', route: '/industries/legal-web-solutions', openInNewTab: false },
+      ],
     },
     {
       label: 'Case Studies',
