@@ -359,6 +359,7 @@ function MegaPanel({
   isOpen,
   top,
   featured,
+  products,
   onEnter,
   onLeave,
   onBlurOut,
@@ -373,6 +374,7 @@ function MegaPanel({
   isOpen: boolean;
   top: number;
   featured: MegaFeatured;
+  products?: ProductItem[];
   onEnter: () => void;
   onLeave: () => void;
   onBlurOut: (e: React.FocusEvent<HTMLDivElement>) => void;
@@ -383,11 +385,13 @@ function MegaPanel({
 
   // Reset the preview whenever the panel closes
   const [activeTab, setActiveTab] = useState<MegaTabKey>('services');
-  const isWhatWeDo = label.trim().toLowerCase() === 'what we do';
+  const isWhatWeDo =
+    label.trim().toLowerCase() === 'what we do' ||
+    label.trim().toLowerCase() === 'services';
 
   const tabs: { key: MegaTabKey; label: string; items: (SubNavItem & WithFeatured)[] }[] = [
     { key: 'services', label: 'SERVICES', items: subItems },
-    { key: 'products', label: 'PRODUCTS', items: productsToSubNavItems(undefined) },
+    { key: 'products', label: 'PRODUCTS', items: productsToSubNavItems(products) },
     { key: 'industries', label: 'INDUSTRIES', items: industriesToSubNavItems() },
     { key: 'migration', label: 'PLATFORM MIGRATION', items: MIGRATION_SUB_ITEMS },
   ];
@@ -517,7 +521,7 @@ function MegaPanel({
                       <SubItemIcon
                         sub={sub}
                         active={subActive}
-                        darkBg={label.trim().toLowerCase() === 'products'}
+                        darkBg={activeTab === 'products' || label.trim().toLowerCase() === 'products'}
                       />
 
                       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -911,12 +915,18 @@ export function Navbar({
 
         {/* ---------- Desktop items ---------- */}
         <ul className="m-0 hidden list-none items-center gap-1 p-0 min-[1025px]:flex lg:gap-2 xl:gap-5">
-          {(data.items ?? []).map((item, idx) => {
+          {(data.items ?? [])
+            .filter((item) => {
+              const lbl = item.label?.trim().toLowerCase();
+              return lbl !== 'products' && lbl !== 'industries';
+            })
+            .map((item, idx) => {
             const itemKey = `${item.label}-${item.id ?? idx}`;
             const itemHref = resolveRoute(item.route, item.page);
             const isServicesItem =
               item.label?.trim().toLowerCase() === 'services' ||
               item.label?.trim().toLowerCase() === 'what we do';
+            const displayLabel = isServicesItem ? 'What We Do' : item.label;
             const isProductsItem = item.label?.trim().toLowerCase() === 'products';
             const subItems = isServicesItem && services?.length
               ? servicesToSubNavItems(services)
@@ -969,7 +979,7 @@ export function Navbar({
                     )}
                     onClick={() => setOpenDropdownKey(null)}
                   >
-                    {item.label}
+                    {displayLabel}
                   </Link>
                   {hasDropdown ? (
                     <button
@@ -1153,6 +1163,7 @@ export function Navbar({
                       triggerId={triggerId}
                       label={item.label}
                       subItems={subItems}
+                      products={products}
                       pathname={pathname}
                       isOpen={openDropdownKey === itemKey}
                       top={navBottom}
