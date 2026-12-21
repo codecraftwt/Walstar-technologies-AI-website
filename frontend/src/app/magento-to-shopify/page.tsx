@@ -7,7 +7,6 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { CapabilitiesBlock } from '@/components/home/CapabilitiesSection';
 import { FaqSection } from '@/components/home/FaqSection';
-import { PartnerStripBlock } from '@/components/home/PartnerStripBlock';
 import { WalstarFooter } from '@/components/layout';
 import { ComparisonTableblock, type ComparisonTableRow } from '@/components/migration/ComparisonTableblock';
 import { MigrationAudit } from '@/components/migration/MigrationAudit';
@@ -33,7 +32,7 @@ import type {
 export const metadata: Metadata = {
   title: 'Magento to Shopify Migration | Walstar Technologies',
   description:
-    'Get a Secure, SEO-Safe, and Zero-Downtime Magento to Shopify Migration Handled by Experienced eCommerce Experts.',
+    'Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts.',
 };
 
 const MIGRATION_FEATURES: MigrationFeatureItem[] = [
@@ -66,7 +65,7 @@ const MIGRATION_FEATURES: MigrationFeatureItem[] = [
     ),
   },
   {
-    label: 'Faster Storefront Checkout',
+    label: 'Faster Store Performance',
     icon: (
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M3 24a13 13 0 0 1 19-12M26 16c2 2 3 5 3 8" />
@@ -80,12 +79,12 @@ const PARTNER_STRIP_SECTION: PartnerStripSection = {
   id: 1,
   __component: 'sections.partner-strip',
   logos: [
-    { id: 1, name: 'BigCommerce' },
-    { id: 2, name: 'Shopify' },
+    { id: 1, name: 'Shopify' },
+    { id: 2, name: 'BigCommerce' },
     { id: 3, name: 'Blacksmith' },
-    { id: 4, name: 'Razorpay' },
+    { id: 4, name: 'Zoho Partners' },
     { id: 5, name: 'Certified' },
-    { id: 6, name: 'Clutch' },
+    { id: 6, name: 'Razorpay' },
   ],
 };
 
@@ -96,60 +95,60 @@ const HERO_SECTION: HeroSection = {
   chip: 'Migration Services',
   headlinePrefix: 'Magento to Shopify Migration',
   description:
-    'Seamless, SEO-safe, and zero-downtime migration from Magento to Shopify handled by experienced eCommerce engineers.',
+    'Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts.',
 };
 
 const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
   id: 1,
   __component: 'sections.svc-capabilities',
   pill: 'CHALLENGES',
-  headingPrefix: 'Why Brands',
+  headingPrefix: 'Why Businesses',
   headingSerif: 'Leave Magento',
   description:
-    'Helping eCommerce brands migrate from Magento to Shopify with minimal downtime and complete Data Security.',
+    'Helping businesses migrate from Magento to Shopify with minimal downtime and complete Data Security.',
   gridColumns: 'cols_3',
   showCardCta: false,
   capabilityItems: [
     {
       id: 1,
-      title: 'High Maintenance & Server Costs',
+      title: 'Performance & Speed Challenges',
       description:
-        'Magento requires dedicated server infrastructure, security patches, and specialized developers, driving up total cost of ownership.',
-      icon: 'wallet',
-    },
-    {
-      id: 2,
-      title: 'Complex Upgrades & Patching',
-      description:
-        'Major Magento version upgrades and extension conflicts often cause downtime and require costly re-engineering.',
-      icon: 'settings',
-    },
-    {
-      id: 3,
-      title: 'Slow Checkout & Performance',
-      description:
-        'Heavy Magento storefronts can struggle with Core Web Vitals and mobile checkout conversion compared to Shopify’s optimized checkout.',
+        'Large Magento stores may require extensive optimization and infrastructure management to maintain fast loading speeds and stable performance.',
       icon: 'search',
     },
     {
-      id: 4,
-      title: 'Developer Dependency for Merchandising',
+      id: 2,
+      title: 'Expensive Maintenance Costs',
       description:
-        'Marketing and merchandising teams often rely on developers for landing pages, promotions, and catalog updates.',
+        'Magento development, hosting, security updates, and extension maintenance can significantly increase long-term ecommerce operational costs.',
+      icon: 'wallet',
+    },
+    {
+      id: 3,
+      title: 'Complicated Upgrade Process',
+      description:
+        'Magento version upgrades and extension compatibility issues can create redevelopment challenges, downtime risks, and additional maintenance overhead.',
+      icon: 'settings',
+    },
+    {
+      id: 4,
+      title: 'Complex Store Management',
+      description:
+        'Managing Magento stores often requires ongoing technical expertise, server management, and developer support, making daily operations more complex for growing businesses.',
       icon: 'megaphone',
     },
     {
       id: 5,
-      title: 'Security & PCI Compliance Overhead',
+      title: 'Scalability & Operational Complexity',
       description:
-        'Self-hosted Magento stores carry ongoing PCI compliance, security patching, and server monitoring responsibilities.',
+        'As product catalogs, integrations, and traffic grow, Magento stores can become more resource-intensive to manage and scale efficiently.',
       icon: 'layers',
     },
     {
       id: 6,
-      title: 'Scaling During Peak Traffic',
+      title: 'Limited Operational Simplicity',
       description:
-        'Flash sales and seasonal spikes require manual server scaling on Magento, whereas Shopify scales automatically.',
+        'Magento’s technical complexity can slow down everyday store management tasks for marketing, sales, and operations teams.',
       icon: 'headphones',
     },
   ],
@@ -158,43 +157,43 @@ const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
 const PROCESS_BENEFITS_SECTION: SvcBenefitsSection = {
   id: 1,
   __component: 'sections.svc-benefits',
-  pill: 'OUR PROCESS',
+  pill: 'Our Process',
   headingPrefix: 'Migrate from',
   headingSerif: 'Magento to Shopify',
   benefitItems: [
     {
       id: 1,
-      title: 'Discovery & store audit',
+      title: '1. Discovery & Migration Assessment',
       description:
-        'We audit your Magento catalog, SKUs, customer accounts, order history, custom extensions, and SEO URLs to build a zero-risk migration plan.',
+        'We analyze your existing Magento store architecture including products, customer data, integrations, custom features, SEO structure, and operational workflows.\n\n• Complete Magento store audit\n• Product catalog & category structure review\n• Customer and order database assessment\n• Third-party integrations evaluation\n• SEO & URL mapping audit\n• Migration risk assessment & planning\n• Delivery roadmap with timeline estimation',
       icon: 'search',
     },
     {
       id: 2,
-      title: 'Shopify architecture & theme setup',
+      title: '2. Shopify Store Architecture Planning',
       description:
-        'We design your Shopify storefront, configure collections, metafields, and payment gateways, and map Magento extensions to Shopify apps.',
+        'We structure your Shopify store around your ecommerce workflows, customer experience, and operational goals. Magento product structures, categories, attributes, and customer data are carefully rebuilt within Shopify’s ecosystem to create a scalable and easy-to-manage storefront.\n\n• Product catalog and collection architecture planning\n• Shopify product variants and attribute mapping\n• Navigation structure and customer journey optimization\n• Shopify theme architecture and storefront strategy\n• Shopify hosting, scalability, and performance recommendations',
       icon: 'layers',
     },
     {
       id: 3,
-      title: 'Catalog, customer & order migration',
+      title: '3. Structured Ecommerce Data Migration',
       description:
-        'We securely migrate products, variants, images, customer records, and historical orders with automated validation and 301 redirects.',
+        'Every product, customer record, order, and media asset is migrated with precision — not through unreliable bulk imports. Automated migration scripts handle scale efficiently, while every product detail, image, customer account, and SEO element is validated against the original Magento store before launch.\n\n• Product-level data verification and validation reports\n• Product image migration with duplicate asset cleanup\n• Customer, order, and collection relationship mapping\n• Complete redirect mapping for existing Magento URLs\n• SEO metadata preservation and structured data migration',
       icon: 'database',
     },
     {
       id: 4,
-      title: 'Checkout, ERP & QA testing',
+      title: '4. Shopify Integration Setup & Quality Assurance',
       description:
-        'We test checkout flows, tax/shipping rules, ERP/CRM integrations, and mobile performance before switching DNS.',
+        'Every ecommerce integration — payment gateways, shipping providers, CRM systems, analytics tools, marketing automation, and third-party apps — is carefully rebuilt and tested inside Shopify. Your internal team validates real operational workflows before the new store goes live.\n\n• End-to-end Shopify integration testing reports\n• Store performance benchmarking against your current Magento setup\n• Checkout, cart, and customer workflow validation\n• App compatibility and third-party service testing\n• Security, compliance, and mobile responsiveness review',
       icon: 'shield',
     },
     {
       id: 5,
-      title: 'Launch & post-migration support',
+      title: '5. Shopify Store Launch & Post-Migration Support',
       description:
-        'We execute a zero-downtime launch with delta data sync, live monitoring, 30 days of dedicated support, and team onboarding.',
+        'Your new Shopify store is launched alongside your live Magento environment to minimize disruption and ensure a smooth transition. Launch includes rollback protection, active monitoring, and dedicated post-launch support to keep your ecommerce operations running without interruption.\n\n• Zero-downtime Shopify deployment with rollback readiness\n• Post-launch monitoring and store performance optimization\n• Checkout, payment, and order workflow validation\n• Complete Shopify store documentation handoff\n• Dedicated post-migration support',
       icon: 'rocket',
     },
   ],
@@ -202,82 +201,80 @@ const PROCESS_BENEFITS_SECTION: SvcBenefitsSection = {
 
 const COMPARISON_CARDS: MigrationComparisonCard[] = [
   {
-    id: 'seo-redirects',
+    id: 'seo-stability',
     problemIcon: 'database',
-    problemTitle: 'URL & SEO Equity Loss',
+    problemTitle: 'SEO Stability',
     problemDescription:
-      'Magento and Shopify use different URL structures for products and collections. Without proper redirects, organic traffic drops.',
+      'Years of organic rankings can disappear without proper redirect planning and URL mapping.',
     solutionIcon: 'shield',
     solutionTitle: 'How We Protect SEO Performance',
     solutionDescription:
-      'We map every Magento product, category, and CMS URL to Shopify with automated 301 redirects and pre-launch crawl verification.',
+      'We map every important URL, preserve metadata, test redirects, and perform full SEO validation before the final launch.',
   },
   {
-    id: 'data-accuracy',
+    id: 'product-data-accuracy',
     problemIcon: 'content',
-    problemTitle: 'Complex Catalog & Order Data',
+    problemTitle: 'Product & Data Accuracy',
     problemDescription:
-      'Configurable products, custom attributes, and years of order history can break if migrated with generic scripts.',
+      'Magento stores often contain complex product structures, attributes, and customer records that can break during migration.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Protect Data Accuracy',
+    solutionTitle: 'How We Protect Data Integrity',
     solutionDescription:
-      'We map every SKU, variant, metafield, and customer record cleanly and run delta syncs right before cutover.',
+      'We validate products, variants, collections, customer records, and order history against the original Magento source before launch.',
   },
   {
-    id: 'team-efficiency',
+    id: 'operational-simplicity',
     problemIcon: 'team',
-    problemTitle: 'Merchandising Speed',
+    problemTitle: 'Operational Simplicity',
     problemDescription:
-      'Your team shouldn’t need a developer just to launch a seasonal campaign or update product collections.',
+      'Magento often requires ongoing developer support for updates and management.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Empower Your Team',
+    solutionTitle: 'How We Simplify Store Management',
     solutionDescription:
-      'We configure Shopify Online Store 2.0 sections and provide live team training plus 30 days of Hypercare support.',
+      'Shopify provides an easy-to-manage admin interface that allows your team to manage products, orders, and content without technical dependency.',
   },
 ];
 
 const COMPARISON_TABLE_ROWS: ComparisonTableRow[] = [
   {
-    feature: 'Infrastructure & Hosting',
-    leftValue:
-      'Requires managing servers, CDNs, security patches, and scaling for traffic spikes.',
-    rightValue:
-      'Fully hosted, globally distributed Shopify infrastructure with 99.99% uptime.',
+    feature: 'Store Management',
+    leftValue: 'Managing products, updates, and configurations often requires technical expertise.',
+    rightValue: 'Shopify provides a simple and user-friendly dashboard for easy store management.',
   },
   {
-    feature: 'Maintenance Cost',
-    leftValue:
-      'High ongoing developer costs for patches, extension conflicts, and upgrades.',
-    rightValue:
-      'Predictable monthly pricing with zero server maintenance overhead.',
+    feature: 'Maintenance & Hosting',
+    leftValue: 'Magento requires ongoing server management, maintenance, and security monitoring.',
+    rightValue: 'Shopify offers fully managed hosting, security, and automatic updates.',
   },
   {
-    feature: 'Checkout & Conversion',
-    leftValue:
-      'Custom checkout requires heavy development and ongoing PCI compliance.',
-    rightValue:
-      'World’s highest-converting one-page checkout with Shop Pay built in.',
+    feature: 'Performance & Speed',
+    leftValue: 'Website speed optimization can require additional development and server resources.',
+    rightValue: 'Shopify delivers fast-loading storefronts with optimized cloud infrastructure.',
+  },
+  {
+    feature: 'Design & Customization',
+    leftValue: 'Theme customization may involve complex coding and higher development costs.',
+    rightValue: 'Shopify offers flexible themes and drag-and-drop customization options.',
   },
   {
     feature: 'App & Integration Ecosystem',
-    leftValue:
-      'Complex extension installations that often conflict during updates.',
-    rightValue:
-      '8,000+ vetted Shopify apps with plug-and-play ERP, CRM, and marketing integrations.',
+    leftValue: 'Integrations and extensions can become expensive and difficult to maintain.',
+    rightValue: 'Shopify has a large app marketplace for seamless business integrations.',
   },
   {
-    feature: 'Storefront Management',
-    leftValue:
-      'Layout changes and campaign pages often require frontend developer support.',
-    rightValue:
-      'Drag-and-drop Online Store 2.0 sections empower your marketing team.',
+    feature: 'Scalability & Growth',
+    leftValue: 'Scaling Magento stores may require advanced infrastructure upgrades.',
+    rightValue: 'Shopify scales easily with growing business needs and traffic demands.',
   },
   {
     feature: 'Security & Compliance',
-    leftValue:
-      'Merchant is responsible for PCI compliance and timely security patching.',
-    rightValue:
-      'Level 1 PCI DSS compliant out of the box with automatic security updates.',
+    leftValue: 'Security patches and PCI compliance require manual management.',
+    rightValue: 'Shopify includes built-in security and PCI compliance support.',
+  },
+  {
+    feature: 'Cost Efficiency',
+    leftValue: 'Development, hosting, and maintenance costs can increase significantly over time.',
+    rightValue: 'Shopify reduces operational costs with simplified management and support.',
   },
 ];
 
@@ -285,37 +282,37 @@ const APPROACH_GRID_SECTION: SvcApproachGridSection = {
   id: 1,
   __component: 'sections.svc-approach-grid',
   pill: 'BENEFITS',
-  headingPrefix: 'The Enterprise',
-  headingSerif: 'Benefits of Shopify',
+  headingPrefix: 'The Business Benefits of',
+  headingSerif: 'Shopify',
   description:
-    'Lower your total cost of ownership, boost checkout conversion, and scale effortlessly.',
+    'Own the Platform, Shape the Roadmap, and Publish Content Without Relying on Developers.',
   cards: [
     {
       id: 1,
-      title: 'Zero Server Maintenance',
+      title: 'Fully Managed Ecommerce Platform',
       description:
-        'Eliminate hosting headaches, security patches, and infrastructure scaling—Shopify handles it all automatically.',
+        'No server management or hosting headaches. Shopify handles security, uptime, and platform reliability.',
       icon: 'key',
     },
     {
       id: 2,
-      title: 'Faster Merchandising',
+      title: 'Easier Store Management',
       description:
-        'Launch campaigns, landing pages, and promotions in minutes using Shopify Online Store 2.0.',
+        'Manage products, orders, discounts, pages, and inventory from one simple dashboard.',
       icon: 'edit',
     },
     {
       id: 3,
-      title: '8,000+ App Ecosystem',
+      title: 'Flexible App Ecosystem',
       description:
-        'Connect ERPs, 3PLs, subscriptions, loyalty programs, and marketing automation without custom extension conflicts.',
+        'Integrate marketing, CRM, shipping, analytics, and automation tools using Shopify’s extensive app marketplace.',
       icon: 'plug',
     },
     {
       id: 4,
-      title: 'Higher Checkout Conversion',
+      title: 'Better Conversion Experience',
       description:
-        'Leverage Shopify’s fast global CDN and Shop Pay to maximize mobile and desktop conversion rates.',
+        'Optimized checkout experience, fast mobile performance, and modern storefront capabilities help increase revenue.',
       icon: 'gauge',
     },
   ],
@@ -327,33 +324,32 @@ const FAQ_SECTION: Parameters<typeof FaqSection>[0]['section'] = {
   items: [
     {
       id: 1,
-      question: 'How long does Magento to Shopify migration take?',
-      answer:
-        'Most Magento to Shopify migrations take 3–6 weeks depending on catalog size, custom integrations, and storefront design requirements.',
+      question: '1. Do you provide custom Shopify development?',
+      answer: 'Yes, we develop fully customized Shopify stores based on your business requirements.',
     },
     {
       id: 2,
-      question: 'Will we lose our products, customers, or order history?',
+      question: '2. Can you redesign my existing Shopify store?',
       answer:
-        'No. We migrate all products, variants, categories/collections, customer accounts, and historical orders with full validation.',
+        'Yes. We can refresh your existing Shopify storefront with modern, fast-loading Online Store 2.0 sections tailored to your brand.',
     },
     {
       id: 3,
-      question: 'Will there be any downtime during migration?',
+      question: '3. Do you support Shopify app integrations?',
       answer:
-        'No. We build and test your Shopify store in parallel and perform a final delta sync before switching DNS so your store stays live.',
+        'Yes. We integrate payment gateways, shipping providers, ERP/CRM systems, and marketing automation apps cleanly.',
     },
     {
       id: 4,
-      question: 'Will my SEO rankings be affected after migration?',
+      question: '4. Is Shopify good for SEO?',
       answer:
-        'We preserve your metadata and implement comprehensive 301 redirects from Magento URLs to Shopify URLs to protect your search rankings.',
+        'Yes. With clean URL structures, metadata preservation, structured data, and 301 redirects, Shopify provides strong SEO performance.',
     },
     {
       id: 5,
-      question: 'Can you migrate custom Magento extensions and ERP integrations?',
+      question: '5. Do you provide ongoing Shopify support?',
       answer:
-        'Yes. We replace custom Magento modules with reliable Shopify apps or custom Shopify Functions/APIs and reconnect your ERP/CRM.',
+        'Yes. We offer dedicated post-migration support, performance monitoring, and ongoing store maintenance.',
     },
   ],
 };
@@ -393,25 +389,15 @@ async function MagentoToShopifyContent() {
           badgeText="Magento to Shopify Migration Service"
           title={
             <>
-              Migrate from Magento Store to
-              <br />
-              Shopify <em>without Losing SEO,
-              <br />
-              Data, or Rankings</em>
+              Migrate your <em>Magento Store to Shopify</em> without Data Loss. Scale Faster with Shopify.
             </>
           }
-          description={
-            <>
-              Get a Secure, SEO-Safe, and Zero-Downtime Magento to Shopify
-              <br />
-              Migration Handled by Experienced eCommerce Experts.
-            </>
-          }
+          description="Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts."
           features={MIGRATION_FEATURES}
           rightSlot={
             <MigrationEnquiryForm
               title="Magento To Shopify Migration"
-              submitLabel="Get free migration estimate"
+              submitLabel="Get Free Migration Estimate"
             />
           }
         />
@@ -422,16 +408,16 @@ async function MagentoToShopifyContent() {
           badgeText="Free Magento Migration Audit"
           title={
             <>
-              Let’s Get Started With a <em>Free Consultation</em>
+              Let’s Plan Your <em>Shopify Migration</em>
             </>
           }
-          description="Share your store details with us, and our experts will contact you to discuss the best Magento to Shopify migration strategy."
-          subtitle="Why Brands Trust Walstar for eCommerce Migration :"
+          description="Share your Magento store details with our migration experts. We’ll analyze your current setup and recommend the safest, most scalable migration strategy for your business."
+          subtitle="Why Businesses Trust Walstar for Website Migration"
           items={[
-            '500+ Projects Delivered',
-            '8+ Years eCommerce Development Experience',
+            '500+ Ecommerce Projects Delivered',
+            '8+ Years Ecommerce Development Experience',
             'SEO-Safe Migration Process',
-            'Dedicated Migration Expert',
+            'Dedicated Shopify Migration Experts',
             'Post-Migration Support Included',
           ]}
           ctaLabel="Request Free Magento Migration Audit"
@@ -448,32 +434,33 @@ async function MagentoToShopifyContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
-          badgeText="Don’t let a failed migration undermine it."
+          badgeText="Don’t Let a Failed Migration Undermine It."
           title={
             <>
-              Moving away from Magento is <em>the smart move.</em>
+              Moving Away from Magento is <em>the Smart Move.</em>
             </>
           }
-          intro="In nearly every Magento migration, the same three problems surface repeatedly. Here’s how we solve each one."
+          intro="In Most Magento Migrations, The Same Three Problems Appear Repeatedly. Here’s How We Solve Them."
           cards={COMPARISON_CARDS}
         />
 
         <MigrationResults
-          badgeText="Enterprise eCommerce brand migrates from"
+          badgeText="Enterprise Logistics Platform Migrates From"
           title={
             <>
-              Magento to Shopify with <em>major performance improvements</em>
+              Magento to Shopify with <em>Major Performance Improvements</em>
             </>
           }
-          quote="“We design the storefront around your merchandising workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”"
-          authorName="Brian Stark"
+          quote="“Moving from Magento to Shopify Plus helped us Simplify operations, Improve Performance, and Scale our Ecommerce Business Faster.”"
+          authorName="Walter M."
           authorRole="Client"
           highlights={[
-            '500+ Projects Delivered',
-            '8+ Years eCommerce Development Experience',
-            'SEO-Safe Migration Process',
-            'Dedicated Migration Expert',
-            'Post-Migration Support Included',
+            'Performance score improved from 52 to 95',
+            'Faster mobile shopping experience',
+            'Reduced maintenance and hosting costs',
+            'Improved checkout conversion rate',
+            'Existing SEO rankings successfully retained',
+            'Migration completed with zero order disruption',
           ]}
           metrics={[
             { label: 'Performance Score', source: 'PageSpeed Insights' },
@@ -481,11 +468,11 @@ async function MagentoToShopifyContent() {
           ]}
           beforeLabel="Before"
           beforePlatform="Magento"
-          beforeScore={48}
+          beforeScore={52}
           beforeStatus="✕ Failed"
           afterLabel="After"
           afterPlatform="Shopify"
-          afterScore={93}
+          afterScore={95}
           afterStatus="✓ Passed"
         />
 
@@ -493,7 +480,7 @@ async function MagentoToShopifyContent() {
           badgeText="Comparison"
           title={
             <>
-              Staying on Magento? <em>There’s a Better Alternative.</em>
+              Rebuilding on Magento again? <em>There’s a Better Alternative.</em>
             </>
           }
           intro="Compare the long-term value of staying on Magento vs moving to Shopify."
@@ -505,13 +492,13 @@ async function MagentoToShopifyContent() {
         <MigrationStats
           title={
             <>
-              Why Brands Trust us for <em>Store Migration</em>
+              Why Businesses Trust Us for <em>Website Migration</em>
             </>
           }
           stats={[
-            { value: '500+', label: 'Projects Delivered' },
-            { value: '8+', label: 'Years Of eCommerce Experience' },
-            { value: '460+', label: 'Happy Clients Worldwide' },
+            { value: '500+', label: 'Websites Delivered' },
+            { value: '8+', label: 'Years Of Web Development Experience' },
+            { value: '450+', label: 'Global Clients' },
             { value: '140+', label: 'IT Network' },
           ]}
         />
@@ -519,121 +506,24 @@ async function MagentoToShopifyContent() {
         <ApproachGridSection section={approachFromStrapi ?? APPROACH_GRID_SECTION} />
 
         <WhatWeMigrate
-          badgeText="What we migrate"
+          badgeText="What We Migrate"
           title={
             <>
-              What We Safely Migrate From <em>Magento to Shopify</em>
+              What We Safely Migrate from <em>Magento to Shopify</em>
             </>
           }
-          intro="Lower your maintenance costs and empower your team to scale faster on Shopify."
+          intro="We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable."
           items={[
-            {
-              label: 'Products & Variants',
-              background: '#f6f7fd',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M10 4h23l9 9v35H10zM33 4v9h9M16 12h11M16 19h20M16 25h20M16 31h20M16 37h20M16 42h13" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Images & Media Files',
-              background: '#fdfeff',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <rect x="11" y="6" width="37" height="31" rx="4" />
-                  <circle cx="21" cy="16" r="3" />
-                  <path d="M11 33l12-10 8 8 8-10 9 10M7 14l-3 1 6 28c1 3 2 4 5 3l28-6" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Collections & Menus',
-              background: '#ffefec',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="26" r="9" />
-                  <circle cx="7" cy="7" r="4" />
-                  <circle cx="43" cy="9" r="6" />
-                  <circle cx="9" cy="43" r="6" />
-                  <circle cx="45" cy="42" r="4" />
-                  <circle cx="26" cy="23" r="3" />
-                  <path d="M21 33c1-7 9-7 10 0M10 10l10 10M38 13l-6 7M20 33l-7 6M33 32l9 8M11 7h26M7 11l1 26M43 15l2 23M15 43l26-1" />
-                </svg>
-              ),
-            },
-            {
-              label: 'SEO Titles & Meta',
-              background: '#eef7f3',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="21" cy="21" r="17" />
-                  <circle cx="21" cy="21" r="11" />
-                  <path d="M15 21l4 4 8-9M33 34l3-3 13 13-4 5z" />
-                </svg>
-              ),
-            },
-            {
-              label: 'URLs & Redirects',
-              background: '#f9f6ef',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M22 30l10-10M23 14l6-6c9-8 23 6 15 15l-8 8c-4 4-10 4-14 0M29 38l-6 6C14 52 0 38 8 29l8-8c4-4 10-4 14 0" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Orders & Invoices',
-              background: '#f9f6ef',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M26 12C19 6 10 6 3 9v33c7-3 16-3 23 3 7-6 16-6 23-3V9c-7-3-16-3-23 3zv33" />
-                </svg>
-              ),
-            },
-            {
-              label: 'CMS Pages & Blogs',
-              background: '#eef7f3',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M17 7H9v42h34V7h-8M18 4h16v8H18zM15 20l2 2 4-4M26 21h11M15 29l2 2 4-4M26 30h11M15 38l2 2 4-4M26 39h11" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Customer Data',
-              background: '#ffefec',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="16" r="9" />
-                  <circle cx="10" cy="22" r="6" />
-                  <circle cx="42" cy="22" r="6" />
-                  <path d="M13 44v-5c0-15 26-15 26 0v5zM13 33C7 30 2 34 2 41h11M39 33c6-3 11 1 11 8H39" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Storefront Design',
-              background: '#f6f7fd',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <rect x="6" y="6" width="16" height="23" rx="3" />
-                  <rect x="30" y="6" width="16" height="13" rx="3" />
-                  <rect x="6" y="36" width="16" height="11" rx="3" />
-                  <rect x="30" y="26" width="16" height="21" rx="3" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Custom Integrations',
-              background: '#fdfeff',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="26" r="8" />
-                  <path d="M22 4h8l1 6 5 2 5-3 6 6-3 5 2 5 6 1v8l-6 1-2 5 3 5-6 6-5-3-5 2-1 6h-8l-1-6-5-2-5 3-6-6 3-5-2-5-6-1v-8l6-1 2-5-3-5 6-6 5 3 5-2z" />
-                </svg>
-              ),
-            },
+            { label: 'Products & Categories', background: '#f6f7fd' },
+            { label: 'Product Images & Media', background: '#fdfeff' },
+            { label: 'Menus & Navigation', background: '#ffefec' },
+            { label: 'SEO Titles', background: '#eef7f3' },
+            { label: 'URLs & Redirects', background: '#f9f6ef' },
+            { label: 'Blog Content', background: '#f9f6ef' },
+            { label: 'Contact Forms', background: '#eef7f3' },
+            { label: 'Customer Accounts', background: '#ffefec' },
+            { label: 'Order History', background: '#f6f7fd' },
+            { label: 'Custom Store Features', background: '#fdfeff' },
           ]}
         />
 

@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { EcommerceRetailScreen } from '@/screens/industries/EcommerceRetailScreen';
-import { getSiteSetting } from '@/lib/strapi';
+import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
+import type { HeroSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
   title: 'Walstar Technologies | eCommerce & Retail Website Development',
@@ -10,15 +12,26 @@ export const metadata: Metadata = {
     'Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.',
 };
 
-async function getCachedSiteSetting() {
-  'use cache';
-  const { data } = await getSiteSetting();
-  return data;
-}
-
 async function EcommerceRetailContent() {
-  const siteSetting = await getCachedSiteSetting();
-  return <EcommerceRetailScreen siteSetting={siteSetting} />;
+  await connection();
+  const [{ data }, pageRes] = await Promise.all([
+    getLandingData(),
+    getResolvedPageBySlug('ecommerce-retail'),
+  ]);
+  const sections = pageRes.data?.page?.sections ?? [];
+  const heroFromStrapi = sections.find(
+    (s): s is HeroSection => s.__component === 'sections.hero'
+  );
+  return (
+    <EcommerceRetailScreen
+      siteSetting={data.siteSetting}
+      navbar={data.navbar}
+      services={data.services}
+      products={data.products}
+      footer={data.footer}
+      heroSection={heroFromStrapi ?? null}
+    />
+  );
 }
 
 export default function EcommerceRetailPage() {

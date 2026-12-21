@@ -66,7 +66,7 @@ const MIGRATION_FEATURES: MigrationFeatureItem[] = [
     ),
   },
   {
-    label: 'Faster Storefront Checkout',
+    label: 'Faster Website Performance',
     icon: (
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M3 24a13 13 0 0 1 19-12M26 16c2 2 3 5 3 8" />
@@ -96,60 +96,60 @@ const HERO_SECTION: HeroSection = {
   chip: 'Migration Services',
   headlinePrefix: 'BigCommerce to Shopify Migration',
   description:
-    'Seamless, SEO-safe, and zero-downtime migration from BigCommerce to Shopify handled by experienced eCommerce engineers.',
+    'Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify Migration Handled by Experienced Shopify Migration Experts.',
 };
 
 const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
   id: 1,
   __component: 'sections.svc-capabilities',
   pill: 'CHALLENGES',
-  headingPrefix: 'Why Brands',
+  headingPrefix: 'Why Businesses',
   headingSerif: 'Leave BigCommerce',
   description:
-    'Helping eCommerce brands migrate from BigCommerce to Shopify with minimal downtime and complete Data Security.',
+    'Helping businesses migrate from BigCommerce to Shopify with minimal downtime and complete Data Security.',
   gridColumns: 'cols_3',
   showCardCta: false,
   capabilityItems: [
     {
       id: 1,
-      title: 'Smaller App & Integration Ecosystem',
+      title: 'Complex Store Management',
       description:
-        'BigCommerce has a smaller app marketplace, often requiring custom API work for subscriptions, loyalty, and marketing tools.',
+        'BigCommerce offers strong built-in functionality, but managing advanced customizations and configurations can become complex as stores grow.',
       icon: 'settings',
     },
     {
       id: 2,
-      title: 'Revenue-Based Plan Upgrades',
+      title: 'Scalability Challenges',
       description:
-        'BigCommerce automatically bumps stores into higher-priced tiers as annual GMV crosses fixed thresholds.',
+        'Growing ecommerce brands often need a platform that can scale more efficiently with expanding product catalogs, traffic, and operational workflows.',
       icon: 'wallet',
     },
     {
       id: 3,
-      title: 'Checkout & Conversion Limitations',
+      title: 'SEO & Performance Optimization Needs',
       description:
-        'Shopify’s one-page checkout and Shop Pay ecosystem consistently outperform BigCommerce in mobile checkout conversion.',
+        'Businesses often move to Shopify for faster storefront performance, streamlined checkout experiences, and easier optimization for conversions and SEO.',
       icon: 'search',
     },
     {
       id: 4,
-      title: 'Theme & Merchandising Flexibility',
+      title: 'Limited App Ecosystem',
       description:
-        'BigCommerce Stencil themes can be rigid for marketing teams compared to Shopify Online Store 2.0’s modular sections.',
+        'Compared to Shopify, BigCommerce offers a smaller app marketplace and fewer plug-and-play integrations for marketing, automation, and growth.',
       icon: 'megaphone',
     },
     {
       id: 5,
-      title: 'Multi-Channel & Social Commerce',
+      title: 'Customization Limitations',
       description:
-        'Shopify offers deeper native integrations with TikTok, Instagram, Google, and B2B/POS channels.',
+        'Advanced design changes and custom ecommerce experiences may require additional development effort and technical maintenance.',
       icon: 'layers',
     },
     {
       id: 6,
-      title: 'Developer & Agency Availability',
+      title: 'Ongoing Maintenance & Operational Complexity',
       description:
-        'Finding experienced Shopify Plus and Liquid developers is faster and more cost-effective than sourcing Stencil specialists.',
+        'Managing integrations, custom features, and long-term maintenance often becomes resource-intensive without a streamlined commerce ecosystem.',
       icon: 'headphones',
     },
   ],
@@ -158,43 +158,43 @@ const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
 const PROCESS_BENEFITS_SECTION: SvcBenefitsSection = {
   id: 1,
   __component: 'sections.svc-benefits',
-  pill: 'OUR PROCESS',
+  pill: 'Our Process',
   headingPrefix: 'Migrate from',
   headingSerif: 'BigCommerce to Shopify',
   benefitItems: [
     {
       id: 1,
-      title: 'Discovery & store audit',
+      title: '1. Discovery & Migration Assessment',
       description:
-        'We audit your BigCommerce catalog, SKUs, customer accounts, order history, custom apps, and SEO URLs to build a zero-risk migration plan.',
+        'We analyze your existing BigCommerce store structure including products, catalogs, customer data, integrations, SEO setup, and business workflows.\n• Full BigCommerce store architecture audit\n• Product catalog, variants & category analysis\n• Customer database and order history review\n• Theme, customization & storefront assessment\n• App ecosystem and integration mapping\n• SEO structure, URLs & ranking analysis',
       icon: 'search',
     },
     {
       id: 2,
-      title: 'Shopify architecture & theme setup',
+      title: '2. Shopify Store Architecture Planning',
       description:
-        'We design your Shopify storefront, configure collections, metafields, and payment gateways, and map BigCommerce apps to Shopify apps.',
+        'We design your Shopify store structure based on your BigCommerce workflows, customer journey, and scalable ecommerce operations.\n• Product catalog and collection architecture planning\n• Product options, variants & attribute mapping\n• Store navigation and customer journey optimization\n• Shopify theme structure and storefront planning\n• Hosting, scalability & performance recommendations',
       icon: 'layers',
     },
     {
       id: 3,
-      title: 'Catalog, customer & order migration',
+      title: '3. Structured Ecommerce Data Migration',
       description:
-        'We securely migrate products, variants, images, customer records, and historical orders with automated validation and 301 redirects.',
+        'We securely transfer your BigCommerce store data to Shopify with precision, ensuring accuracy, consistency, and zero data loss.\n• Product data audit and validation checks\n• Catalog and media (images) migration with optimization\n• Customer profiles and order history transfer\n• URL redirection setup for all key pages\n• SEO metadata and structured data preservation',
       icon: 'database',
     },
     {
       id: 4,
-      title: 'Checkout, ERP & QA testing',
+      title: '4. Shopify Integration Setup & Quality Assurance',
       description:
-        'We test checkout flows, tax/shipping rules, ERP/CRM integrations, and mobile performance before switching DNS.',
+        'We configure and validate all Shopify integrations while ensuring smooth performance, secure operations, and flawless user experience before launch.\n• End-to-end Shopify integration testing\n• Performance benchmarking and optimization checks\n• Checkout flow and customer journey validation\n• App and third-party tool compatibility testing\n• Security checks and mobile responsiveness review',
       icon: 'shield',
     },
     {
       id: 5,
-      title: 'Launch & post-migration support',
+      title: '5. Shopify Store Launch & Post-Migration Support',
       description:
-        'We execute a zero-downtime launch with delta data sync, live monitoring, 30 days of dedicated support, and team onboarding.',
+        'We ensure a smooth Shopify launch with careful monitoring, validation, and ongoing support to maintain uninterrupted business operations.\n• Seamless zero-downtime store deployment\n• Post-launch performance monitoring and fixes\n• Checkout, payment & order flow validation\n• Complete Shopify documentation handover\n• Dedicated post-migration support and assistance',
       icon: 'rocket',
     },
   ],
@@ -202,82 +202,95 @@ const PROCESS_BENEFITS_SECTION: SvcBenefitsSection = {
 
 const COMPARISON_CARDS: MigrationComparisonCard[] = [
   {
-    id: 'seo-redirects',
+    id: 'seo-stability',
     problemIcon: 'database',
-    problemTitle: 'URL & SEO Equity Loss',
+    problemTitle: 'SEO Stability',
     problemDescription:
-      'BigCommerce and Shopify use different URL structures for products and categories. Without proper redirects, organic traffic drops.',
+      'Years of organic rankings can be impacted if redirects and SEO elements are not properly handled during migration.',
     solutionIcon: 'shield',
     solutionTitle: 'How We Protect SEO Performance',
     solutionDescription:
-      'We map every BigCommerce product, category, and CMS URL to Shopify with automated 301 redirects and pre-launch crawl verification.',
+      'We carefully preserve URLs, implement 301 redirects, migrate metadata, and validate search visibility to ensure strong SEO continuity after moving to Shopify.',
   },
   {
     id: 'data-accuracy',
     problemIcon: 'content',
-    problemTitle: 'Catalog, Variants & Order Data',
+    problemTitle: 'Product & Data Accuracy',
     problemDescription:
-      'Product options, modifier rules, and historical orders can break if migrated with generic CSV imports.',
+      'BigCommerce stores often include complex catalogs, customer records, integrations, and order histories that require precise handling during migration.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Protect Data Accuracy',
+    solutionTitle: 'How We Protect Data Integrity',
     solutionDescription:
-      'We map every SKU, variant, metafield, and customer record cleanly and run delta syncs right before cutover.',
+      'We accurately transfer products, variants, customers, orders, and store data while validating everything against the original BigCommerce setup before launch.',
   },
   {
-    id: 'team-efficiency',
+    id: 'operational-simplicity',
     problemIcon: 'team',
-    problemTitle: 'Merchandising Speed',
+    problemTitle: 'Operational Simplicity',
     problemDescription:
-      'Your team shouldn’t need a developer just to launch a seasonal campaign or update product collections.',
+      'BigCommerce can involve layered configurations, app dependencies, and technical maintenance for ongoing store operations.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Empower Your Team',
+    solutionTitle: 'How We Simplify Store Management',
     solutionDescription:
-      'We configure Shopify Online Store 2.0 sections and provide live team training plus 30 days of Hypercare support.',
+      'Shopify provides a clean, intuitive dashboard that simplifies product management, order handling, and store operations without technical complexity.',
   },
 ];
 
 const COMPARISON_TABLE_ROWS: ComparisonTableRow[] = [
   {
+    feature: 'Store Management',
+    leftValue:
+      'BigCommerce offers strong built-in tools, but advanced customization often requires technical configuration.',
+    rightValue:
+      'Shopify provides an intuitive interface that simplifies product, order, and content management for all users.',
+  },
+  {
+    feature: 'Maintenance & Hosting',
+    leftValue:
+      'BigCommerce includes managed hosting, but updates and configurations may still require platform-level adjustments.',
+    rightValue:
+      'It delivers fully managed hosting with automatic updates, security patches, and zero server maintenance.',
+  },
+  {
+    feature: 'Performance & Speed',
+    leftValue: 'Performance depends on theme optimization and app usage.',
+    rightValue:
+      'Shopify ensures consistently fast performance with globally optimized infrastructure.',
+  },
+  {
+    feature: 'Design & Customization',
+    leftValue:
+      'BigCommerce offers flexible themes but deeper customization can require developer involvement.',
+    rightValue:
+      'Shopify provides highly customizable themes with easy drag-and-drop editing options.',
+  },
+  {
     feature: 'App & Integration Ecosystem',
     leftValue:
-      'Smaller app marketplace often requiring custom API development.',
+      'BigCommerce has a smaller app ecosystem with some integrations requiring custom setup.',
     rightValue:
-      '8,000+ vetted Shopify apps with plug-and-play ERP, CRM, and marketing integrations.',
+      'Shopify offers a vast app marketplace with easy plug-and-play integrations.',
   },
   {
-    feature: 'Checkout & Conversion',
+    feature: 'Scalability & Growth',
     leftValue:
-      'Standard multi-step checkout without Shop Pay acceleration.',
+      'BigCommerce scales well but may require technical tuning for high-growth stores.',
     rightValue:
-      'World’s highest-converting one-page checkout with Shop Pay built in.',
+      'Shopify scales effortlessly with traffic growth and expanding product catalogs.',
   },
   {
-    feature: 'Storefront Management',
+    feature: 'Security & Compliance',
     leftValue:
-      'Stencil theme edits and custom widgets often require developer support.',
+      'BigCommerce provides built-in security and PCI compliance with platform controls.',
     rightValue:
-      'Drag-and-drop Online Store 2.0 sections empower your marketing team.',
+      'Shopify includes enterprise-grade security, SSL, and PCI-compliant infrastructure by default.',
   },
   {
-    feature: 'Pricing Predictability',
+    feature: 'Cost Efficiency',
     leftValue:
-      'Forced plan upgrades when annual sales cross fixed GMV thresholds.',
+      'BigCommerce may involve additional costs for apps, custom development, and scaling needs.',
     rightValue:
-      'Predictable Shopify plans that scale smoothly with your business.',
-  },
-  {
-    feature: 'Omnichannel & POS',
-    leftValue:
-      'Relies on third-party POS and social commerce connectors.',
-    rightValue:
-      'Native Shopify POS, Shop app, and social commerce channels unified.',
-  },
-  {
-    feature: 'Developer Ecosystem',
-    leftValue:
-      'Smaller pool of Stencil/BigCommerce specialists.',
-    rightValue:
-      'Massive global ecosystem of Shopify & Shopify Plus engineers.',
+      'Shopify reduces overall operational costs with an all-in-one managed solution.',
   },
 ];
 
@@ -285,37 +298,37 @@ const APPROACH_GRID_SECTION: SvcApproachGridSection = {
   id: 1,
   __component: 'sections.svc-approach-grid',
   pill: 'BENEFITS',
-  headingPrefix: 'The Enterprise',
-  headingSerif: 'Benefits of Shopify',
+  headingPrefix: 'The Business Benefits of Moving from',
+  headingSerif: 'BigCommerce to Shopify',
   description:
-    'Unlock higher checkout conversion, 8,000+ apps, and effortless merchandising.',
+    'Own the Platform, Shape the Roadmap, and Publish Content Without Relying on Developers.',
   cards: [
     {
       id: 1,
-      title: 'Higher Checkout Conversion',
+      title: 'Fully Managed Ecommerce Platform',
       description:
-        'Leverage Shopify’s fast global CDN and Shop Pay to maximize mobile and desktop conversion rates.',
+        'Shopify takes care of hosting, security and uptime so you can focus entirely on growing your business.',
       icon: 'gauge',
     },
     {
       id: 2,
-      title: 'Faster Merchandising',
+      title: 'Easier Store Management',
       description:
-        'Launch campaigns, landing pages, and promotions in minutes using Shopify Online Store 2.0.',
+        'Easily manage products, orders, pricing, content & inventory from a clean & intuitive admin panel.',
       icon: 'edit',
     },
     {
       id: 3,
-      title: '8,000+ App Ecosystem',
+      title: 'Flexible App Ecosystem',
       description:
-        'Connect ERPs, 3PLs, subscriptions, loyalty programs, and marketing automation without custom API headaches.',
+        'Extend your store functionality with thousands of apps for marketing, shipping, analytics, CRM, and automation.',
       icon: 'plug',
     },
     {
       id: 4,
-      title: 'Unified Omnichannel & POS',
+      title: 'Better Conversion Experience',
       description:
-        'Sell seamlessly across web, mobile, social, and retail with Shopify’s unified inventory and order management.',
+        'Fast-loading pages, mobile-first design & streamlined checkout experience help improve conversions & boost sales.',
       icon: 'key',
     },
   ],
@@ -327,33 +340,33 @@ const FAQ_SECTION: Parameters<typeof FaqSection>[0]['section'] = {
   items: [
     {
       id: 1,
-      question: 'How long does BigCommerce to Shopify migration take?',
+      question: '1. Do you provide custom Shopify development?',
       answer:
-        'Most BigCommerce to Shopify migrations take 2–4 weeks depending on catalog size, custom integrations, and storefront design requirements.',
+        'Yes, we develop fully customized Shopify stores based on your business requirements.',
     },
     {
       id: 2,
-      question: 'Will we lose our products, customers, or order history?',
+      question: '2. Can you redesign my existing Shopify store?',
       answer:
-        'No. We migrate all products, variants, categories/collections, customer accounts, and historical orders with full validation.',
+        'Yes, we can redesign and modernize your existing Shopify storefront to improve UX, mobile responsiveness, speed, and conversion rates.',
     },
     {
       id: 3,
-      question: 'Will there be any downtime during migration?',
+      question: '3. Do you support Shopify app integrations?',
       answer:
-        'No. We build and test your Shopify store in parallel and perform a final delta sync before switching DNS so your store stays live.',
+        'Yes, we integrate and configure Shopify apps for marketing, shipping, ERP, CRM, payments, subscriptions, and analytics.',
     },
     {
       id: 4,
-      question: 'Will my SEO rankings be affected after migration?',
+      question: '4. Is Shopify good for SEO?',
       answer:
-        'We preserve your metadata and implement comprehensive 301 redirects from BigCommerce URLs to Shopify URLs to protect your search rankings.',
+        'Yes, Shopify includes strong SEO fundamentals, fast global hosting, clean site structure, and full support for metadata and 301 redirects.',
     },
     {
       id: 5,
-      question: 'Can you migrate custom BigCommerce apps and ERP integrations?',
+      question: '5. Do you provide ongoing Shopify support?',
       answer:
-        'Yes. We map your BigCommerce integrations to vetted Shopify apps or custom Shopify APIs and reconnect your ERP/CRM.',
+        'Yes, we offer dedicated post-migration support, performance monitoring, maintenance, and continuous store enhancements.',
     },
   ],
 };
@@ -390,28 +403,30 @@ async function BigcommerceToShopifyContent() {
       />
       <main>
         <MigrationIntro
-          badgeText="BigCommerce to Shopify Migration Service"
+          badgeText="Migrate From BigCommerce to Shopify With Zero Downtime & SEO Protection"
           title={
             <>
-              Migrate from BigCommerce Store to
+              Upgrade your
               <br />
-              Shopify <em>without Losing SEO,
+              <em>BigCommerce Website to
               <br />
-              Data, or Rankings</em>
+              Shopify</em> for Better
+              <br />
+              Performance and Security
             </>
           }
           description={
             <>
               Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify
               <br />
-              Migration Handled by Experienced eCommerce Experts.
+              Migration Handled by Experienced Shopify Migration Experts.
             </>
           }
           features={MIGRATION_FEATURES}
           rightSlot={
             <MigrationEnquiryForm
               title="BigCommerce To Shopify Migration"
-              submitLabel="Get free migration estimate"
+              submitLabel="Get Free Migration Estimate"
             />
           }
         />
@@ -419,22 +434,22 @@ async function BigcommerceToShopifyContent() {
         <MigrationPartnerStrip section={PARTNER_STRIP_SECTION} />
 
         <MigrationAudit
-          badgeText="Free BigCommerce Migration Audit"
+          badgeText="Free Shopify Migration Audit"
           title={
             <>
-              Let’s Get Started With a <em>Free Consultation</em>
+              Let’s Get Started with a <em>Free Consultation</em>
             </>
           }
-          description="Share your store details with us, and our experts will contact you to discuss the best BigCommerce to Shopify migration strategy."
-          subtitle="Why Brands Trust Walstar for eCommerce Migration :"
+          description="Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business."
+          subtitle="Why Businesses Trust Walstar for Website Migration"
           items={[
             '500+ Projects Delivered',
-            '8+ Years eCommerce Development Experience',
+            '8+ Years Web Development Experience',
             'SEO-Safe Migration Process',
             'Dedicated Migration Expert',
             'Post-Migration Support Included',
           ]}
-          ctaLabel="Request Free BigCommerce Migration Audit"
+          ctaLabel="Request Free Shopify Migration Audit"
           ctaHref="#migration-enquiry"
         />
 
@@ -448,32 +463,33 @@ async function BigcommerceToShopifyContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
-          badgeText="Don’t let a failed migration undermine it."
+          badgeText="Don’t Let a Poor Migration Affect Your Business"
           title={
             <>
-              Moving away from BigCommerce is <em>the smart move.</em>
+              Moving from BigCommerce to Shopify <em>is a Smarter Growth Decision.</em>
             </>
           }
-          intro="In nearly every BigCommerce migration, the same three problems surface repeatedly. Here’s how we solve each one."
+          intro="We don’t just migrate BigCommerce websites we modernize them with AI-ready ecommerce architecture, faster performance, better SEO, and scalable Shopify systems."
           cards={COMPARISON_CARDS}
         />
 
         <MigrationResults
-          badgeText="Enterprise eCommerce brand migrates from"
+          badgeText="Growing Ecommerce Brand Migrates from"
           title={
             <>
-              BigCommerce to Shopify with <em>major performance improvements</em>
+              BigCommerce to Shopify with <em>Improved Store Performance</em>
             </>
           }
-          quote="“We design the storefront around your merchandising workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”"
-          authorName="Brian Stark"
+          quote="“Switching from BigCommerce to Shopify made our store easier to manage, improved overall performance, and gave us a more flexible platform to scale our online business.”"
+          authorName="Michael R."
           authorRole="Client"
           highlights={[
-            '500+ Projects Delivered',
-            '8+ Years eCommerce Development Experience',
-            'SEO-Safe Migration Process',
-            'Dedicated Migration Expert',
-            'Post-Migration Support Included',
+            'Performance score improved from 51 to 96',
+            'Noticeably faster mobile shopping experience',
+            'Simplified store management and reduced complexity',
+            'Higher checkout completion rate',
+            'SEO rankings preserved after migration',
+            'Smooth migration with zero order disruption',
           ]}
           metrics={[
             { label: 'Performance Score', source: 'PageSpeed Insights' },
@@ -481,11 +497,11 @@ async function BigcommerceToShopifyContent() {
           ]}
           beforeLabel="Before"
           beforePlatform="BigCommerce"
-          beforeScore={48}
+          beforeScore={51}
           beforeStatus="✕ Failed"
           afterLabel="After"
           afterPlatform="Shopify"
-          afterScore={93}
+          afterScore={96}
           afterStatus="✓ Passed"
         />
 
@@ -493,10 +509,10 @@ async function BigcommerceToShopifyContent() {
           badgeText="Comparison"
           title={
             <>
-              Staying on BigCommerce? <em>There’s a Better Alternative.</em>
+              Rebuilding your Website on BigCommerce again?
             </>
           }
-          intro="Compare the long-term value of staying on BigCommerce vs moving to Shopify."
+          intro="Switch from BigCommerce to Shopify for Better Flexibility & Growth"
           leftColumnLabel="Continue with BigCommerce"
           rightColumnLabel="Migrate to Shopify"
           rows={COMPARISON_TABLE_ROWS}
@@ -505,13 +521,13 @@ async function BigcommerceToShopifyContent() {
         <MigrationStats
           title={
             <>
-              Why Brands Trust us for <em>Store Migration</em>
+              Why Businesses Trust Walstar Technologies for <em>Website Migration</em>
             </>
           }
           stats={[
-            { value: '500+', label: 'Projects Delivered' },
-            { value: '8+', label: 'Years Of eCommerce Experience' },
-            { value: '460+', label: 'Happy Clients Worldwide' },
+            { value: '500+', label: 'Websites Delivered' },
+            { value: '8+', label: 'Years Web Of Development Experience' },
+            { value: '450+', label: 'Global Clients' },
             { value: '140+', label: 'IT Network' },
           ]}
         />
@@ -519,16 +535,16 @@ async function BigcommerceToShopifyContent() {
         <ApproachGridSection section={approachFromStrapi ?? APPROACH_GRID_SECTION} />
 
         <WhatWeMigrate
-          badgeText="What we migrate"
+          badgeText="What We Migrate"
           title={
             <>
-              What We Safely Migrate From <em>BigCommerce to Shopify</em>
+              What We Safely Migrate from <em>BigCommerce to Shopify</em>
             </>
           }
-          intro="Lower your maintenance costs and empower your team to scale faster on Shopify."
+          intro="We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable."
           items={[
             {
-              label: 'Products & Variants',
+              label: 'Products & Categories',
               background: '#f6f7fd',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -537,7 +553,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'Images & Media Files',
+              label: 'Product Images & Media',
               background: '#fdfeff',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -548,7 +564,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'Collections & Menus',
+              label: 'Menus & Navigation',
               background: '#ffefec',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -563,7 +579,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'SEO Titles & Meta',
+              label: 'SEO Titles',
               background: '#eef7f3',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -583,7 +599,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'Orders & Invoices',
+              label: 'Blog Content',
               background: '#f9f6ef',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -592,7 +608,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'CMS Pages & Blogs',
+              label: 'Contact Forms',
               background: '#eef7f3',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -601,7 +617,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'Customer Data',
+              label: 'Customer Accounts',
               background: '#ffefec',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -613,7 +629,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'Storefront Design',
+              label: 'Order History',
               background: '#f6f7fd',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">
@@ -625,7 +641,7 @@ async function BigcommerceToShopifyContent() {
               ),
             },
             {
-              label: 'Custom Integrations',
+              label: 'Custom Store Features',
               background: '#fdfeff',
               icon: (
                 <svg viewBox="0 0 52 52" aria-hidden="true">

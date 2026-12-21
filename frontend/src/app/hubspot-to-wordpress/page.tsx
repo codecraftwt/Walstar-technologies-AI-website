@@ -7,7 +7,6 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { CapabilitiesBlock } from '@/components/home/CapabilitiesSection';
 import { FaqSection } from '@/components/home/FaqSection';
-import { PartnerStripBlock } from '@/components/home/PartnerStripBlock';
 import { WalstarFooter } from '@/components/layout';
 import { ComparisonTableblock, type ComparisonTableRow } from '@/components/migration/ComparisonTableblock';
 import { MigrationAudit } from '@/components/migration/MigrationAudit';
@@ -33,21 +32,12 @@ import type {
 export const metadata: Metadata = {
   title: 'HubSpot to WordPress Migration | Walstar Technologies',
   description:
-    'Get a Secure, SEO-Safe, and Zero-Downtime HubSpot CMS to WordPress Migration Handled by Experienced WordPress Experts.',
+    'Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts.',
 };
 
 const MIGRATION_FEATURES: MigrationFeatureItem[] = [
   {
-    label: 'Zero Downtime',
-    icon: (
-      <svg viewBox="0 0 32 32" aria-hidden="true">
-        <circle cx="16" cy="16" r="13" />
-        <path d="M16 8v8l5 5" />
-      </svg>
-    ),
-  },
-  {
-    label: 'SEO-Safe Migration',
+    label: 'SEO-Safe Website Transfer',
     icon: (
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="13" cy="13" r="10" />
@@ -57,7 +47,7 @@ const MIGRATION_FEATURES: MigrationFeatureItem[] = [
     ),
   },
   {
-    label: '100% Data Security',
+    label: 'Secure Content And Data Migration',
     icon: (
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <path d="M16 3L4 7v9c0 7 5 11 12 14 7-3 12-7 12-14V7z" />
@@ -74,18 +64,27 @@ const MIGRATION_FEATURES: MigrationFeatureItem[] = [
       </svg>
     ),
   },
+  {
+    label: 'Better Customization And Flexibility',
+    icon: (
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" />
+        <path d="M16 8v8l5 5" />
+      </svg>
+    ),
+  },
 ];
 
 const PARTNER_STRIP_SECTION: PartnerStripSection = {
   id: 1,
   __component: 'sections.partner-strip',
   logos: [
-    { id: 1, name: 'BigCommerce' },
-    { id: 2, name: 'Shopify' },
+    { id: 1, name: 'Shopify' },
+    { id: 2, name: 'BigCommerce' },
     { id: 3, name: 'Blacksmith' },
-    { id: 4, name: 'Razorpay' },
+    { id: 4, name: 'Zoho Partners' },
     { id: 5, name: 'Certified' },
-    { id: 6, name: 'Clutch' },
+    { id: 6, name: 'Razorpay' },
   ],
 };
 
@@ -96,7 +95,7 @@ const HERO_SECTION: HeroSection = {
   chip: 'Migration Services',
   headlinePrefix: 'HubSpot to WordPress Migration',
   description:
-    'Seamless, SEO-safe, and zero-downtime migration from HubSpot CMS to WordPress handled by experienced engineers.',
+    'Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts.',
 };
 
 const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
@@ -104,52 +103,52 @@ const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
   __component: 'sections.svc-capabilities',
   pill: 'CHALLENGES',
   headingPrefix: 'Why Businesses',
-  headingSerif: 'Leave HubSpot CMS',
+  headingSerif: 'Leave HubSpot',
   description:
-    'Helping businesses migrate from HubSpot to WordPress with minimal downtime and complete Data Security.',
+    'Helping businesses migrate from HubSpot to WordPress with better flexibility, scalability, and long-term website control.',
   gridColumns: 'cols_3',
   showCardCta: false,
   capabilityItems: [
     {
       id: 1,
-      title: 'High Recurring Licensing Costs',
+      title: 'Higher Platform Costs',
       description:
-        'HubSpot CMS tier upgrades and contact-based pricing can quickly become expensive as your website traffic and marketing database grow.',
+        'HubSpot websites can become expensive as businesses grow and require additional features, users, or marketing tools.',
       icon: 'wallet',
     },
     {
       id: 2,
-      title: 'Limited Design & Code Flexibility',
+      title: 'Limited Customization',
       description:
-        'HubSpot’s proprietary HubL templating and module restrictions can slow down custom layouts, animations, and bespoke frontend experiences.',
+        'Many businesses move to WordPress for greater design flexibility, custom functionality, and complete control over their website experience.',
       icon: 'settings',
     },
     {
       id: 3,
-      title: 'SEO & Performance Optimization Limitations',
+      title: 'Restricted Scalability',
       description:
-        'Businesses often move to WordPress for deeper technical SEO control, schema flexibility, and faster Core Web Vitals optimization.',
-      icon: 'search',
-    },
-    {
-      id: 4,
-      title: 'Platform Lock-In & Ownership',
-      description:
-        'With HubSpot CMS, your website lives inside a closed ecosystem. Moving to WordPress gives you full ownership of your code, data, and hosting.',
+        'Scaling advanced website features and integrations in HubSpot can be limiting for growing businesses and complex websites.',
       icon: 'layers',
     },
     {
-      id: 5,
-      title: 'Plugin & Integration Constraints',
+      id: 4,
+      title: 'Content Management Limitations',
       description:
-        'WordPress offers thousands of open-source plugins and integrations, whereas HubSpot CMS relies on a smaller marketplace or costly custom apps.',
+        'Growing teams may need more flexible content workflows, publishing control, and customization options than HubSpot’s CMS structure allows.',
       icon: 'megaphone',
     },
     {
-      id: 6,
-      title: 'Ongoing Support & Scaling',
+      id: 5,
+      title: 'Restricted SEO Flexibility',
       description:
-        'Finding specialized HubL developers for custom CMS work is harder and costlier than scaling with WordPress’s global developer ecosystem.',
+        'While HubSpot offers built-in SEO features, businesses often require deeper technical SEO customization and optimization capabilities available in WordPress.',
+      icon: 'search',
+    },
+    {
+      id: 6,
+      title: 'Platform Dependency',
+      description:
+        'HubSpot websites rely heavily on the platform’s ecosystem, which can limit hosting flexibility, customization freedom, and long-term ownership compared to WordPress.',
       icon: 'headphones',
     },
   ],
@@ -158,43 +157,43 @@ const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
 const PROCESS_BENEFITS_SECTION: SvcBenefitsSection = {
   id: 1,
   __component: 'sections.svc-benefits',
-  pill: 'OUR PROCESS',
+  pill: 'Our Process',
   headingPrefix: 'Migrate from',
   headingSerif: 'HubSpot to WordPress',
   benefitItems: [
     {
       id: 1,
-      title: 'Discovery & migration assessment',
+      title: '1. Website Analysis & Planning',
       description:
-        'We thoroughly audit your HubSpot CMS pages, blog posts, HubDB tables, forms, CTAs, and SEO performance to create a clear WordPress migration strategy.',
+        'We begin by reviewing your existing HubSpot website structure, content, pages, forms, and integrations. Our migration experts create a customized migration strategy to ensure a smooth, secure, and SEO-friendly transition to WordPress.\n\n• HubSpot Website Audit\n• Migration Strategy Planning\n• Content & Page Analysis\n• SEO & URL Structure Review',
       icon: 'search',
     },
     {
       id: 2,
-      title: 'WordPress architecture planning',
+      title: '2. Secure Content & Design Migration',
       description:
-        'We plan your WordPress architecture by mapping HubSpot templates, custom modules, and HubDB data into clean Gutenberg blocks and custom post types.',
+        'Our team carefully migrates your website content, blogs, media files, and design elements while maintaining brand consistency and minimizing downtime during the migration process.\n\n• Content & Media Migration\n• Design Recreation In WordPress\n• Blog & Landing Page Transfer\n• Mobile Responsiveness Optimization',
       icon: 'layers',
     },
     {
       id: 3,
-      title: 'Structured content & CRM integration',
+      title: '3. WordPress Development & Optimization',
       description:
-        'We migrate all pages, blogs, landing pages, and media while keeping your HubSpot CRM, forms, and lead tracking seamlessly connected to WordPress.',
+        'We build and optimize your new WordPress website for speed, flexibility, scalability, and better content management.\n\n• Custom WordPress Setup\n• Performance Optimization\n• Plugin & Feature Integration\n• Security Configuration',
       icon: 'database',
     },
     {
       id: 4,
-      title: 'Quality assurance & SEO validation',
+      title: '4. SEO Preservation & Testing',
       description:
-        'We verify every URL, 301 redirect, meta tag, and form submission while testing performance, security, and responsiveness before launch.',
+        'Before launch, we thoroughly test your new WordPress website to ensure all pages, redirects, SEO settings, and functionality work properly without affecting search rankings.\n\n• SEO-Safe Redirect Setup\n• Functional & Speed Testing\n• Cross-Device Compatibility Check\n• Final Quality Assurance',
       icon: 'shield',
     },
     {
       id: 5,
-      title: 'Launch & post-migration support',
+      title: '5. Launch & Post-Migration Support',
       description:
-        'We launch your WordPress website with zero downtime, rollback protection, continuous monitoring, 30 days of dedicated support, and team training.',
+        'Once everything is verified, we launch your WordPress website with ongoing support and guidance to ensure a successful transition from HubSpot.\n\n• Smooth Website Launch\n• Post-Migration Support\n• WordPress Training Assistance\n• Ongoing Maintenance Support',
       icon: 'rocket',
     },
   ],
@@ -202,82 +201,80 @@ const PROCESS_BENEFITS_SECTION: SvcBenefitsSection = {
 
 const COMPARISON_CARDS: MigrationComparisonCard[] = [
   {
-    id: 'cost-flexibility',
+    id: 'seo-preservation',
     problemIcon: 'database',
-    problemTitle: 'Rising CMS Costs & Lock-In',
+    problemTitle: 'SEO Preservation',
     problemDescription:
-      'HubSpot CMS licensing fees scale with contacts and seats, while proprietary HubL templates limit how freely you can customize your site.',
+      'Your website rankings and organic traffic are important. We carefully manage URL structures, metadata, and redirects to help maintain SEO performance after migration.',
     solutionIcon: 'shield',
     solutionTitle: 'How We Protect SEO Performance',
     solutionDescription:
-      'We review every URL before migration starts, verify redirect behavior, and perform a full crawl test before the DNS cutover happens.',
+      'We implement SEO-safe migration practices including 301 redirects, metadata preservation, structured URL mapping, and detailed pre-launch testing.',
   },
   {
-    id: 'content-consistency',
+    id: 'content-accuracy',
     problemIcon: 'content',
-    problemTitle: 'Content & HubDB Consistency',
+    problemTitle: 'Content Accuracy',
     problemDescription:
-      'HubSpot’s HubDB tables, smart content, and landing pages don’t map directly into WordPress without careful structural planning.',
+      'HubSpot websites often include landing pages, blog structures, forms, and marketing content that require careful migration into WordPress without data loss.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Protect Content Accuracy',
+    solutionTitle: 'How We Maintain Content Structure',
     solutionDescription:
-      'We document every page template, HubDB table, blog, and form during discovery and validate everything against the original source.',
+      'We accurately migrate pages, blogs, images, forms, and media content while preserving layout, organization, and user experience across the new WordPress website.',
   },
   {
-    id: 'team-efficiency',
+    id: 'website-flexibility',
     problemIcon: 'team',
-    problemTitle: 'CRM & Marketing Continuity',
+    problemTitle: 'Improved Website Flexibility',
     problemDescription:
-      'Marketing teams worry that leaving HubSpot CMS means losing lead capture, forms, or CRM attribution.',
+      'WordPress provides greater customization, plugin support, and development flexibility compared to restrictive platform limitations.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Keep HubSpot CRM Connected',
+    solutionTitle: 'Better Performance & Scalability',
     solutionDescription:
-      'We integrate WordPress with your HubSpot CRM, tracking scripts, and forms so your sales and marketing pipelines never miss a lead.',
+      'We optimize your new WordPress website for faster loading speed, scalability, mobile responsiveness, and easier content management.',
   },
 ];
 
 const COMPARISON_TABLE_ROWS: ComparisonTableRow[] = [
   {
-    feature: 'Platform Cost',
-    leftValue:
-      'Recurring HubSpot CMS licensing fees that increase as your marketing contacts and team seats grow.',
-    rightValue:
-      'Open-source WordPress with zero licensing fees and predictable hosting costs you control.',
+    feature: 'Website Management',
+    leftValue: 'Managing pages and content can become restrictive as your website grows.',
+    rightValue: 'WordPress offers flexible content management with easier customization and control.',
+  },
+  {
+    feature: 'Platform Costs',
+    leftValue: 'Monthly subscription and feature costs can increase significantly over time.',
+    rightValue: 'WordPress provides a more cost-effective and scalable website solution.',
+  },
+  {
+    feature: 'SEO Flexibility',
+    leftValue: 'Advanced SEO customization may involve platform limitations or require workarounds.',
+    rightValue: 'WordPress supports powerful SEO plugins and complete optimization flexibility.',
   },
   {
     feature: 'Design & Customization',
-    leftValue:
-      'Restricted by HubL templates, proprietary modules, and theme marketplace limitations.',
-    rightValue:
-      'Complete design freedom with custom Gutenberg blocks, themes, and tailored frontend experiences.',
+    leftValue: 'Custom design changes can be limited by platform structure and templates.',
+    rightValue: 'WordPress allows complete design freedom with custom themes and builders.',
   },
   {
-    feature: 'Content Management',
-    leftValue:
-      'Complex layout edits often require HubL developer intervention.',
-    rightValue:
-      'WordPress gives your team full control with an intuitive visual editor and reusable block patterns.',
+    feature: 'Integrations & Features',
+    leftValue: 'Some advanced integrations may require higher-tier plans or custom setup.',
+    rightValue: 'WordPress supports thousands of plugins and third-party integrations.',
   },
   {
-    feature: 'Plugin & Extension Ecosystem',
-    leftValue:
-      'Smaller CMS app marketplace with higher costs for custom integrations.',
-    rightValue:
-      'Thousands of WordPress plugins for SEO, caching, eCommerce, and CRM integrations.',
+    feature: 'Business Scalability',
+    leftValue: 'Scaling complex website features can become expensive and restrictive.',
+    rightValue: 'WordPress makes scaling easier with flexible architecture and development options.',
   },
   {
-    feature: 'CRM Compatibility',
-    leftValue:
-      'Tied to HubSpot’s native CMS to keep forms and tracking unified.',
-    rightValue:
-      'Integrates seamlessly with HubSpot CRM, Salesforce, Zapier, and any marketing stack.',
+    feature: 'Content Ownership',
+    leftValue: 'Platform dependency can limit long-term flexibility and migration freedom.',
+    rightValue: 'WordPress gives full ownership and control over your website and content.',
   },
   {
-    feature: 'Ownership & Control',
-    leftValue:
-      'Proprietary hosted environment with limited server and codebase access.',
-    rightValue:
-      '100% ownership of your code, database, and hosting infrastructure.',
+    feature: 'Performance Optimization',
+    leftValue: 'Performance improvements can be limited by platform restrictions.',
+    rightValue: 'WordPress allows advanced speed optimization and hosting flexibility.',
   },
 ];
 
@@ -285,37 +282,37 @@ const APPROACH_GRID_SECTION: SvcApproachGridSection = {
   id: 1,
   __component: 'sections.svc-approach-grid',
   pill: 'BENEFITS',
-  headingPrefix: 'The Enterprise',
-  headingSerif: 'Benefits of WordPress',
+  headingPrefix: 'The Business Benefits of Moving from',
+  headingSerif: 'HubSpot to WordPress',
   description:
-    'Own the platform, shape the roadmap, and keep your HubSpot CRM connected without CMS lock-in.',
+    'Take full control of your website, improve flexibility, and build a scalable digital presence with a powerful WordPress platform.',
   cards: [
     {
       id: 1,
-      title: 'Fully Owned Platform',
+      title: 'Easier Website Management',
       description:
-        'No CMS licensing costs. Your website and code belong to you. Extend it, customize it, or switch hosting partners whenever needed.',
+        'WordPress offers a flexible and user-friendly dashboard that makes managing pages, blogs, media, and website updates simple for teams of all sizes.',
       icon: 'key',
     },
     {
       id: 2,
-      title: 'Publishing Autonomy',
+      title: 'Better SEO & Marketing Flexibility',
       description:
-        'Gutenberg blocks give marketing teams a flexible visual builder. Create, edit, and launch landing pages without developer bottlenecks.',
+        'WordPress supports advanced SEO tools, custom optimization, and marketing integrations to help improve search rankings, traffic, and lead generation.',
       icon: 'edit',
     },
     {
       id: 3,
-      title: 'Seamless HubSpot CRM Integration',
+      title: 'Greater Design & Customization Freedom',
       description:
-        'Keep using HubSpot CRM, forms, and analytics while enjoying the flexibility, speed, and cost savings of WordPress.',
+        'Build fully customized website experiences without the design and functionality limitations often found in closed platforms.',
       icon: 'plug',
     },
     {
       id: 4,
       title: 'Improved Performance & Scalability',
       description:
-        'WordPress allows businesses to scale websites efficiently with better Core Web Vitals, caching, and flexible hosting options.',
+        'WordPress allows businesses to scale websites more efficiently with better speed optimization, flexible hosting, and advanced functionality support.',
       icon: 'gauge',
     },
   ],
@@ -327,33 +324,39 @@ const FAQ_SECTION: Parameters<typeof FaqSection>[0]['section'] = {
   items: [
     {
       id: 1,
-      question: 'How long does HubSpot to WordPress migration take?',
+      question: '1. Why should I move from HubSpot to WordPress?',
       answer:
-        'The migration timeline depends on your website size and complexity. Small websites usually take 1–2 weeks, while enterprise-level websites with custom HubDB tables may require additional time.',
+        'WordPress offers greater flexibility, better customization, advanced SEO capabilities, and lower long-term website management costs compared to platform-restricted solutions.',
     },
     {
       id: 2,
-      question: 'Can we still use HubSpot CRM after migrating to WordPress?',
+      question: '2. Will my SEO rankings be affected during migration?',
       answer:
-        'Yes. We integrate your WordPress site with HubSpot CRM, forms, and tracking scripts so your lead capture and marketing workflows continue uninterrupted.',
+        'We carefully preserve your URL structures, metadata, and 301 redirects with pre-launch SEO validation to help maintain your search rankings and organic traffic.',
     },
     {
       id: 3,
-      question: 'Will there be any downtime during migration?',
+      question: '3. Can all my HubSpot content be migrated to WordPress?',
       answer:
-        'No. We build and test your WordPress site in a staging environment and schedule the DNS cutover carefully to ensure zero downtime.',
+        'Yes. We securely migrate your pages, blog posts, landing pages, images, media files, menus, and forms into WordPress without data loss.',
     },
     {
       id: 4,
-      question: 'Will my SEO rankings be affected after migration?',
+      question: '4. Will my new WordPress website be mobile-friendly?',
       answer:
-        'We preserve your URL structure, metadata, canonical tags, and 301 redirects so your search rankings and organic traffic remain protected.',
+        'Yes. Every migrated WordPress website is fully responsive and tested across desktop, tablet, and mobile devices.',
     },
     {
       id: 5,
-      question: 'Can you migrate HubSpot landing pages and HubDB data?',
+      question: '5. Is WordPress easier to manage after migration?',
       answer:
-        'Yes. We convert HubSpot templates, landing pages, and HubDB tables into clean, editable WordPress custom post types and Gutenberg blocks.',
+        'Yes. WordPress provides an intuitive dashboard and flexible block editor so your team can create, edit, and publish pages effortlessly.',
+    },
+    {
+      id: 6,
+      question: '6. Can I customize my website more with WordPress?',
+      answer:
+        'Yes. WordPress gives you full ownership and access to thousands of plugins and custom themes for unlimited design and feature flexibility.',
     },
   ],
 };
@@ -390,28 +393,18 @@ async function HubspotToWordpressContent() {
       />
       <main>
         <MigrationIntro
-          badgeText="HubSpot to WordPress Migration Service"
+          badgeText="Upgrade Your HubSpot to WordPress"
           title={
             <>
-              Migrate from HubSpot CMS to
-              <br />
-              WordPress <em>without Losing SEO,
-              <br />
-              Data, or Rankings</em>
+              Upgrade your <em>HubSpot Website to WordPress</em> for Better Flexibility and Control
             </>
           }
-          description={
-            <>
-              Get a Secure, SEO-Safe, and Zero-Downtime HubSpot to WordPress
-              <br />
-              Migration Handled by Experienced WordPress Experts.
-            </>
-          }
+          description="Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts."
           features={MIGRATION_FEATURES}
           rightSlot={
             <MigrationEnquiryForm
-              title="HubSpot To WordPress Migration"
-              submitLabel="Get free migration estimate"
+              title="HubSpot to WordPress Migration"
+              submitLabel="Get Free Migration Estimate"
             />
           }
         />
@@ -419,14 +412,14 @@ async function HubspotToWordpressContent() {
         <MigrationPartnerStrip section={PARTNER_STRIP_SECTION} />
 
         <MigrationAudit
-          badgeText="Free HubSpot Migration Audit"
+          badgeText="Free HubSpot to WordPress Migration Audit"
           title={
             <>
-              Let’s Get Started With a <em>Free Consultation</em>
+              Let’s Get Started with a <em>Free Consultation</em>
             </>
           }
           description="Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business."
-          subtitle="Why Businesses Trust Walstar for Website Migration :"
+          subtitle="Why Businesses Trust Walstar for Website Migration"
           items={[
             '500+ Projects Delivered',
             '8+ Years Web Development Experience',
@@ -448,32 +441,33 @@ async function HubspotToWordpressContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
-          badgeText="Don’t let a failed migration undermine it."
+          badgeText="Don’t Let a Poor Migration Affect Your Business"
           title={
             <>
-              Moving away from HubSpot CMS is <em>the smart move.</em>
+              Move from HubSpot to WordPress <em>with Confidence</em>
             </>
           }
-          intro="In nearly every HubSpot migration, the same three problems surface repeatedly. Here’s how we solve each one."
+          intro="We don’t just migrate HubSpot websites — we help businesses move to a more flexible, scalable, and SEO-friendly WordPress platform built for long-term growth and better website control."
           cards={COMPARISON_CARDS}
         />
 
         <MigrationResults
-          badgeText="Enterprise platform migrates from"
+          badgeText="Enterprise HubSpot Website Successfully Migrated to WordPress"
           title={
             <>
-              HubSpot to WordPress with <em>major performance improvements</em>
+              HubSpot to WordPress Migration with <em>Better Speed, SEO &amp; Flexibility</em>
             </>
           }
-          quote="“We design the platform around your team’s real publishing workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”"
-          authorName="Brian Stark"
+          quote="“Migrating from HubSpot to WordPress gave us greater flexibility, better website control, and improved performance while maintaining our SEO rankings and user experience.”"
+          authorName="Brent Suen"
           authorRole="Client"
           highlights={[
-            '500+ Projects Delivered',
-            '8+ Years Web Development Experience',
-            'SEO-Safe Migration Process',
-            'Dedicated Migration Expert',
-            'Post-Migration Support Included',
+            'Website Performance Improved Significantly',
+            'SEO Rankings & Search Visibility Successfully Preserved',
+            'Faster Website Speed & Better Core Web Vitals',
+            'Existing Website Design Maintained During Migration',
+            'Easier Content Management & Publishing Workflow',
+            'Scalable WordPress Architecture for Future Growth',
           ]}
           metrics={[
             { label: 'Performance Score', source: 'PageSpeed Insights' },
@@ -481,11 +475,11 @@ async function HubspotToWordpressContent() {
           ]}
           beforeLabel="Before"
           beforePlatform="HubSpot"
-          beforeScore={48}
+          beforeScore={52}
           beforeStatus="✕ Failed"
           afterLabel="After"
-          afterPlatform="Wordpress"
-          afterScore={93}
+          afterPlatform="WordPress"
+          afterScore={96}
           afterStatus="✓ Passed"
         />
 
@@ -493,10 +487,10 @@ async function HubspotToWordpressContent() {
           badgeText="Comparison"
           title={
             <>
-              Staying on HubSpot CMS? <em>There’s a Better Alternative.</em>
+              Still Building Your Website <em>on HubSpot?</em>
             </>
           }
-          intro="Compare the long-term value of staying on HubSpot CMS vs moving to WordPress."
+          intro="Move from HubSpot to WordPress for Better Flexibility & Scalability"
           leftColumnLabel="Continue with HubSpot"
           rightColumnLabel="Migrate to WordPress"
           rows={COMPARISON_TABLE_ROWS}
@@ -505,13 +499,13 @@ async function HubspotToWordpressContent() {
         <MigrationStats
           title={
             <>
-              Why Businesses Trust us for <em>Website Migration</em>
+              Why Businesses Trust Us for <em>Website Migration</em>
             </>
           }
           stats={[
-            { value: '500+', label: 'Projects Delivered' },
+            { value: '500+', label: 'Websites Delivered' },
             { value: '8+', label: 'Years Of Web Development Experience' },
-            { value: '460+', label: 'Happy Clients Worldwide' },
+            { value: '450+', label: 'Global Clients' },
             { value: '140+', label: 'IT Network' },
           ]}
         />
@@ -519,121 +513,24 @@ async function HubspotToWordpressContent() {
         <ApproachGridSection section={approachFromStrapi ?? APPROACH_GRID_SECTION} />
 
         <WhatWeMigrate
-          badgeText="What we migrate"
+          badgeText="What We Migrate"
           title={
             <>
-              What We Safely Migrate From <em>HubSpot to WordPress</em>
+              What we Safely Migrate from <em>HubSpot to WordPress</em>
             </>
           }
-          intro="Own the platform, shape the roadmap, and publish content without relying on developers."
+          intro="We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable."
           items={[
-            {
-              label: 'Pages & Posts',
-              background: '#f6f7fd',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M10 4h23l9 9v35H10zM33 4v9h9M16 12h11M16 19h20M16 25h20M16 31h20M16 37h20M16 42h13" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Images & Media Files',
-              background: '#fdfeff',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <rect x="11" y="6" width="37" height="31" rx="4" />
-                  <circle cx="21" cy="16" r="3" />
-                  <path d="M11 33l12-10 8 8 8-10 9 10M7 14l-3 1 6 28c1 3 2 4 5 3l28-6" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Menus & Navigation',
-              background: '#ffefec',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="26" r="9" />
-                  <circle cx="7" cy="7" r="4" />
-                  <circle cx="43" cy="9" r="6" />
-                  <circle cx="9" cy="43" r="6" />
-                  <circle cx="45" cy="42" r="4" />
-                  <circle cx="26" cy="23" r="3" />
-                  <path d="M21 33c1-7 9-7 10 0M10 10l10 10M38 13l-6 7M20 33l-7 6M33 32l9 8M11 7h26M7 11l1 26M43 15l2 23M15 43l26-1" />
-                </svg>
-              ),
-            },
-            {
-              label: 'SEO Titles',
-              background: '#eef7f3',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="21" cy="21" r="17" />
-                  <circle cx="21" cy="21" r="11" />
-                  <path d="M15 21l4 4 8-9M33 34l3-3 13 13-4 5z" />
-                </svg>
-              ),
-            },
-            {
-              label: 'URLs & Redirects',
-              background: '#f9f6ef',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M22 30l10-10M23 14l6-6c9-8 23 6 15 15l-8 8c-4 4-10 4-14 0M29 38l-6 6C14 52 0 38 8 29l8-8c4-4 10-4 14 0" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Blog Content',
-              background: '#f9f6ef',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M26 12C19 6 10 6 3 9v33c7-3 16-3 23 3 7-6 16-6 23-3V9c-7-3-16-3-23 3zv33" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Contact Forms',
-              background: '#eef7f3',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M17 7H9v42h34V7h-8M18 4h16v8H18zM15 20l2 2 4-4M26 21h11M15 29l2 2 4-4M26 30h11M15 38l2 2 4-4M26 39h11" />
-                </svg>
-              ),
-            },
-            {
-              label: 'User Data',
-              background: '#ffefec',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="16" r="9" />
-                  <circle cx="10" cy="22" r="6" />
-                  <circle cx="42" cy="22" r="6" />
-                  <path d="M13 44v-5c0-15 26-15 26 0v5zM13 33C7 30 2 34 2 41h11M39 33c6-3 11 1 11 8H39" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Design Layout',
-              background: '#f6f7fd',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <rect x="6" y="6" width="16" height="23" rx="3" />
-                  <rect x="30" y="6" width="16" height="13" rx="3" />
-                  <rect x="6" y="36" width="16" height="11" rx="3" />
-                  <rect x="30" y="26" width="16" height="21" rx="3" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Custom Features',
-              background: '#fdfeff',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="26" r="8" />
-                  <path d="M22 4h8l1 6 5 2 5-3 6 6-3 5 2 5 6 1v8l-6 1-2 5 3 5-6 6-5-3-5 2-1 6h-8l-1-6-5-2-5 3-6-6 3-5-2-5-6-1v-8l6-1 2-5-3-5 6-6 5 3 5-2z" />
-                </svg>
-              ),
-            },
+            { label: 'Pages & Posts', background: '#f6f7fd' },
+            { label: 'Images & Media Files', background: '#fdfeff' },
+            { label: 'Menus & Navigation', background: '#ffefec' },
+            { label: 'SEO Titles', background: '#eef7f3' },
+            { label: 'URLs & Redirects', background: '#f9f6ef' },
+            { label: 'Blog Content', background: '#f9f6ef' },
+            { label: 'Contact Forms', background: '#eef7f3' },
+            { label: 'User Data', background: '#ffefec' },
+            { label: 'Design Layout', background: '#f6f7fd' },
+            { label: 'Custom Features', background: '#fdfeff' },
           ]}
         />
 

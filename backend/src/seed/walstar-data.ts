@@ -10354,19 +10354,19 @@ export const INITIAL_PAGES = [
           },
           {
             "question": "Will there be any downtime during migration?",
-            "answer": "No. We perform the migration in a staging environment and schedule the final cutover carefully to ensure zero downtime for your visitors."
+            "answer": "We use staging environments and planned deployment strategies to ensure minimal downtime during the migration process."
           },
           {
             "question": "Is my data safe during migration?",
-            "answer": "Yes. We create full backups before starting, use secure transfer protocols, and validate all content, media, and user data before launch."
+            "answer": "Yes, we follow secure migration practices, including complete backups and testing, to ensure zero data loss."
           },
           {
             "question": "Will my SEO rankings be affected after migration?",
-            "answer": "We preserve your URL structure, metadata, canonical tags, and 301 redirects so your search rankings and organic traffic remain protected."
+            "answer": "No, we preserve URL structures, redirects, metadata, and SEO settings to maintain your search engine rankings."
           },
           {
             "question": "Can you migrate custom Drupal functionalities?",
-            "answer": "Yes. We rebuild custom Drupal modules, content types, and Views into clean, maintainable WordPress plugins and Gutenberg blocks."
+            "answer": "Yes, we can migrate or rebuild custom modules, APIs, integrations, and advanced functionalities in WordPress."
           }
         ]
       }
@@ -10389,17 +10389,17 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.migration-intro",
         "badgeText": "Joomla to WordPress Migration Service",
-        "headingPrefix": "Migrate from Joomla Website to WordPress",
-        "headingSerif": "without Losing SEO, Data, or Rankings",
-        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Joomla to WordPress Migration Handled by Experienced WordPress Experts.",
+        "headingPrefix": "Upgrade Joomla Website to WordPress",
+        "headingSerif": "for Better Performance and Security",
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Joomla-to-WordPress Migration Handled by Experienced WordPress Experts.",
         "features": [
           { "label": "Zero Downtime", "iconName": "clock" },
           { "label": "SEO-Safe Migration", "iconName": "target" },
           { "label": "100% Data Security", "iconName": "shield" },
           { "label": "Faster Website Performance", "iconName": "zap" }
         ],
-        "formTitle": "Joomla To WordPress Migration",
-        "formSubmitLabel": "Get free migration estimate"
+        "formTitle": "Joomla to WordPress Migration",
+        "formSubmitLabel": "Get Free Migration Estimate"
       },
       {
         "__component": "sections.partner-strip",
@@ -10434,116 +10434,117 @@ export const INITIAL_PAGES = [
               "pill": "CHALLENGES",
               "headingPrefix": "Why Businesses",
               "headingSerif": "Leave Joomla",
-              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
+              "description": "Helping businesses migrate from Joomla to WordPress with minimal downtime and complete Data Security.",
               "gridColumns": "cols_3",
               "showCardCta": false,
               "capabilityItems": [
                       {
-                              "title": "Complex Website Management",
-                              "description": "Managing articles, categories, ACL permissions, and backend workflows in Joomla can become difficult for non-technical teams and growing businesses.",
-                              "icon": "settings"
+                              "title": "Outdated Joomla Websites Are More Vulnerable to Security Attacks",
+                              "description": "Older Joomla installations and outdated extensions can create security vulnerabilities, making websites harder to protect and maintain over time.",
+                              "icon": "shield"
                       },
                       {
-                              "title": "Expensive Maintenance & Development",
-                              "description": "Joomla websites often require ongoing developer support, custom extension maintenance, and technical expertise, increasing long-term operational costs.",
-                              "icon": "wallet"
-                      },
-                      {
-                              "title": "SEO & Performance Optimization Limitations",
-                              "description": "While Joomla supports SEO functionality, businesses often move to WordPress for easier SEO management, plugin flexibility, and streamlined optimization workflows.",
-                              "icon": "search"
-                      },
-                      {
-                              "title": "Scalability & Upgrade Challenges",
-                              "description": "Major Joomla version upgrades and third-party extension compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
+                              "title": "Limited Updates & Extensions",
+                              "description": "Many Joomla extensions receive limited support or compatibility updates, restricting functionality and future scalability.",
                               "icon": "layers"
                       },
                       {
-                              "title": "Limited Flexibility For Marketing Teams",
-                              "description": "Marketing and content teams may find Joomla less intuitive for managing landing pages, publishing workflows, and day-to-day website updates.",
-                              "icon": "megaphone"
+                              "title": "Difficult Backend Management",
+                              "description": "Managing content, users, and website settings in Joomla can feel complex, especially for non-technical teams.",
+                              "icon": "settings"
                       },
                       {
-                              "title": "Ongoing Support & Maintenance",
-                              "description": "Finding specialized Joomla developers and maintaining legacy templates or extensions becomes harder as your digital presence scales.",
-                              "icon": "headphones"
+                              "title": "Expensive Maintenance",
+                              "description": "Custom fixes, extension conflicts, and ongoing technical support often increase long-term maintenance costs.",
+                              "icon": "wallet"
+                      },
+                      {
+                              "title": "SEO Limitations",
+                              "description": "Joomla websites may require additional configuration and extensions to achieve the same SEO flexibility that WordPress offers more naturally.",
+                              "icon": "search"
+                      },
+                      {
+                              "title": "Mobile Responsiveness Issues",
+                              "description": "Older Joomla themes may not deliver a fully responsive experience across modern devices, affecting usability and engagement.",
+                              "icon": "smartphone"
                       }
               ]
       },
       {
         "__component": "sections.svc-benefits",
-        "pill": "OUR PROCESS",
+        "pill": "Our Process",
         "headingPrefix": "Migrate from",
         "headingSerif": "Joomla to WordPress",
         "benefitItems": [
           {
-            "title": "Discovery & migration assessment",
-            "description": "We thoroughly audit your Joomla website's structure, content, extensions, functionality, and SEO performance to create a clear WordPress migration strategy with risk assessment, timeline, and cost estimation.",
+            "title": "1. Website Analysis & Planning",
+            "description": "We begin by reviewing your existing Joomla website structure, content, extensions, and functionalities. Our migration experts create a customized migration strategy to ensure a smooth and risk-free transition to WordPress.",
             "icon": "search"
           },
           {
-            "title": "WordPress architecture planning",
-            "description": "We plan and structure your WordPress website by mapping Joomla content, rebuilding custom post types and categories, defining Gutenberg blocks, and establishing a scalable theme and hosting strategy.",
+            "title": "2. Secure Backup & Data Preparation",
+            "description": "Before starting the migration, we create a complete backup of your Joomla website to protect all important files, databases, and media assets during the migration process.",
             "icon": "layers"
           },
           {
-            "title": "Structured content migration",
-            "description": "We migrate all Joomla articles, media, categories, and relationships to WordPress using automated scripts, detailed validation, URL redirects, and staged quality checks to ensure data accuracy.",
+            "title": "3. Content & Media Migration",
+            "description": "Our team carefully transfers all website content from Joomla to WordPress, including pages, blogs, images, videos, categories, menus, and other essential website data.",
             "icon": "database"
           },
           {
-            "title": "Integration rebuild & quality assurance",
-            "description": "We rebuild and thoroughly test all third-party integrations while validating performance, editorial workflows, security, compliance, and accessibility to ensure a smooth WordPress launch.",
+            "title": "4. Theme & Functionality Setup",
+            "description": "We recreate or customize your website design in WordPress and replace Joomla extensions with suitable WordPress plugins to maintain functionality and improve user experience.",
             "icon": "shield"
           },
           {
-            "title": "Launch & post-migration support",
-            "description": "We launch your WordPress website with zero downtime, rollback protection, continuous monitoring, 30 days of dedicated support, technical documentation, and team training.",
+            "title": "5. Website Launch & Ongoing Support",
+            "description": "After successful testing, we launch your new WordPress website with minimal downtime and provide ongoing support to ensure smooth performance and long-term stability.",
             "icon": "rocket"
           }
         ]
       },
       {
         "__component": "sections.migration-comparison",
-        "badgeText": "Don’t let a failed migration undermine it.",
-        "headingPrefix": "Moving away from Joomla is",
-        "headingSerif": "the smart move.",
-        "intro": "In nearly every Joomla migration, the same three problems surface repeatedly. Here’s how we solve each one.",
+        "badgeText": "Don’t Let a Poor Migration Affect Your Business",
+        "headingPrefix": "Move from Joomla to WordPress",
+        "headingSerif": "with Confidence",
+        "intro": "We don’t just migrate Joomla websites we modernize them with AI-ready architecture, faster performance, better SEO, and scalable WordPress systems.",
         "cards": [
           {
-            "problemTitle": "Scalability & Upgrade Challenges",
-            "problemDescription": "Major Joomla version upgrades and extension compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
+            "problemTitle": "SEO Preservation",
+            "problemDescription": "Your website rankings and organic traffic are valuable. Without proper URL mapping and SEO migration, search visibility can drop after migration.",
             "solutionTitle": "How We Protect SEO Performance",
-            "solutionDescription": "We review every URL before migration starts, verify redirect behavior, and perform a full crawl test before the DNS cutover happens."
+            "solutionDescription": "We preserve metadata, maintain URL structures, implement 301 redirects, and perform detailed SEO testing before the website goes live."
           },
           {
-            "problemTitle": "Content Consistency",
-            "problemDescription": "Joomla’s category hierarchy, components, and modules don’t map directly into WordPress. Without detailed planning, content arrives disorganized.",
-            "solutionTitle": "How We Protect Content Accuracy",
-            "solutionDescription": "We document every article type, category structure, custom field, and module during discovery. Everything is validated against the original source."
+            "problemTitle": "Content Accuracy",
+            "problemDescription": "Joomla websites often contain complex content structures, categories, menus, and media files that require careful migration to WordPress.",
+            "solutionTitle": "How We Maintain Content Structure",
+            "solutionDescription": "We accurately migrate pages, blogs, images, menus, categories, and media while preserving formatting and overall website organization."
           },
           {
-            "problemTitle": "Team Efficiency",
-            "problemDescription": "Your team already struggled to publish independently in Joomla without developer support. A poor migration simply recreates the same dependency in WordPress.",
-            "solutionTitle": "How We Prevent Adoption Issues",
-            "solutionDescription": "We design the platform around your team’s real publishing workflows. Live onboarding sessions and 30 days of Hypercare support are included by default."
+            "problemTitle": "Website Functionality",
+            "problemDescription": "Joomla extensions and custom features may not directly work in WordPress without proper replacement and configuration.",
+            "solutionTitle": "How We Rebuild Functionality",
+            "solutionDescription": "We replace Joomla extensions with suitable WordPress plugins and recreate custom functionalities for smooth website performance."
           }
         ]
       },
       {
         "__component": "sections.migration-results",
-        "badgeText": "Enterprise logistics platform migrates from",
-        "headingPrefix": "Joomla to WordPress with",
-        "headingSerif": "major performance improvements",
-        "quote": "“We design the platform around your team’s real publishing workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”",
-        "authorName": "Brian Stark",
-        "authorRole": "Client",
+        "badgeText": "Enterprise Joomla Website Successfully Migrated to WordPress",
+        "headingPrefix": "Joomla to WordPress Migration with",
+        "headingSerif": "Better Speed, SEO & Scalability",
+        "quote": "“Migrating from Joomla to WordPress gave us a faster, more flexible, and easier-to-manage website while preserving the user experience and SEO performance we had already built.”",
+        "authorName": "Pat Dolan",
+        "authorRole": "CEO",
         "highlights": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          "Website Performance Score Improved Significantly",
+          "SEO Rankings & Search Visibility Successfully Preserved",
+          "Faster Website Speed & Better Core Web Vitals",
+          "Existing Website Design Maintained During Migration",
+          "Improved Content Management & Publishing Workflow",
+          "Scalable WordPress Architecture for Future Growth"
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -10551,100 +10552,105 @@ export const INITIAL_PAGES = [
         ],
         "beforeLabel": "Before",
         "beforePlatform": "Joomla",
-        "beforeScore": "48",
+        "beforeScore": "45",
         "beforeStatus": "✕ Failed",
         "afterLabel": "After",
-        "afterPlatform": "Wordpress",
-        "afterScore": "93",
+        "afterPlatform": "WordPress",
+        "afterScore": "95",
         "afterStatus": "✓ Passed"
       },
       {
         "__component": "sections.comparison-table",
         "badgeText": "Comparison",
-        "headingPrefix": "Rebuilding on Joomla Again?",
-        "headingSerif": "There’s a Better Alternative.",
-        "intro": "Compare the long-term value of staying on Joomla vs moving to WordPress.",
+        "headingPrefix": "Rebuilding your Website on",
+        "headingSerif": "Joomla again?",
+        "intro": "Switch from Joomla to WordPress for Better Flexibility & Growth",
         "leftColumnLabel": "Continue with Joomla",
         "rightColumnLabel": "Migrate to WordPress",
         "rows": [
           {
-            "feature": "Upgrade Process",
-            "leftValue": "Major Joomla upgrades often require rebuilding custom extensions, templates, and integrations every few years.",
-            "rightValue": "WordPress offers smoother updates with long-term backward compatibility and fewer disruptions."
+            "feature": "Website Management",
+            "leftValue": "Managing content and layouts often requires technical knowledge or developer support.",
+            "rightValue": "WordPress offers an intuitive dashboard with easy content management and visual editing tools."
           },
           {
-            "feature": "Maintenance Cost",
-            "leftValue": "Ongoing development, extension updates, and support costs can become expensive over time.",
-            "rightValue": "Lower maintenance costs allow you to focus more on growth and business improvements."
+            "feature": "Maintenance & Updates",
+            "leftValue": "Joomla updates and extension compatibility can become complex over time.",
+            "rightValue": "WordPress provides smoother updates with a large ecosystem of regularly maintained plugins."
           },
           {
-            "feature": "Content Management",
-            "leftValue": "Many layout and structure changes still depend on developer assistance.",
-            "rightValue": "WordPress gives your team full control with an easy visual editor and flexible page builder tools."
+            "feature": "SEO Flexibility",
+            "leftValue": "SEO optimization may require additional configuration and technical setup.",
+            "rightValue": "WordPress offers powerful SEO tools and plugins for better search engine visibility."
           },
           {
-            "feature": "Plugin & Extension Ecosystem",
-            "leftValue": "Some Joomla extensions become outdated or unsupported, creating compatibility challenges.",
-            "rightValue": "A large and active WordPress plugin ecosystem makes adding features simple and scalable."
+            "feature": "Design & Customization",
+            "leftValue": "Custom design changes can take more development effort and time.",
+            "rightValue": "WordPress allows faster customization with flexible themes and page builders."
           },
           {
-            "feature": "Scalability & Flexibility",
-            "leftValue": "Frequent upgrades and technical complexity can slow down future expansion.",
-            "rightValue": "WordPress provides a flexible platform that scales easily with your business needs."
+            "feature": "Plugin & Extension Support",
+            "leftValue": "Some Joomla extensions may become outdated or difficult to maintain.",
+            "rightValue": "WordPress has a vast plugin marketplace for scalable website functionality."
           },
           {
-            "feature": "Ownership & Control",
-            "leftValue": "Major Joomla version changes may require significant redevelopment efforts.",
-            "rightValue": "With WordPress, you maintain full ownership and can evolve your website at your own pace."
+            "feature": "Business Scalability",
+            "leftValue": "Expanding website features may require complex redevelopment.",
+            "rightValue": "WordPress makes scaling your website easier with flexible integrations and tools."
+          },
+          {
+            "feature": "Cost Efficiency",
+            "leftValue": "Ongoing maintenance and development costs can increase over time.",
+            "rightValue": "Lower development and maintenance costs help businesses grow more efficiently."
           }
         ]
       },
       {
         "__component": "sections.migration-stats",
-        "headingPrefix": "Why Businesses Trust us for",
+        "headingPrefix": "Why Businesses Trust Us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Projects Delivered" },
+          { "value": "500+", "label": "Website Delivered" },
           { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "460+", "label": "Happy Clients Worldwide" },
+          { "value": "450+", "label": "Global Clients" },
           { "value": "140+", "label": "IT Network" }
         ]
       },
       {
         "__component": "sections.svc-approach-grid",
         "pill": "BENEFITS",
-        "headingPrefix": "The Enterprise",
-        "headingSerif": "Benefits of WordPress",
-        "description": "Own the platform, shape the roadmap, and publish content without relying on developers.",
+        "headingPrefix": "The Business Benefits of Moving from",
+        "headingSerif": "Joomla to WordPress",
+        "description": "Own your website, simplify content management, and scale your digital presence with a flexible, future-ready WordPress platform.",
         "cards": [
           {
-            "title": "Fully Owned Platform",
-            "description": "No platform licensing costs. Your website and code belong to you. Extend it, customize it, or switch partners whenever needed.",
-            "icon": "key"
-          },
-          {
-            "title": "Publishing Autonomy",
-            "description": "Gutenberg blocks give marketing teams a flexible visual builder. Create, edit, and launch pages without submitting developer requests",
+            "title": "Easy Website Management",
+            "description": "WordPress offers a user-friendly dashboard that makes managing pages, blogs, media, and updates simple, even for non-technical teams.",
             "icon": "edit"
           },
           {
-            "title": "Flexible Plugin & Integration Ecosystem",
-            "description": "Access thousands of WordPress plugins and integrations to extend website functionality without complex custom development or platform limitations.",
+            "title": "Better SEO & Marketing Flexibility",
+            "description": "WordPress provides powerful SEO tools and marketing integrations to help improve search rankings, traffic, and lead generation.",
+            "icon": "search"
+          },
+          {
+            "title": "Flexible Plugin Ecosystem",
+            "description": "Access thousands of WordPress plugins to extend website functionality without complex development or platform limitations.",
             "icon": "plug"
           },
           {
             "title": "Improved Performance & Scalability",
-            "description": "WordPress allows businesses to scale websites efficiently with better performance optimization, responsive design, flexible hosting options.",
+            "description": "WordPress allows businesses to scale websites efficiently with better speed optimization, responsive design, and flexible hosting options.",
             "icon": "gauge"
           }
         ]
       },
       {
         "__component": "sections.what-we-migrate",
-        "badgeText": "What we migrate",
-        "headingPrefix": "What We Safely Migrate From",
+        "badgeText": "What We Migrate",
+        "headingPrefix": "What we Safely Migrate from",
         "headingSerif": "Joomla to WordPress",
-        "intro": "Own the platform, shape the roadmap, and publish content without relying on developers.",
+        "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
           { "label": "Pages & Posts", "background": "#f6f7fd", "iconName": "pages" },
           { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
@@ -10662,24 +10668,28 @@ export const INITIAL_PAGES = [
         "__component": "sections.faq-section",
         "items": [
           {
-            "question": "How long does Joomla to WordPress migration take?",
-            "answer": "The migration timeline depends on your website size and complexity. Small websites usually take 1–2 weeks, while enterprise-level websites may require additional time."
+            "question": "1. Will my Google rankings drop after migration?",
+            "answer": "No. We follow an SEO-safe migration process that preserves your URLs, metadata, redirects, and search engine rankings to minimize any SEO impact."
           },
           {
-            "question": "Will there be any downtime during migration?",
-            "answer": "No. We perform the migration in a staging environment and schedule the final cutover carefully to ensure zero downtime for your visitors."
+            "question": "2. Will all my blog posts and content migrate?",
+            "answer": "Yes. We migrate blog posts, pages, images, categories, tags, and other important website content without data loss."
           },
           {
-            "question": "Is my data safe during migration?",
-            "answer": "Yes. We create full backups before starting, use secure transfer protocols, and validate all content, media, and user data before launch."
+            "question": "3. Can you redesign my website during migration?",
+            "answer": "Absolutely. We can migrate your existing website as-is or redesign it with a modern WordPress layout for better performance and conversions."
           },
           {
-            "question": "Will my SEO rankings be affected after migration?",
-            "answer": "We preserve your URL structure, metadata, canonical tags, and 301 redirects so your search rankings and organic traffic remain protected."
+            "question": "4. How long does Joomla to WordPress migration take?",
+            "answer": "The timeline depends on the website size and complexity. Most standard business websites are completed within 1–3 weeks."
           },
           {
-            "question": "Can you migrate custom Joomla extensions and functionalities?",
-            "answer": "Yes. We rebuild custom Joomla components, modules, and content structures into clean, maintainable WordPress plugins and Gutenberg blocks."
+            "question": "5. Will my website URLs remain the same?",
+            "answer": "Yes. We try to preserve your existing URL structure to maintain SEO rankings and avoid broken links."
+          },
+          {
+            "question": "6. What happens if something breaks after migration?",
+            "answer": "We provide post-migration support and testing to quickly fix any issues after launch and ensure your website runs smoothly."
           }
         ]
       }
@@ -10690,48 +10700,48 @@ export const INITIAL_PAGES = [
     "slug": "hubspot-to-wordpress",
     "pageType": "service",
     "seoTitle": "HubSpot to WordPress Migration | Walstar Technologies",
-    "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime HubSpot CMS to WordPress Migration Handled by Experienced WordPress Experts.",
+    "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts.",
     "sections": [
       {
         "__component": "sections.hero",
         "variant": "compact",
         "chip": "Migration Services",
         "headlinePrefix": "HubSpot to WordPress Migration",
-        "description": "Seamless, SEO-safe, and zero-downtime migration from HubSpot CMS to WordPress handled by experienced engineers."
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts."
       },
       {
         "__component": "sections.migration-intro",
-        "badgeText": "HubSpot to WordPress Migration Service",
-        "headingPrefix": "Migrate from HubSpot CMS to WordPress",
-        "headingSerif": "without Losing SEO, Data, or Rankings",
-        "description": "Get a Secure, SEO-Safe, and Zero-Downtime HubSpot to WordPress Migration Handled by Experienced WordPress Experts.",
+        "badgeText": "Upgrade Your HubSpot to WordPress",
+        "headingPrefix": "Upgrade your HubSpot Website to WordPress",
+        "headingSerif": "for Better Flexibility and Control",
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts.",
         "features": [
-          { "label": "Zero Downtime", "iconName": "clock" },
-          { "label": "SEO-Safe Migration", "iconName": "target" },
-          { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Website Performance", "iconName": "zap" }
+          { "label": "SEO-Safe Website Transfer", "iconName": "target" },
+          { "label": "Secure Content And Data Migration", "iconName": "shield" },
+          { "label": "Faster Website Performance", "iconName": "zap" },
+          { "label": "Better Customization And Flexibility", "iconName": "clock" }
         ],
-        "formTitle": "HubSpot To WordPress Migration",
-        "formSubmitLabel": "Get free migration estimate"
+        "formTitle": "HubSpot to WordPress Migration",
+        "formSubmitLabel": "Get Free Migration Estimate"
       },
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "BigCommerce" },
           { "name": "Shopify" },
+          { "name": "BigCommerce" },
           { "name": "Blacksmith" },
-          { "name": "Razorpay" },
+          { "name": "Zoho Partners" },
           { "name": "Certified" },
-          { "name": "Clutch" }
+          { "name": "Razorpay" }
         ]
       },
       {
         "__component": "sections.migration-audit",
-        "badgeText": "Free HubSpot Migration Audit",
-        "headingPrefix": "Let’s Get Started With a",
+        "badgeText": "Free HubSpot to WordPress Migration Audit",
+        "headingPrefix": "Let’s Get Started with a",
         "headingSerif": "Free Consultation",
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
-        "subtitle": "Why Businesses Trust Walstar for Website Migration :",
+        "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
           "500+ Projects Delivered",
           "8+ Years Web Development Experience",
@@ -10743,120 +10753,121 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-              "__component": "sections.svc-capabilities",
-              "pill": "CHALLENGES",
-              "headingPrefix": "Why Businesses",
-              "headingSerif": "Leave HubSpot CMS",
-              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
-              "gridColumns": "cols_3",
-              "showCardCta": false,
-              "capabilityItems": [
-                      {
-                              "title": "High Recurring Licensing Costs",
-                              "description": "HubSpot CMS tier upgrades and contact-based pricing can quickly become expensive as your website traffic and marketing database grow.",
-                              "icon": "wallet"
-                      },
-                      {
-                              "title": "Limited Design & Code Flexibility",
-                              "description": "HubSpot’s proprietary HubL templating and module restrictions can slow down custom layouts, animations, and bespoke frontend experiences.",
-                              "icon": "settings"
-                      },
-                      {
-                              "title": "SEO & Performance Optimization Limitations",
-                              "description": "Businesses often move to WordPress for deeper technical SEO control, schema flexibility, and faster Core Web Vitals optimization.",
-                              "icon": "search"
-                      },
-                      {
-                              "title": "Platform Lock-In & Ownership",
-                              "description": "With HubSpot CMS, your website lives inside a closed ecosystem. Moving to WordPress gives you full ownership of your code, data, and hosting.",
-                              "icon": "layers"
-                      },
-                      {
-                              "title": "Plugin & Integration Constraints",
-                              "description": "WordPress offers thousands of open-source plugins and integrations, whereas HubSpot CMS relies on a smaller marketplace or costly custom apps.",
-                              "icon": "megaphone"
-                      },
-                      {
-                              "title": "Ongoing Support & Scaling",
-                              "description": "Finding specialized HubL developers for custom CMS work is harder and costlier than scaling with WordPress’s global developer ecosystem.",
-                              "icon": "headphones"
-                      }
-              ]
+        "__component": "sections.svc-capabilities",
+        "pill": "CHALLENGES",
+        "headingPrefix": "Why Businesses",
+        "headingSerif": "Leave HubSpot",
+        "description": "Helping businesses migrate from HubSpot to WordPress with better flexibility, scalability, and long-term website control.",
+        "gridColumns": "cols_3",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "title": "Higher Platform Costs",
+            "description": "HubSpot websites can become expensive as businesses grow and require additional features, users, or marketing tools.",
+            "icon": "wallet"
+          },
+          {
+            "title": "Limited Customization",
+            "description": "Many businesses move to WordPress for greater design flexibility, custom functionality, and complete control over their website experience.",
+            "icon": "settings"
+          },
+          {
+            "title": "Restricted Scalability",
+            "description": "Scaling advanced website features and integrations in HubSpot can be limiting for growing businesses and complex websites.",
+            "icon": "layers"
+          },
+          {
+            "title": "Content Management Limitations",
+            "description": "Growing teams may need more flexible content workflows, publishing control, and customization options than HubSpot’s CMS structure allows.",
+            "icon": "megaphone"
+          },
+          {
+            "title": "Restricted SEO Flexibility",
+            "description": "While HubSpot offers built-in SEO features, businesses often require deeper technical SEO customization and optimization capabilities available in WordPress.",
+            "icon": "search"
+          },
+          {
+            "title": "Platform Dependency",
+            "description": "HubSpot websites rely heavily on the platform’s ecosystem, which can limit hosting flexibility, customization freedom, and long-term ownership compared to WordPress.",
+            "icon": "headphones"
+          }
+        ]
       },
       {
         "__component": "sections.svc-benefits",
-        "pill": "OUR PROCESS",
+        "pill": "Our Process",
         "headingPrefix": "Migrate from",
         "headingSerif": "HubSpot to WordPress",
         "benefitItems": [
           {
-            "title": "Discovery & migration assessment",
-            "description": "We thoroughly audit your HubSpot CMS pages, blog posts, HubDB tables, forms, CTAs, and SEO performance to create a clear WordPress migration strategy.",
+            "title": "1. Website Analysis & Planning",
+            "description": "We begin by reviewing your existing HubSpot website structure, content, pages, forms, and integrations. Our migration experts create a customized migration strategy to ensure a smooth, secure, and SEO-friendly transition to WordPress.\n\n• HubSpot Website Audit\n• Migration Strategy Planning\n• Content & Page Analysis\n• SEO & URL Structure Review",
             "icon": "search"
           },
           {
-            "title": "WordPress architecture planning",
-            "description": "We plan your WordPress architecture by mapping HubSpot templates, custom modules, and HubDB data into clean Gutenberg blocks and custom post types.",
+            "title": "2. Secure Content & Design Migration",
+            "description": "Our team carefully migrates your website content, blogs, media files, and design elements while maintaining brand consistency and minimizing downtime during the migration process.\n\n• Content & Media Migration\n• Design Recreation In WordPress\n• Blog & Landing Page Transfer\n• Mobile Responsiveness Optimization",
             "icon": "layers"
           },
           {
-            "title": "Structured content & CRM integration",
-            "description": "We migrate all pages, blogs, landing pages, and media while keeping your HubSpot CRM, forms, and lead tracking seamlessly connected to WordPress.",
+            "title": "3. WordPress Development & Optimization",
+            "description": "We build and optimize your new WordPress website for speed, flexibility, scalability, and better content management.\n\n• Custom WordPress Setup\n• Performance Optimization\n• Plugin & Feature Integration\n• Security Configuration",
             "icon": "database"
           },
           {
-            "title": "Quality assurance & SEO validation",
-            "description": "We verify every URL, 301 redirect, meta tag, and form submission while testing performance, security, and responsiveness before launch.",
+            "title": "4. SEO Preservation & Testing",
+            "description": "Before launch, we thoroughly test your new WordPress website to ensure all pages, redirects, SEO settings, and functionality work properly without affecting search rankings.\n\n• SEO-Safe Redirect Setup\n• Functional & Speed Testing\n• Cross-Device Compatibility Check\n• Final Quality Assurance",
             "icon": "shield"
           },
           {
-            "title": "Launch & post-migration support",
-            "description": "We launch your WordPress website with zero downtime, rollback protection, continuous monitoring, 30 days of dedicated support, and team training.",
+            "title": "5. Launch & Post-Migration Support",
+            "description": "Once everything is verified, we launch your WordPress website with ongoing support and guidance to ensure a successful transition from HubSpot.\n\n• Smooth Website Launch\n• Post-Migration Support\n• WordPress Training Assistance\n• Ongoing Maintenance Support",
             "icon": "rocket"
           }
         ]
       },
       {
         "__component": "sections.migration-comparison",
-        "badgeText": "Don’t let a failed migration undermine it.",
-        "headingPrefix": "Moving away from HubSpot CMS is",
-        "headingSerif": "the smart move.",
-        "intro": "In nearly every HubSpot migration, the same three problems surface repeatedly. Here’s how we solve each one.",
+        "badgeText": "Don’t Let a Poor Migration Affect Your Business",
+        "headingPrefix": "Move from HubSpot to WordPress",
+        "headingSerif": "with Confidence",
+        "intro": "We don’t just migrate HubSpot websites — we help businesses move to a more flexible, scalable, and SEO-friendly WordPress platform built for long-term growth and better website control.",
         "cards": [
           {
-            "problemTitle": "Rising CMS Costs & Lock-In",
-            "problemDescription": "HubSpot CMS licensing fees scale with contacts and seats, while proprietary HubL templates limit how freely you can customize your site.",
+            "problemTitle": "SEO Preservation",
+            "problemDescription": "Your website rankings and organic traffic are important. We carefully manage URL structures, metadata, and redirects to help maintain SEO performance after migration.",
             "solutionTitle": "How We Protect SEO Performance",
-            "solutionDescription": "We review every URL before migration starts, verify redirect behavior, and perform a full crawl test before the DNS cutover happens."
+            "solutionDescription": "We implement SEO-safe migration practices including 301 redirects, metadata preservation, structured URL mapping, and detailed pre-launch testing."
           },
           {
-            "problemTitle": "Content & HubDB Consistency",
-            "problemDescription": "HubSpot’s HubDB tables, smart content, and landing pages don’t map directly into WordPress without careful structural planning.",
-            "solutionTitle": "How We Protect Content Accuracy",
-            "solutionDescription": "We document every page template, HubDB table, blog, and form during discovery and validate everything against the original source."
+            "problemTitle": "Content Accuracy",
+            "problemDescription": "HubSpot websites often include landing pages, blog structures, forms, and marketing content that require careful migration into WordPress without data loss.",
+            "solutionTitle": "How We Maintain Content Structure",
+            "solutionDescription": "We accurately migrate pages, blogs, images, forms, and media content while preserving layout, organization, and user experience across the new WordPress website."
           },
           {
-            "problemTitle": "CRM & Marketing Continuity",
-            "problemDescription": "Marketing teams worry that leaving HubSpot CMS means losing lead capture, forms, or CRM attribution.",
-            "solutionTitle": "How We Keep HubSpot CRM Connected",
-            "solutionDescription": "We integrate WordPress with your HubSpot CRM, tracking scripts, and forms so your sales and marketing pipelines never miss a lead."
+            "problemTitle": "Improved Website Flexibility",
+            "problemDescription": "WordPress provides greater customization, plugin support, and development flexibility compared to restrictive platform limitations.",
+            "solutionTitle": "Better Performance & Scalability",
+            "solutionDescription": "We optimize your new WordPress website for faster loading speed, scalability, mobile responsiveness, and easier content management."
           }
         ]
       },
       {
         "__component": "sections.migration-results",
-        "badgeText": "Enterprise platform migrates from",
-        "headingPrefix": "HubSpot to WordPress with",
-        "headingSerif": "major performance improvements",
-        "quote": "“We design the platform around your team’s real publishing workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”",
-        "authorName": "Brian Stark",
+        "badgeText": "Enterprise HubSpot Website Successfully Migrated to WordPress",
+        "headingPrefix": "HubSpot to WordPress Migration with",
+        "headingSerif": "Better Speed, SEO & Flexibility",
+        "quote": "“Migrating from HubSpot to WordPress gave us greater flexibility, better website control, and improved performance while maintaining our SEO rankings and user experience.”",
+        "authorName": "Brent Suen",
         "authorRole": "Client",
         "highlights": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          "Website Performance Improved Significantly",
+          "SEO Rankings & Search Visibility Successfully Preserved",
+          "Faster Website Speed & Better Core Web Vitals",
+          "Existing Website Design Maintained During Migration",
+          "Easier Content Management & Publishing Workflow",
+          "Scalable WordPress Architecture for Future Growth"
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -10864,100 +10875,110 @@ export const INITIAL_PAGES = [
         ],
         "beforeLabel": "Before",
         "beforePlatform": "HubSpot",
-        "beforeScore": "48",
+        "beforeScore": "52",
         "beforeStatus": "✕ Failed",
         "afterLabel": "After",
-        "afterPlatform": "Wordpress",
-        "afterScore": "93",
+        "afterPlatform": "WordPress",
+        "afterScore": "96",
         "afterStatus": "✓ Passed"
       },
       {
         "__component": "sections.comparison-table",
         "badgeText": "Comparison",
-        "headingPrefix": "Staying on HubSpot CMS?",
-        "headingSerif": "There’s a Better Alternative.",
-        "intro": "Compare the long-term value of staying on HubSpot CMS vs moving to WordPress.",
+        "headingPrefix": "Still Building Your Website",
+        "headingSerif": "on HubSpot?",
+        "intro": "Move from HubSpot to WordPress for Better Flexibility & Scalability",
         "leftColumnLabel": "Continue with HubSpot",
         "rightColumnLabel": "Migrate to WordPress",
         "rows": [
           {
-            "feature": "Platform Cost",
-            "leftValue": "Recurring HubSpot CMS licensing fees that increase as your marketing contacts and team seats grow.",
-            "rightValue": "Open-source WordPress with zero licensing fees and predictable hosting costs you control."
+            "feature": "Website Management",
+            "leftValue": "Managing pages and content can become restrictive as your website grows.",
+            "rightValue": "WordPress offers flexible content management with easier customization and control."
+          },
+          {
+            "feature": "Platform Costs",
+            "leftValue": "Monthly subscription and feature costs can increase significantly over time.",
+            "rightValue": "WordPress provides a more cost-effective and scalable website solution."
+          },
+          {
+            "feature": "SEO Flexibility",
+            "leftValue": "Advanced SEO customization may involve platform limitations or require workarounds.",
+            "rightValue": "WordPress supports powerful SEO plugins and complete optimization flexibility."
           },
           {
             "feature": "Design & Customization",
-            "leftValue": "Restricted by HubL templates, proprietary modules, and theme marketplace limitations.",
-            "rightValue": "Complete design freedom with custom Gutenberg blocks, themes, and tailored frontend experiences."
+            "leftValue": "Custom design changes can be limited by platform structure and templates.",
+            "rightValue": "WordPress allows complete design freedom with custom themes and builders."
           },
           {
-            "feature": "Content Management",
-            "leftValue": "Complex layout edits often require HubL developer intervention.",
-            "rightValue": "WordPress gives your team full control with an intuitive visual editor and reusable block patterns."
+            "feature": "Integrations & Features",
+            "leftValue": "Some advanced integrations may require higher-tier plans or custom setup.",
+            "rightValue": "WordPress supports thousands of plugins and third-party integrations."
           },
           {
-            "feature": "Plugin & Extension Ecosystem",
-            "leftValue": "Smaller CMS app marketplace with higher costs for custom integrations.",
-            "rightValue": "Thousands of WordPress plugins for SEO, caching, eCommerce, and CRM integrations."
+            "feature": "Business Scalability",
+            "leftValue": "Scaling complex website features can become expensive and restrictive.",
+            "rightValue": "WordPress makes scaling easier with flexible architecture and development options."
           },
           {
-            "feature": "CRM Compatibility",
-            "leftValue": "Tied to HubSpot’s native CMS to keep forms and tracking unified.",
-            "rightValue": "Integrates seamlessly with HubSpot CRM, Salesforce, Zapier, and any marketing stack."
+            "feature": "Content Ownership",
+            "leftValue": "Platform dependency can limit long-term flexibility and migration freedom.",
+            "rightValue": "WordPress gives full ownership and control over your website and content."
           },
           {
-            "feature": "Ownership & Control",
-            "leftValue": "Proprietary hosted environment with limited server and codebase access.",
-            "rightValue": "100% ownership of your code, database, and hosting infrastructure."
+            "feature": "Performance Optimization",
+            "leftValue": "Performance improvements can be limited by platform restrictions.",
+            "rightValue": "WordPress allows advanced speed optimization and hosting flexibility."
           }
         ]
       },
       {
         "__component": "sections.migration-stats",
-        "headingPrefix": "Why Businesses Trust us for",
+        "headingPrefix": "Why Businesses Trust Us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Projects Delivered" },
+          { "value": "500+", "label": "Websites Delivered" },
           { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "460+", "label": "Happy Clients Worldwide" },
+          { "value": "450+", "label": "Global Clients" },
           { "value": "140+", "label": "IT Network" }
         ]
       },
       {
         "__component": "sections.svc-approach-grid",
         "pill": "BENEFITS",
-        "headingPrefix": "The Enterprise",
-        "headingSerif": "Benefits of WordPress",
-        "description": "Own the platform, shape the roadmap, and keep your HubSpot CRM connected without CMS lock-in.",
+        "headingPrefix": "The Business Benefits of Moving from",
+        "headingSerif": "HubSpot to WordPress",
+        "description": "Take full control of your website, improve flexibility, and build a scalable digital presence with a powerful WordPress platform.",
         "cards": [
           {
-            "title": "Fully Owned Platform",
-            "description": "No CMS licensing costs. Your website and code belong to you. Extend it, customize it, or switch hosting partners whenever needed.",
+            "title": "Easier Website Management",
+            "description": "WordPress offers a flexible and user-friendly dashboard that makes managing pages, blogs, media, and website updates simple for teams of all sizes.",
             "icon": "key"
           },
           {
-            "title": "Publishing Autonomy",
-            "description": "Gutenberg blocks give marketing teams a flexible visual builder. Create, edit, and launch landing pages without developer bottlenecks.",
+            "title": "Better SEO & Marketing Flexibility",
+            "description": "WordPress supports advanced SEO tools, custom optimization, and marketing integrations to help improve search rankings, traffic, and lead generation.",
             "icon": "edit"
           },
           {
-            "title": "Seamless HubSpot CRM Integration",
-            "description": "Keep using HubSpot CRM, forms, and analytics while enjoying the flexibility, speed, and cost savings of WordPress.",
+            "title": "Greater Design & Customization Freedom",
+            "description": "Build fully customized website experiences without the design and functionality limitations often found in closed platforms.",
             "icon": "plug"
           },
           {
             "title": "Improved Performance & Scalability",
-            "description": "WordPress allows businesses to scale websites efficiently with better Core Web Vitals, caching, and flexible hosting options.",
+            "description": "WordPress allows businesses to scale websites more efficiently with better speed optimization, flexible hosting, and advanced functionality support.",
             "icon": "gauge"
           }
         ]
       },
       {
         "__component": "sections.what-we-migrate",
-        "badgeText": "What we migrate",
-        "headingPrefix": "What We Safely Migrate From",
+        "badgeText": "What We Migrate",
+        "headingPrefix": "What we Safely Migrate from",
         "headingSerif": "HubSpot to WordPress",
-        "intro": "Own the platform, shape the roadmap, and publish content without relying on developers.",
+        "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
           { "label": "Pages & Posts", "background": "#f6f7fd", "iconName": "pages" },
           { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
@@ -10975,24 +10996,28 @@ export const INITIAL_PAGES = [
         "__component": "sections.faq-section",
         "items": [
           {
-            "question": "How long does HubSpot to WordPress migration take?",
-            "answer": "The migration timeline depends on your website size and complexity. Small websites usually take 1–2 weeks, while enterprise-level websites with custom HubDB tables may require additional time."
+            "question": "1. Why should I move from HubSpot to WordPress?",
+            "answer": "WordPress offers greater flexibility, better customization, advanced SEO capabilities, and lower long-term website management costs compared to platform-restricted solutions."
           },
           {
-            "question": "Can we still use HubSpot CRM after migrating to WordPress?",
-            "answer": "Yes. We integrate your WordPress site with HubSpot CRM, forms, and tracking scripts so your lead capture and marketing workflows continue uninterrupted."
+            "question": "2. Will my SEO rankings be affected during migration?",
+            "answer": "Our migration process follows SEO-safe practices including URL mapping, metadata preservation, and 301 redirects to help protect your rankings and organic traffic."
           },
           {
-            "question": "Will there be any downtime during migration?",
-            "answer": "No. We build and test your WordPress site in a staging environment and schedule the DNS cutover carefully to ensure zero downtime."
+            "question": "3. Can all my HubSpot content be migrated to WordPress?",
+            "answer": "Yes, we can migrate pages, blogs, images, forms, media files, and important website content while maintaining structure and design consistency."
           },
           {
-            "question": "Will my SEO rankings be affected after migration?",
-            "answer": "We preserve your URL structure, metadata, canonical tags, and 301 redirects so your search rankings and organic traffic remain protected."
+            "question": "4. Will my new WordPress website be mobile-friendly?",
+            "answer": "Absolutely. Your WordPress website will be fully responsive and optimized for seamless performance across mobile, tablet, and desktop devices."
           },
           {
-            "question": "Can you migrate HubSpot landing pages and HubDB data?",
-            "answer": "Yes. We convert HubSpot templates, landing pages, and HubDB tables into clean, editable WordPress custom post types and Gutenberg blocks."
+            "question": "5. Is WordPress easier to manage after migration?",
+            "answer": "Yes. WordPress provides a user-friendly dashboard that makes managing pages, blogs, content, and website updates much easier for non-technical teams."
+          },
+          {
+            "question": "6. Can I customize my website more with WordPress?",
+            "answer": "WordPress offers complete customization flexibility with thousands of plugins, themes, and custom development options to support business growth."
           }
         ]
       }
@@ -11003,21 +11028,21 @@ export const INITIAL_PAGES = [
     "slug": "squarespace-to-wordpress",
     "pageType": "service",
     "seoTitle": "Squarespace to WordPress Migration | Walstar Technologies",
-    "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Squarespace to WordPress Migration Handled by Experienced WordPress Experts.",
+    "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Squarespace-to-WordPress Migration Handled by Experienced WordPress Experts.",
     "sections": [
       {
         "__component": "sections.hero",
         "variant": "compact",
         "chip": "Migration Services",
         "headlinePrefix": "Squarespace to WordPress Migration",
-        "description": "Seamless, SEO-safe, and zero-downtime migration from Squarespace to WordPress handled by experienced engineers."
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Squarespace-to-WordPress Migration Handled by Experienced WordPress Experts."
       },
       {
         "__component": "sections.migration-intro",
-        "badgeText": "Squarespace to WordPress Migration Service",
-        "headingPrefix": "Migrate from Squarespace to WordPress",
-        "headingSerif": "without Losing SEO, Data, or Rankings",
-        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Squarespace to WordPress Migration Handled by Experienced WordPress Experts.",
+        "badgeText": "Migrate from Squarespace to WordPress Without Losing SEO or Data",
+        "headingPrefix": "Upgrade",
+        "headingSerif": "Squarespace Website to WordPress for Better Performance and Security",
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Squarespace-to-WordPress Migration Handled by Experienced WordPress Experts.",
         "features": [
           { "label": "Zero Downtime", "iconName": "clock" },
           { "label": "SEO-Safe Migration", "iconName": "target" },
@@ -11025,26 +11050,26 @@ export const INITIAL_PAGES = [
           { "label": "Faster Website Performance", "iconName": "zap" }
         ],
         "formTitle": "Squarespace To WordPress Migration",
-        "formSubmitLabel": "Get free migration estimate"
+        "formSubmitLabel": "Get Free Migration Estimate"
       },
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "BigCommerce" },
           { "name": "Shopify" },
+          { "name": "BigCommerce" },
           { "name": "Blacksmith" },
-          { "name": "Razorpay" },
+          { "name": "Zoho Partners" },
           { "name": "Certified" },
-          { "name": "Clutch" }
+          { "name": "Razorpay" }
         ]
       },
       {
         "__component": "sections.migration-audit",
         "badgeText": "Free Squarespace Migration Audit",
-        "headingPrefix": "Let’s Get Started With a",
+        "headingPrefix": "Let’s Get Started with a",
         "headingSerif": "Free Consultation",
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
-        "subtitle": "Why Businesses Trust Walstar for Website Migration :",
+        "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
           "500+ Projects Delivered",
           "8+ Years Web Development Experience",
@@ -11056,120 +11081,116 @@ export const INITIAL_PAGES = [
         "ctaHref": "#migration-enquiry"
       },
       {
-              "__component": "sections.svc-capabilities",
-              "pill": "CHALLENGES",
-              "headingPrefix": "Why Businesses",
-              "headingSerif": "Leave Squarespace",
-              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
-              "gridColumns": "cols_3",
-              "showCardCta": false,
-              "capabilityItems": [
-                      {
-                              "title": "Limited Design & Layout Control",
-                              "description": "Squarespace’s grid and template constraints make it difficult to build custom layouts, bespoke animations, or unique brand experiences.",
-                              "icon": "settings"
-                      },
-                      {
-                              "title": "Restricted Plugin & Feature Ecosystem",
-                              "description": "Squarespace offers a closed set of built-in extensions, whereas WordPress gives you thousands of plugins for SEO, CRM, and eCommerce.",
-                              "icon": "wallet"
-                      },
-                      {
-                              "title": "SEO & Performance Optimization Limitations",
-                              "description": "Businesses often move to WordPress for deeper technical SEO control, custom schema markup, and faster Core Web Vitals optimization.",
-                              "icon": "search"
-                      },
-                      {
-                              "title": "Platform Lock-In & Ownership",
-                              "description": "With Squarespace, you rent your website on a closed platform. Moving to WordPress gives you full ownership of your code, data, and hosting.",
-                              "icon": "layers"
-                      },
-                      {
-                              "title": "Scalability Constraints",
-                              "description": "As your content, traffic, or custom functionality grows, Squarespace’s rigid structure can slow down expansion and marketing agility.",
-                              "icon": "megaphone"
-                      },
-                      {
-                              "title": "eCommerce & Integration Limits",
-                              "description": "WooCommerce and WordPress integrations provide far greater flexibility for custom checkouts, memberships, and third-party APIs.",
-                              "icon": "headphones"
-                      }
-              ]
+        "__component": "sections.svc-capabilities",
+        "pill": "CHALLENGES",
+        "headingPrefix": "Why Businesses",
+        "headingSerif": "Leave Squarespace",
+        "description": "Helping businesses migrate from Squarespace to WordPress with minimal downtime and complete Data Security.",
+        "gridColumns": "cols_3",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "title": "Limited Customization Flexibility",
+            "description": "Squarespace works well for simple websites, but businesses often outgrow its customization limits when they need advanced functionality or unique user experiences.",
+            "icon": "settings"
+          },
+          {
+            "title": "Scalability Challenges",
+            "description": "As content, traffic, and feature requirements grow, managing a large or complex website inside Squarespace can become restrictive.",
+            "icon": "layers"
+          },
+          {
+            "title": "Limited Plugin & Integration Options",
+            "description": "Squarespace offers fewer third-party integrations and customization opportunities compared to WordPress’s extensive plugin ecosystem.",
+            "icon": "wallet"
+          },
+          {
+            "title": "Content Management Limitations",
+            "description": "Growing teams may find Squarespace less flexible for managing dynamic content, multi-author workflows, and large-scale publishing needs.",
+            "icon": "megaphone"
+          },
+          {
+            "title": "Restricted SEO Control",
+            "description": "While Squarespace includes basic SEO features, businesses may require deeper technical SEO customization and optimization capabilities available in WordPress.",
+            "icon": "search"
+          },
+          {
+            "title": "Platform Dependency",
+            "description": "Squarespace websites rely heavily on the platform’s ecosystem, limiting flexibility, hosting control, and long-term ownership compared to WordPress.",
+            "icon": "headphones"
+          }
+        ]
       },
       {
         "__component": "sections.svc-benefits",
-        "pill": "OUR PROCESS",
+        "pill": "Our Process",
         "headingPrefix": "Migrate from",
         "headingSerif": "Squarespace to WordPress",
         "benefitItems": [
           {
-            "title": "Discovery & migration assessment",
-            "description": "We thoroughly audit your Squarespace pages, blog posts, galleries, products, forms, and SEO performance to create a clear WordPress migration strategy.",
+            "title": "1. Website Analysis & Planning",
+            "description": "We begin by reviewing your existing Squarespace website structure, content, pages, and functionality. Our migration experts create a customized migration strategy to ensure a smooth and risk-free transition to WordPress.\n\n• Squarespace Website Audit\n• Migration Strategy Planning\n• Feature & Functionality Analysis\n• SEO & URL Structure Review",
             "icon": "search"
           },
           {
-            "title": "WordPress architecture planning",
-            "description": "We plan your WordPress architecture by mapping Squarespace pages, collections, and styles into clean Gutenberg blocks and custom post types.",
-            "icon": "layers"
-          },
-          {
-            "title": "Structured content & media migration",
-            "description": "We migrate all pages, blogs, images, and metadata to WordPress with clean formatting, URL redirects, and staged quality checks.",
-            "icon": "database"
-          },
-          {
-            "title": "Quality assurance & SEO validation",
-            "description": "We verify every URL, 301 redirect, meta tag, and form submission while testing performance, security, and responsiveness before launch.",
+            "title": "2. Secure Backup & Data Preparation",
+            "description": "Before starting the migration, we create a complete backup of your Squarespace website to protect all important content, media assets, and website data throughout the migration process.\n\n• Full Website Backup\n• Content & Data Protection\n• Media Asset Security\n• Safe Migration Environment Setup",
             "icon": "shield"
           },
           {
-            "title": "Launch & post-migration support",
-            "description": "We launch your WordPress website with zero downtime, rollback protection, continuous monitoring, 30 days of dedicated support, and team training.",
-            "icon": "rocket"
+            "title": "3. Content & Media Migration",
+            "description": "Our team carefully transfers all website content from Squarespace to WordPress, including pages, blogs, images, videos, galleries, navigation menus, and other essential website data.\n\n• Pages & Blog Migration\n• Images & Media Transfer\n• Navigation & URL Mapping\n• Content Formatting Preservation",
+            "icon": "database"
+          },
+          {
+            "title": "4. Theme & Functionality Setup",
+            "description": "We recreate or customize your website design in WordPress and rebuild Squarespace functionality using scalable WordPress plugins, integrations, and custom features to improve flexibility and user experience.\n\n• Responsive WordPress Design\n• Plugin & Integration Setup\n• Custom Functionality Development\n• Performance Optimization",
+            "icon": "layers"
           }
         ]
       },
       {
         "__component": "sections.migration-comparison",
-        "badgeText": "Don’t let a failed migration undermine it.",
-        "headingPrefix": "Moving away from Squarespace is",
-        "headingSerif": "the smart move.",
-        "intro": "In nearly every Squarespace migration, the same three problems surface repeatedly. Here’s how we solve each one.",
+        "badgeText": "Don’t Let a Poor Migration Affect Your Business",
+        "headingPrefix": "Move from Squarespace to WordPress",
+        "headingSerif": "with Confidence",
+        "intro": "We don’t just migrate Squarespace websites; we modernize them with AI-ready architecture, faster performance, better SEO, and scalable WordPress systems.",
         "cards": [
           {
-            "problemTitle": "Template & Scalability Limits",
-            "problemDescription": "Squarespace’s closed template system restricts custom functionality, third-party integrations, and advanced performance tuning.",
+            "problemTitle": "SEO Preservation",
+            "problemDescription": "Your website rankings and organic traffic are valuable. Without proper URL mapping and SEO migration, search visibility can decline after moving from Squarespace to WordPress.",
             "solutionTitle": "How We Protect SEO Performance",
-            "solutionDescription": "We review every URL before migration starts, verify redirect behavior, and perform a full crawl test before the DNS cutover happens."
+            "solutionDescription": "We preserve metadata, maintain URL structures, implement 301 redirects, and perform detailed SEO testing before launch to help protect your existing rankings and traffic."
           },
           {
-            "problemTitle": "Content & Media Consistency",
-            "problemDescription": "Squarespace’s block-based export doesn’t preserve all layouts, galleries, or custom CSS cleanly without structured migration.",
-            "solutionTitle": "How We Protect Content Accuracy",
-            "solutionDescription": "We document every page, blog collection, gallery, and form during discovery and validate everything against the original source."
+            "problemTitle": "Content Accuracy",
+            "problemDescription": "Squarespace websites often contain structured pages, blogs, galleries, media assets, and custom layouts that require careful migration into WordPress.",
+            "solutionTitle": "How We Maintain Content Structure",
+            "solutionDescription": "We accurately migrate pages, blog content, images, navigation, galleries, and media while preserving formatting, structure, and overall user experience."
           },
           {
-            "problemTitle": "Marketing & Growth Autonomy",
-            "problemDescription": "Growing teams need custom landing pages, advanced SEO tools, and flexible integrations that Squarespace cannot easily support.",
-            "solutionTitle": "How We Empower Your Team",
-            "solutionDescription": "We build intuitive Gutenberg block patterns tailored to your brand and include live onboarding plus 30 days of Hypercare support."
+            "problemTitle": "Website Functionality",
+            "problemDescription": "Squarespace’s built-in features and integrations may need to be rebuilt inside WordPress for greater flexibility and scalability.",
+            "solutionTitle": "How We Rebuild Functionality",
+            "solutionDescription": "We recreate important website functionality using scalable WordPress plugins, custom development, and flexible integrations tailored to your business needs."
           }
         ]
       },
       {
         "__component": "sections.migration-results",
-        "badgeText": "Enterprise platform migrates from",
-        "headingPrefix": "Squarespace to WordPress with",
-        "headingSerif": "major performance improvements",
-        "quote": "“We design the platform around your team’s real publishing workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”",
-        "authorName": "Brian Stark",
+        "badgeText": "Enterprise Squarespace Website Successfully Migrated to WordPress",
+        "headingPrefix": "Squarespace to WordPress Migration with",
+        "headingSerif": "Better Speed, SEO & Scalability",
+        "quote": "“Migrating from Squarespace to WordPress gave us more control over our website, improved content management flexibility, and a scalable platform that better supports our long-term growth.”",
+        "authorName": "Kit Sadgrove",
         "authorRole": "Client",
         "highlights": [
-          "500+ Projects Delivered",
-          "8+ Years Web Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          "Website Performance Score Improved Significantly",
+          "SEO Rankings & Search Visibility Successfully Preserved",
+          "Faster Website Speed & Better Core Web Vitals",
+          "Existing Website Design Maintained During Migration",
+          "Improved Content Management & Publishing Workflow",
+          "Scalable WordPress Architecture for Future Growth"
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -11177,105 +11198,110 @@ export const INITIAL_PAGES = [
         ],
         "beforeLabel": "Before",
         "beforePlatform": "Squarespace",
-        "beforeScore": "48",
+        "beforeScore": "46",
         "beforeStatus": "✕ Failed",
         "afterLabel": "After",
-        "afterPlatform": "Wordpress",
-        "afterScore": "93",
+        "afterPlatform": "WordPress",
+        "afterScore": "96",
         "afterStatus": "✓ Passed"
       },
       {
         "__component": "sections.comparison-table",
         "badgeText": "Comparison",
-        "headingPrefix": "Staying on Squarespace?",
-        "headingSerif": "There’s a Better Alternative.",
-        "intro": "Compare the long-term value of staying on Squarespace vs moving to WordPress.",
+        "headingPrefix": "Rebuilding your Website",
+        "headingSerif": "on Squarespace again?",
+        "intro": "Switch from Squarespace to WordPress for Better Flexibility & Growth",
         "leftColumnLabel": "Continue with Squarespace",
         "rightColumnLabel": "Migrate to WordPress",
         "rows": [
           {
+            "feature": "Website Management",
+            "leftValue": "Managing advanced content structures and scaling functionality can become restrictive over time.",
+            "rightValue": "WordPress offers flexible content management with scalable publishing workflows and easier editing experiences."
+          },
+          {
+            "feature": "Maintenance & Updates",
+            "leftValue": "Platform limitations may restrict customization and advanced feature development.",
+            "rightValue": "WordPress provides greater flexibility with thousands of plugins, integrations, and custom development options."
+          },
+          {
+            "feature": "SEO Flexibility",
+            "leftValue": "Advanced technical SEO customization may be limited for growing businesses.",
+            "rightValue": "WordPress offers powerful SEO plugins and deeper technical SEO control for better search visibility."
+          },
+          {
             "feature": "Design & Customization",
-            "leftValue": "Restricted by Squarespace’s grid system and closed template architecture.",
-            "rightValue": "Complete design freedom with custom Gutenberg blocks, themes, and tailored frontend experiences."
+            "leftValue": "Custom design flexibility may become limited as website requirements grow.",
+            "rightValue": "WordPress enables faster customization with flexible themes, builders, and scalable design systems."
           },
           {
-            "feature": "SEO & Technical Control",
-            "leftValue": "Basic built-in SEO settings with limited schema, URL, and server-level optimization.",
-            "rightValue": "Full technical SEO control with Yoast/RankMath, custom schema, and Core Web Vitals tuning."
+            "feature": "Plugin & Extension Support",
+            "leftValue": "Third-party integrations and advanced business tools may be more limited.",
+            "rightValue": "WordPress supports thousands of plugins and integrations for scalable website functionality."
           },
           {
-            "feature": "Plugin & Extension Ecosystem",
-            "leftValue": "Small closed marketplace of third-party extensions.",
-            "rightValue": "Thousands of WordPress plugins for SEO, caching, eCommerce, memberships, and CRM integrations."
+            "feature": "Business Scalability",
+            "leftValue": "Scaling content, workflows, and advanced functionality can become difficult over time.",
+            "rightValue": "WordPress makes scaling easier with flexible hosting, architecture, and enterprise-ready capabilities."
           },
           {
-            "feature": "eCommerce Flexibility",
-            "leftValue": "Fixed checkout flows and transaction limits on lower plans.",
-            "rightValue": "Full WooCommerce flexibility with custom checkouts, payment gateways, and zero platform fees."
-          },
-          {
-            "feature": "Scalability & Performance",
-            "leftValue": "Shared proprietary hosting with limited caching and backend control.",
-            "rightValue": "Scale on any managed WordPress host with full CDN, caching, and database optimization."
-          },
-          {
-            "feature": "Ownership & Control",
-            "leftValue": "Proprietary hosted platform where you cannot export full site code.",
-            "rightValue": "100% ownership of your code, database, and hosting infrastructure."
+            "feature": "Cost Efficiency",
+            "leftValue": "Platform and scaling costs can increase as your website and business grow.",
+            "rightValue": "WordPress provides greater ownership and lower long-term operational costs."
           }
         ]
       },
       {
         "__component": "sections.migration-stats",
-        "headingPrefix": "Why Businesses Trust us for",
+        "headingPrefix": "Why Businesses Trust Us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Projects Delivered" },
+          { "value": "500+", "label": "Websites Delivered" },
           { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "460+", "label": "Happy Clients Worldwide" },
+          { "value": "450+", "label": "Global Clients" },
           { "value": "140+", "label": "IT Network" }
         ]
       },
       {
         "__component": "sections.svc-approach-grid",
         "pill": "BENEFITS",
-        "headingPrefix": "The Enterprise",
-        "headingSerif": "Benefits of WordPress",
-        "description": "Own the platform, shape the roadmap, and scale your website without Squarespace’s limitations.",
+        "headingPrefix": "The Business Benefits of Moving from",
+        "headingSerif": "Squarespace to WordPress",
+        "description": "Own your website, simplify content management, and scale your digital presence with a flexible, future-ready WordPress platform.",
         "cards": [
           {
-            "title": "Fully Owned Platform",
-            "description": "No closed-platform lock-in. Your website and code belong to you. Extend it, customize it, or switch hosting partners whenever needed.",
+            "title": "Flexible Content Management",
+            "description": "WordPress offers a user-friendly dashboard and scalable content workflows that make managing pages, blogs, media, and dynamic content easier for growing teams.",
             "icon": "key"
           },
           {
-            "title": "Publishing Autonomy",
-            "description": "Gutenberg blocks give marketing teams a flexible visual builder. Create, edit, and launch landing pages without developer bottlenecks.",
+            "title": "Better SEO & Marketing Control",
+            "description": "WordPress provides advanced SEO tools, marketing integrations, and deeper technical customization to help improve rankings, traffic, and lead generation.",
             "icon": "edit"
           },
           {
-            "title": "Unlimited Plugin Ecosystem",
-            "description": "Access thousands of WordPress plugins and integrations to extend website functionality without platform limitations.",
+            "title": "Unlimited Plugin & Integration Flexibility",
+            "description": "Access thousands of WordPress plugins and integrations to extend website functionality without platform limitations or expensive workarounds.",
             "icon": "plug"
           },
           {
-            "title": "Improved Performance & Scalability",
-            "description": "WordPress allows businesses to scale websites efficiently with better Core Web Vitals, caching, and flexible hosting options.",
+            "title": "Improved Scalability & Ownership",
+            "description": "WordPress gives businesses greater control over hosting, performance optimization, scalability, and long-term website ownership compared to closed website platforms.",
             "icon": "gauge"
           }
         ]
       },
       {
         "__component": "sections.what-we-migrate",
-        "badgeText": "What we migrate",
-        "headingPrefix": "What We Safely Migrate From",
+        "badgeText": "What We Migrate",
+        "headingPrefix": "What we Safely Migrate from",
         "headingSerif": "Squarespace to WordPress",
-        "intro": "Own the platform, shape the roadmap, and publish content without relying on developers.",
+        "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
           { "label": "Pages & Posts", "background": "#f6f7fd", "iconName": "pages" },
           { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
+          { "label": "Navigation Menus", "background": "#ffefec", "iconName": "menus" },
+          { "label": "SEO Metadata", "background": "#eef7f3", "iconName": "seo" },
           { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
           { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
           { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
@@ -11288,24 +11314,24 @@ export const INITIAL_PAGES = [
         "__component": "sections.faq-section",
         "items": [
           {
-            "question": "How long does Squarespace to WordPress migration take?",
-            "answer": "The migration timeline depends on your website size and complexity. Small websites usually take 1–2 weeks, while larger sites with custom designs or eCommerce may require additional time."
+            "question": "1. Why should I migrate from Squarespace to WordPress?",
+            "answer": "WordPress offers greater flexibility, scalability, SEO control, and customization compared to Squarespace. It’s ideal for businesses that need advanced functionality, better integrations, and full website ownership."
           },
           {
-            "question": "Will there be any downtime during migration?",
-            "answer": "No. We build and test your WordPress site in a staging environment and schedule the DNS cutover carefully to ensure zero downtime."
+            "question": "2. Will my existing Squarespace design be preserved?",
+            "answer": "Yes. We carefully recreate your existing Squarespace design in WordPress while maintaining your branding, layouts, responsiveness, and overall user experience."
           },
           {
-            "question": "Is my data and media safe during migration?",
-            "answer": "Yes. We create full backups before starting, transfer all pages, blog posts, and high-resolution media securely, and validate everything before launch."
+            "question": "3. Will my SEO rankings be affected during migration?",
+            "answer": "Our migration process is SEO-safe. We preserve metadata, URL structures, redirects, and important SEO elements to help maintain your existing rankings and organic traffic."
           },
           {
-            "question": "Will my SEO rankings be affected after migration?",
-            "answer": "We preserve your URL structure, metadata, canonical tags, and 301 redirects so your search rankings and organic traffic remain protected."
+            "question": "4. Can I manage my WordPress website after migration?",
+            "answer": "Absolutely. WordPress provides a flexible and user-friendly dashboard that makes it easy for your team to manage pages, blogs, media, and website updates without technical expertise."
           },
           {
-            "question": "Can you recreate or improve our Squarespace design in WordPress?",
-            "answer": "Yes. We can either match your existing Squarespace design pixel-for-pixel or refresh it with modern, fast-loading Gutenberg blocks."
+            "question": "5. Will my website be secure after migrating to WordPress?",
+            "answer": "Yes. We follow WordPress security best practices, including secure hosting configurations, plugin management, regular updates, and performance optimization to keep your website protected."
           }
         ]
       }
@@ -11316,173 +11342,174 @@ export const INITIAL_PAGES = [
     "slug": "magento-to-shopify",
     "pageType": "service",
     "seoTitle": "Magento to Shopify Migration | Walstar Technologies",
-    "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Magento to Shopify Migration Handled by Experienced eCommerce Experts.",
+    "seoDescription": "Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts.",
     "sections": [
       {
         "__component": "sections.hero",
         "variant": "compact",
         "chip": "Migration Services",
         "headlinePrefix": "Magento to Shopify Migration",
-        "description": "Seamless, SEO-safe, and zero-downtime migration from Magento to Shopify handled by experienced eCommerce engineers."
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts."
       },
       {
         "__component": "sections.migration-intro",
         "badgeText": "Magento to Shopify Migration Service",
-        "headingPrefix": "Migrate from Magento Store to Shopify",
-        "headingSerif": "without Losing SEO, Data, or Rankings",
-        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Magento to Shopify Migration Handled by Experienced eCommerce Experts.",
+        "headingPrefix": "Migrate your",
+        "headingSerif": "Magento Store to Shopify without Data Loss. Scale Faster with Shopify.",
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts.",
         "features": [
           { "label": "Zero Downtime", "iconName": "clock" },
           { "label": "SEO-Safe Migration", "iconName": "target" },
           { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Storefront Checkout", "iconName": "zap" }
+          { "label": "Faster Store Performance", "iconName": "zap" }
         ],
         "formTitle": "Magento To Shopify Migration",
-        "formSubmitLabel": "Get free migration estimate"
+        "formSubmitLabel": "Get Free Migration Estimate"
       },
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "BigCommerce" },
           { "name": "Shopify" },
+          { "name": "BigCommerce" },
           { "name": "Blacksmith" },
-          { "name": "Razorpay" },
+          { "name": "Zoho Partners" },
           { "name": "Certified" },
-          { "name": "Clutch" }
+          { "name": "Razorpay" }
         ]
       },
       {
         "__component": "sections.migration-audit",
         "badgeText": "Free Magento Migration Audit",
-        "headingPrefix": "Let’s Get Started With a",
-        "headingSerif": "Free Consultation",
-        "description": "Share your store details with us, and our experts will contact you to discuss the best Magento to Shopify migration strategy.",
-        "subtitle": "Why Brands Trust Walstar for eCommerce Migration :",
+        "headingPrefix": "Let’s Plan Your",
+        "headingSerif": "Shopify Migration",
+        "description": "Share your Magento store details with our migration experts. We’ll analyze your current setup and recommend the safest, most scalable migration strategy for your business.",
+        "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          "500+ Projects Delivered",
-          "8+ Years eCommerce Development Experience",
+          "500+ Ecommerce Projects Delivered",
+          "8+ Years Ecommerce Development Experience",
           "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
+          "Dedicated Shopify Migration Experts",
           "Post-Migration Support Included"
         ],
         "ctaLabel": "Request Free Magento Migration Audit",
         "ctaHref": "#migration-enquiry"
       },
       {
-              "__component": "sections.svc-capabilities",
-              "pill": "CHALLENGES",
-              "headingPrefix": "Why Brands",
-              "headingSerif": "Leave Magento",
-              "description": "Helping eCommerce brands migrate with minimal downtime and complete Data Security.",
-              "gridColumns": "cols_3",
-              "showCardCta": false,
-              "capabilityItems": [
-                      {
-                              "title": "High Maintenance & Server Costs",
-                              "description": "Magento requires dedicated server infrastructure, security patches, and specialized developers, driving up total cost of ownership.",
-                              "icon": "wallet"
-                      },
-                      {
-                              "title": "Complex Upgrades & Patching",
-                              "description": "Major Magento version upgrades and extension conflicts often cause downtime and require costly re-engineering.",
-                              "icon": "settings"
-                      },
-                      {
-                              "title": "Slow Checkout & Performance",
-                              "description": "Heavy Magento storefronts can struggle with Core Web Vitals and mobile checkout conversion compared to Shopify’s optimized checkout.",
-                              "icon": "search"
-                      },
-                      {
-                              "title": "Developer Dependency for Merchandising",
-                              "description": "Marketing and merchandising teams often rely on developers for landing pages, promotions, and catalog updates.",
-                              "icon": "megaphone"
-                      },
-                      {
-                              "title": "Security & PCI Compliance Overhead",
-                              "description": "Self-hosted Magento stores carry ongoing PCI compliance, security patching, and server monitoring responsibilities.",
-                              "icon": "layers"
-                      },
-                      {
-                              "title": "Scaling During Peak Traffic",
-                              "description": "Flash sales and seasonal spikes require manual server scaling on Magento, whereas Shopify scales automatically.",
-                              "icon": "headphones"
-                      }
-              ]
+        "__component": "sections.svc-capabilities",
+        "pill": "CHALLENGES",
+        "headingPrefix": "Why Businesses",
+        "headingSerif": "Leave Magento",
+        "description": "Helping businesses migrate from Magento to Shopify with minimal downtime and complete Data Security.",
+        "gridColumns": "cols_3",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "title": "Performance & Speed Challenges",
+            "description": "Large Magento stores may require extensive optimization and infrastructure management to maintain fast loading speeds and stable performance.",
+            "icon": "search"
+          },
+          {
+            "title": "Expensive Maintenance Costs",
+            "description": "Magento development, hosting, security updates, and extension maintenance can significantly increase long-term ecommerce operational costs.",
+            "icon": "wallet"
+          },
+          {
+            "title": "Complicated Upgrade Process",
+            "description": "Magento version upgrades and extension compatibility issues can create redevelopment challenges, downtime risks, and additional maintenance overhead.",
+            "icon": "settings"
+          },
+          {
+            "title": "Complex Store Management",
+            "description": "Managing Magento stores often requires ongoing technical expertise, server management, and developer support, making daily operations more complex for growing businesses.",
+            "icon": "megaphone"
+          },
+          {
+            "title": "Scalability & Operational Complexity",
+            "description": "As product catalogs, integrations, and traffic grow, Magento stores can become more resource-intensive to manage and scale efficiently.",
+            "icon": "layers"
+          },
+          {
+            "title": "Limited Operational Simplicity",
+            "description": "Magento’s technical complexity can slow down everyday store management tasks for marketing, sales, and operations teams.",
+            "icon": "headphones"
+          }
+        ]
       },
       {
         "__component": "sections.svc-benefits",
-        "pill": "OUR PROCESS",
+        "pill": "Our Process",
         "headingPrefix": "Migrate from",
         "headingSerif": "Magento to Shopify",
         "benefitItems": [
           {
-            "title": "Discovery & store audit",
-            "description": "We audit your Magento catalog, SKUs, customer accounts, order history, custom extensions, and SEO URLs to build a zero-risk migration plan.",
+            "title": "1. Discovery & Migration Assessment",
+            "description": "We analyze your existing Magento store architecture including products, customer data, integrations, custom features, SEO structure, and operational workflows.\n\n• Complete Magento store audit\n• Product catalog & category structure review\n• Customer and order database assessment\n• Third-party integrations evaluation\n• SEO & URL mapping audit\n• Migration risk assessment & planning\n• Delivery roadmap with timeline estimation",
             "icon": "search"
           },
           {
-            "title": "Shopify architecture & theme setup",
-            "description": "We design your Shopify storefront, configure collections, metafields, and payment gateways, and map Magento extensions to Shopify apps.",
+            "title": "2. Shopify Store Architecture Planning",
+            "description": "We structure your Shopify store around your ecommerce workflows, customer experience, and operational goals. Magento product structures, categories, attributes, and customer data are carefully rebuilt within Shopify’s ecosystem to create a scalable and easy-to-manage storefront.\n\n• Product catalog and collection architecture planning\n• Shopify product variants and attribute mapping\n• Navigation structure and customer journey optimization\n• Shopify theme architecture and storefront strategy\n• Shopify hosting, scalability, and performance recommendations",
             "icon": "layers"
           },
           {
-            "title": "Catalog, customer & order migration",
-            "description": "We securely migrate products, variants, images, customer records, and historical orders with automated validation and 301 redirects.",
+            "title": "3. Structured Ecommerce Data Migration",
+            "description": "Every product, customer record, order, and media asset is migrated with precision — not through unreliable bulk imports. Automated migration scripts handle scale efficiently, while every product detail, image, customer account, and SEO element is validated against the original Magento store before launch.\n\n• Product-level data verification and validation reports\n• Product image migration with duplicate asset cleanup\n• Customer, order, and collection relationship mapping\n• Complete redirect mapping for existing Magento URLs\n• SEO metadata preservation and structured data migration",
             "icon": "database"
           },
           {
-            "title": "Checkout, ERP & QA testing",
-            "description": "We test checkout flows, tax/shipping rules, ERP/CRM integrations, and mobile performance before switching DNS.",
+            "title": "4. Shopify Integration Setup & Quality Assurance",
+            "description": "Every ecommerce integration — payment gateways, shipping providers, CRM systems, analytics tools, marketing automation, and third-party apps — is carefully rebuilt and tested inside Shopify. Your internal team validates real operational workflows before the new store goes live.\n\n• End-to-end Shopify integration testing reports\n• Store performance benchmarking against your current Magento setup\n• Checkout, cart, and customer workflow validation\n• App compatibility and third-party service testing\n• Security, compliance, and mobile responsiveness review",
             "icon": "shield"
           },
           {
-            "title": "Launch & post-migration support",
-            "description": "We execute a zero-downtime launch with delta data sync, live monitoring, 30 days of dedicated support, and team onboarding.",
+            "title": "5. Shopify Store Launch & Post-Migration Support",
+            "description": "Your new Shopify store is launched alongside your live Magento environment to minimize disruption and ensure a smooth transition. Launch includes rollback protection, active monitoring, and dedicated post-launch support to keep your ecommerce operations running without interruption.\n\n• Zero-downtime Shopify deployment with rollback readiness\n• Post-launch monitoring and store performance optimization\n• Checkout, payment, and order workflow validation\n• Complete Shopify store documentation handoff\n• Dedicated post-migration support",
             "icon": "rocket"
           }
         ]
       },
       {
         "__component": "sections.migration-comparison",
-        "badgeText": "Don’t let a failed migration undermine it.",
-        "headingPrefix": "Moving away from Magento is",
-        "headingSerif": "the smart move.",
-        "intro": "In nearly every Magento migration, the same three problems surface repeatedly. Here’s how we solve each one.",
+        "badgeText": "Don’t Let a Failed Migration Undermine It.",
+        "headingPrefix": "Moving Away from Magento is",
+        "headingSerif": "the Smart Move.",
+        "intro": "In Most Magento Migrations, The Same Three Problems Appear Repeatedly. Here’s How We Solve Them.",
         "cards": [
           {
-            "problemTitle": "URL & SEO Equity Loss",
-            "problemDescription": "Magento and Shopify use different URL structures for products and collections. Without proper redirects, organic traffic drops.",
+            "problemTitle": "SEO Stability",
+            "problemDescription": "Years of organic rankings can disappear without proper redirect planning and URL mapping.",
             "solutionTitle": "How We Protect SEO Performance",
-            "solutionDescription": "We map every Magento product, category, and CMS URL to Shopify with automated 301 redirects and pre-launch crawl verification."
+            "solutionDescription": "We map every important URL, preserve metadata, test redirects, and perform full SEO validation before the final launch."
           },
           {
-            "problemTitle": "Complex Catalog & Order Data",
-            "problemDescription": "Configurable products, custom attributes, and years of order history can break if migrated with generic scripts.",
-            "solutionTitle": "How We Protect Data Accuracy",
-            "solutionDescription": "We map every SKU, variant, metafield, and customer record cleanly and run delta syncs right before cutover."
+            "problemTitle": "Product & Data Accuracy",
+            "problemDescription": "Magento stores often contain complex product structures, attributes, and customer records that can break during migration.",
+            "solutionTitle": "How We Protect Data Integrity",
+            "solutionDescription": "We validate products, variants, collections, customer records, and order history against the original Magento source before launch."
           },
           {
-            "problemTitle": "Merchandising Speed",
-            "problemDescription": "Your team shouldn’t need a developer just to launch a seasonal campaign or update product collections.",
-            "solutionTitle": "How We Empower Your Team",
-            "solutionDescription": "We configure Shopify Online Store 2.0 sections and provide live team training plus 30 days of Hypercare support."
+            "problemTitle": "Operational Simplicity",
+            "problemDescription": "Magento often requires ongoing developer support for updates and management.",
+            "solutionTitle": "How We Simplify Store Management",
+            "solutionDescription": "Shopify provides an easy-to-manage admin interface that allows your team to manage products, orders, and content without technical dependency."
           }
         ]
       },
       {
         "__component": "sections.migration-results",
-        "badgeText": "Enterprise eCommerce brand migrates from",
+        "badgeText": "Enterprise Logistics Platform Migrates From",
         "headingPrefix": "Magento to Shopify with",
-        "headingSerif": "major performance improvements",
-        "quote": "“We design the storefront around your merchandising workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”",
-        "authorName": "Brian Stark",
+        "headingSerif": "Major Performance Improvements",
+        "quote": "“Moving from Magento to Shopify Plus helped us Simplify operations, Improve Performance, and Scale our Ecommerce Business Faster.”",
+        "authorName": "Walter M.",
         "authorRole": "Client",
         "highlights": [
-          "500+ Projects Delivered",
-          "8+ Years eCommerce Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          "Performance score improved from 52 to 95",
+          "Faster mobile shopping experience",
+          "Reduced maintenance and hosting costs",
+          "Improved checkout conversion rate",
+          "Existing SEO rankings successfully retained",
+          "Migration completed with zero order disruption"
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -11490,135 +11517,145 @@ export const INITIAL_PAGES = [
         ],
         "beforeLabel": "Before",
         "beforePlatform": "Magento",
-        "beforeScore": "48",
+        "beforeScore": "52",
         "beforeStatus": "✕ Failed",
         "afterLabel": "After",
         "afterPlatform": "Shopify",
-        "afterScore": "93",
+        "afterScore": "95",
         "afterStatus": "✓ Passed"
       },
       {
         "__component": "sections.comparison-table",
         "badgeText": "Comparison",
-        "headingPrefix": "Staying on Magento?",
+        "headingPrefix": "Rebuilding on Magento again?",
         "headingSerif": "There’s a Better Alternative.",
         "intro": "Compare the long-term value of staying on Magento vs moving to Shopify.",
         "leftColumnLabel": "Continue with Magento",
         "rightColumnLabel": "Migrate to Shopify",
         "rows": [
           {
-            "feature": "Infrastructure & Hosting",
-            "leftValue": "Requires managing servers, CDNs, security patches, and scaling for traffic spikes.",
-            "rightValue": "Fully hosted, globally distributed Shopify infrastructure with 99.99% uptime."
+            "feature": "Store Management",
+            "leftValue": "Managing products, updates, and configurations often requires technical expertise.",
+            "rightValue": "Shopify provides a simple and user-friendly dashboard for easy store management."
           },
           {
-            "feature": "Maintenance Cost",
-            "leftValue": "High ongoing developer costs for patches, extension conflicts, and upgrades.",
-            "rightValue": "Predictable monthly pricing with zero server maintenance overhead."
+            "feature": "Maintenance & Hosting",
+            "leftValue": "Magento requires ongoing server management, maintenance, and security monitoring.",
+            "rightValue": "Shopify offers fully managed hosting, security, and automatic updates."
           },
           {
-            "feature": "Checkout & Conversion",
-            "leftValue": "Custom checkout requires heavy development and ongoing PCI compliance.",
-            "rightValue": "World’s highest-converting one-page checkout with Shop Pay built in."
+            "feature": "Performance & Speed",
+            "leftValue": "Website speed optimization can require additional development and server resources.",
+            "rightValue": "Shopify delivers fast-loading storefronts with optimized cloud infrastructure."
+          },
+          {
+            "feature": "Design & Customization",
+            "leftValue": "Theme customization may involve complex coding and higher development costs.",
+            "rightValue": "Shopify offers flexible themes and drag-and-drop customization options."
           },
           {
             "feature": "App & Integration Ecosystem",
-            "leftValue": "Complex extension installations that often conflict during updates.",
-            "rightValue": "8,000+ vetted Shopify apps with plug-and-play ERP, CRM, and marketing integrations."
+            "leftValue": "Integrations and extensions can become expensive and difficult to maintain.",
+            "rightValue": "Shopify has a large app marketplace for seamless business integrations."
           },
           {
-            "feature": "Storefront Management",
-            "leftValue": "Layout changes and campaign pages often require frontend developer support.",
-            "rightValue": "Drag-and-drop Online Store 2.0 sections empower your marketing team."
+            "feature": "Scalability & Growth",
+            "leftValue": "Scaling Magento stores may require advanced infrastructure upgrades.",
+            "rightValue": "Shopify scales easily with growing business needs and traffic demands."
           },
           {
             "feature": "Security & Compliance",
-            "leftValue": "Merchant is responsible for PCI compliance and timely security patching.",
-            "rightValue": "Level 1 PCI DSS compliant out of the box with automatic security updates."
+            "leftValue": "Security patches and PCI compliance require manual management.",
+            "rightValue": "Shopify includes built-in security and PCI compliance support."
+          },
+          {
+            "feature": "Cost Efficiency",
+            "leftValue": "Development, hosting, and maintenance costs can increase significantly over time.",
+            "rightValue": "Shopify reduces operational costs with simplified management and support."
           }
         ]
       },
       {
         "__component": "sections.migration-stats",
-        "headingPrefix": "Why Brands Trust us for",
-        "headingSerif": "Store Migration",
+        "headingPrefix": "Why Businesses Trust Us for",
+        "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Projects Delivered" },
-          { "value": "8+", "label": "Years Of eCommerce Experience" },
-          { "value": "460+", "label": "Happy Clients Worldwide" },
+          { "value": "500+", "label": "Websites Delivered" },
+          { "value": "8+", "label": "Years Of Web Development Experience" },
+          { "value": "450+", "label": "Global Clients" },
           { "value": "140+", "label": "IT Network" }
         ]
       },
       {
         "__component": "sections.svc-approach-grid",
         "pill": "BENEFITS",
-        "headingPrefix": "The Enterprise",
-        "headingSerif": "Benefits of Shopify",
-        "description": "Lower your total cost of ownership, boost checkout conversion, and scale effortlessly.",
+        "headingPrefix": "The Business Benefits of",
+        "headingSerif": "Shopify",
+        "description": "Own the Platform, Shape the Roadmap, and Publish Content Without Relying on Developers.",
         "cards": [
           {
-            "title": "Zero Server Maintenance",
-            "description": "Eliminate hosting headaches, security patches, and infrastructure scaling—Shopify handles it all automatically.",
+            "title": "Fully Managed Ecommerce Platform",
+            "description": "No server management or hosting headaches. Shopify handles security, uptime, and platform reliability.",
             "icon": "key"
           },
           {
-            "title": "Faster Merchandising",
-            "description": "Launch campaigns, landing pages, and promotions in minutes using Shopify Online Store 2.0.",
+            "title": "Easier Store Management",
+            "description": "Manage products, orders, discounts, pages, and inventory from one simple dashboard.",
             "icon": "edit"
           },
           {
-            "title": "8,000+ App Ecosystem",
-            "description": "Connect ERPs, 3PLs, subscriptions, loyalty programs, and marketing automation without custom extension conflicts.",
+            "title": "Flexible App Ecosystem",
+            "description": "Integrate marketing, CRM, shipping, analytics, and automation tools using Shopify’s extensive app marketplace.",
             "icon": "plug"
           },
           {
-            "title": "Higher Checkout Conversion",
-            "description": "Leverage Shopify’s fast global CDN and Shop Pay to maximize mobile and desktop conversion rates.",
+            "title": "Better Conversion Experience",
+            "description": "Optimized checkout experience, fast mobile performance, and modern storefront capabilities help increase revenue.",
             "icon": "gauge"
           }
         ]
       },
       {
         "__component": "sections.what-we-migrate",
-        "badgeText": "What we migrate",
-        "headingPrefix": "What We Safely Migrate From",
+        "badgeText": "What We Migrate",
+        "headingPrefix": "What We Safely Migrate from",
         "headingSerif": "Magento to Shopify",
-        "intro": "Lower your maintenance costs and empower your team to scale faster on Shopify.",
+        "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
-          { "label": "Products & Variants", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Collections & Menus", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles & Meta", "background": "#eef7f3", "iconName": "seo" },
+          { "label": "Products & Categories", "background": "#f6f7fd", "iconName": "pages" },
+          { "label": "Product Images & Media", "background": "#fdfeff", "iconName": "media" },
+          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
+          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
           { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Orders & Invoices", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "CMS Pages & Blogs", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "Customer Data", "background": "#ffefec", "iconName": "users" },
-          { "label": "Storefront Design", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Integrations", "background": "#fdfeff", "iconName": "custom" }
+          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
+          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
+          { "label": "Customer Accounts", "background": "#ffefec", "iconName": "users" },
+          { "label": "Order History", "background": "#f6f7fd", "iconName": "layout" },
+          { "label": "Custom Store Features", "background": "#fdfeff", "iconName": "custom" }
         ]
       },
       {
         "__component": "sections.faq-section",
         "items": [
           {
-            "question": "How long does Magento to Shopify migration take?",
-            "answer": "Most Magento to Shopify migrations take 3–6 weeks depending on catalog size, custom integrations, and storefront design requirements."
+            "question": "1. Do you provide custom Shopify development?",
+            "answer": "Yes, we develop fully customized Shopify stores based on your business requirements."
           },
           {
-            "question": "Will we lose our products, customers, or order history?",
-            "answer": "No. We migrate all products, variants, categories/collections, customer accounts, and historical orders with full validation."
+            "question": "2. Can you redesign my existing Shopify store?",
+            "answer": "Absolutely. We provide complete Shopify redesign and optimization services."
           },
           {
-            "question": "Will there be any downtime during migration?",
-            "answer": "No. We build and test your Shopify store in parallel and perform a final delta sync before switching DNS so your store stays live."
+            "question": "3. Do you support Shopify app integrations?",
+            "answer": "Yes, we integrate third-party apps, APIs, CRM systems, ERP platforms, and marketing tools."
           },
           {
-            "question": "Will my SEO rankings be affected after migration?",
-            "answer": "We preserve your metadata and implement comprehensive 301 redirects from Magento URLs to Shopify URLs to protect your search rankings."
+            "question": "4. Is Shopify good for SEO?",
+            "answer": "Yes. Shopify provides a strong SEO foundation, and we further optimize stores for better rankings and visibility."
           },
           {
-            "question": "Can you migrate custom Magento extensions and ERP integrations?",
-            "answer": "Yes. We replace custom Magento modules with reliable Shopify apps or custom Shopify Functions/APIs and reconnect your ERP/CRM."
+            "question": "5. Do you provide ongoing Shopify support?",
+            "answer": "Yes, we offer maintenance, updates, troubleshooting, and long-term Shopify support services."
           }
         ]
       }
@@ -11636,22 +11673,22 @@ export const INITIAL_PAGES = [
         "variant": "compact",
         "chip": "Migration Services",
         "headlinePrefix": "BigCommerce to Shopify Migration",
-        "description": "Seamless, SEO-safe, and zero-downtime migration from BigCommerce to Shopify handled by experienced eCommerce engineers."
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify Migration Handled by Experienced Shopify Migration Experts."
       },
       {
         "__component": "sections.migration-intro",
-        "badgeText": "BigCommerce to Shopify Migration Service",
-        "headingPrefix": "Migrate from BigCommerce Store to Shopify",
-        "headingSerif": "without Losing SEO, Data, or Rankings",
-        "description": "Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify Migration Handled by Experienced eCommerce Experts.",
+        "badgeText": "Migrate From BigCommerce to Shopify With Zero Downtime & SEO Protection",
+        "headingPrefix": "Upgrade your BigCommerce Website to Shopify",
+        "headingSerif": "for Better Performance and Security",
+        "description": "Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify Migration Handled by Experienced Shopify Migration Experts.",
         "features": [
           { "label": "Zero Downtime", "iconName": "clock" },
           { "label": "SEO-Safe Migration", "iconName": "target" },
           { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Storefront Checkout", "iconName": "zap" }
+          { "label": "Faster Website Performance", "iconName": "zap" }
         ],
         "formTitle": "BigCommerce To Shopify Migration",
-        "formSubmitLabel": "Get free migration estimate"
+        "formSubmitLabel": "Get Free Migration Estimate"
       },
       {
         "__component": "sections.partner-strip",
@@ -11666,136 +11703,137 @@ export const INITIAL_PAGES = [
       },
       {
         "__component": "sections.migration-audit",
-        "badgeText": "Free BigCommerce Migration Audit",
-        "headingPrefix": "Let’s Get Started With a",
+        "badgeText": "Free Shopify Migration Audit",
+        "headingPrefix": "Let’s Get Started with a",
         "headingSerif": "Free Consultation",
-        "description": "Share your store details with us, and our experts will contact you to discuss the best BigCommerce to Shopify migration strategy.",
-        "subtitle": "Why Brands Trust Walstar for eCommerce Migration :",
+        "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
+        "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
           "500+ Projects Delivered",
-          "8+ Years eCommerce Development Experience",
+          "8+ Years Web Development Experience",
           "SEO-Safe Migration Process",
           "Dedicated Migration Expert",
           "Post-Migration Support Included"
         ],
-        "ctaLabel": "Request Free BigCommerce Migration Audit",
+        "ctaLabel": "Request Free Shopify Migration Audit",
         "ctaHref": "#migration-enquiry"
       },
       {
-              "__component": "sections.svc-capabilities",
-              "pill": "CHALLENGES",
-              "headingPrefix": "Why Brands",
-              "headingSerif": "Leave BigCommerce",
-              "description": "Helping eCommerce brands migrate with minimal downtime and complete Data Security.",
-              "gridColumns": "cols_3",
-              "showCardCta": false,
-              "capabilityItems": [
-                      {
-                              "title": "Smaller App & Integration Ecosystem",
-                              "description": "BigCommerce has a smaller app marketplace, often requiring custom API work for subscriptions, loyalty, and marketing tools.",
-                              "icon": "settings"
-                      },
-                      {
-                              "title": "Revenue-Based Plan Upgrades",
-                              "description": "BigCommerce automatically bumps stores into higher-priced tiers as annual GMV crosses fixed thresholds.",
-                              "icon": "wallet"
-                      },
-                      {
-                              "title": "Checkout & Conversion Limitations",
-                              "description": "Shopify’s one-page checkout and Shop Pay ecosystem consistently outperform BigCommerce in mobile checkout conversion.",
-                              "icon": "search"
-                      },
-                      {
-                              "title": "Theme & Merchandising Flexibility",
-                              "description": "BigCommerce Stencil themes can be rigid for marketing teams compared to Shopify Online Store 2.0’s modular sections.",
-                              "icon": "megaphone"
-                      },
-                      {
-                              "title": "Multi-Channel & Social Commerce",
-                              "description": "Shopify offers deeper native integrations with TikTok, Instagram, Google, and B2B/POS channels.",
-                              "icon": "layers"
-                      },
-                      {
-                              "title": "Developer & Agency Availability",
-                              "description": "Finding experienced Shopify Plus and Liquid developers is faster and more cost-effective than sourcing Stencil specialists.",
-                              "icon": "headphones"
-                      }
-              ]
+        "__component": "sections.svc-capabilities",
+        "pill": "CHALLENGES",
+        "headingPrefix": "Why Businesses",
+        "headingSerif": "Leave BigCommerce",
+        "description": "Helping businesses migrate from BigCommerce to Shopify with minimal downtime and complete Data Security.",
+        "gridColumns": "cols_3",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "title": "Complex Store Management",
+            "description": "BigCommerce offers strong built-in functionality, but managing advanced customizations and configurations can become complex as stores grow.",
+            "icon": "settings"
+          },
+          {
+            "title": "Scalability Challenges",
+            "description": "Growing ecommerce brands often need a platform that can scale more efficiently with expanding product catalogs, traffic, and operational workflows.",
+            "icon": "wallet"
+          },
+          {
+            "title": "SEO & Performance Optimization Needs",
+            "description": "Businesses often move to Shopify for faster storefront performance, streamlined checkout experiences, and easier optimization for conversions and SEO.",
+            "icon": "search"
+          },
+          {
+            "title": "Limited App Ecosystem",
+            "description": "Compared to Shopify, BigCommerce offers a smaller app marketplace and fewer plug-and-play integrations for marketing, automation, and growth.",
+            "icon": "megaphone"
+          },
+          {
+            "title": "Customization Limitations",
+            "description": "Advanced design changes and custom ecommerce experiences may require additional development effort and technical maintenance.",
+            "icon": "layers"
+          },
+          {
+            "title": "Ongoing Maintenance & Operational Complexity",
+            "description": "Managing integrations, custom features, and long-term maintenance often becomes resource-intensive without a streamlined commerce ecosystem.",
+            "icon": "headphones"
+          }
+        ]
       },
       {
         "__component": "sections.svc-benefits",
-        "pill": "OUR PROCESS",
+        "pill": "Our Process",
         "headingPrefix": "Migrate from",
         "headingSerif": "BigCommerce to Shopify",
         "benefitItems": [
           {
-            "title": "Discovery & store audit",
-            "description": "We audit your BigCommerce catalog, SKUs, customer accounts, order history, custom apps, and SEO URLs to build a zero-risk migration plan.",
+            "title": "1. Discovery & Migration Assessment",
+            "description": "We analyze your existing BigCommerce store structure including products, catalogs, customer data, integrations, SEO setup, and business workflows.\n• Full BigCommerce store architecture audit\n• Product catalog, variants & category analysis\n• Customer database and order history review\n• Theme, customization & storefront assessment\n• App ecosystem and integration mapping\n• SEO structure, URLs & ranking analysis",
             "icon": "search"
           },
           {
-            "title": "Shopify architecture & theme setup",
-            "description": "We design your Shopify storefront, configure collections, metafields, and payment gateways, and map BigCommerce apps to Shopify apps.",
+            "title": "2. Shopify Store Architecture Planning",
+            "description": "We design your Shopify store structure based on your BigCommerce workflows, customer journey, and scalable ecommerce operations.\n• Product catalog and collection architecture planning\n• Product options, variants & attribute mapping\n• Store navigation and customer journey optimization\n• Shopify theme structure and storefront planning\n• Hosting, scalability & performance recommendations",
             "icon": "layers"
           },
           {
-            "title": "Catalog, customer & order migration",
-            "description": "We securely migrate products, variants, images, customer records, and historical orders with automated validation and 301 redirects.",
+            "title": "3. Structured Ecommerce Data Migration",
+            "description": "We securely transfer your BigCommerce store data to Shopify with precision, ensuring accuracy, consistency, and zero data loss.\n• Product data audit and validation checks\n• Catalog and media (images) migration with optimization\n• Customer profiles and order history transfer\n• URL redirection setup for all key pages\n• SEO metadata and structured data preservation",
             "icon": "database"
           },
           {
-            "title": "Checkout, ERP & QA testing",
-            "description": "We test checkout flows, tax/shipping rules, ERP/CRM integrations, and mobile performance before switching DNS.",
+            "title": "4. Shopify Integration Setup & Quality Assurance",
+            "description": "We configure and validate all Shopify integrations while ensuring smooth performance, secure operations, and flawless user experience before launch.\n• End-to-end Shopify integration testing\n• Performance benchmarking and optimization checks\n• Checkout flow and customer journey validation\n• App and third-party tool compatibility testing\n• Security checks and mobile responsiveness review",
             "icon": "shield"
           },
           {
-            "title": "Launch & post-migration support",
-            "description": "We execute a zero-downtime launch with delta data sync, live monitoring, 30 days of dedicated support, and team onboarding.",
+            "title": "5. Shopify Store Launch & Post-Migration Support",
+            "description": "We ensure a smooth Shopify launch with careful monitoring, validation, and ongoing support to maintain uninterrupted business operations.\n• Seamless zero-downtime store deployment\n• Post-launch performance monitoring and fixes\n• Checkout, payment & order flow validation\n• Complete Shopify documentation handover\n• Dedicated post-migration support and assistance",
             "icon": "rocket"
           }
         ]
       },
       {
         "__component": "sections.migration-comparison",
-        "badgeText": "Don’t let a failed migration undermine it.",
-        "headingPrefix": "Moving away from BigCommerce is",
-        "headingSerif": "the smart move.",
-        "intro": "In nearly every BigCommerce migration, the same three problems surface repeatedly. Here’s how we solve each one.",
+        "badgeText": "Don’t Let a Poor Migration Affect Your Business",
+        "headingPrefix": "Moving from BigCommerce to Shopify",
+        "headingSerif": "is a Smarter Growth Decision.",
+        "intro": "We don’t just migrate BigCommerce websites we modernize them with AI-ready ecommerce architecture, faster performance, better SEO, and scalable Shopify systems.",
         "cards": [
           {
-            "problemTitle": "URL & SEO Equity Loss",
-            "problemDescription": "BigCommerce and Shopify use different URL structures for products and categories. Without proper redirects, organic traffic drops.",
+            "problemTitle": "SEO Stability",
+            "problemDescription": "Years of organic rankings can be impacted if redirects and SEO elements are not properly handled during migration.",
             "solutionTitle": "How We Protect SEO Performance",
-            "solutionDescription": "We map every BigCommerce product, category, and CMS URL to Shopify with automated 301 redirects and pre-launch crawl verification."
+            "solutionDescription": "We carefully preserve URLs, implement 301 redirects, migrate metadata, and validate search visibility to ensure strong SEO continuity after moving to Shopify."
           },
           {
-            "problemTitle": "Catalog, Variants & Order Data",
-            "problemDescription": "Product options, modifier rules, and historical orders can break if migrated with generic CSV imports.",
-            "solutionTitle": "How We Protect Data Accuracy",
-            "solutionDescription": "We map every SKU, variant, metafield, and customer record cleanly and run delta syncs right before cutover."
+            "problemTitle": "Product & Data Accuracy",
+            "problemDescription": "BigCommerce stores often include complex catalogs, customer records, integrations, and order histories that require precise handling during migration.",
+            "solutionTitle": "How We Protect Data Integrity",
+            "solutionDescription": "We accurately transfer products, variants, customers, orders, and store data while validating everything against the original BigCommerce setup before launch."
           },
           {
-            "problemTitle": "Merchandising Speed",
-            "problemDescription": "Your team shouldn’t need a developer just to launch a seasonal campaign or update product collections.",
-            "solutionTitle": "How We Empower Your Team",
-            "solutionDescription": "We configure Shopify Online Store 2.0 sections and provide live team training plus 30 days of Hypercare support."
+            "problemTitle": "Operational Simplicity",
+            "problemDescription": "BigCommerce can involve layered configurations, app dependencies, and technical maintenance for ongoing store operations.",
+            "solutionTitle": "How We Simplify Store Management",
+            "solutionDescription": "Shopify provides a clean, intuitive dashboard that simplifies product management, order handling, and store operations without technical complexity."
           }
         ]
       },
       {
         "__component": "sections.migration-results",
-        "badgeText": "Enterprise eCommerce brand migrates from",
+        "badgeText": "Growing Ecommerce Brand Migrates from",
         "headingPrefix": "BigCommerce to Shopify with",
-        "headingSerif": "major performance improvements",
-        "quote": "“We design the storefront around your merchandising workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”",
-        "authorName": "Brian Stark",
+        "headingSerif": "Improved Store Performance",
+        "quote": "“Switching from BigCommerce to Shopify made our store easier to manage, improved overall performance, and gave us a more flexible platform to scale our online business.”",
+        "authorName": "Michael R.",
         "authorRole": "Client",
         "highlights": [
-          "500+ Projects Delivered",
-          "8+ Years eCommerce Development Experience",
-          "SEO-Safe Migration Process",
-          "Dedicated Migration Expert",
-          "Post-Migration Support Included"
+          "Performance score improved from 51 to 96",
+          "Noticeably faster mobile shopping experience",
+          "Simplified store management and reduced complexity",
+          "Higher checkout completion rate",
+          "SEO rankings preserved after migration",
+          "Smooth migration with zero order disruption"
         ],
         "metrics": [
           { "label": "Performance Score", "source": "PageSpeed Insights" },
@@ -11803,137 +11841,169 @@ export const INITIAL_PAGES = [
         ],
         "beforeLabel": "Before",
         "beforePlatform": "BigCommerce",
-        "beforeScore": "48",
+        "beforeScore": "51",
         "beforeStatus": "✕ Failed",
         "afterLabel": "After",
         "afterPlatform": "Shopify",
-        "afterScore": "93",
+        "afterScore": "96",
         "afterStatus": "✓ Passed"
       },
       {
         "__component": "sections.comparison-table",
         "badgeText": "Comparison",
-        "headingPrefix": "Staying on BigCommerce?",
-        "headingSerif": "There’s a Better Alternative.",
-        "intro": "Compare the long-term value of staying on BigCommerce vs moving to Shopify.",
+        "headingPrefix": "Rebuilding your Website on BigCommerce again?",
+        "headingSerif": "",
+        "intro": "Switch from BigCommerce to Shopify for Better Flexibility & Growth",
         "leftColumnLabel": "Continue with BigCommerce",
         "rightColumnLabel": "Migrate to Shopify",
         "rows": [
           {
+            "feature": "Store Management",
+            "leftValue": "BigCommerce offers strong built-in tools, but advanced customization often requires technical configuration.",
+            "rightValue": "Shopify provides an intuitive interface that simplifies product, order, and content management for all users."
+          },
+          {
+            "feature": "Maintenance & Hosting",
+            "leftValue": "BigCommerce includes managed hosting, but updates and configurations may still require platform-level adjustments.",
+            "rightValue": "It delivers fully managed hosting with automatic updates, security patches, and zero server maintenance."
+          },
+          {
+            "feature": "Performance & Speed",
+            "leftValue": "Performance depends on theme optimization and app usage.",
+            "rightValue": "Shopify ensures consistently fast performance with globally optimized infrastructure."
+          },
+          {
+            "feature": "Design & Customization",
+            "leftValue": "BigCommerce offers flexible themes but deeper customization can require developer involvement.",
+            "rightValue": "Shopify provides highly customizable themes with easy drag-and-drop editing options."
+          },
+          {
             "feature": "App & Integration Ecosystem",
-            "leftValue": "Smaller app marketplace often requiring custom API development.",
-            "rightValue": "8,000+ vetted Shopify apps with plug-and-play ERP, CRM, and marketing integrations."
+            "leftValue": "BigCommerce has a smaller app ecosystem with some integrations requiring custom setup.",
+            "rightValue": "Shopify offers a vast app marketplace with easy plug-and-play integrations."
           },
           {
-            "feature": "Checkout & Conversion",
-            "leftValue": "Standard multi-step checkout without Shop Pay acceleration.",
-            "rightValue": "World’s highest-converting one-page checkout with Shop Pay built in."
+            "feature": "Scalability & Growth",
+            "leftValue": "BigCommerce scales well but may require technical tuning for high-growth stores.",
+            "rightValue": "Shopify scales effortlessly with traffic growth and expanding product catalogs."
           },
           {
-            "feature": "Storefront Management",
-            "leftValue": "Stencil theme edits and custom widgets often require developer support.",
-            "rightValue": "Drag-and-drop Online Store 2.0 sections empower your marketing team."
+            "feature": "Security & Compliance",
+            "leftValue": "BigCommerce provides built-in security and PCI compliance with platform controls.",
+            "rightValue": "Shopify includes enterprise-grade security, SSL, and PCI-compliant infrastructure by default."
           },
           {
-            "feature": "Pricing Predictability",
-            "leftValue": "Forced plan upgrades when annual sales cross fixed GMV thresholds.",
-            "rightValue": "Predictable Shopify plans that scale smoothly with your business."
-          },
-          {
-            "feature": "Omnichannel & POS",
-            "leftValue": "Relies on third-party POS and social commerce connectors.",
-            "rightValue": "Native Shopify POS, Shop app, and social commerce channels unified."
-          },
-          {
-            "feature": "Developer Ecosystem",
-            "leftValue": "Smaller pool of Stencil/BigCommerce specialists.",
-            "rightValue": "Massive global ecosystem of Shopify & Shopify Plus engineers."
+            "feature": "Cost Efficiency",
+            "leftValue": "BigCommerce may involve additional costs for apps, custom development, and scaling needs.",
+            "rightValue": "Shopify reduces overall operational costs with an all-in-one managed solution."
           }
         ]
       },
       {
         "__component": "sections.migration-stats",
-        "headingPrefix": "Why Brands Trust us for",
-        "headingSerif": "Store Migration",
+        "headingPrefix": "Why Businesses Trust Walstar Technologies for",
+        "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Projects Delivered" },
-          { "value": "8+", "label": "Years Of eCommerce Experience" },
-          { "value": "460+", "label": "Happy Clients Worldwide" },
+          { "value": "500+", "label": "Websites Delivered" },
+          { "value": "8+", "label": "Years Web Of Development Experience" },
+          { "value": "450+", "label": "Global Clients" },
           { "value": "140+", "label": "IT Network" }
         ]
       },
       {
         "__component": "sections.svc-approach-grid",
         "pill": "BENEFITS",
-        "headingPrefix": "The Enterprise",
-        "headingSerif": "Benefits of Shopify",
-        "description": "Unlock higher checkout conversion, 8,000+ apps, and effortless merchandising.",
+        "headingPrefix": "The Business Benefits of Moving from",
+        "headingSerif": "BigCommerce to Shopify",
+        "description": "Own the Platform, Shape the Roadmap, and Publish Content Without Relying on Developers.",
         "cards": [
           {
-            "title": "Higher Checkout Conversion",
-            "description": "Leverage Shopify’s fast global CDN and Shop Pay to maximize mobile and desktop conversion rates.",
+            "title": "Fully Managed Ecommerce Platform",
+            "description": "Shopify takes care of hosting, security and uptime so you can focus entirely on growing your business.",
             "icon": "gauge"
           },
           {
-            "title": "Faster Merchandising",
-            "description": "Launch campaigns, landing pages, and promotions in minutes using Shopify Online Store 2.0.",
+            "title": "Easier Store Management",
+            "description": "Easily manage products, orders, pricing, content & inventory from a clean & intuitive admin panel.",
             "icon": "edit"
           },
           {
-            "title": "8,000+ App Ecosystem",
-            "description": "Connect ERPs, 3PLs, subscriptions, loyalty programs, and marketing automation without custom API headaches.",
+            "title": "Flexible App Ecosystem",
+            "description": "Extend your store functionality with thousands of apps for marketing, shipping, analytics, CRM, and automation.",
             "icon": "plug"
           },
           {
-            "title": "Unified Omnichannel & POS",
-            "description": "Sell seamlessly across web, mobile, social, and retail with Shopify’s unified inventory and order management.",
+            "title": "Better Conversion Experience",
+            "description": "Fast-loading pages, mobile-first design & streamlined checkout experience help improve conversions & boost sales.",
             "icon": "key"
           }
         ]
       },
       {
         "__component": "sections.what-we-migrate",
-        "badgeText": "What we migrate",
-        "headingPrefix": "What We Safely Migrate From",
+        "badgeText": "What We Migrate",
+        "headingPrefix": "What We Safely Migrate from",
         "headingSerif": "BigCommerce to Shopify",
-        "intro": "Lower your maintenance costs and empower your team to scale faster on Shopify.",
+        "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
-          { "label": "Products & Variants", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Collections & Menus", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles & Meta", "background": "#eef7f3", "iconName": "seo" },
+          { "label": "Products & Categories", "background": "#f6f7fd", "iconName": "pages" },
+          { "label": "Product Images & Media", "background": "#fdfeff", "iconName": "media" },
+          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
+          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
           { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Orders & Invoices", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "CMS Pages & Blogs", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "Customer Data", "background": "#ffefec", "iconName": "users" },
-          { "label": "Storefront Design", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Integrations", "background": "#fdfeff", "iconName": "custom" }
+          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
+          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
+          { "label": "Customer Accounts", "background": "#ffefec", "iconName": "users" },
+          { "label": "Order History", "background": "#f6f7fd", "iconName": "layout" },
+          { "label": "Custom Store Features", "background": "#fdfeff", "iconName": "custom" }
         ]
       },
       {
         "__component": "sections.faq-section",
         "items": [
           {
-            "question": "How long does BigCommerce to Shopify migration take?",
-            "answer": "Most BigCommerce to Shopify migrations take 2–4 weeks depending on catalog size, custom integrations, and storefront design requirements."
+            "question": "1. Do you provide custom Shopify development?",
+            "answer": "Yes, we develop fully customized Shopify stores based on your business requirements."
           },
           {
-            "question": "Will we lose our products, customers, or order history?",
-            "answer": "No. We migrate all products, variants, categories/collections, customer accounts, and historical orders with full validation."
+            "question": "2. Can you redesign my existing Shopify store?",
+            "answer": "Absolutely. We provide complete Shopify redesign and optimization services."
           },
           {
-            "question": "Will there be any downtime during migration?",
-            "answer": "No. We build and test your Shopify store in parallel and perform a final delta sync before switching DNS so your store stays live."
+            "question": "3. Do you support Shopify app integrations?",
+            "answer": "Yes, we integrate third-party apps, APIs, CRM systems, ERP platforms, and marketing tools."
           },
           {
-            "question": "Will my SEO rankings be affected after migration?",
-            "answer": "We preserve your metadata and implement comprehensive 301 redirects from BigCommerce URLs to Shopify URLs to protect your search rankings."
+            "question": "4. Is Shopify good for SEO?",
+            "answer": "Yes. Shopify provides a strong SEO foundation, and we further optimize stores for better rankings and visibility."
           },
           {
-            "question": "Can you migrate custom BigCommerce apps and ERP integrations?",
-            "answer": "Yes. We map your BigCommerce integrations to vetted Shopify apps or custom Shopify APIs and reconnect your ERP/CRM."
+            "question": "5. Do you provide ongoing Shopify support?",
+            "answer": "Yes, we offer maintenance, updates, troubleshooting, and long-term Shopify support services."
           }
         ]
+      }
+    ]
+  },
+  {
+    "title": "eCommerce & Retail Website Development",
+    "slug": "ecommerce-retail",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | eCommerce & Retail Website Development",
+    "seoDescription": "Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.",
+    "sections": [
+      {
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "eCommerce & Retail",
+        "headlinePrefix": "Grow Your Retail Business With a",
+        "headlineSerif": "High-Performance",
+        "headlineSuffix": "eCommerce Website",
+        "description": "Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.",
+        "primaryCtaLabel": "Speak With Our Team",
+        "primaryCtaHref": "#contact",
+        "secondaryCtaLabel": "View Portfolio",
+        "secondaryCtaHref": "#work"
       }
     ]
   }

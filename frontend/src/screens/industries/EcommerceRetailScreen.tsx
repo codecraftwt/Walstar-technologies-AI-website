@@ -3,9 +3,17 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { WalstarCompactHeader } from '@/components/common/WalstarBranding';
+import { HeroBlock } from '@/components/common/HeroBlock';
+import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
-import type { SiteSetting } from '@/types/strapi';
+import type {
+  FooterData,
+  HeroSection,
+  NavbarData,
+  ProductItem,
+  ServiceItem,
+  SiteSetting,
+} from '@/types/strapi';
 
 /* =====================================================================
  * DATA
@@ -332,13 +340,6 @@ function Pill({ children, dark = false }: { children: ReactNode; dark?: boolean 
         dark && '!border-white/15 !bg-white/[0.06] !text-white/90 backdrop-blur-md'
       )}
     >
-      <span
-        aria-hidden="true"
-        className={cx(
-          'h-1.5 w-1.5 rounded-full',
-          dark ? 'bg-[#7cc0ff]' : 'bg-[var(--color-brand-blue)]'
-        )}
-      />
       {children}
     </span>
   );
@@ -393,8 +394,18 @@ function SectionHeading({
 
 export function EcommerceRetailScreen({
   siteSetting,
+  navbar,
+  services,
+  products,
+  footer,
+  heroSection,
 }: {
   siteSetting: SiteSetting | null;
+  navbar?: NavbarData | null;
+  services?: ServiceItem[] | null;
+  products?: ProductItem[] | null;
+  footer?: FooterData | null;
+  heroSection?: HeroSection | null;
 }) {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [portfolioProgress, setPortfolioProgress] = useState(0);
@@ -457,15 +468,53 @@ export function EcommerceRetailScreen({
         style={{ width: `${scrollProgress}%` }}
       />
 
-      {siteSetting && (
-        <div className="sticky top-0 z-40 border-b border-[var(--color-navy)]/[0.08] bg-white/80 backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
-          <WalstarCompactHeader siteSetting={siteSetting} currentPath="/ecommerce-retail" />
-        </div>
-      )}
+      <WalstarTopbar siteSetting={siteSetting ?? ({} as SiteSetting)} />
+
+      <HeroBlock
+        section={
+          heroSection
+            ? {
+                ...heroSection,
+                variant: heroSection.variant ?? 'compact',
+                backgroundImage: heroSection.backgroundImage ?? {
+                  id: 0,
+                  url: '/images/contact-hero-building.jpg',
+                  alternativeText: 'eCommerce and Retail hero background',
+                },
+              }
+            : {
+                id: 0,
+                __component: 'sections.hero',
+                variant: 'compact',
+                chip: 'eCommerce & Retail',
+                headlinePrefix: 'Grow Your Retail Business With a',
+                headlineSerif: 'High-Performance',
+                headlineSuffix: 'eCommerce Website',
+                description:
+                  'Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.',
+                primaryCtaLabel: 'Speak With Our Team',
+                primaryCtaHref: '#contact',
+                secondaryCtaLabel: 'View Portfolio',
+                secondaryCtaHref: '#work',
+                backgroundImage: {
+                  id: 0,
+                  url: '/images/contact-hero-building.jpg',
+                  alternativeText: 'eCommerce and Retail hero background',
+                },
+              }
+        }
+        navbar={navbar ?? undefined}
+        siteSetting={siteSetting ?? ({} as SiteSetting)}
+        includeNavbar={true}
+        currentPath="/ecommerce-retail"
+        pageType="service"
+        services={services ?? undefined}
+        products={products ?? undefined}
+      />
 
       <main>
-        {/* ============================ HERO ============================ */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f7faff] to-[var(--color-page-bg)] pb-20 pt-14 md:pb-28 md:pt-24">
+        {/* ============================ HERO HIGHLIGHTS & SHOWCASE ============================ */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-white via-[#f7faff] to-[var(--color-page-bg)] pb-20 pt-14 md:pb-24 md:pt-16">
           {/* Architectural ambient atmosphere */}
           <div
             aria-hidden="true"
@@ -488,24 +537,19 @@ export function EcommerceRetailScreen({
           >
             {/* Left Editorial Column */}
             <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <Pill>eCommerce &amp; Retail Studio</Pill>
-                <span className="hidden text-xs font-medium tracking-[0.12em] text-[var(--color-muted)] uppercase sm:inline">
-                  Shopify · WordPress
-                </span>
-              </div>
+              <Pill>eCommerce &amp; Retail Studio</Pill>
 
-              <h1 className="mt-5 font-[family-name:var(--font-heading)] text-[clamp(2.45rem,4.3vw,4.15rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-[var(--color-navy)]">
-                Grow Your Retail Business With a <Accent>High-Performance</Accent> eCommerce Website
-              </h1>
+              <h2 className="section-heading mt-4 tracking-[-0.025em]">
+                Built for <Accent>High-Conversion</Accent> Retail Growth
+              </h2>
 
-              <p className="section-description mt-6 max-w-[52ch] text-[1.03rem] leading-[1.7]">
-                Custom-built eCommerce solutions for retail brands and online stores focused on
-                delivering seamless shopping experiences and increasing conversions.
+              <p className="section-description mt-4 max-w-[52ch] leading-relaxed">
+                From mobile-first storefronts to secure global checkout, every build is engineered
+                for speed, scalability, and measurable revenue impact.
               </p>
 
               {/* Refined architectural feature grid */}
-              <ul className="mt-9 grid max-w-[600px] grid-cols-1 border-y border-[var(--color-navy)]/10 sm:grid-cols-2">
+              <ul className="mt-8 grid max-w-[600px] grid-cols-1 border-y border-[var(--color-navy)]/10 sm:grid-cols-2">
                 {HERO_POINTS.map((item, idx) => (
                   <li
                     key={item}
@@ -522,25 +566,6 @@ export function EcommerceRetailScreen({
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-10 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#contact"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-navy)] px-7 py-4 text-[0.92rem] font-semibold text-white shadow-[0_18px_34px_-14px_rgba(0,26,51,0.55)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--color-brand-blue)] motion-reduce:transform-none"
-                >
-                  Speak With Our Team
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-0.5">
-                    <ArrowIcon className="h-3.5 w-3.5" />
-                  </span>
-                </a>
-                <a
-                  href="#work"
-                  className="group inline-flex items-center gap-2 rounded-full border border-[var(--color-navy)]/15 bg-white/80 px-7 py-4 text-[0.92rem] font-semibold text-[var(--color-navy)] backdrop-blur-md transition duration-300 hover:border-[var(--color-navy)]/40 hover:bg-white"
-                >
-                  View Portfolio
-                  <ArrowUpRightIcon className="h-4 w-4 text-[var(--color-muted)] transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--color-navy)]" />
-                </a>
-              </div>
             </div>
 
             {/* Right Editorial Showcase — Glassmorphic Architectural Frame */}
@@ -1281,7 +1306,7 @@ export function EcommerceRetailScreen({
         </section>
       </main>
 
-      <WalstarFooter />
+      <WalstarFooter footer={footer} siteSetting={siteSetting ?? undefined} />
     </div>
   );
 }

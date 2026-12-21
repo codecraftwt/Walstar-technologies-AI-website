@@ -7,7 +7,6 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { CapabilitiesBlock } from '@/components/home/CapabilitiesSection';
 import { FaqSection } from '@/components/home/FaqSection';
-import { PartnerStripBlock } from '@/components/home/PartnerStripBlock';
 import { WalstarFooter } from '@/components/layout';
 import { ComparisonTableblock, type ComparisonTableRow } from '@/components/migration/ComparisonTableblock';
 import { MigrationAudit } from '@/components/migration/MigrationAudit';
@@ -33,7 +32,7 @@ import type {
 export const metadata: Metadata = {
   title: 'Squarespace to WordPress Migration | Walstar Technologies',
   description:
-    'Get a Secure, SEO-Safe, and Zero-Downtime Squarespace to WordPress Migration Handled by Experienced WordPress Experts.',
+    'Get a Secure, SEO-Safe, and Zero-Downtime Squarespace-to-WordPress Migration Handled by Experienced WordPress Experts.',
 };
 
 const MIGRATION_FEATURES: MigrationFeatureItem[] = [
@@ -80,12 +79,12 @@ const PARTNER_STRIP_SECTION: PartnerStripSection = {
   id: 1,
   __component: 'sections.partner-strip',
   logos: [
-    { id: 1, name: 'BigCommerce' },
-    { id: 2, name: 'Shopify' },
+    { id: 1, name: 'Shopify' },
+    { id: 2, name: 'BigCommerce' },
     { id: 3, name: 'Blacksmith' },
-    { id: 4, name: 'Razorpay' },
+    { id: 4, name: 'Zoho Partners' },
     { id: 5, name: 'Certified' },
-    { id: 6, name: 'Clutch' },
+    { id: 6, name: 'Razorpay' },
   ],
 };
 
@@ -96,7 +95,7 @@ const HERO_SECTION: HeroSection = {
   chip: 'Migration Services',
   headlinePrefix: 'Squarespace to WordPress Migration',
   description:
-    'Seamless, SEO-safe, and zero-downtime migration from Squarespace to WordPress handled by experienced engineers.',
+    'Get a Secure, SEO-Safe, and Zero-Downtime Squarespace-to-WordPress Migration Handled by Experienced WordPress Experts.',
 };
 
 const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
@@ -112,44 +111,44 @@ const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
   capabilityItems: [
     {
       id: 1,
-      title: 'Limited Design & Layout Control',
+      title: 'Limited Customization Flexibility',
       description:
-        'Squarespace’s grid and template constraints make it difficult to build custom layouts, bespoke animations, or unique brand experiences.',
+        'Squarespace works well for simple websites, but businesses often outgrow its customization limits when they need advanced functionality or unique user experiences.',
       icon: 'settings',
     },
     {
       id: 2,
-      title: 'Restricted Plugin & Feature Ecosystem',
+      title: 'Scalability Challenges',
       description:
-        'Squarespace offers a closed set of built-in extensions, whereas WordPress gives you thousands of plugins for SEO, CRM, and eCommerce.',
-      icon: 'wallet',
-    },
-    {
-      id: 3,
-      title: 'SEO & Performance Optimization Limitations',
-      description:
-        'Businesses often move to WordPress for deeper technical SEO control, custom schema markup, and faster Core Web Vitals optimization.',
-      icon: 'search',
-    },
-    {
-      id: 4,
-      title: 'Platform Lock-In & Ownership',
-      description:
-        'With Squarespace, you rent your website on a closed platform. Moving to WordPress gives you full ownership of your code, data, and hosting.',
+        'As content, traffic, and feature requirements grow, managing a large or complex website inside Squarespace can become restrictive.',
       icon: 'layers',
     },
     {
-      id: 5,
-      title: 'Scalability Constraints',
+      id: 3,
+      title: 'Limited Plugin & Integration Options',
       description:
-        'As your content, traffic, or custom functionality grows, Squarespace’s rigid structure can slow down expansion and marketing agility.',
+        'Squarespace offers fewer third-party integrations and customization opportunities compared to WordPress’s extensive plugin ecosystem.',
+      icon: 'wallet',
+    },
+    {
+      id: 4,
+      title: 'Content Management Limitations',
+      description:
+        'Growing teams may find Squarespace less flexible for managing dynamic content, multi-author workflows, and large-scale publishing needs.',
       icon: 'megaphone',
     },
     {
-      id: 6,
-      title: 'eCommerce & Integration Limits',
+      id: 5,
+      title: 'Restricted SEO Control',
       description:
-        'WooCommerce and WordPress integrations provide far greater flexibility for custom checkouts, memberships, and third-party APIs.',
+        'While Squarespace includes basic SEO features, businesses may require deeper technical SEO customization and optimization capabilities available in WordPress.',
+      icon: 'search',
+    },
+    {
+      id: 6,
+      title: 'Platform Dependency',
+      description:
+        'Squarespace websites rely heavily on the platform’s ecosystem, limiting flexibility, hosting control, and long-term ownership compared to WordPress.',
       icon: 'headphones',
     },
   ],
@@ -158,126 +157,112 @@ const CAPABILITIES_SECTION: SvcCapabilitiesSection = {
 const PROCESS_BENEFITS_SECTION: SvcBenefitsSection = {
   id: 1,
   __component: 'sections.svc-benefits',
-  pill: 'OUR PROCESS',
+  pill: 'Our Process',
   headingPrefix: 'Migrate from',
   headingSerif: 'Squarespace to WordPress',
   benefitItems: [
     {
       id: 1,
-      title: 'Discovery & migration assessment',
+      title: '1. Website Analysis & Planning',
       description:
-        'We thoroughly audit your Squarespace pages, blog posts, galleries, products, forms, and SEO performance to create a clear WordPress migration strategy.',
+        'We begin by reviewing your existing Squarespace website structure, content, pages, and functionality. Our migration experts create a customized migration strategy to ensure a smooth and risk-free transition to WordPress.\n\n• Squarespace Website Audit\n• Migration Strategy Planning\n• Feature & Functionality Analysis\n• SEO & URL Structure Review',
       icon: 'search',
     },
     {
       id: 2,
-      title: 'WordPress architecture planning',
+      title: '2. Secure Backup & Data Preparation',
       description:
-        'We plan your WordPress architecture by mapping Squarespace pages, collections, and styles into clean Gutenberg blocks and custom post types.',
-      icon: 'layers',
+        'Before starting the migration, we create a complete backup of your Squarespace website to protect all important content, media assets, and website data throughout the migration process.\n\n• Full Website Backup\n• Content & Data Protection\n• Media Asset Security\n• Safe Migration Environment Setup',
+      icon: 'shield',
     },
     {
       id: 3,
-      title: 'Structured content & media migration',
+      title: '3. Content & Media Migration',
       description:
-        'We migrate all pages, blogs, images, and metadata to WordPress with clean formatting, URL redirects, and staged quality checks.',
+        'Our team carefully transfers all website content from Squarespace to WordPress, including pages, blogs, images, videos, galleries, navigation menus, and other essential website data.\n\n• Pages & Blog Migration\n• Images & Media Transfer\n• Navigation & URL Mapping\n• Content Formatting Preservation',
       icon: 'database',
     },
     {
       id: 4,
-      title: 'Quality assurance & SEO validation',
+      title: '4. Theme & Functionality Setup',
       description:
-        'We verify every URL, 301 redirect, meta tag, and form submission while testing performance, security, and responsiveness before launch.',
-      icon: 'shield',
-    },
-    {
-      id: 5,
-      title: 'Launch & post-migration support',
-      description:
-        'We launch your WordPress website with zero downtime, rollback protection, continuous monitoring, 30 days of dedicated support, and team training.',
-      icon: 'rocket',
+        'We recreate or customize your website design in WordPress and rebuild Squarespace functionality using scalable WordPress plugins, integrations, and custom features to improve flexibility and user experience.\n\n• Responsive WordPress Design\n• Plugin & Integration Setup\n• Custom Functionality Development\n• Performance Optimization',
+      icon: 'layers',
     },
   ],
 };
 
 const COMPARISON_CARDS: MigrationComparisonCard[] = [
   {
-    id: 'design-flexibility',
+    id: 'seo-preservation',
     problemIcon: 'database',
-    problemTitle: 'Template & Scalability Limits',
+    problemTitle: 'SEO Preservation',
     problemDescription:
-      'Squarespace’s closed template system restricts custom functionality, third-party integrations, and advanced performance tuning.',
+      'Your website rankings and organic traffic are valuable. Without proper URL mapping and SEO migration, search visibility can decline after moving from Squarespace to WordPress.',
     solutionIcon: 'shield',
     solutionTitle: 'How We Protect SEO Performance',
     solutionDescription:
-      'We review every URL before migration starts, verify redirect behavior, and perform a full crawl test before the DNS cutover happens.',
+      'We preserve metadata, maintain URL structures, implement 301 redirects, and perform detailed SEO testing before launch to help protect your existing rankings and traffic.',
   },
   {
-    id: 'content-consistency',
+    id: 'content-accuracy',
     problemIcon: 'content',
-    problemTitle: 'Content & Media Consistency',
+    problemTitle: 'Content Accuracy',
     problemDescription:
-      'Squarespace’s block-based export doesn’t preserve all layouts, galleries, or custom CSS cleanly without structured migration.',
+      'Squarespace websites often contain structured pages, blogs, galleries, media assets, and custom layouts that require careful migration into WordPress.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Protect Content Accuracy',
+    solutionTitle: 'How We Maintain Content Structure',
     solutionDescription:
-      'We document every page, blog collection, gallery, and form during discovery and validate everything against the original source.',
+      'We accurately migrate pages, blog content, images, navigation, galleries, and media while preserving formatting, structure, and overall user experience.',
   },
   {
-    id: 'team-efficiency',
+    id: 'website-functionality',
     problemIcon: 'team',
-    problemTitle: 'Marketing & Growth Autonomy',
+    problemTitle: 'Website Functionality',
     problemDescription:
-      'Growing teams need custom landing pages, advanced SEO tools, and flexible integrations that Squarespace cannot easily support.',
+      'Squarespace’s built-in features and integrations may need to be rebuilt inside WordPress for greater flexibility and scalability.',
     solutionIcon: 'shield',
-    solutionTitle: 'How We Empower Your Team',
+    solutionTitle: 'How We Rebuild Functionality',
     solutionDescription:
-      'We build intuitive Gutenberg block patterns tailored to your brand and include live onboarding plus 30 days of Hypercare support.',
+      'We recreate important website functionality using scalable WordPress plugins, custom development, and flexible integrations tailored to your business needs.',
   },
 ];
 
 const COMPARISON_TABLE_ROWS: ComparisonTableRow[] = [
   {
+    feature: 'Website Management',
+    leftValue: 'Managing advanced content structures and scaling functionality can become restrictive over time.',
+    rightValue: 'WordPress offers flexible content management with scalable publishing workflows and easier editing experiences.',
+  },
+  {
+    feature: 'Maintenance & Updates',
+    leftValue: 'Platform limitations may restrict customization and advanced feature development.',
+    rightValue: 'WordPress provides greater flexibility with thousands of plugins, integrations, and custom development options.',
+  },
+  {
+    feature: 'SEO Flexibility',
+    leftValue: 'Advanced technical SEO customization may be limited for growing businesses.',
+    rightValue: 'WordPress offers powerful SEO plugins and deeper technical SEO control for better search visibility.',
+  },
+  {
     feature: 'Design & Customization',
-    leftValue:
-      'Restricted by Squarespace’s grid system and closed template architecture.',
-    rightValue:
-      'Complete design freedom with custom Gutenberg blocks, themes, and tailored frontend experiences.',
+    leftValue: 'Custom design flexibility may become limited as website requirements grow.',
+    rightValue: 'WordPress enables faster customization with flexible themes, builders, and scalable design systems.',
   },
   {
-    feature: 'SEO & Technical Control',
-    leftValue:
-      'Basic built-in SEO settings with limited schema, URL, and server-level optimization.',
-    rightValue:
-      'Full technical SEO control with Yoast/RankMath, custom schema, and Core Web Vitals tuning.',
+    feature: 'Plugin & Extension Support',
+    leftValue: 'Third-party integrations and advanced business tools may be more limited.',
+    rightValue: 'WordPress supports thousands of plugins and integrations for scalable website functionality.',
   },
   {
-    feature: 'Plugin & Extension Ecosystem',
-    leftValue:
-      'Small closed marketplace of third-party extensions.',
-    rightValue:
-      'Thousands of WordPress plugins for SEO, caching, eCommerce, memberships, and CRM integrations.',
+    feature: 'Business Scalability',
+    leftValue: 'Scaling content, workflows, and advanced functionality can become difficult over time.',
+    rightValue: 'WordPress makes scaling easier with flexible hosting, architecture, and enterprise-ready capabilities.',
   },
   {
-    feature: 'eCommerce Flexibility',
-    leftValue:
-      'Fixed checkout flows and transaction limits on lower plans.',
-    rightValue:
-      'Full WooCommerce flexibility with custom checkouts, payment gateways, and zero platform fees.',
-  },
-  {
-    feature: 'Scalability & Performance',
-    leftValue:
-      'Shared proprietary hosting with limited caching and backend control.',
-    rightValue:
-      'Scale on any managed WordPress host with full CDN, caching, and database optimization.',
-  },
-  {
-    feature: 'Ownership & Control',
-    leftValue:
-      'Proprietary hosted platform where you cannot export full site code.',
-    rightValue:
-      '100% ownership of your code, database, and hosting infrastructure.',
+    feature: 'Cost Efficiency',
+    leftValue: 'Platform and scaling costs can increase as your website and business grow.',
+    rightValue: 'WordPress provides greater ownership and lower long-term operational costs.',
   },
 ];
 
@@ -285,37 +270,37 @@ const APPROACH_GRID_SECTION: SvcApproachGridSection = {
   id: 1,
   __component: 'sections.svc-approach-grid',
   pill: 'BENEFITS',
-  headingPrefix: 'The Enterprise',
-  headingSerif: 'Benefits of WordPress',
+  headingPrefix: 'The Business Benefits of Moving from',
+  headingSerif: 'Squarespace to WordPress',
   description:
-    'Own the platform, shape the roadmap, and scale your website without Squarespace’s limitations.',
+    'Own your website, simplify content management, and scale your digital presence with a flexible, future-ready WordPress platform.',
   cards: [
     {
       id: 1,
-      title: 'Fully Owned Platform',
+      title: 'Flexible Content Management',
       description:
-        'No closed-platform lock-in. Your website and code belong to you. Extend it, customize it, or switch hosting partners whenever needed.',
+        'WordPress offers a user-friendly dashboard and scalable content workflows that make managing pages, blogs, media, and dynamic content easier for growing teams.',
       icon: 'key',
     },
     {
       id: 2,
-      title: 'Publishing Autonomy',
+      title: 'Better SEO & Marketing Control',
       description:
-        'Gutenberg blocks give marketing teams a flexible visual builder. Create, edit, and launch landing pages without developer bottlenecks.',
+        'WordPress provides advanced SEO tools, marketing integrations, and deeper technical customization to help improve rankings, traffic, and lead generation.',
       icon: 'edit',
     },
     {
       id: 3,
-      title: 'Unlimited Plugin Ecosystem',
+      title: 'Unlimited Plugin & Integration Flexibility',
       description:
-        'Access thousands of WordPress plugins and integrations to extend website functionality without platform limitations.',
+        'Access thousands of WordPress plugins and integrations to extend website functionality without platform limitations or expensive workarounds.',
       icon: 'plug',
     },
     {
       id: 4,
-      title: 'Improved Performance & Scalability',
+      title: 'Improved Scalability & Ownership',
       description:
-        'WordPress allows businesses to scale websites efficiently with better Core Web Vitals, caching, and flexible hosting options.',
+        'WordPress gives businesses greater control over hosting, performance optimization, scalability, and long-term website ownership compared to closed website platforms.',
       icon: 'gauge',
     },
   ],
@@ -327,33 +312,33 @@ const FAQ_SECTION: Parameters<typeof FaqSection>[0]['section'] = {
   items: [
     {
       id: 1,
-      question: 'How long does Squarespace to WordPress migration take?',
+      question: '1. Why should I migrate from Squarespace to WordPress?',
       answer:
-        'The migration timeline depends on your website size and complexity. Small websites usually take 1–2 weeks, while larger sites with custom designs or eCommerce may require additional time.',
+        'WordPress offers greater flexibility, scalability, SEO control, and customization compared to Squarespace. It’s ideal for businesses that need advanced functionality, better integrations, and full website ownership.',
     },
     {
       id: 2,
-      question: 'Will there be any downtime during migration?',
+      question: '2. Will my existing Squarespace design be preserved?',
       answer:
-        'No. We build and test your WordPress site in a staging environment and schedule the DNS cutover carefully to ensure zero downtime.',
+        'Yes. We can recreate your existing Squarespace layout accurately in WordPress or modernize it using fast, responsive Gutenberg blocks.',
     },
     {
       id: 3,
-      question: 'Is my data and media safe during migration?',
+      question: '3. Will my SEO rankings be affected during migration?',
       answer:
-        'Yes. We create full backups before starting, transfer all pages, blog posts, and high-resolution media securely, and validate everything before launch.',
+        'We preserve your URL structures, metadata, and 301 redirects with thorough pre-launch testing to help protect your existing search rankings and traffic.',
     },
     {
       id: 4,
-      question: 'Will my SEO rankings be affected after migration?',
+      question: '4. Can I manage my WordPress website after migration?',
       answer:
-        'We preserve your URL structure, metadata, canonical tags, and 301 redirects so your search rankings and organic traffic remain protected.',
+        'Yes. WordPress provides an intuitive dashboard and flexible editor so your team can update pages, blogs, and media easily without developer help.',
     },
     {
       id: 5,
-      question: 'Can you recreate or improve our Squarespace design in WordPress?',
+      question: '5. Will my website be secure after migrating to WordPress?',
       answer:
-        'Yes. We can either match your existing Squarespace design pixel-for-pixel or refresh it with modern, fast-loading Gutenberg blocks.',
+        'Yes. We configure security hardening, SSL, backups, and update workflows so your new WordPress website stays safe and reliable.',
     },
   ],
 };
@@ -390,28 +375,18 @@ async function SquarespaceToWordpressContent() {
       />
       <main>
         <MigrationIntro
-          badgeText="Squarespace to WordPress Migration Service"
+          badgeText="Migrate from Squarespace to WordPress Without Losing SEO or Data"
           title={
             <>
-              Migrate from Squarespace to
-              <br />
-              WordPress <em>without Losing SEO,
-              <br />
-              Data, or Rankings</em>
+              Upgrade <em>Squarespace Website to WordPress</em> for Better Performance and Security
             </>
           }
-          description={
-            <>
-              Get a Secure, SEO-Safe, and Zero-Downtime Squarespace to WordPress
-              <br />
-              Migration Handled by Experienced WordPress Experts.
-            </>
-          }
+          description="Get a Secure, SEO-Safe, and Zero-Downtime Squarespace-to-WordPress Migration Handled by Experienced WordPress Experts."
           features={MIGRATION_FEATURES}
           rightSlot={
             <MigrationEnquiryForm
               title="Squarespace To WordPress Migration"
-              submitLabel="Get free migration estimate"
+              submitLabel="Get Free Migration Estimate"
             />
           }
         />
@@ -422,11 +397,11 @@ async function SquarespaceToWordpressContent() {
           badgeText="Free Squarespace Migration Audit"
           title={
             <>
-              Let’s Get Started With a <em>Free Consultation</em>
+              Let’s Get Started with a <em>Free Consultation</em>
             </>
           }
           description="Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business."
-          subtitle="Why Businesses Trust Walstar for Website Migration :"
+          subtitle="Why Businesses Trust Walstar for Website Migration"
           items={[
             '500+ Projects Delivered',
             '8+ Years Web Development Experience',
@@ -448,32 +423,33 @@ async function SquarespaceToWordpressContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
-          badgeText="Don’t let a failed migration undermine it."
+          badgeText="Don’t Let a Poor Migration Affect Your Business"
           title={
             <>
-              Moving away from Squarespace is <em>the smart move.</em>
+              Move from Squarespace to WordPress <em>with Confidence</em>
             </>
           }
-          intro="In nearly every Squarespace migration, the same three problems surface repeatedly. Here’s how we solve each one."
+          intro="We don’t just migrate Squarespace websites; we modernize them with AI-ready architecture, faster performance, better SEO, and scalable WordPress systems."
           cards={COMPARISON_CARDS}
         />
 
         <MigrationResults
-          badgeText="Enterprise platform migrates from"
+          badgeText="Enterprise Squarespace Website Successfully Migrated to WordPress"
           title={
             <>
-              Squarespace to WordPress with <em>major performance improvements</em>
+              Squarespace to WordPress Migration with <em>Better Speed, SEO &amp; Scalability</em>
             </>
           }
-          quote="“We design the platform around your team’s real publishing workflows. Live onboarding sessions and 30 days of Hypercare support are included by default.”"
-          authorName="Brian Stark"
+          quote="“Migrating from Squarespace to WordPress gave us more control over our website, improved content management flexibility, and a scalable platform that better supports our long-term growth.”"
+          authorName="Kit Sadgrove"
           authorRole="Client"
           highlights={[
-            '500+ Projects Delivered',
-            '8+ Years Web Development Experience',
-            'SEO-Safe Migration Process',
-            'Dedicated Migration Expert',
-            'Post-Migration Support Included',
+            'Website Performance Score Improved Significantly',
+            'SEO Rankings & Search Visibility Successfully Preserved',
+            'Faster Website Speed & Better Core Web Vitals',
+            'Existing Website Design Maintained During Migration',
+            'Improved Content Management & Publishing Workflow',
+            'Scalable WordPress Architecture for Future Growth',
           ]}
           metrics={[
             { label: 'Performance Score', source: 'PageSpeed Insights' },
@@ -481,11 +457,11 @@ async function SquarespaceToWordpressContent() {
           ]}
           beforeLabel="Before"
           beforePlatform="Squarespace"
-          beforeScore={48}
+          beforeScore={46}
           beforeStatus="✕ Failed"
           afterLabel="After"
-          afterPlatform="Wordpress"
-          afterScore={93}
+          afterPlatform="WordPress"
+          afterScore={96}
           afterStatus="✓ Passed"
         />
 
@@ -493,10 +469,10 @@ async function SquarespaceToWordpressContent() {
           badgeText="Comparison"
           title={
             <>
-              Staying on Squarespace? <em>There’s a Better Alternative.</em>
+              Rebuilding your Website <em>on Squarespace again?</em>
             </>
           }
-          intro="Compare the long-term value of staying on Squarespace vs moving to WordPress."
+          intro="Switch from Squarespace to WordPress for Better Flexibility & Growth"
           leftColumnLabel="Continue with Squarespace"
           rightColumnLabel="Migrate to WordPress"
           rows={COMPARISON_TABLE_ROWS}
@@ -505,13 +481,13 @@ async function SquarespaceToWordpressContent() {
         <MigrationStats
           title={
             <>
-              Why Businesses Trust us for <em>Website Migration</em>
+              Why Businesses Trust Us for <em>Website Migration</em>
             </>
           }
           stats={[
-            { value: '500+', label: 'Projects Delivered' },
+            { value: '500+', label: 'Websites Delivered' },
             { value: '8+', label: 'Years Of Web Development Experience' },
-            { value: '460+', label: 'Happy Clients Worldwide' },
+            { value: '450+', label: 'Global Clients' },
             { value: '140+', label: 'IT Network' },
           ]}
         />
@@ -519,121 +495,24 @@ async function SquarespaceToWordpressContent() {
         <ApproachGridSection section={approachFromStrapi ?? APPROACH_GRID_SECTION} />
 
         <WhatWeMigrate
-          badgeText="What we migrate"
+          badgeText="What We Migrate"
           title={
             <>
-              What We Safely Migrate From <em>Squarespace to WordPress</em>
+              What we Safely Migrate from <em>Squarespace to WordPress</em>
             </>
           }
-          intro="Own the platform, shape the roadmap, and publish content without relying on developers."
+          intro="We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable."
           items={[
-            {
-              label: 'Pages & Posts',
-              background: '#f6f7fd',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M10 4h23l9 9v35H10zM33 4v9h9M16 12h11M16 19h20M16 25h20M16 31h20M16 37h20M16 42h13" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Images & Media Files',
-              background: '#fdfeff',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <rect x="11" y="6" width="37" height="31" rx="4" />
-                  <circle cx="21" cy="16" r="3" />
-                  <path d="M11 33l12-10 8 8 8-10 9 10M7 14l-3 1 6 28c1 3 2 4 5 3l28-6" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Menus & Navigation',
-              background: '#ffefec',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="26" r="9" />
-                  <circle cx="7" cy="7" r="4" />
-                  <circle cx="43" cy="9" r="6" />
-                  <circle cx="9" cy="43" r="6" />
-                  <circle cx="45" cy="42" r="4" />
-                  <circle cx="26" cy="23" r="3" />
-                  <path d="M21 33c1-7 9-7 10 0M10 10l10 10M38 13l-6 7M20 33l-7 6M33 32l9 8M11 7h26M7 11l1 26M43 15l2 23M15 43l26-1" />
-                </svg>
-              ),
-            },
-            {
-              label: 'SEO Titles',
-              background: '#eef7f3',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="21" cy="21" r="17" />
-                  <circle cx="21" cy="21" r="11" />
-                  <path d="M15 21l4 4 8-9M33 34l3-3 13 13-4 5z" />
-                </svg>
-              ),
-            },
-            {
-              label: 'URLs & Redirects',
-              background: '#f9f6ef',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M22 30l10-10M23 14l6-6c9-8 23 6 15 15l-8 8c-4 4-10 4-14 0M29 38l-6 6C14 52 0 38 8 29l8-8c4-4 10-4 14 0" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Blog Content',
-              background: '#f9f6ef',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M26 12C19 6 10 6 3 9v33c7-3 16-3 23 3 7-6 16-6 23-3V9c-7-3-16-3-23 3zv33" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Contact Forms',
-              background: '#eef7f3',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <path d="M17 7H9v42h34V7h-8M18 4h16v8H18zM15 20l2 2 4-4M26 21h11M15 29l2 2 4-4M26 30h11M15 38l2 2 4-4M26 39h11" />
-                </svg>
-              ),
-            },
-            {
-              label: 'User Data',
-              background: '#ffefec',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="16" r="9" />
-                  <circle cx="10" cy="22" r="6" />
-                  <circle cx="42" cy="22" r="6" />
-                  <path d="M13 44v-5c0-15 26-15 26 0v5zM13 33C7 30 2 34 2 41h11M39 33c6-3 11 1 11 8H39" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Design Layout',
-              background: '#f6f7fd',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <rect x="6" y="6" width="16" height="23" rx="3" />
-                  <rect x="30" y="6" width="16" height="13" rx="3" />
-                  <rect x="6" y="36" width="16" height="11" rx="3" />
-                  <rect x="30" y="26" width="16" height="21" rx="3" />
-                </svg>
-              ),
-            },
-            {
-              label: 'Custom Features',
-              background: '#fdfeff',
-              icon: (
-                <svg viewBox="0 0 52 52" aria-hidden="true">
-                  <circle cx="26" cy="26" r="8" />
-                  <path d="M22 4h8l1 6 5 2 5-3 6 6-3 5 2 5 6 1v8l-6 1-2 5 3 5-6 6-5-3-5 2-1 6h-8l-1-6-5-2-5 3-6-6 3-5-2-5-6-1v-8l6-1 2-5-3-5 6-6 5 3 5-2z" />
-                </svg>
-              ),
-            },
+            { label: 'Pages & Posts', background: '#f6f7fd' },
+            { label: 'Images & Media Files', background: '#fdfeff' },
+            { label: 'Navigation Menus', background: '#ffefec' },
+            { label: 'SEO Metadata', background: '#eef7f3' },
+            { label: 'URLs & Redirects', background: '#f9f6ef' },
+            { label: 'Blog Content', background: '#f9f6ef' },
+            { label: 'Contact Forms', background: '#eef7f3' },
+            { label: 'User Data', background: '#ffefec' },
+            { label: 'Design Layout', background: '#f6f7fd' },
+            { label: 'Custom Features', background: '#fdfeff' },
           ]}
         />
 

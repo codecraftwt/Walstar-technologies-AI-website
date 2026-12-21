@@ -154,9 +154,10 @@ export function SocialIconContent({ social }: { social: SocialLink }) {
   return <span className="soc-fallback-letter">{social.platform[0]}</span>;
 }
 
-export function WalstarTopbar({ siteSetting }: { siteSetting: SiteSetting }) {
-  const email = siteSetting.topbarEmail?.trim();
-  const phone = siteSetting.topbarPhone?.trim();
+export function WalstarTopbar({ siteSetting }: { siteSetting?: SiteSetting }) {
+  const email = siteSetting?.topbarEmail?.trim();
+  const phone = siteSetting?.topbarPhone?.trim();
+  const socialLinks = siteSetting?.socialLinks ?? [];
 
   return (
     <div className="topbar">
@@ -164,21 +165,21 @@ export function WalstarTopbar({ siteSetting }: { siteSetting: SiteSetting }) {
         <div className="topbar-contacts !flex !flex-wrap !items-center !gap-x-3 !gap-y-1 !text-[11px] sm:!text-xs mx-auto sm:mx-0">
           {email ? (
             <a href={`mailto:${email}`} className="topbar-item !inline-flex !items-center !gap-1.5 !whitespace-nowrap">
-              <ContactGlyph kind="email" media={siteSetting.topbarEmailIcon} />
+              <ContactGlyph kind="email" media={siteSetting?.topbarEmailIcon} />
               <span className="topbar-contact-label">{email}</span>
             </a>
           ) : null}
           {phone ? (
             <a href={`tel:${phone.replace(/\s+/g, '')}`} className="topbar-item !inline-flex !items-center !gap-1.5 !whitespace-nowrap">
-              <ContactGlyph kind="phone" media={siteSetting.topbarPhoneIcon} />
+              <ContactGlyph kind="phone" media={siteSetting?.topbarPhoneIcon} />
               <span className="topbar-contact-label">{phone}</span>
             </a>
           ) : null}
         </div>
         <span className="soc !hidden sm:!inline-flex !items-center !gap-2" aria-label="Social media">
-          {siteSetting.socialLinks.map((social) => {
+          {socialLinks.map((social) => {
             const hasCustomIcon = Boolean(social.icon?.url);
-            const openNewTab = social.openInNewTab && social.href.startsWith('http');
+            const openNewTab = Boolean(social.openInNewTab && social.href?.startsWith('http'));
             return (
               <a
                 key={`${social.platform}-${social.href}`}
