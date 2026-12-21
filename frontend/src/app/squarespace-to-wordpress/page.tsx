@@ -20,8 +20,9 @@ import { MigrationPartnerStrip } from '@/components/migration/MigrationPartnerSt
 import { MigrationResults } from '@/components/migration/MigrationResults';
 import { MigrationStats } from '@/components/migration/MigrationStats';
 import { WhatWeMigrate } from '@/components/migration/WhatWeMigrate';
-import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
+import { getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import type {
+  FaqSectionData,
   HeroSection,
   PartnerStripSection,
   SvcApproachGridSection,
@@ -359,6 +360,15 @@ async function SquarespaceToWordpressContent() {
   const approachFromStrapi = sections.find(
     (s): s is SvcApproachGridSection => s.__component === 'sections.svc-approach-grid'
   );
+  const auditFromStrapi = (
+    sections as Array<{
+      __component?: string;
+      image?: { url?: string | null; alternativeText?: string | null } | null;
+    }>
+  ).find((s) => s.__component === 'sections.migration-audit');
+  const faqFromStrapi = sections.find(
+    (s): s is FaqSectionData => s.__component === 'sections.faq-section'
+  );
 
   return (
     <>
@@ -394,6 +404,8 @@ async function SquarespaceToWordpressContent() {
         <MigrationPartnerStrip section={PARTNER_STRIP_SECTION} />
 
         <MigrationAudit
+          imageSrc={getStrapiMediaUrl(auditFromStrapi?.image?.url) ?? undefined}
+          imageAlt={auditFromStrapi?.image?.alternativeText ?? undefined}
           badgeText="Free Squarespace Migration Audit"
           title={
             <>
@@ -517,7 +529,7 @@ async function SquarespaceToWordpressContent() {
         />
 
         <div className="bg-[#f3f4f6] [&>section]:!bg-[#f3f4f6]">
-          <FaqSection section={FAQ_SECTION} />
+          <FaqSection section={faqFromStrapi ?? FAQ_SECTION} />
         </div>
       </main>
       <WalstarFooter footer={data?.footer} siteSetting={data?.siteSetting} />
