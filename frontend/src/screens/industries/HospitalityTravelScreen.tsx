@@ -113,6 +113,7 @@ const HOSPITALITY_CONTENT: IndustryScreenContent = {
         title: 'Bloom Field Bali',
         subtitle: 'Travel & Hospitality',
         platform: 'Tour Packages',
+        href: 'https://bloomfieldbali.com/',
         image: `${UP}bloomfieldbali-1024x491.png`,
       },
       {
@@ -120,6 +121,7 @@ const HOSPITALITY_CONTENT: IndustryScreenContent = {
         title: 'Rocky Point Owner Direct',
         subtitle: 'Vacation Rentals',
         platform: 'Direct Bookings',
+        href: 'https://rockypointownerdirect.com/',
         image: `${UP}rockypointownerdirect-1024x491.png`,
       },
       {
@@ -127,6 +129,7 @@ const HOSPITALITY_CONTENT: IndustryScreenContent = {
         title: 'Clemonte Hotel',
         subtitle: 'Hotel & Hospitality',
         platform: 'Resort Flagship',
+        href: 'https://clemonte-hotel.com/',
         image: `${UP}clemonte-1024x491.png`,
       },
       {
@@ -134,6 +137,7 @@ const HOSPITALITY_CONTENT: IndustryScreenContent = {
         title: 'Ecos Travel',
         subtitle: 'Travel Agency, WordPress',
         platform: 'Destination Portal',
+        href: 'https://ecostravel.com/',
         image: `${UP}travel-trip-vacation-holiday-journey-tourism-1024x646.webp`,
       },
       {
@@ -141,6 +145,7 @@ const HOSPITALITY_CONTENT: IndustryScreenContent = {
         title: 'Etched By Travel',
         subtitle: 'Travel & Tourism, WordPress',
         platform: 'Boutique Travel',
+        href: 'https://etchedbytravel.com/',
         image: `${UP}two-women-are-holding-map-while-waiting-train-tourism-concept-1024x683.webp`,
       },
     ],
@@ -297,6 +302,7 @@ export function HospitalityTravelScreen({
   products,
   footer,
   heroSection,
+  strapiSections,
 }: {
   siteSetting: SiteSetting | null;
   navbar?: NavbarData | null;
@@ -304,10 +310,12 @@ export function HospitalityTravelScreen({
   products?: ProductItem[] | null;
   footer?: FooterData | null;
   heroSection?: HeroSection | null;
+  strapiSections?: Array<Record<string, unknown> & { __component?: string }> | null;
 }) {
   return (
     <IndustryEditorialLayout
       content={HOSPITALITY_CONTENT}
+      strapiSections={strapiSections}
       siteSetting={siteSetting}
       navbar={navbar}
       services={services}

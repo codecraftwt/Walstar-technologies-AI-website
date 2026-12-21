@@ -33,6 +33,30 @@ const DOCTORS_CONTENT: IndustryScreenContent = {
     'SEO Optimized Healthcare Websites',
     'Fast & Secure Hosting Support',
   ],
+  showcase: {
+    pill: 'Hospital Websites with WordPress',
+    headingPrefix: 'Reliable, Secure & Patient-Friendly',
+    headingAccent: 'Healthcare Website Solutions',
+    description: 'Healthcare Websites Designed to Build Patient Trust & Increase Appointments',
+    frameLabel: 'Healthcare Website Solutions',
+    frameMeta: '01 / Healthcare',
+    imageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png',
+    imageAlt: 'Healthcare website design for doctors and hospitals',
+    spec1Title: 'Online Appointments',
+    spec1Desc: 'Make it easier for patients to request a visit',
+    spec2Title: 'Patient-Friendly',
+    spec2Desc: 'Responsive access to healthcare information',
+  },
+  collage: {
+    primaryImageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png',
+    primaryImageAlt: 'Healthcare website experience',
+    primaryLabel: 'Patient Experience',
+    primaryTag: 'Healthcare',
+    secondaryImageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png',
+    secondaryImageAlt: 'Doctors and hospitals website',
+    plaqueLabel: 'Healthcare Website Solutions',
+    plaqueText: 'Clear information and convenient appointment access for patients.',
+  },
   stats: [
     { index: '01', value: '5–21', unit: 'Days', label: 'Website delivery timeline' },
     { index: '02', value: '3', unit: 'Plans', label: 'Healthcare website packages' },
@@ -108,6 +132,7 @@ const DOCTORS_CONTENT: IndustryScreenContent = {
         title: 'Nuvo Health',
         subtitle: 'Doctors & Hospitals',
         platform: 'Healthcare Website',
+        href: 'https://nuvohealth.com.au/',
         image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png',
       },
       {
@@ -115,6 +140,7 @@ const DOCTORS_CONTENT: IndustryScreenContent = {
         title: 'West Coast Spine Center',
         subtitle: 'Doctors & Hospitals',
         platform: 'Healthcare Website',
+        href: 'https://www.westcoastspinecenter.com/',
         image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png',
       },
       {
@@ -122,11 +148,12 @@ const DOCTORS_CONTENT: IndustryScreenContent = {
         title: 'Atlantis Health Care Group',
         subtitle: 'Doctors & Hospitals',
         platform: 'Healthcare Website',
+        href: 'https://atlantishgi.com/',
         image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png',
       },
-      { index: '04', title: 'A2A MedNet', subtitle: 'Doctors & Hospitals', platform: 'Healthcare Website', image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png' },
-      { index: '05', title: 'New Beginnings', subtitle: 'Doctors & Hospitals', platform: 'Healthcare Website', image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png' },
-      { index: '06', title: 'Physiotherapie Benjamin Schulze', subtitle: 'Doctors & Hospitals', platform: 'Healthcare Website', image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png' },
+      { index: '04', title: 'A2A MedNet', subtitle: 'Doctors & Hospitals', platform: 'Healthcare Website', href: 'https://a2a-mednet.com/', image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png' },
+      { index: '05', title: 'New Beginnings', subtitle: 'Doctors & Hospitals', platform: 'Healthcare Website', href: 'https://newbeginningsmh.com/', image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png' },
+      { index: '06', title: 'Physiotherapie Benjamin Schulze', subtitle: 'Doctors & Hospitals', platform: 'Healthcare Website', href: 'https://schulze.physio/', image: 'https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png' },
     ],
   },
   workflow: {
@@ -290,6 +317,7 @@ export function DoctorsAndHospitalsScreen({
   products,
   footer,
   heroSection,
+  strapiSections,
 }: {
   siteSetting: SiteSetting | null;
   navbar?: NavbarData | null;
@@ -297,10 +325,12 @@ export function DoctorsAndHospitalsScreen({
   products?: ProductItem[] | null;
   footer?: FooterData | null;
   heroSection?: HeroSection | null;
+  strapiSections?: Array<Record<string, unknown> & { __component?: string }> | null;
 }) {
   return (
     <IndustryEditorialLayout
       content={DOCTORS_CONTENT}
+      strapiSections={strapiSections}
       siteSetting={siteSetting}
       navbar={navbar}
       services={services}

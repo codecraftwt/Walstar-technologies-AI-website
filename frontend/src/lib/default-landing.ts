@@ -2699,6 +2699,33 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
     ],
   },
+  {
+    documentId: 'seed-page-fashion-shopify',
+    title: 'Fashion & Clothing Shopify Website Development',
+    slug: 'shopify-websites-for-fashion-and-clothing-brands',
+    pageType: 'service',
+    order: 21,
+    summary: 'Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping and grow online sales.',
+    seo: {
+      metaTitle: 'Walstar Technologies | Fashion & Clothing Shopify Website Development',
+      metaDescription: 'Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping and grow online sales.',
+    },
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Fashion & Clothing',
+        headlinePrefix: 'Grow Your Fashion Label With a',
+        headlineSerif: 'Style-Led',
+        headlineSuffix: 'Shopify Store',
+        description: 'Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping and grow online sales.',
+        primaryCtaLabel: 'Speak With Our Team',
+        primaryCtaHref: '#contact',
+        secondaryCtaLabel: 'View Portfolio',
+        secondaryCtaHref: '#work',
+      },
+    ],
+  },
 ];
 
 export const DEFAULT_HOMEPAGE_PAGE = DEFAULT_PAGES[0];

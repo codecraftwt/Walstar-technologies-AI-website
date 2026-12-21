@@ -1,4 +1,4 @@
-﻿export const INITIAL_SITE_SETTING = {
+export const INITIAL_SITE_SETTING = {
   siteName: 'Walstar Technologies',
   logoAccentText: 'TECHNOLOGIES',
   footerLogoAccentText: 'TECHNOLOGIES PVT. LTD.',
@@ -12166,9 +12166,9 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.industry-packages",
         "pill": "Our Packages",
-        "headingPrefix": "Our",
+        "headingPrefix": "Healthcare Website",
         "headingAccent": "Packages",
-        "intro": "Transparent, fixed-scope builds with clear deliverables and zero surprise fees.",
+        "intro": "Features",
         "items": [
           {
             "tier": "Tier 01",
@@ -12317,11 +12317,23 @@ export const INITIAL_PAGES = [
           { "text": "SEO Optimized Healthcare Websites" },
           { "text": "Fast & Secure Hosting Support" }
         ],
+        "stats": [
+          { "index": "01", "value": "5–21", "unit": "Days", "label": "Website delivery timeline" },
+          { "index": "02", "value": "3", "unit": "Plans", "label": "Healthcare website packages" },
+          { "index": "03", "value": "24/7", "unit": "Access", "label": "Patients can find your practice online" },
+          { "index": "04", "value": "100%", "unit": "Responsive", "label": "Designed for mobile, tablet, and desktop" }
+        ],
         "showcasePill": "Hospital Websites with WordPress",
         "showcaseHeadingPrefix": "Reliable, Secure & Patient-Friendly",
         "showcaseHeadingAccent": "Healthcare Website Solutions",
         "showcaseDescription": "Healthcare Websites Designed to Build Patient Trust & Increase Appointments",
-        "showcaseImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png"
+        "showcaseFrameLabel": "Healthcare Website Solutions",
+        "showcaseFrameMeta": "01 / Healthcare",
+        "showcaseImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png",
+        "showcaseSpec1Title": "Online Appointments",
+        "showcaseSpec1Desc": "Make it easier for patients to request a visit",
+        "showcaseSpec2Title": "Patient-Friendly",
+        "showcaseSpec2Desc": "Responsive access to healthcare information"
       },
       {
         "__component": "sections.svc-capabilities",
@@ -12331,6 +12343,12 @@ export const INITIAL_PAGES = [
         "description": "Professional websites for doctors, clinics, and hospitals designed to build patient trust and increase appointments.",
         "gridColumns": "cols_4",
         "showCardCta": false,
+        "collagePrimaryImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png",
+        "collagePrimaryLabel": "Patient Experience",
+        "collagePrimaryTag": "Healthcare",
+        "collageSecondaryImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png",
+        "collagePlaqueLabel": "Healthcare Website Solutions",
+        "collagePlaqueText": "Clear information and convenient appointment access for patients.",
         "capabilityItems": [
           { "title": "Doctor & Staff Profile Pages", "description": "Help patients learn about your doctors, staff, services, and healthcare practice.", "icon": "layout" },
           { "title": "Appointment Booking System", "description": "Let patients request appointments and consultations through your website.", "icon": "bag" },
@@ -12353,16 +12371,16 @@ export const INITIAL_PAGES = [
       {
         "__component": "sections.industry-portfolio",
         "pill": "Our Healthcare Website Portfolio",
-        "headingPrefix": "Our Healthcare Website Portfolio",
-        "headingAccent": "",
+        "headingPrefix": "Our Healthcare Website",
+        "headingAccent": "Portfolio",
         "intro": "Our Healthcare Website Portfolio",
         "items": [
-          { "index": "01", "title": "Nuvo Health", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
-          { "index": "02", "title": "West Coast Spine Center", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
-          { "index": "03", "title": "Atlantis Health Care Group", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
-          { "index": "04", "title": "A2A MedNet", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
-          { "index": "05", "title": "New Beginnings", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
-          { "index": "06", "title": "Physiotherapie Benjamin Schulze", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" }
+          { "index": "01", "title": "Nuvo Health", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "href": "https://nuvohealth.com.au/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "02", "title": "West Coast Spine Center", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "href": "https://www.westcoastspinecenter.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "03", "title": "Atlantis Health Care Group", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "href": "https://atlantishgi.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "04", "title": "A2A MedNet", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "href": "https://a2a-mednet.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "05", "title": "New Beginnings", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "href": "https://newbeginningsmh.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "06", "title": "Physiotherapie Benjamin Schulze", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "href": "https://schulze.physio/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" }
         ]
       },
       {
@@ -12385,9 +12403,9 @@ export const INITIAL_PAGES = [
         "headingAccent": "Packages",
         "intro": "Features",
         "items": [
-          { "tier": "Tier 01", "name": "Starter", "price": "$299", "unit": "One-time", "sub": "5–7 Days", "popular": false, "cta": "Start with Starter", "features": [{ "label": "5 Pages", "included": true }, { "label": "Mobile Responsive", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": false }, { "label": "Fee Payment Setup", "included": false }, { "label": "Security & Backup", "included": true }, { "label": "1 Revision Round", "included": true }, { "label": "7 Days Support", "included": true }, { "label": "5–7 Days", "included": true }] },
-          { "tier": "Tier 02", "name": "Business", "price": "$499", "unit": "One-time", "sub": "10–14 Days", "popular": false, "cta": "Choose Business", "features": [{ "label": "10 Pages", "included": true }, { "label": "Mobile Responsive", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "SEO Optimization Plus", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": true }, { "label": "Fee Payment Setup", "included": true }, { "label": "Security & Backup", "included": true }, { "label": "2 Revision Rounds", "included": true }, { "label": "15 Days Support", "included": true }] },
-          { "tier": "Tier 03", "name": "Professional", "price": "$699", "unit": "One-time", "sub": "14–21 Days", "popular": false, "cta": "Go Professional", "features": [{ "label": "20 Pages", "included": true }, { "label": "Mobile Responsive", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "SEO Optimization Plus", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": true }, { "label": "Fee Payment Setup", "included": true }, { "label": "Security & Backup", "included": true }, { "label": "3 Revision Rounds", "included": true }, { "label": "30 Days Support", "included": true }] }
+          { "tier": "Tier 01", "name": "Starter", "price": "$299", "unit": "One-time", "sub": "5 Pages · 5–7 Days", "popular": false, "cta": "Start with Starter", "features": [{ "label": "Mobile Responsive", "included": true }, { "label": "5 Pages", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "SEO Optimization Plus", "included": false }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": false }, { "label": "Fee Payment Setup", "included": false }, { "label": "Security & Backup", "included": true }, { "label": "1 Revision Round", "included": true }, { "label": "7 Days Support", "included": true }, { "label": "5–7 Days", "included": true }] },
+          { "tier": "Tier 02 · Recommended", "name": "Business", "price": "$499", "unit": "One-time", "sub": "10 Pages · 10–14 Days", "popular": true, "cta": "Choose Business", "features": [{ "label": "Mobile Responsive", "included": true }, { "label": "10 Pages", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "SEO Optimization Plus", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "Fee Payment Setup", "included": true }, { "label": "WhatsApp Integration", "included": true }, { "label": "Security & Backup", "included": true }, { "label": "2 Revision Rounds", "included": true }, { "label": "15 Days Support", "included": true }, { "label": "10–14 Days", "included": true }] },
+          { "tier": "Tier 03", "name": "Professional", "price": "$699", "unit": "One-time", "sub": "20 Pages · 14–21 Days", "popular": false, "cta": "Go Professional", "features": [{ "label": "20 Pages", "included": true }, { "label": "Mobile Responsive", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "SEO Optimization Plus", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": true }, { "label": "Fee Payment Setup", "included": true }, { "label": "Security & Backup", "included": true }, { "label": "3 Revision Rounds", "included": true }, { "label": "30 Days Support", "included": true }, { "label": "14–21 Days", "included": true }] }
         ]
       },
       {
@@ -12418,6 +12436,427 @@ export const INITIAL_PAGES = [
     ]
   },
   {
+      "title":  "Fashion \u0026 Clothing Shopify Website Development",
+      "slug":  "shopify-websites-for-fashion-and-clothing-brands",
+      "pageType":  "service",
+      "seoTitle":  "Walstar Technologies | Fashion \u0026 Clothing Shopify Website Development",
+      "seoDescription":  "Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping and grow online sales.",
+      "sections":  [
+                       {
+                           "__component":  "sections.hero",
+                           "variant":  "compact",
+                           "chip":  "Fashion \u0026 Clothing",
+                           "headlinePrefix":  "Grow Your Fashion Label With a",
+                           "headlineSerif":  "Style-Led",
+                           "headlineSuffix":  "Shopify Store",
+                           "description":  "Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping and grow online sales.",
+                           "primaryCtaLabel":  "Speak With Our Team",
+                           "primaryCtaHref":  "#contact",
+                           "secondaryCtaLabel":  "View Portfolio",
+                           "secondaryCtaHref":  "#work"
+                       },
+                       {
+                           "__component":  "sections.industry-highlights",
+                           "heroPoints":  [
+                                              {
+                                                  "text":  "Phone-First Store Design"
+                                              },
+                                              {
+                                                  "text":  "Online Appointment Booking"
+                                              },
+                                              {
+                                                  "text":  "Search-Friendly Store Setup"
+                                              },
+                                              {
+                                                  "text":  "Fast \u0026 Secure Hosting Support"
+                                              }
+                                          ],
+                           "stats":  [
+                                         {
+                                             "index":  "01",
+                                             "value":  "5–21",
+                                             "unit":  "Days",
+                                             "label":  "Typical time to launch"
+                                         },
+                                         {
+                                             "index":  "02",
+                                             "value":  "20",
+                                             "unit":  "Pages",
+                                             "label":  "Pages in our top tier"
+                                         },
+                                         {
+                                             "index":  "03",
+                                             "value":  "100",
+                                             "unit":  "SKUs",
+                                             "label":  "Product uploads in our top tier"
+                                         },
+                                         {
+                                             "index":  "04",
+                                             "value":  "30",
+                                             "unit":  "Days",
+                                             "label":  "Support in our top tier"
+                                         }
+                                     ],
+                           "showcasePill":  "Fashion Commerce Studio",
+                           "showcaseHeadingPrefix":  "Launch Your",
+                           "showcaseHeadingAccent":  "Fashion Brand",
+                           "showcaseHeadingSuffix":  "With a Premium Shopify Store",
+                           "showcaseDescription":  "We design and build Shopify stores that put your clothing first and make buying feel effortless.",
+                           "showcaseFrameLabel":  "Signature Lookbook Storefront",
+                           "showcaseFrameMeta":  "01 / Fashion",
+                           "showcaseImageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/fashion-beauty-clothing-costume-designer-model-concept-scaled.webp",
+                           "showcaseSpec1Title":  "Easy Size Selection",
+                           "showcaseSpec1Desc":  "Clear guides for confident buying",
+                           "showcaseSpec2Title":  "Built on Shopify",
+                           "showcaseSpec2Desc":  "Ready to grow with your collections",
+                       },
+                       {
+                           "__component":  "sections.svc-capabilities",
+                           "pill":  "Capabilities",
+                           "headingPrefix":  "Everything your fashion store needs to",
+                           "headingSerif":  "stand out",
+                           "description":  "Storefronts designed around your brand, your collections and your shoppers.",
+                           "gridColumns":  "cols_4",
+                           "showCardCta":  false,
+                           "collagePrimaryImageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/shopify-1-1024x683.webp",
+                           "collagePrimaryLabel":  "Shopping Experience",
+                           "collagePrimaryTag":  "Mobile First",
+                           "collageSecondaryImageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/Kusuma-1024x632.png",
+                           "collagePlaqueLabel":  "Design to Launch",
+                           "collagePlaqueText":  "Branding, collections and checkout planned as one experience.",
+                           "capabilityItems":  [
+                                                   {
+                                                       "title":  "Custom Brand Design",
+                                                       "description":  "Layouts, colours and product pages shaped around your label\u0027s identity.",
+                                                       "icon":  "layout"
+                                                   },
+                                                   {
+                                                       "title":  "Collections \u0026 Product Uploads",
+                                                       "description":  "Organised categories and listings that help shoppers find their style.",
+                                                       "icon":  "bag"
+                                                   },
+                                                   {
+                                                       "title":  "Size Guide Setup",
+                                                       "description":  "Simple sizing information placed where buyers need it.",
+                                                       "icon":  "boxes"
+                                                   },
+                                                   {
+                                                       "title":  "Social Selling Integrations",
+                                                       "description":  "Connect Instagram Shop and WhatsApp to reach more customers.",
+                                                       "icon":  "shield"
+                                                   }
+                                               ]
+                       },
+                       {
+                           "__component":  "sections.svc-challenges",
+                           "pill":  "Challenges \u0026 Solutions",
+                           "headingPrefix":  "Built to solve common",
+                           "headingSerif":  "fashion store hurdles",
+                           "description1":  "Three problems that hold apparel stores back, and how we address each one.",
+                           "challengeItems":  [
+                                                  {
+                                                      "title":  "Visitors browse but don\u0027t buy",
+                                                      "description":  "Clearer product pages, stronger calls to action and a simpler path to checkout.",
+                                                      "icon":  "Mobile Conversion"
+                                                  },
+                                                  {
+                                                      "title":  "Slow, awkward mobile shopping",
+                                                      "description":  "Lighter pages and thumb-friendly layouts for smoother browsing.",
+                                                      "icon":  "Operations"
+                                                  },
+                                                  {
+                                                      "title":  "Shoppers unsure about sizing",
+                                                      "description":  "Easy-to-read size guides that reduce hesitation before purchase.",
+                                                      "icon":  "Buyer Confidence"
+                                                  }
+                                              ]
+                       },
+                       {
+                           "__component":  "sections.industry-portfolio",
+                           "pill":  "Selected Work",
+                           "headingPrefix":  "Our Fashion \u0026 Clothing",
+                           "headingAccent":  "Website Portfolio",
+                           "intro":  "A look at Shopify and eCommerce projects for fashion, clothing and lifestyle brands.",
+                           "items":  [
+                                         {
+                                             "index":  "01",
+                                             "title":  "SIGNET",
+                                             "subtitle":  "Fashion \u0026 Clothing",
+                                             "platform":  "Menswear Storefront",
+                                             "href":  "https://signetsunday.com/",
+                                             "imageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/signet-1024x543.png"
+                                         },
+                                         {
+                                             "index":  "02",
+                                             "title":  "XO, Tina",
+                                             "subtitle":  "Fashion \u0026 Clothing",
+                                             "platform":  "Boutique Store",
+                                             "href":  "https://www.xotina.co/",
+                                             "imageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_1-1024x726.png"
+                                         },
+                                         {
+                                             "index":  "03",
+                                             "title":  "ODD Bird",
+                                             "subtitle":  "Fashion \u0026 Clothing",
+                                             "platform":  "Sustainable Label",
+                                             "href":  "https://www.oddbirdco.com/",
+                                             "imageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/odd-1024x615.png"
+                                         },
+                                         {
+                                             "index":  "04",
+                                             "title":  "KUSUMA",
+                                             "subtitle":  "Fashion \u0026 Clothing",
+                                             "platform":  "Ethnic Fashion",
+                                             "href":  "https://kusumacollection.com/",
+                                             "imageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/Kusuma-1024x632.png"
+                                         },
+                                         {
+                                             "index":  "05",
+                                             "title":  "Lola the Boys",
+                                             "subtitle":  "Fashion \u0026 Clothing",
+                                             "platform":  "Kidswear Store",
+                                             "href":  "https://lolaandtheboys.com/",
+                                             "imageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/barbie-1024x662.png"
+                                         },
+                                         {
+                                             "index":  "06",
+                                             "title":  "Gloverall",
+                                             "subtitle":  "Fashion \u0026 Clothing",
+                                             "platform":  "Heritage Outerwear",
+                                             "href":  "https://www.gloverall.com/",
+                                             "imageUrl":  "https://walstartechnologies.com/wp-content/uploads/2026/05/Gloverall-1-1024x733.png"
+                                         }
+                                     ]
+                       },
+                       {
+                           "__component":  "sections.svc-process",
+                           "pill":  "How We Work",
+                           "headingPrefix":  "From brand idea to",
+                           "headingSerif":  "live store",
+                           "description":  "Four clear stages that keep your launch organised.",
+                           "steps":  [
+                                         {
+                                             "number":  "01",
+                                             "title":  "Discovery \u0026 Planning",
+                                             "description":  "Understand your brand, audience and collections."
+                                         },
+                                         {
+                                             "number":  "02",
+                                             "title":  "Design \u0026 Layout",
+                                             "description":  "Shape the look, navigation and product pages."
+                                         },
+                                         {
+                                             "number":  "03",
+                                             "title":  "Build \u0026 Testing",
+                                             "description":  "Set up Shopify, add products and check every device."
+                                         },
+                                         {
+                                             "number":  "04",
+                                             "title":  "Launch \u0026 Support",
+                                             "description":  "Go live and get help during your support period."
+                                         }
+                                     ]
+                       },
+                       {
+                           "__component":  "sections.industry-packages",
+                           "pill":  "Pricing \u0026 Packages",
+                           "headingPrefix":  "Packages sized for",
+                           "headingAccent":  "every fashion brand",
+                           "intro":  "Choose a plan that matches your catalogue and goals.",
+                           "items":  [
+                                         {
+                                             "tier":  "Tier 01",
+                                             "name":  "Starter",
+                                             "price":  "$299",
+                                             "unit":  "One-time",
+                                             "sub":  "5 pages, 20 products, delivered in 5–7 days",
+                                             "popular":  false,
+                                             "cta":  "Start with Starter",
+                                             "features":  [
+                                                              {
+                                                                  "label":  "Mobile Responsive",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Basic SEO",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "20 Products Upload",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Collection Setup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Size Guide Setup",
+                                                                  "included":  false
+                                                              },
+                                                              {
+                                                                  "label":  "WhatsApp Integration",
+                                                                  "included":  false
+                                                              },
+                                                              {
+                                                                  "label":  "Instagram Shop Integration",
+                                                                  "included":  false
+                                                              },
+                                                              {
+                                                                  "label":  "SEO Optimization Plus",
+                                                                  "included":  false
+                                                              },
+                                                              {
+                                                                  "label":  "Security \u0026 Backup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "1 Revision Round, 7 Days Support",
+                                                                  "included":  true
+                                                              }
+                                                          ]
+                                         },
+                                         {
+                                             "tier":  "Tier 02 · Recommended",
+                                             "name":  "Business",
+                                             "price":  "$499",
+                                             "unit":  "One-time",
+                                             "sub":  "10 pages, 50 products, delivered in 10–14 days",
+                                             "popular":  true,
+                                             "cta":  "Choose Business",
+                                             "features":  [
+                                                              {
+                                                                  "label":  "Mobile Responsive",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Basic SEO",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "50 Products Upload",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Collection Setup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Size Guide Setup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "WhatsApp Integration",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Instagram Shop Integration",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "SEO Optimization Plus",
+                                                                  "included":  false
+                                                              },
+                                                              {
+                                                                  "label":  "Security \u0026 Backup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "2 Revision Rounds, 15 Days Support",
+                                                                  "included":  true
+                                                              }
+                                                          ]
+                                         },
+                                         {
+                                             "tier":  "Tier 03",
+                                             "name":  "Professional",
+                                             "price":  "$699",
+                                             "unit":  "One-time",
+                                             "sub":  "20 pages, 100 products, delivered in 14–21 days",
+                                             "popular":  false,
+                                             "cta":  "Go Professional",
+                                             "features":  [
+                                                              {
+                                                                  "label":  "Mobile Responsive",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "SEO Optimization Plus",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "100 Products Upload",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Collection Setup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Size Guide Setup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "WhatsApp Integration",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Instagram Shop Integration",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "Security \u0026 Backup",
+                                                                  "included":  true
+                                                              },
+                                                              {
+                                                                  "label":  "3 Revision Rounds, 30 Days Support",
+                                                                  "included":  true
+                                                              }
+                                                          ]
+                                         }
+                                     ]
+                       },
+                       {
+                           "__component":  "sections.faq-section",
+                           "badgeText":  "FAQ",
+                           "heading":  "Frequently asked",
+                           "headingAccent":  "questions",
+                           "items":  [
+                                         {
+                                             "question":  "Why choose Shopify for a clothing brand?",
+                                             "answer":  "It makes managing products and taking payments simple, and it can grow with you."
+                                         },
+                                         {
+                                             "question":  "Can the store match my brand?",
+                                             "answer":  "Yes, we tailor the design to your identity, collections and sales goals."
+                                         },
+                                         {
+                                             "question":  "Will it work well on phones?",
+                                             "answer":  "Yes, the store is responsive across mobiles, tablets and desktops."
+                                         },
+                                         {
+                                             "question":  "Can you add products and size guides?",
+                                             "answer":  "Yes, we help with uploads, collections and size guides based on your package."
+                                         },
+                                         {
+                                             "question":  "How long does a fashion store take?",
+                                             "answer":  "Most projects take 5 to 21 days, depending on the plan and requirements."
+                                         }
+                                     ]
+                       },
+                       {
+                           "__component":  "sections.svc-cta",
+                           "pill":  "Start Your Build",
+                           "headingPrefix":  "Ready to take your",
+                           "headingSerif":  "fashion brand online?",
+                           "description1":  "Share your collection and goals, and we\u0027ll suggest the right plan.",
+                           "btn1Label":  "Book a Free Consultation",
+                           "btn1Href":  "mailto:sales@walstartechnologies.com",
+                           "btn2Label":  "Compare Packages",
+                           "btn2Href":  "#plans"
+                       }
+                   ]
+  },
+  {
     "title": "Hospitality & Travel Web Solutions",
     "slug": "hospitality-and-travel-web-solution",
     "pageType": "service",
@@ -12436,6 +12875,187 @@ export const INITIAL_PAGES = [
         "primaryCtaHref": "#contact",
         "secondaryCtaLabel": "View Portfolio",
         "secondaryCtaHref": "#work"
+      },
+      {
+        "__component": "sections.industry-highlights",
+        "heroPoints": [
+          { "text": "Rich Destination & Itinerary Pages" },
+          { "text": "Custom Booking & Inquiry Forms" },
+          { "text": "One-Tap WhatsApp Traveler Chat" },
+          { "text": "Fast, Mobile-First & SEO-Ready" }
+        ],
+        "stats": [
+          { "index": "01", "value": "5–21", "unit": "Days", "label": "From kickoff to live launch" },
+          { "index": "02", "value": "30", "unit": "Pages", "label": "Destination pages in our top tier" },
+          { "index": "03", "value": "25+", "unit": "Tours", "label": "Tour packages structured for booking" },
+          { "index": "04", "value": "30", "unit": "Days", "label": "Dedicated post-launch support" }
+        ],
+        "showcasePill": "Selected Work",
+        "showcaseHeadingPrefix": "Our Hospitality & Travel",
+        "showcaseHeadingAccent": "Website Portfolio",
+        "showcaseDescription": "Explore flagship hotel, resort, and tour operator websites we've designed and engineered for growing travel brands.",
+        "showcaseFrameLabel": "Destination Portfolio",
+        "showcaseFrameMeta": "01 / Travel",
+        "showcaseImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/bloomfieldbali-1024x491.png",
+        "showcaseSpec1Title": "Tour Package Pages",
+        "showcaseSpec1Desc": "Itineraries, galleries, inclusions, and pricing laid out so travelers can compare and book with confidence.",
+        "showcaseSpec2Title": "Destination Pages",
+        "showcaseSpec2Desc": "Editorial-quality destination pages that rank on search and move visitors toward a package."
+      },
+      {
+        "__component": "sections.svc-capabilities",
+        "pill": "Capabilities",
+        "headingPrefix": "Everything your travel brand needs to",
+        "headingSerif": "inspire & convert",
+        "description": "Purpose-built hospitality and tourism websites engineered for itinerary discovery, direct inquiries, and search visibility.",
+        "gridColumns": "cols_4",
+        "showCardCta": false,
+        "collagePrimaryImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/bloomfieldbali-1024x491.png",
+        "collagePrimaryLabel": "Traveler Experience",
+        "collagePrimaryTag": "Hospitality",
+        "collageSecondaryImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/rockypointownerdirect-1024x491.png",
+        "collagePlaqueLabel": "Destination Portfolio",
+        "collagePlaqueText": "Hotel, resort, and tour operator websites built to convert travelers.",
+        "capabilityItems": [
+          { "title": "Tour Package Pages", "description": "Itineraries, galleries, inclusions, and pricing laid out so travelers can compare and book with confidence.", "icon": "layout" },
+          { "title": "Destination Pages", "description": "Editorial-quality destination pages that rank on search and move visitors toward a package.", "icon": "bag" },
+          { "title": "Booking & Inquiry Forms", "description": "Custom booking, inquiry, and lead-capture forms that turn visits into real conversations.", "icon": "shield" },
+          { "title": "WhatsApp & Reviews", "description": "One-tap WhatsApp chat and verified traveler testimonials placed right where booking decisions happen.", "icon": "boxes" }
+        ]
+      },
+      {
+        "__component": "sections.svc-challenges",
+        "pill": "Challenges & Solutions",
+        "headingPrefix": "Built to solve modern",
+        "headingSerif": "travel booking bottlenecks",
+        "description1": "The three friction points we encounter most often on hospitality and tour websites — and the architecture that resolves each one.",
+        "challengeItems": [
+          { "title": "Low inquiry conversion on mobile", "description": "Mobile-first itinerary layouts with sticky booking CTAs and one-tap WhatsApp chat.", "icon": "Direct Bookings" },
+          { "title": "Destinations buried in search results", "description": "Structured destination and tour package pages built for organic travel search intent.", "icon": "Discovery & SEO" },
+          { "title": "Visitors hesitate before booking", "description": "Verified traveler reviews, transparent inclusions, and fast-loading visual galleries.", "icon": "Traveler Trust" }
+        ]
+      },
+      {
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Hospitality & Travel",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore flagship hotel, resort, and tour operator websites we've designed and engineered for growing travel brands.",
+        "items": [
+          { "index": "01", "title": "Bloom Field Bali", "subtitle": "Travel & Hospitality", "platform": "Tour Packages", "href": "https://bloomfieldbali.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/bloomfieldbali-1024x491.png" },
+          { "index": "02", "title": "Rocky Point Owner Direct", "subtitle": "Vacation Rentals", "platform": "Direct Bookings", "href": "https://rockypointownerdirect.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/rockypointownerdirect-1024x491.png" },
+          { "index": "03", "title": "Clemonte Hotel", "subtitle": "Hotel & Hospitality", "platform": "Resort Flagship", "href": "https://clemonte-hotel.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/clemonte-1024x491.png" },
+          { "index": "04", "title": "Ecos Travel", "subtitle": "Travel Agency, WordPress", "platform": "Destination Portal", "href": "https://ecostravel.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/travel-trip-vacation-holiday-journey-tourism-1024x646.webp" },
+          { "index": "05", "title": "Etched By Travel", "subtitle": "Travel & Tourism, WordPress", "platform": "Boutique Travel", "href": "https://etchedbytravel.com/", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/two-women-are-holding-map-while-waiting-train-tourism-concept-1024x683.webp" }
+        ]
+      },
+      {
+        "__component": "sections.svc-process",
+        "pill": "How We Work",
+        "headingPrefix": "From destination concept to",
+        "headingSerif": "live bookings",
+        "description": "Four disciplined stages, one dedicated team, and transparent milestones from day one.",
+        "steps": [
+          { "number": "01", "title": "Strategy & Planning", "description": "Define your destinations, audience, and booking goals, then map a roadmap for measurable growth." },
+          { "number": "02", "title": "Design & Architecture", "description": "Create user flows, wireframes, and a responsive, brand-aligned travel experience." },
+          { "number": "03", "title": "Development & Testing", "description": "Build with clean code and continuous feedback, tested across devices and browsers." },
+          { "number": "04", "title": "Deploy & Scale", "description": "Launch securely, optimize performance, and keep improving to grow bookings." }
+        ]
+      },
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Packages sized for",
+        "headingAccent": "every travel brand",
+        "intro": "Transparent, fixed-scope builds with clear deliverables and zero surprise fees.",
+        "items": [
+          {
+            "tier": "Tier 01",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "One-time",
+            "sub": "10 tour packages, delivered in 5–7 days",
+            "popular": false,
+            "cta": "Start with Starter",
+            "features": [
+              { "label": "Mobile Responsive", "included": true },
+              { "label": "Basic SEO", "included": true },
+              { "label": "10 Tour Packages Upload", "included": true },
+              { "label": "5 Destination Pages Setup", "included": true },
+              { "label": "Basic Testimonials & Reviews", "included": true },
+              { "label": "1 Booking / Inquiry Form", "included": true },
+              { "label": "Security & Backup", "included": true },
+              { "label": "WhatsApp Integration", "included": false },
+              { "label": "SEO Optimization Plus", "included": false },
+              { "label": "1 Revision Round, 7 Days Support", "included": true }
+            ]
+          },
+          {
+            "tier": "Tier 02 · Recommended",
+            "name": "Business",
+            "price": "$499",
+            "unit": "One-time",
+            "sub": "25 tour packages, delivered in 10–14 days",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              { "label": "Mobile Responsive", "included": true },
+              { "label": "Basic SEO", "included": true },
+              { "label": "25 Tour Packages Upload", "included": true },
+              { "label": "15 Destination Pages Setup", "included": true },
+              { "label": "Advanced Testimonials & Reviews", "included": true },
+              { "label": "5 Booking / Inquiry Forms", "included": true },
+              { "label": "WhatsApp Integration", "included": true },
+              { "label": "Security & Backup", "included": true },
+              { "label": "SEO Optimization Plus", "included": false },
+              { "label": "2 Revision Rounds, 15 Days Support", "included": true }
+            ]
+          },
+          {
+            "tier": "Tier 03",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "One-time",
+            "sub": "20+ tour packages, delivered in 14–21 days",
+            "popular": false,
+            "cta": "Go Professional",
+            "features": [
+              { "label": "Mobile Responsive", "included": true },
+              { "label": "SEO Optimization Plus", "included": true },
+              { "label": "20+ Tour Packages Upload", "included": true },
+              { "label": "30 Destination Pages Setup", "included": true },
+              { "label": "Premium Testimonials & Reviews", "included": true },
+              { "label": "Unlimited Booking / Inquiry Forms", "included": true },
+              { "label": "WhatsApp Integration", "included": true },
+              { "label": "Security & Backup", "included": true },
+              { "label": "3 Revision Rounds, 30 Days Support", "included": true }
+            ]
+          }
+        ]
+      },
+      {
+        "__component": "sections.faq-section",
+        "badgeText": "FAQ",
+        "heading": "Frequently asked",
+        "headingAccent": "questions",
+        "items": [
+          { "question": "What types of travel and hospitality businesses do you build websites for?", "answer": "We create websites for travel agencies, tour operators, hotels, resorts, vacation rental businesses, tourism companies, and hospitality brands." },
+          { "question": "Can you showcase tour packages and travel destinations on the website?", "answer": "Yes. We can create dedicated tour package pages and destination pages with detailed itineraries, images, pricing information, and booking options." },
+          { "question": "Do you provide booking and inquiry form integration?", "answer": "Absolutely. We can integrate custom booking forms, inquiry forms, and lead capture forms to help convert website visitors into customers." },
+          { "question": "Will my travel website be mobile-friendly and SEO optimized?", "answer": "Yes. Every website we build is fully responsive and optimized for search engines to help attract more travelers and improve online visibility." },
+          { "question": "Can you add customer reviews and WhatsApp integration?", "answer": "Yes. We can include testimonial and review sections, along with WhatsApp integration, to build trust and make it easier for travelers to contact your team." }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "Start Your Build",
+        "headingPrefix": "Ready to launch or scale your",
+        "headingSerif": "travel website?",
+        "description1": "Tell us about your destinations, packages, and booking goals, and we'll send a tailored plan within one business day.",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "#contact",
+        "btn2Label": "Compare Packages",
+        "btn2Href": "#plans"
       }
     ]
   }

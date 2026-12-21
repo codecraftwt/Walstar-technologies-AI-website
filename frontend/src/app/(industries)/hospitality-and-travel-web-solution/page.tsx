@@ -30,6 +30,7 @@ async function HospitalityTravelContent() {
       products={data.products}
       footer={data.footer}
       heroSection={heroFromStrapi ?? null}
+      strapiSections={sections as Array<Record<string, unknown> & { __component?: string }>}
     />
   );
 }
