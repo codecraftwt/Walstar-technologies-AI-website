@@ -23,7 +23,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Doctors, Clinics & Hospitals',
     description:
       'Secure, fast websites for doctors, clinics, and hospitals with online appointment booking, doctor profiles, and local medical SEO.',
-    href: '/industries/doctors-and-hospitals-websites',
+    href: '/doctors-and-hospitals-websites',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -32,7 +32,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Online Stores & Brands',
     description:
       'Custom-built WooCommerce and Shopify storefronts designed for seamless mobile shopping, secure payments, and higher conversions.',
-    href: '/industries/ecommerce-retail',
+    href: '/ecommerce-retail',
     imageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/bubly-1024x491.png',
   },
   {
@@ -41,7 +41,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Hotels, Resorts & Tour Operators',
     description:
       'Conversion-focused travel websites with destination pages, tour package itineraries, booking forms, and WhatsApp integration.',
-    href: '/industries/hospitality-and-travel-web-solution',
+    href: '/hospitality-and-travel-web-solution',
     imageUrl: 'https://walstartechnologies.com/wp-content/uploads/2026/05/bloomfieldbali-1024x491.png',
   },
   {
@@ -50,7 +50,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Lookbooks & D2C Storefronts',
     description:
       'Editorial-grade fashion and apparel websites built for visual storytelling, size guides, fast mobile checkout, and brand loyalty.',
-    href: '/industries/shopify-websites-for-fashion-and-clothing-brands',
+    href: '/shopify-websites-for-fashion-and-clothing-brands',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -59,7 +59,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Fleet, Freight & Supply Chain',
     description:
       'Modern B2B logistics websites with shipment tracking portals, quote request workflows, and service coverage directories.',
-    href: '/industries/logistic-and-transportation',
+    href: '/logistic-and-transportation',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -68,7 +68,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Schools, EdTech & Courses',
     description:
       'Engaging websites and LMS portals for schools, universities, coaching institutes, and online course creators.',
-    href: '/industries/education-web-solution',
+    href: '/education-web-solution',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -77,7 +77,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Developers, Brokers & Listings',
     description:
       'High-converting property showcase websites with interactive listings, floor plans, virtual tour embeds, and lead capture.',
-    href: '/industries/real-estate',
+    href: '/real-estate',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -86,7 +86,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Software & AI Products',
     description:
       'Clean, high-velocity marketing sites and product portals built to explain complex software, drive demos, and convert trials.',
-    href: '/industries/saas-technology',
+    href: '/saas-technology',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -95,7 +95,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'B2B Catalogs & RFQ Portals',
     description:
       'Structured B2B industrial websites with product specification sheets, distributor portals, and streamlined RFQ workflows.',
-    href: '/industries/manufacturing-industry',
+    href: '/manufacturing-industry',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -104,7 +104,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Advisory, Accounting & FinTech',
     description:
       'Trust-building websites for financial advisors, accounting firms, and consulting practices with secure client intake.',
-    href: '/industries/finance-business-services',
+    href: '/finance-business-services',
     imageUrl: '/images/contact-hero-building.jpg',
   },
   {
@@ -113,7 +113,7 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     tagline: 'Law Firms & Attorneys',
     description:
       'Authoritative websites for law firms and legal practices featuring practice areas, attorney bios, and confidential consultation forms.',
-    href: '/industries/legal-web-solutions',
+    href: '/legal-web-solutions',
     imageUrl: '/images/contact-hero-building.jpg',
   },
 ];

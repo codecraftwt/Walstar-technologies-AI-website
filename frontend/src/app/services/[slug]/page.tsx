@@ -22,6 +22,26 @@ import {
 } from '@/lib/cms-routes';
 import { getResolvedPageBySlug, getServiceBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 
+const NON_SERVICE_ROOT_SLUGS = new Set([
+  'drupal-to-wordpress',
+  'joomla-to-wordpress',
+  'hubspot-to-wordpress',
+  'squarespace-to-wordpress',
+  'magento-to-shopify',
+  'bigcommerce-to-shopify',
+  'doctors-and-hospitals-websites',
+  'ecommerce-retail',
+  'hospitality-and-travel-web-solution',
+  'shopify-websites-for-fashion-and-clothing-brands',
+  'logistic-and-transportation',
+  'education-web-solution',
+  'real-estate',
+  'saas-technology',
+  'manufacturing-industry',
+  'finance-business-services',
+  'legal-web-solutions',
+]);
+
 async function ServiceContent({
   params,
 }: {
@@ -29,6 +49,10 @@ async function ServiceContent({
 }) {
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug).trim();
+
+  if (NON_SERVICE_ROOT_SLUGS.has(decodedSlug)) {
+    notFound();
+  }
 
   const canonicalSlug = resolveCanonicalServiceSlug(decodedSlug);
   if (canonicalSlug && canonicalSlug !== decodedSlug) {
