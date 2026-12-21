@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { StrapiMedia } from '@/types/strapi';
+import type { WhatWeMigrateSection } from '@/types/strapi';
 
 export interface WhatWeMigrateItem {
   label: string;
@@ -15,6 +16,7 @@ export interface WhatWeMigrateProps {
   title?: ReactNode;
   intro?: ReactNode;
   items?: WhatWeMigrateItem[];
+  section?: WhatWeMigrateSection;
 }
 
 export function WhatWeMigrate({
@@ -22,17 +24,29 @@ export function WhatWeMigrate({
   title,
   intro,
   items = [],
+  section,
 }: WhatWeMigrateProps) {
+  const resolvedItems = section?.items?.length
+    ? section.items.map((item) => ({
+        label: item.label,
+        background: item.background ?? undefined,
+        icon: item.iconName ?? undefined,
+        iconImage: item.iconImage,
+      }))
+    : items;
+  const resolvedTitle = section
+    ? <>{section.headingPrefix}{section.headingSerif ? <> <em>{section.headingSerif}</em></> : null}</>
+    : title;
   return (
     <section className="bg-[#f3f4f6]">
       <div className="section-container-90 mx-auto rounded-3xl bg-[#ddeeff] px-5 py-8 text-center sm:rounded-[36px] sm:px-8 sm:py-10">
-        <p className="section-pill">{badgeText}</p>
+        <p className="section-pill">{section?.badgeText || badgeText}</p>
         <h2 className="section-heading mt-2.5 [&_em]:block [&_em]:italic [&_em]:text-[#43a3ff]">
-          {title}
+          {resolvedTitle}
         </h2>
-        <p className="section-desc mt-2.5">{intro}</p>
+        <p className="section-desc mt-2.5">{section?.intro || intro}</p>
         <ul className="section-container-80 mx-auto mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5">
-          {items.map((item) => {
+          {resolvedItems.map((item) => {
             const iconImageUrl = getStrapiMediaUrl(item.iconImage?.url);
             return (
               <li

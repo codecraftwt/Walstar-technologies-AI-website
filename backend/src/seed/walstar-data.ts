@@ -12293,21 +12293,127 @@ export const INITIAL_PAGES = [
     "title": "Healthcare Websites for Doctors & Hospitals",
     "slug": "doctors-and-hospitals-websites",
     "pageType": "service",
-    "seoTitle": "Walstar Technologies | Healthcare Websites for Doctors & Hospitals",
-    "seoDescription": "We design and build secure, fast websites for doctors, clinics and hospitals, with online booking, SEO and WhatsApp built in.",
+    "seoTitle": "Professional Hospital & Clinic Website Solutions",
+    "seoDescription": "Walstar Technologies provides professional doctors and hospitals website development services with appointment booking, responsive design, SEO, and healthcare digital solutions.",
     "sections": [
       {
         "__component": "sections.hero",
         "variant": "compact",
-        "chip": "Healthcare & Medical",
-        "headlinePrefix": "Build Patient Trust & Grow",
-        "headlineSerif": "Clinic Bookings",
-        "headlineSuffix": "With a Modern Medical Website",
-        "description": "Custom-built websites for doctors, clinics, and hospitals designed to attract patients, simplify appointment scheduling, and establish clinical credibility.",
+        "chip": "Growth Engine",
+        "headlinePrefix": "Professional Websites for",
+        "headlineSerif": "Doctors, Clinics",
+        "headlineSuffix": "& Hospitals",
+        "description": "Healthcare Websites Designed to Build Patient Trust & Increase Appointments",
         "primaryCtaLabel": "Speak With Our Team",
         "primaryCtaHref": "#contact",
         "secondaryCtaLabel": "View Portfolio",
         "secondaryCtaHref": "#work"
+      },
+      {
+        "__component": "sections.industry-highlights",
+        "heroPoints": [
+          { "text": "Mobile Responsive Design" },
+          { "text": "Online Appointment Integration" },
+          { "text": "SEO Optimized Healthcare Websites" },
+          { "text": "Fast & Secure Hosting Support" }
+        ],
+        "showcasePill": "Hospital Websites with WordPress",
+        "showcaseHeadingPrefix": "Reliable, Secure & Patient-Friendly",
+        "showcaseHeadingAccent": "Healthcare Website Solutions",
+        "showcaseDescription": "Healthcare Websites Designed to Build Patient Trust & Increase Appointments",
+        "showcaseImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png"
+      },
+      {
+        "__component": "sections.svc-capabilities",
+        "pill": "Healthcare Website Solutions",
+        "headingPrefix": "Reliable, Secure & Patient-Friendly",
+        "headingSerif": "Healthcare Websites",
+        "description": "Professional websites for doctors, clinics, and hospitals designed to build patient trust and increase appointments.",
+        "gridColumns": "cols_4",
+        "showCardCta": false,
+        "capabilityItems": [
+          { "title": "Doctor & Staff Profile Pages", "description": "Help patients learn about your doctors, staff, services, and healthcare practice.", "icon": "layout" },
+          { "title": "Appointment Booking System", "description": "Let patients request appointments and consultations through your website.", "icon": "bag" },
+          { "title": "Patient Inquiry Forms", "description": "Give patients a direct way to ask questions and contact your practice.", "icon": "shield" },
+          { "title": "SEO & Responsive Design", "description": "Make your healthcare website easier to find and use across mobile, tablet, and desktop.", "icon": "boxes" }
+        ]
+      },
+      {
+        "__component": "sections.svc-challenges",
+        "pill": "Built for Healthcare",
+        "headingPrefix": "A better online experience for",
+        "headingSerif": "patients and providers",
+        "description1": "Reliable, secure, and patient-friendly healthcare website solutions help practices share essential information and make appointments easier to request.",
+        "challengeItems": [
+          { "title": "Patients need a simple way to request appointments", "description": "Add online appointment booking and patient inquiry forms to your website.", "icon": "Appointments" },
+          { "title": "Patients need to find the right doctor or service", "description": "Present doctor and staff profiles alongside clear information about your practice.", "icon": "Patient Information" },
+          { "title": "Visitors need a usable website on every device", "description": "Use responsive design and SEO foundations to support patient access and discovery.", "icon": "Responsive Access" }
+        ]
+      },
+      {
+        "__component": "sections.industry-portfolio",
+        "pill": "Our Healthcare Website Portfolio",
+        "headingPrefix": "Our Healthcare Website Portfolio",
+        "headingAccent": "",
+        "intro": "Our Healthcare Website Portfolio",
+        "items": [
+          { "index": "01", "title": "Nuvo Health", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "02", "title": "West Coast Spine Center", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "03", "title": "Atlantis Health Care Group", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "04", "title": "A2A MedNet", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "05", "title": "New Beginnings", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" },
+          { "index": "06", "title": "Physiotherapie Benjamin Schulze", "subtitle": "Doctors & Hospitals", "platform": "Healthcare Website", "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Healthcare-11.png" }
+        ]
+      },
+      {
+        "__component": "sections.svc-process",
+        "pill": "Our Process",
+        "headingPrefix": "From practice brief to",
+        "headingSerif": "patient-ready website",
+        "description": "A clear process keeps your healthcare website focused on patient trust, useful information, and appointment access.",
+        "steps": [
+          { "number": "01", "title": "Understand Your Practice", "description": "Gather your services, practice details, patient needs, and website requirements." },
+          { "number": "02", "title": "Design the Patient Experience", "description": "Plan responsive pages that make healthcare information clear and easy to access." },
+          { "number": "03", "title": "Build Website Features", "description": "Develop your pages with doctor profiles, appointment booking, and patient inquiry forms." },
+          { "number": "04", "title": "Launch Your Website", "description": "Prepare your responsive healthcare website for patients across devices." }
+        ]
+      },
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Our Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Features",
+        "items": [
+          { "tier": "Tier 01", "name": "Starter", "price": "$299", "unit": "One-time", "sub": "5–7 Days", "popular": false, "cta": "Start with Starter", "features": [{ "label": "5 Pages", "included": true }, { "label": "Mobile Responsive", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": false }, { "label": "Fee Payment Setup", "included": false }, { "label": "Security & Backup", "included": true }, { "label": "1 Revision Round", "included": true }, { "label": "7 Days Support", "included": true }, { "label": "5–7 Days", "included": true }] },
+          { "tier": "Tier 02", "name": "Business", "price": "$499", "unit": "One-time", "sub": "10–14 Days", "popular": false, "cta": "Choose Business", "features": [{ "label": "10 Pages", "included": true }, { "label": "Mobile Responsive", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "SEO Optimization Plus", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": true }, { "label": "Fee Payment Setup", "included": true }, { "label": "Security & Backup", "included": true }, { "label": "2 Revision Rounds", "included": true }, { "label": "15 Days Support", "included": true }] },
+          { "tier": "Tier 03", "name": "Professional", "price": "$699", "unit": "One-time", "sub": "14–21 Days", "popular": false, "cta": "Go Professional", "features": [{ "label": "20 Pages", "included": true }, { "label": "Mobile Responsive", "included": true }, { "label": "Basic SEO", "included": true }, { "label": "SEO Optimization Plus", "included": true }, { "label": "Doctor/Staff Profile Pages", "included": true }, { "label": "Appointment Booking System", "included": true }, { "label": "Patient Inquiry Form", "included": true }, { "label": "WhatsApp Integration", "included": true }, { "label": "Fee Payment Setup", "included": true }, { "label": "Security & Backup", "included": true }, { "label": "3 Revision Rounds", "included": true }, { "label": "30 Days Support", "included": true }] }
+        ]
+      },
+      {
+        "__component": "sections.faq-section",
+        "badgeText": "Frequently Asked Questions",
+        "heading": "Frequently Asked",
+        "headingAccent": "Questions",
+        "items": [
+          { "question": "1. Why does a healthcare business need a professional website?", "answer": "A professional healthcare website helps build patient trust, improve online visibility, provide important information, and make it easier for patients to book appointments online." },
+          { "question": "2. Can you create websites for doctors, clinics, and hospitals?", "answer": "Yes. We design websites for individual doctors, medical clinics, dental practices, healthcare centers, and hospitals of all sizes." },
+          { "question": "3. Do you offer online appointment booking integration?", "answer": "Yes. We can integrate appointment booking systems that allow patients to schedule consultations directly through your website." },
+          { "question": "4. Will my healthcare website be mobile-friendly and SEO optimized?", "answer": "Absolutely. Every website we build is fully responsive and optimized for search engines to help patients find your practice online." },
+          { "question": "5. Can you add doctor profiles and patient inquiry forms?", "answer": "Yes. We can create dedicated doctor profile pages, patient inquiry forms, contact forms, and other features to improve patient engagement." },
+          { "question": "6. How long does it take to build a healthcare website?", "answer": "Depending on the package and project requirements, healthcare websites are typically completed within 5–21 days." }
+        ]
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "Get Started",
+        "headingPrefix": "Need a Website That Brings More",
+        "headingSerif": "Patient Appointments?",
+        "description1": "We create high-converting websites for doctors, clinics, and hospitals designed to improve visibility, patient engagement, and online bookings.",
+        "btn1Label": "Speak With Our Team",
+        "btn1Href": "#contact",
+        "btn2Label": "View Our Packages",
+        "btn2Href": "#plans"
       }
     ]
   },

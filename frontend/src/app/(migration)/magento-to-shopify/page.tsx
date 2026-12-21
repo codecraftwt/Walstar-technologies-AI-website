@@ -28,6 +28,7 @@ import type {
   SvcApproachGridSection,
   SvcBenefitsSection,
   SvcCapabilitiesSection,
+  WhatWeMigrateSection,
 } from '@/types/strapi';
 
 export const metadata: Metadata = {
@@ -361,6 +362,9 @@ async function MagentoToShopifyContent() {
     getResolvedPageBySlug('magento-to-shopify'),
   ]);
   const sections = pageRes.data?.page?.sections ?? [];
+  const whatWeMigrateFromStrapi = sections.find(
+    (s): s is WhatWeMigrateSection => s.__component === 'sections.what-we-migrate'
+  );
   const heroFromStrapi = sections.find((s): s is HeroSection => s.__component === 'sections.hero');
   const capabilitiesFromStrapi = sections.find(
     (s): s is SvcCapabilitiesSection => s.__component === 'sections.svc-capabilities'
@@ -518,6 +522,7 @@ async function MagentoToShopifyContent() {
         <ApproachGridSection section={approachFromStrapi ?? APPROACH_GRID_SECTION} />
 
         <WhatWeMigrate
+          section={whatWeMigrateFromStrapi}
           badgeText="What We Migrate"
           title={
             <>

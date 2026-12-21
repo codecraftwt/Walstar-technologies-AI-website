@@ -935,6 +935,7 @@ export interface CsPlatformSection {
 
 export type PageSection =
   | HeroSection
+  | WhatWeMigrateSection
   | PartnerStripSection
   | AboutSection
   | CapabilitiesSection
@@ -974,6 +975,22 @@ export type PageSection =
   | CsOutcomesSection
   | CsCapabilitiesSection
   | CsPlatformSection;
+
+export interface WhatWeMigrateSection {
+  id?: number;
+  __component: 'sections.what-we-migrate';
+  badgeText?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  intro?: string | null;
+  items?: {
+    id?: number;
+    label: string;
+    background?: string | null;
+    iconName?: string | null;
+    iconImage?: StrapiMedia | null;
+  }[];
+}
 
 export type PageType = 'homepage' | 'about' | 'contact' | 'service' | 'standard';
 
