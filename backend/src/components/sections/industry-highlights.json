@@ -18,6 +18,7 @@
     "showcasePill": { "type": "string" },
     "showcaseHeadingPrefix": { "type": "string" },
     "showcaseHeadingAccent": { "type": "string" },
+    "showcaseHeadingSuffix": { "type": "string" },
     "showcaseDescription": { "type": "text" },
     "showcaseFrameLabel": { "type": "string" },
     "showcaseFrameMeta": { "type": "string" },

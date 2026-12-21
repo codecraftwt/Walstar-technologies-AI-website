@@ -12019,10 +12019,11 @@ export const INITIAL_PAGES = [
           { "index": "03", "value": "100", "unit": "SKUs", "label": "Products uploaded in our top tier" },
           { "index": "04", "value": "30", "unit": "Days", "label": "Dedicated post-launch support" }
         ],
-        "showcasePill": "eCommerce & Retail Studio",
-        "showcaseHeadingPrefix": "Built for",
-        "showcaseHeadingAccent": "High-Conversion",
-        "showcaseDescription": "From mobile-first storefronts to secure global checkout, every build is engineered for speed, scalability, and measurable revenue impact.",
+        "showcasePill": "Powerful eCommerce & Retail Websites That Drive More Sales",
+        "showcaseHeadingPrefix": "Grow Your",
+        "showcaseHeadingAccent": "Retail Business",
+        "showcaseHeadingSuffix": "With a High-Performance eCommerce Website",
+        "showcaseDescription": "Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.",
         "showcaseFrameLabel": "Flagship Storefront Architecture",
         "showcaseFrameMeta": "01 / Commerce",
         "showcaseImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Retail-Business-1024x819.webp",
@@ -12033,10 +12034,10 @@ export const INITIAL_PAGES = [
       },
       {
         "__component": "sections.svc-capabilities",
-        "pill": "Capabilities",
-        "headingPrefix": "Everything your retail store needs to",
-        "headingSerif": "sell at scale",
-        "description": "Purpose-built storefronts engineered for conversion, reliability, and effortless catalog management.",
+        "pill": "We offer web design services worldwide.",
+        "headingPrefix": "WordPress & Shopify Websites for",
+        "headingSerif": "eCommerce & Retail Businesses",
+        "description": "We design high-converting websites for online stores, retail brands, wholesalers, and eCommerce businesses — built to attract customers, showcase products, and increase online sales globally.",
         "gridColumns": "cols_4",
         "showCardCta": false,
         "collagePrimaryImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/full-shot-woman-looking-clothes-thrift-shop.webp",
@@ -12097,7 +12098,7 @@ export const INITIAL_PAGES = [
         "pill": "Selected Work",
         "headingPrefix": "Our eCommerce & Retail",
         "headingAccent": "Website Portfolio",
-        "intro": "Explore flagship retail storefronts we've designed and engineered for growing brands and modern online stores.",
+        "intro": "Explore some of the high-performing eCommerce and retail websites we’ve designed and developed for online stores, retail brands, and growing businesses — built with modern UI/UX, seamless shopping experiences, mobile responsiveness, secure payment integration, and conversion-focused strategies.",
         "items": [
           {
             "index": "01",
@@ -12164,9 +12165,9 @@ export const INITIAL_PAGES = [
       },
       {
         "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Packages sized for",
-        "headingAccent": "every retail stage",
+        "pill": "Our Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
         "intro": "Transparent, fixed-scope builds with clear deliverables and zero surprise fees.",
         "items": [
           {
@@ -12174,19 +12175,23 @@ export const INITIAL_PAGES = [
             "name": "Starter",
             "price": "$299",
             "unit": "One-time",
-            "sub": "Up to 15 products, delivered in 5–7 days",
+            "sub": "5 Pages · 20 Product Uploads · 5–7 Days",
             "popular": false,
             "cta": "Start with Starter",
             "features": [
+              { "label": "5 Pages", "included": true },
               { "label": "Mobile Responsive", "included": true },
               { "label": "Basic SEO", "included": true },
-              { "label": "15 Products Upload", "included": true },
-              { "label": "5 Categories Setup", "included": true },
-              { "label": "Standard Payment Gateway", "included": true },
-              { "label": "Inventory Management", "included": false },
               { "label": "SEO Optimization Plus", "included": false },
+              { "label": "20 Product Uploads", "included": true },
+              { "label": "Category Setup", "included": false },
+              { "label": "Payment Gateway Setup", "included": false },
+              { "label": "WhatsApp Integration", "included": false },
+              { "label": "Inventory Management Setup", "included": false },
               { "label": "Security & Backup", "included": true },
-              { "label": "1 Revision Round, 7 Days Support", "included": true }
+              { "label": "1 Revision Round", "included": true },
+              { "label": "7 Days Support", "included": true },
+              { "label": "5–7 Days Delivery Time", "included": true }
             ]
           },
           {
@@ -12194,19 +12199,23 @@ export const INITIAL_PAGES = [
             "name": "Business",
             "price": "$499",
             "unit": "One-time",
-            "sub": "Up to 50 products, delivered in 10–14 days",
+            "sub": "10 Pages · 50 Product Uploads · 10–14 Days",
             "popular": true,
             "cta": "Choose Business",
             "features": [
+              { "label": "10 Pages", "included": true },
               { "label": "Mobile Responsive", "included": true },
               { "label": "Basic SEO", "included": true },
-              { "label": "50 Products Upload", "included": true },
-              { "label": "15 Categories Setup", "included": true },
-              { "label": "Multi-Payment Gateway", "included": true },
-              { "label": "Inventory Management", "included": true },
               { "label": "SEO Optimization Plus", "included": false },
+              { "label": "50 Product Uploads", "included": true },
+              { "label": "Category Setup", "included": true },
+              { "label": "Payment Gateway Setup", "included": true },
+              { "label": "WhatsApp Integration", "included": true },
+              { "label": "Inventory Management Setup", "included": true },
               { "label": "Security & Backup", "included": true },
-              { "label": "2 Revision Rounds, 15 Days Support", "included": true }
+              { "label": "2 Revision Rounds", "included": true },
+              { "label": "15 Days Support", "included": true },
+              { "label": "10–14 Days Delivery Time", "included": true }
             ]
           },
           {
@@ -12214,47 +12223,56 @@ export const INITIAL_PAGES = [
             "name": "Professional",
             "price": "$699",
             "unit": "One-time",
-            "sub": "Up to 100 products, delivered in 14–21 days",
+            "sub": "20 Pages · 100 Product Uploads · 14–21 Days",
             "popular": false,
             "cta": "Go Professional",
             "features": [
+              { "label": "20 Pages", "included": true },
               { "label": "Mobile Responsive", "included": true },
+              { "label": "Basic SEO", "included": true },
               { "label": "SEO Optimization Plus", "included": true },
-              { "label": "100 Products Upload", "included": true },
-              { "label": "30 Categories Setup", "included": true },
-              { "label": "Multi-Payment Gateway", "included": true },
-              { "label": "Inventory Management", "included": true },
+              { "label": "100 Product Uploads", "included": true },
+              { "label": "Category Setup", "included": true },
+              { "label": "Payment Gateway Setup", "included": true },
+              { "label": "WhatsApp Integration", "included": true },
+              { "label": "Inventory Management Setup", "included": true },
               { "label": "Security & Backup", "included": true },
-              { "label": "3 Revision Rounds, 30 Days Support", "included": true }
+              { "label": "3 Revision Rounds", "included": true },
+              { "label": "30 Days Support", "included": true },
+              { "label": "14–21 Days Delivery Time", "included": true }
             ]
           }
         ]
       },
       {
         "__component": "sections.faq-section",
-        "badgeText": "FAQ",
-        "heading": "Frequently asked",
-        "headingAccent": "questions",
+        "badgeText": "Frequently Asked Questions",
+        "heading": "Frequently Asked",
+        "headingAccent": "Questions",
         "items": [
           {
-            "question": "Which platforms do you use for eCommerce websites?",
-            "answer": "We build eCommerce websites using WordPress (WooCommerce) and Shopify, depending on your business needs and scalability requirements."
+            "question": "1. What types of eCommerce and retail websites do you build?",
+            "answer": "We build custom online stores for retail brands, wholesalers, D2C businesses, and multi-category eCommerce companies."
           },
           {
-            "question": "Can you integrate payment gateways into my online store?",
-            "answer": "Yes, we integrate secure and trusted payment gateways so customers can complete transactions smoothly and safely."
+            "question": "2. Do you offer Shopify and WordPress eCommerce development?",
+            "answer": "Yes, we develop eCommerce websites using both Shopify and WordPress (WooCommerce) tailored to your catalog size and goals."
           },
           {
-            "question": "Will my eCommerce store be mobile-friendly?",
-            "answer": "Yes, all our eCommerce websites are fully responsive and optimized for seamless shopping across mobile, tablet, and desktop devices."
+            "question": "3. Can you integrate secure online payment gateways?",
+            "answer": "Yes, we integrate trusted, SSL-secured payment gateways so customers can complete purchases smoothly and safely."
           },
           {
-            "question": "Do you provide product upload and inventory setup?",
-            "answer": "Yes, we help set up your products, categories, pricing, and inventory management system based on your selected package."
+            "question": "4. Will my online store be mobile-friendly?",
+            "answer": "Yes, every eCommerce website we build is fully responsive and optimized for fast shopping on mobile, tablet, and desktop."
           },
           {
-            "question": "Can I scale my store as my business grows?",
-            "answer": "Absolutely. Our eCommerce websites are built to support growing product catalogs, increasing traffic, and future feature additions."
+            "question": "5. Can you help with product categories and inventory management?",
+            "answer": "Yes. We can organize products into categories, set up inventory management systems, and create a streamlined shopping experience for your customers."
+          },
+          {
+            "question": "6. How long does it take to launch an eCommerce website?",
+            "answer": "Depending on the package, Starter takes 5–7 days, Business takes 10–14 days, and Professional takes 14–21 days."
           }
         ]
       },

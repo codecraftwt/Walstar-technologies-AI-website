@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import Link from 'next/link';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
+import { WalstarButton } from '@/components/common/WalstarButton';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
@@ -40,6 +40,7 @@ export interface IndustryScreenContent {
     pill?: string;
     headingPrefix?: string;
     headingAccent?: string;
+    headingSuffix?: string;
     description?: string;
     frameLabel?: string;
     frameMeta?: string;
@@ -279,12 +280,7 @@ function Pill({ children, dark = false }: { children: ReactNode; dark?: boolean 
 
 function Accent({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
-    <em
-      className={cx(
-        'font-[family-name:var(--font-accent)] font-normal italic',
-        dark ? 'text-[#7cc0ff]' : 'text-[var(--color-brand-blue)]'
-      )}
-    >
+    <em className={cx('section-heading-serif', dark && '!text-[#7cc0ff]')}>
       {children}
     </em>
   );
@@ -464,6 +460,7 @@ export function mergeIndustryContentFromStrapi(
         pill: str(highlights.showcasePill) ?? base.showcase?.pill,
         headingPrefix: str(highlights.showcaseHeadingPrefix) ?? base.showcase?.headingPrefix,
         headingAccent: str(highlights.showcaseHeadingAccent) ?? base.showcase?.headingAccent,
+        headingSuffix: str(highlights.showcaseHeadingSuffix) ?? base.showcase?.headingSuffix,
         description: str(highlights.showcaseDescription) ?? base.showcase?.description,
         frameLabel: str(highlights.showcaseFrameLabel) ?? base.showcase?.frameLabel,
         frameMeta: str(highlights.showcaseFrameMeta) ?? base.showcase?.frameMeta,
@@ -748,12 +745,13 @@ export function IndustryEditorialLayout({
             <div>
               <Pill>{content.showcase?.pill || content.hero.chip}</Pill>
 
-              <h2 className="section-heading mt-4 tracking-[-0.025em]">
+              <h2 className="section-heading mt-4">
                 {content.showcase?.headingPrefix || 'Built for'}{' '}
-                <Accent>{content.showcase?.headingAccent || 'High-Conversion'}</Accent> Growth
+                <Accent>{content.showcase?.headingAccent || 'High-Conversion'}</Accent>{' '}
+                {content.showcase?.headingSuffix ?? 'Growth'}
               </h2>
 
-              <p className="section-description mt-4 max-w-[52ch] leading-relaxed">
+              <p className="section-description mt-4 max-w-[52ch]">
                 {content.showcase?.description || content.hero.description}
               </p>
 
@@ -1376,18 +1374,16 @@ export function IndustryEditorialLayout({
                     </ul>
                   </div>
 
-                  <a
+                  <WalstarButton
+                    variant={p.popular ? 'orange' : 'outline-blue'}
                     href="#contact"
                     className={cx(
-                      'mt-9 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-[0.92rem] font-semibold transition duration-300',
-                      p.popular
-                        ? 'bg-[var(--color-orange)] text-white shadow-[0_14px_30px_-10px_rgba(233,109,1,0.75)] hover:bg-[var(--color-orange-hover)]'
-                        : 'border border-[var(--color-navy)]/20 bg-white text-[var(--color-navy)] hover:border-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white'
+                      'mt-9 w-full justify-center',
+                      !p.popular && '!border-[var(--color-navy)]/20 !text-[var(--color-navy)]'
                     )}
                   >
                     {p.cta}
-                    <ArrowIcon className="h-4 w-4" />
-                  </a>
+                  </WalstarButton>
                 </article>
               ))}
             </div>
@@ -1506,19 +1502,19 @@ export function IndustryEditorialLayout({
                 </div>
 
                 <div className="flex flex-wrap items-center gap-3.5">
-                  <Link
+                  <WalstarButton
+                    variant="orange"
                     href="mailto:sales@walstartechnologies.com"
-                    className="group inline-flex items-center gap-3 rounded-full bg-[var(--color-orange)] px-8 py-4 text-[0.95rem] font-semibold text-white shadow-[0_18px_36px_-12px_rgba(233,109,1,0.75)] transition duration-300 hover:-translate-y-0.5 hover:bg-[var(--color-orange-hover)] motion-reduce:transform-none"
                   >
                     {content.cta.primaryLabel}
-                    <ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                  </Link>
-                  <a
+                  </WalstarButton>
+                  <WalstarButton
+                    variant="ghost"
                     href="#plans"
-                    className="inline-flex items-center rounded-full border border-white/25 bg-white/[0.05] px-7 py-4 text-[0.95rem] font-semibold text-white backdrop-blur-md transition duration-300 hover:border-white/50 hover:bg-white/10"
+                    className="!border-white/25 !bg-white/[0.05] !text-white hover:!border-white/50 hover:!bg-white/10"
                   >
                     {content.cta.secondaryLabel}
-                  </a>
+                  </WalstarButton>
                 </div>
               </div>
             </div>
