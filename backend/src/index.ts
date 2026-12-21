@@ -283,10 +283,10 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
           documentId: existing.documentId,
           data: {
             title: item.title,
-            isHomepage: item.isHomepage,
+            ...(item.isHomepage !== undefined ? { isHomepage: item.isHomepage } : {}),
             pageType: item.pageType,
-            order: item.order,
-            seo: item.seo,
+            ...(item.order !== undefined ? { order: item.order } : {}),
+            ...(item.seo !== undefined ? { seo: item.seo } : {}),
             sections: preserveSectionMedia(item.sections ?? [], existingSections),
           } as never,
           status: 'published',
