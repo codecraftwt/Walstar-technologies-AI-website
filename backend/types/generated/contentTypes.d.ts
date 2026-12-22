@@ -478,6 +478,17 @@ export interface ApiCaseStudyCaseStudy extends Struct.CollectionTypeSchema {
     metaTwoValue: Schema.Attribute.String;
     order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.DynamicZone<
+      [
+        'sections.cs-overview',
+        'sections.cs-challenges',
+        'sections.cs-solution',
+        'sections.cs-results',
+        'sections.cs-outcomes',
+        'sections.cs-capabilities',
+        'sections.cs-platform',
+      ]
+    >;
     slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
     summary: Schema.Attribute.Text;
     themeVariant: Schema.Attribute.Enumeration<['a', 'b']> &
@@ -543,6 +554,7 @@ export interface ApiFooterFooter extends Struct.CollectionTypeSchema {
   attributes: {
     aboutLogo: Schema.Attribute.Media<'images' | 'files'>;
     aboutText: Schema.Attribute.Text;
+    certificateImages: Schema.Attribute.Media<'images', true>;
     consultationButtonLabel: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Free Consultation \u2197'>;
     consultationShow: Schema.Attribute.Boolean &
@@ -603,6 +615,76 @@ export interface ApiFooterFooter extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiIndustryIndustry extends Struct.CollectionTypeSchema {
+  collectionName: 'industries';
+  info: {
+    description: 'Industry mega-menu and grid items';
+    displayName: 'Industry';
+    pluralName: 'industries';
+    singularName: 'industry';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    featuredImage: Schema.Attribute.Media<'images'>;
+    icon: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::industry.industry'
+    > &
+      Schema.Attribute.Private;
+    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    publishedAt: Schema.Attribute.DateTime;
+    route: Schema.Attribute.String;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiMigrationMigration extends Struct.CollectionTypeSchema {
+  collectionName: 'migrations';
+  info: {
+    description: 'Platform migration mega-menu and grid items';
+    displayName: 'Platform Migration';
+    pluralName: 'migrations';
+    singularName: 'migration';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    featuredImage: Schema.Attribute.Media<'images'>;
+    icon: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::migration.migration'
+    > &
+      Schema.Attribute.Private;
+    order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    publishedAt: Schema.Attribute.DateTime;
+    route: Schema.Attribute.String;
+    slug: Schema.Attribute.UID<'title'> & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiNavbarNavbar extends Struct.CollectionTypeSchema {
   collectionName: 'navbars';
   info: {
@@ -657,6 +739,8 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
     draftAndPublish: true;
   };
   attributes: {
+    caseStudyLayout: Schema.Attribute.Enumeration<['layout_1', 'layout_2']> &
+      Schema.Attribute.DefaultTo<'layout_1'>;
     content: Schema.Attribute.RichText;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -668,6 +752,18 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
       Schema.Attribute.Private;
     navbar: Schema.Attribute.Relation<'manyToOne', 'api::navbar.navbar'>;
     order: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<1>;
+    pageCategory: Schema.Attribute.Enumeration<
+      [
+        'Services',
+        'Case Studies',
+        'Industries',
+        'Products',
+        'Company',
+        'Platform Migrations',
+        'Other',
+      ]
+    > &
+      Schema.Attribute.DefaultTo<'Other'>;
     pageType: Schema.Attribute.Enumeration<
       ['homepage', 'about', 'contact', 'service', 'standard']
     > &
@@ -708,6 +804,23 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.svc-cta',
         'sections.service-grid',
         'sections.faq-section',
+        'sections.cs-overview',
+        'sections.cs-challenges',
+        'sections.cs-solution',
+        'sections.cs-results',
+        'sections.cs-outcomes',
+        'sections.cs-capabilities',
+        'sections.cs-platform',
+        'sections.migration-intro',
+        'sections.migration-audit',
+        'sections.migration-comparison',
+        'sections.migration-results',
+        'sections.comparison-table',
+        'sections.migration-stats',
+        'sections.what-we-migrate',
+        'sections.industry-highlights',
+        'sections.industry-portfolio',
+        'sections.industry-packages',
       ]
     >;
     seo: Schema.Attribute.Component<'shared.seo', false>;
@@ -1438,6 +1551,8 @@ declare module '@strapi/strapi' {
       'api::case-study.case-study': ApiCaseStudyCaseStudy;
       'api::consultation-lead.consultation-lead': ApiConsultationLeadConsultationLead;
       'api::footer.footer': ApiFooterFooter;
+      'api::industry.industry': ApiIndustryIndustry;
+      'api::migration.migration': ApiMigrationMigration;
       'api::navbar.navbar': ApiNavbarNavbar;
       'api::page.page': ApiPagePage;
       'api::product.product': ApiProductProduct;

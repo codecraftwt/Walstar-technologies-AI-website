@@ -267,6 +267,8 @@ export interface ProductsShowcaseSection {
   subtitle?: string | null;
   showAllProducts?: boolean | null;
   products?: ProductItem[];
+  industries?: MegaMenuCollectionItem[];
+  migrations?: MegaMenuCollectionItem[];
 }
 
 export interface TrustBannerSection {
@@ -1121,6 +1123,17 @@ export interface PageSummary {
   order?: number;
 }
 
+export interface MegaMenuCollectionItem {
+  id: number;
+  title: string;
+  slug: string;
+  description?: string | null;
+  route?: string | null;
+  order?: number;
+  icon?: StrapiMedia | null;
+  featuredImage?: StrapiMedia | null;
+}
+
 export interface LandingPayload {
   navbar?: NavbarData | null;
   footer?: FooterData | null;
@@ -1128,6 +1141,8 @@ export interface LandingPayload {
   page: PageItem;
   services: ServiceItem[];
   products: ProductItem[];
+  industries?: MegaMenuCollectionItem[];
+  migrations?: MegaMenuCollectionItem[];
   caseStudies: CaseStudyItem[];
   testimonials: TestimonialItem[];
   pages?: PageSummary[];

@@ -9,6 +9,8 @@ import {
   INITIAL_PAGES,
   INITIAL_PRODUCTS,
   INITIAL_SERVICES,
+  INITIAL_INDUSTRIES,
+  INITIAL_MIGRATIONS,
   INITIAL_SITE_SETTING,
   INITIAL_TESTIMONIALS,
 } from './seed/walstar-data';
@@ -23,6 +25,10 @@ const PUBLIC_PERMISSIONS = [
   'api::footer.footer.active',
   'api::service.service.find',
   'api::service.service.findOne',
+  'api::industry.industry.find',
+  'api::industry.industry.findOne',
+  'api::migration.migration.find',
+  'api::migration.migration.findOne',
   'api::product.product.find',
   'api::product.product.findOne',
   'api::case-study.case-study.find',
@@ -424,6 +430,26 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
   if ((await testimonialDoc.count({})) === 0) {
     for (const item of INITIAL_TESTIMONIALS) {
       await testimonialDoc.create({ data: item, status: 'published' });
+    }
+  }
+
+  const industryDoc = strapi.documents('api::industry.industry');
+  for (const item of INITIAL_INDUSTRIES) {
+    const existing = await industryDoc.findFirst({
+      filters: { slug: item.slug },
+    });
+    if (!existing) {
+      await industryDoc.create({ data: item as never, status: 'published' });
+    }
+  }
+
+  const migrationDoc = strapi.documents('api::migration.migration');
+  for (const item of INITIAL_MIGRATIONS) {
+    const existing = await migrationDoc.findFirst({
+      filters: { slug: item.slug },
+    });
+    if (!existing) {
+      await migrationDoc.create({ data: item as never, status: 'published' });
     }
   }
 

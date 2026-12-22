@@ -17,7 +17,7 @@ import { resolveCmsRoute } from '@/lib/cms-routes';
 import { ALL_INDUSTRIES } from '@/components/industries/IndustryGrid';
 import { DEFAULT_PRODUCTS } from '@/lib/default-landing';
 import { getStrapiMediaUrl } from '@/lib/strapi';
-import type { NavItem, NavbarData, ProductItem, SubNavItem, ServiceItem } from '@/types/strapi';
+import type { NavItem, NavbarData, ProductItem, SubNavItem, ServiceItem, MegaMenuCollectionItem } from '@/types/strapi';
 import {
   IconAiChip,
   IconMegaphone,
@@ -350,6 +350,18 @@ function PathnameTracker({ onChange }: { onChange: (value: string) => void }) {
  * Width: the panel sits inside the SAME container as the <nav>
  * (NAV_CONTAINER), so its edges match the logo (left) and CTA (right).
  * ===================================================================== */
+function collectionToSubItems(items?: MegaMenuCollectionItem[]): SubNavItem[] {
+  if (!items || items.length === 0) return [];
+  return items.map((item) => ({
+    label: item.title,
+    description: item.description ?? null,
+    route: item.route || `/${item.slug}`,
+    openInNewTab: false,
+    icon: item.icon ?? null,
+    featuredImage: item.featuredImage ?? null,
+  }));
+}
+
 function MegaPanel({
   id,
   triggerId,
@@ -360,6 +372,8 @@ function MegaPanel({
   top,
   featured,
   products,
+  industries,
+  migrations,
   onEnter,
   onLeave,
   onBlurOut,
@@ -375,6 +389,8 @@ function MegaPanel({
   top: number;
   featured: MegaFeatured;
   products?: ProductItem[];
+  industries?: MegaMenuCollectionItem[];
+  migrations?: MegaMenuCollectionItem[];
   onEnter: () => void;
   onLeave: () => void;
   onBlurOut: (e: React.FocusEvent<HTMLDivElement>) => void;
@@ -406,13 +422,13 @@ function MegaPanel({
       key: 'industries',
       label: 'INDUSTRIES',
       href: '/all-industries',
-      items: industriesToSubNavItems(),
+      items: industries && industries.length > 0 ? collectionToSubItems(industries) : industriesToSubNavItems(),
     },
     {
       key: 'migration',
       label: 'PLATFORM MIGRATION',
       href: '/all-migrations',
-      items: MIGRATION_SUB_ITEMS,
+      items: migrations && migrations.length > 0 ? collectionToSubItems(migrations) : MIGRATION_SUB_ITEMS,
     },
   ];
 
@@ -693,12 +709,16 @@ export function Navbar({
   initialPath = '',
   services,
   products,
+  industries,
+  migrations,
   noTopPadding = false,
 }: {
   data: NavbarData;
   initialPath?: string;
   services?: ServiceItem[];
   products?: ProductItem[];
+  industries?: MegaMenuCollectionItem[];
+  migrations?: MegaMenuCollectionItem[];
   noTopPadding?: boolean;
 }) {
   const [pathname, setPathname] = useState(initialPath);

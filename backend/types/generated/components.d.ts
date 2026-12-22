@@ -258,6 +258,92 @@ export interface AboutWhyReason extends Struct.ComponentSchema {
   };
 }
 
+export interface CaseStudyCapabilityItem extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_capability_items';
+  info: {
+    displayName: 'Case Study Capability Item';
+    icon: 'check';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface CaseStudyChallengeItem extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_challenge_items';
+  info: {
+    displayName: 'Case Study Challenge Item';
+    icon: 'alertTriangle';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface CaseStudyMetaItem extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_meta_items';
+  info: {
+    displayName: 'Case Study Meta Item';
+    icon: 'tag';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface CaseStudyOutcomeItem extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_outcome_items';
+  info: {
+    displayName: 'Case Study Outcome Item';
+    icon: 'checkCircle';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface CaseStudyOverviewCard extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_overview_cards';
+  info: {
+    displayName: 'Case Study Overview Card';
+    icon: 'file';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    title: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudyResultItem extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_result_items';
+  info: {
+    displayName: 'Case Study Result Item';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String;
+  };
+}
+
+export interface CaseStudySolutionStep extends Struct.ComponentSchema {
+  collectionName: 'components_case_study_solution_steps';
+  info: {
+    displayName: 'Case Study Solution Step';
+    icon: 'bulletList';
+  };
+  attributes: {
+    description: Schema.Attribute.Text & Schema.Attribute.Required;
+    number: Schema.Attribute.String & Schema.Attribute.Required;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsDigitalSolutionItem extends Struct.ComponentSchema {
   collectionName: 'components_elements_digital_solution_items';
   info: {
@@ -308,6 +394,136 @@ export interface HomeProcessStep extends Struct.ComponentSchema {
     isHighlighted: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
     stepNumber: Schema.Attribute.Integer & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface IndustryMetricItem extends Struct.ComponentSchema {
+  collectionName: 'components_industry_metric_items';
+  info: {
+    displayName: 'Industry Metric Item';
+  };
+  attributes: {
+    index: Schema.Attribute.String;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    unit: Schema.Attribute.String;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface IndustryPackageFeature extends Struct.ComponentSchema {
+  collectionName: 'components_industry_package_features';
+  info: {
+    displayName: 'Package Feature';
+  };
+  attributes: {
+    included: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface IndustryPortfolioItem extends Struct.ComponentSchema {
+  collectionName: 'components_industry_portfolio_items';
+  info: {
+    displayName: 'Industry Portfolio Item';
+  };
+  attributes: {
+    href: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    imageUrl: Schema.Attribute.String;
+    index: Schema.Attribute.String;
+    platform: Schema.Attribute.String;
+    subtitle: Schema.Attribute.String;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface IndustryPricingPackage extends Struct.ComponentSchema {
+  collectionName: 'components_industry_pricing_packages';
+  info: {
+    displayName: 'Industry Pricing Package';
+  };
+  attributes: {
+    cta: Schema.Attribute.String;
+    features: Schema.Attribute.Component<'industry.package-feature', true>;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
+    popular: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    price: Schema.Attribute.String & Schema.Attribute.Required;
+    sub: Schema.Attribute.String;
+    tier: Schema.Attribute.String;
+    unit: Schema.Attribute.String;
+  };
+}
+
+export interface MigrationComparisonCard extends Struct.ComponentSchema {
+  collectionName: 'components_migration_comparison_cards';
+  info: {
+    displayName: 'Comparison Card';
+  };
+  attributes: {
+    problemDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    problemIcon: Schema.Attribute.String;
+    problemTitle: Schema.Attribute.String & Schema.Attribute.Required;
+    solutionDescription: Schema.Attribute.Text & Schema.Attribute.Required;
+    solutionIcon: Schema.Attribute.String;
+    solutionTitle: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MigrationComparisonRow extends Struct.ComponentSchema {
+  collectionName: 'components_migration_comparison_rows';
+  info: {
+    displayName: 'Comparison Row';
+  };
+  attributes: {
+    feature: Schema.Attribute.String & Schema.Attribute.Required;
+    leftValue: Schema.Attribute.Text & Schema.Attribute.Required;
+    rightValue: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface MigrationFeatureItem extends Struct.ComponentSchema {
+  collectionName: 'components_migration_feature_items';
+  info: {
+    displayName: 'Feature Item';
+  };
+  attributes: {
+    iconName: Schema.Attribute.String;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MigrationMigrateItem extends Struct.ComponentSchema {
+  collectionName: 'components_migration_migrate_items';
+  info: {
+    displayName: 'Migrate Item';
+  };
+  attributes: {
+    background: Schema.Attribute.String;
+    iconImage: Schema.Attribute.Media<'images'>;
+    iconName: Schema.Attribute.String;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MigrationResultMetric extends Struct.ComponentSchema {
+  collectionName: 'components_migration_result_metrics';
+  info: {
+    displayName: 'Result Metric';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    source: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface MigrationStatItem extends Struct.ComponentSchema {
+  collectionName: 'components_migration_stat_items';
+  info: {
+    displayName: 'Stat Item';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -473,6 +689,22 @@ export interface SectionsCaseStudies extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsComparisonTable extends Struct.ComponentSchema {
+  collectionName: 'components_sections_comparison_tables';
+  info: {
+    displayName: 'Comparison Table';
+  };
+  attributes: {
+    badgeText: Schema.Attribute.String;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    leftColumnLabel: Schema.Attribute.String;
+    rightColumnLabel: Schema.Attribute.String;
+    rows: Schema.Attribute.Component<'migration.comparison-row', true>;
+  };
+}
+
 export interface SectionsContactInterest extends Struct.ComponentSchema {
   collectionName: 'components_sections_contact_interests';
   info: {
@@ -526,6 +758,148 @@ export interface SectionsContactSection extends Struct.ComponentSchema {
     subtitle: Schema.Attribute.Text;
     tag: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<"Let's talk about your business">;
+  };
+}
+
+export interface SectionsCsCapabilities extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cs_capabilities';
+  info: {
+    displayName: 'Case Study Capabilities';
+    icon: 'grid';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    headingPrefix: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'What the Project '>;
+    headingSerif: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Delivers'>;
+    items: Schema.Attribute.Component<'case-study.capability-item', true>;
+    pill: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'KEY CAPABILITIES'>;
+  };
+}
+
+export interface SectionsCsChallenges extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cs_challenges';
+  info: {
+    displayName: 'Case Study Challenges';
+    icon: 'shield';
+  };
+  attributes: {
+    businessChallenges: Schema.Attribute.Component<
+      'case-study.challenge-item',
+      true
+    >;
+    headingPrefix: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Business & '>;
+    headingSerif: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Technical Challenges'>;
+    pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'CHALLENGES'>;
+    technicalChallenges: Schema.Attribute.Component<
+      'case-study.challenge-item',
+      true
+    >;
+  };
+}
+
+export interface SectionsCsOutcomes extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cs_outcomes';
+  info: {
+    displayName: 'Case Study Outcomes';
+    icon: 'checkCircle';
+  };
+  attributes: {
+    businessImpact: Schema.Attribute.Component<'case-study.outcome-item', true>;
+    headingPrefix: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Business Impact & '>;
+    headingSerif: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Technical Outcomes'>;
+    pill: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'PROJECT OUTCOMES'>;
+    technicalOutcomes: Schema.Attribute.Component<
+      'case-study.outcome-item',
+      true
+    >;
+  };
+}
+
+export interface SectionsCsOverview extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cs_overviews';
+  info: {
+    displayName: 'Case Study Overview';
+    icon: 'feather';
+  };
+  attributes: {
+    clientOverviewCards: Schema.Attribute.Component<
+      'case-study.overview-card',
+      true
+    >;
+    ctaHref: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'#footer-consultation'>;
+    ctaLabel: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Visit the website \u2197'>;
+    description: Schema.Attribute.Text;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    headingSuffix: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    metaItems: Schema.Attribute.Component<'case-study.meta-item', true>;
+    pill: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'CASE STUDY OVERVIEW'>;
+  };
+}
+
+export interface SectionsCsPlatform extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cs_platforms';
+  info: {
+    displayName: 'Case Study Platform';
+    icon: 'server';
+  };
+  attributes: {
+    cards: Schema.Attribute.Component<'case-study.overview-card', true>;
+    ctaDescription: Schema.Attribute.Text;
+    ctaHeadingPrefix: Schema.Attribute.String;
+    ctaHeadingSerif: Schema.Attribute.String;
+    ctaHref: Schema.Attribute.String;
+    ctaLabel: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    pill: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'ABOUT THE PLATFORM'>;
+  };
+}
+
+export interface SectionsCsResults extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cs_results';
+  info: {
+    displayName: 'Case Study Results';
+    icon: 'chartPie';
+  };
+  attributes: {
+    description: Schema.Attribute.Text;
+    headingPrefix: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Measurable Impact & '>;
+    headingSerif: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Performance'>;
+    items: Schema.Attribute.Component<'case-study.result-item', true>;
+    pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'RESULTS'>;
+  };
+}
+
+export interface SectionsCsSolution extends Struct.ComponentSchema {
+  collectionName: 'components_sections_cs_solutions';
+  info: {
+    displayName: 'Case Study Solution';
+    icon: 'cogs';
+  };
+  attributes: {
+    headingPrefix: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Our '>;
+    headingSerif: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Solution'>;
+    pill: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'SOLUTION & TECHNOLOGIES'>;
+    steps: Schema.Attribute.Component<'case-study.solution-step', true>;
   };
 }
 
@@ -637,6 +1011,59 @@ export interface SectionsHero extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsIndustryHighlights extends Struct.ComponentSchema {
+  collectionName: 'components_sections_industry_highlights';
+  info: {
+    displayName: 'Industry Highlights & Metrics';
+  };
+  attributes: {
+    heroPoints: Schema.Attribute.Component<'shared.text-item', true>;
+    showcaseDescription: Schema.Attribute.Text;
+    showcaseFrameLabel: Schema.Attribute.String;
+    showcaseFrameMeta: Schema.Attribute.String;
+    showcaseHeadingAccent: Schema.Attribute.String;
+    showcaseHeadingPrefix: Schema.Attribute.String;
+    showcaseHeadingSuffix: Schema.Attribute.String;
+    showcaseImage: Schema.Attribute.Media<'images'>;
+    showcaseImageUrl: Schema.Attribute.String;
+    showcasePill: Schema.Attribute.String;
+    showcaseSpec1Desc: Schema.Attribute.String;
+    showcaseSpec1Title: Schema.Attribute.String;
+    showcaseSpec2Desc: Schema.Attribute.String;
+    showcaseSpec2Title: Schema.Attribute.String;
+    stats: Schema.Attribute.Component<'industry.metric-item', true>;
+  };
+}
+
+export interface SectionsIndustryPackages extends Struct.ComponentSchema {
+  collectionName: 'components_sections_industry_packages';
+  info: {
+    displayName: 'Industry Pricing Packages';
+  };
+  attributes: {
+    headingAccent: Schema.Attribute.String;
+    headingPrefix: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    items: Schema.Attribute.Component<'industry.pricing-package', true>;
+    pill: Schema.Attribute.String &
+      Schema.Attribute.DefaultTo<'Pricing & Packages'>;
+  };
+}
+
+export interface SectionsIndustryPortfolio extends Struct.ComponentSchema {
+  collectionName: 'components_sections_industry_portfolios';
+  info: {
+    displayName: 'Industry Portfolio';
+  };
+  attributes: {
+    headingAccent: Schema.Attribute.String;
+    headingPrefix: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    items: Schema.Attribute.Component<'industry.portfolio-item', true>;
+    pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<'Selected Work'>;
+  };
+}
+
 export interface SectionsJourneyStats extends Struct.ComponentSchema {
   collectionName: 'components_sections_journey_stats';
   info: {
@@ -654,6 +1081,91 @@ export interface SectionsJourneyStats extends Struct.ComponentSchema {
     pill: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'The Walstar Way'>;
     stats: Schema.Attribute.Component<'about.stat-item', true>;
+  };
+}
+
+export interface SectionsMigrationAudit extends Struct.ComponentSchema {
+  collectionName: 'components_sections_migration_audits';
+  info: {
+    displayName: 'Migration Audit';
+  };
+  attributes: {
+    badgeText: Schema.Attribute.String;
+    ctaHref: Schema.Attribute.String;
+    ctaLabel: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    items: Schema.Attribute.Component<'shared.text-item', true>;
+    subtitle: Schema.Attribute.String;
+  };
+}
+
+export interface SectionsMigrationComparison extends Struct.ComponentSchema {
+  collectionName: 'components_sections_migration_comparisons';
+  info: {
+    displayName: 'Migration Comparison';
+  };
+  attributes: {
+    badgeText: Schema.Attribute.String;
+    cards: Schema.Attribute.Component<'migration.comparison-card', true>;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+  };
+}
+
+export interface SectionsMigrationIntro extends Struct.ComponentSchema {
+  collectionName: 'components_sections_migration_intros';
+  info: {
+    displayName: 'Migration Intro';
+  };
+  attributes: {
+    badgeText: Schema.Attribute.String;
+    description: Schema.Attribute.Text;
+    features: Schema.Attribute.Component<'migration.feature-item', true>;
+    formSubmitLabel: Schema.Attribute.String;
+    formTitle: Schema.Attribute.String;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+  };
+}
+
+export interface SectionsMigrationResults extends Struct.ComponentSchema {
+  collectionName: 'components_sections_migration_results';
+  info: {
+    displayName: 'Migration Results';
+  };
+  attributes: {
+    afterLabel: Schema.Attribute.String;
+    afterPlatform: Schema.Attribute.String;
+    afterScore: Schema.Attribute.String;
+    afterStatus: Schema.Attribute.String;
+    authorName: Schema.Attribute.String;
+    authorRole: Schema.Attribute.String;
+    badgeText: Schema.Attribute.String;
+    beforeLabel: Schema.Attribute.String;
+    beforePlatform: Schema.Attribute.String;
+    beforeScore: Schema.Attribute.String;
+    beforeStatus: Schema.Attribute.String;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    highlights: Schema.Attribute.Component<'shared.text-item', true>;
+    metrics: Schema.Attribute.Component<'migration.result-metric', true>;
+    quote: Schema.Attribute.Text;
+  };
+}
+
+export interface SectionsMigrationStats extends Struct.ComponentSchema {
+  collectionName: 'components_sections_migration_stats';
+  info: {
+    displayName: 'Migration Stats';
+  };
+  attributes: {
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    stats: Schema.Attribute.Component<'migration.stat-item', true>;
   };
 }
 
@@ -853,6 +1365,14 @@ export interface SectionsSvcCapabilities extends Struct.ComponentSchema {
       'service.capability-item',
       true
     >;
+    collagePlaqueLabel: Schema.Attribute.String;
+    collagePlaqueText: Schema.Attribute.Text;
+    collagePrimaryImage: Schema.Attribute.Media<'images'>;
+    collagePrimaryImageUrl: Schema.Attribute.String;
+    collagePrimaryLabel: Schema.Attribute.String;
+    collagePrimaryTag: Schema.Attribute.String;
+    collageSecondaryImage: Schema.Attribute.Media<'images'>;
+    collageSecondaryImageUrl: Schema.Attribute.String;
     description: Schema.Attribute.Text;
     descriptionTwo: Schema.Attribute.Text;
     gridColumns: Schema.Attribute.Enumeration<['cols_4', 'cols_3', 'cols_2']> &
@@ -903,6 +1423,7 @@ export interface SectionsSvcCta extends Struct.ComponentSchema {
     headingPrefix: Schema.Attribute.String;
     headingSerif: Schema.Attribute.String;
     headingSuffix: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
     pill: Schema.Attribute.String & Schema.Attribute.DefaultTo<"Let's Talk">;
   };
 }
@@ -1103,6 +1624,20 @@ export interface SectionsVisionMission extends Struct.ComponentSchema {
     visionIcon: Schema.Attribute.String & Schema.Attribute.DefaultTo<'\u25CE'>;
     visionTitle: Schema.Attribute.String &
       Schema.Attribute.DefaultTo<'Our Vision'>;
+  };
+}
+
+export interface SectionsWhatWeMigrate extends Struct.ComponentSchema {
+  collectionName: 'components_sections_what_we_migrates';
+  info: {
+    displayName: 'What We Migrate';
+  };
+  attributes: {
+    badgeText: Schema.Attribute.String;
+    headingPrefix: Schema.Attribute.String;
+    headingSerif: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    items: Schema.Attribute.Component<'migration.migrate-item', true>;
   };
 }
 
@@ -1340,6 +1875,16 @@ export interface SharedSocialLink extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedTextItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_text_items';
+  info: {
+    displayName: 'Text Item';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -1352,24 +1897,57 @@ declare module '@strapi/strapi' {
       'about.team-member': AboutTeamMember;
       'about.ticker-item': AboutTickerItem;
       'about.why-reason': AboutWhyReason;
+      'case-study.capability-item': CaseStudyCapabilityItem;
+      'case-study.challenge-item': CaseStudyChallengeItem;
+      'case-study.meta-item': CaseStudyMetaItem;
+      'case-study.outcome-item': CaseStudyOutcomeItem;
+      'case-study.overview-card': CaseStudyOverviewCard;
+      'case-study.result-item': CaseStudyResultItem;
+      'case-study.solution-step': CaseStudySolutionStep;
       'elements.digital-solution-item': ElementsDigitalSolutionItem;
       'footer.footer-column': FooterFooterColumn;
       'footer.footer-link': FooterFooterLink;
       'home.process-step': HomeProcessStep;
+      'industry.metric-item': IndustryMetricItem;
+      'industry.package-feature': IndustryPackageFeature;
+      'industry.portfolio-item': IndustryPortfolioItem;
+      'industry.pricing-package': IndustryPricingPackage;
+      'migration.comparison-card': MigrationComparisonCard;
+      'migration.comparison-row': MigrationComparisonRow;
+      'migration.feature-item': MigrationFeatureItem;
+      'migration.migrate-item': MigrationMigrateItem;
+      'migration.result-metric': MigrationResultMetric;
+      'migration.stat-item': MigrationStatItem;
       'navigation.nav-item': NavigationNavItem;
       'navigation.sub-nav-item': NavigationSubNavItem;
       'sections.about': SectionsAbout;
       'sections.before-after': SectionsBeforeAfter;
       'sections.capabilities': SectionsCapabilities;
       'sections.case-studies': SectionsCaseStudies;
+      'sections.comparison-table': SectionsComparisonTable;
       'sections.contact-interest': SectionsContactInterest;
       'sections.contact-section': SectionsContactSection;
+      'sections.cs-capabilities': SectionsCsCapabilities;
+      'sections.cs-challenges': SectionsCsChallenges;
+      'sections.cs-outcomes': SectionsCsOutcomes;
+      'sections.cs-overview': SectionsCsOverview;
+      'sections.cs-platform': SectionsCsPlatform;
+      'sections.cs-results': SectionsCsResults;
+      'sections.cs-solution': SectionsCsSolution;
       'sections.cta-band': SectionsCtaBand;
       'sections.digital-solutions': SectionsDigitalSolutions;
       'sections.faq-section': SectionsFaqSection;
       'sections.global-offices': SectionsGlobalOffices;
       'sections.hero': SectionsHero;
+      'sections.industry-highlights': SectionsIndustryHighlights;
+      'sections.industry-packages': SectionsIndustryPackages;
+      'sections.industry-portfolio': SectionsIndustryPortfolio;
       'sections.journey-stats': SectionsJourneyStats;
+      'sections.migration-audit': SectionsMigrationAudit;
+      'sections.migration-comparison': SectionsMigrationComparison;
+      'sections.migration-intro': SectionsMigrationIntro;
+      'sections.migration-results': SectionsMigrationResults;
+      'sections.migration-stats': SectionsMigrationStats;
       'sections.partner-strip': SectionsPartnerStrip;
       'sections.process': SectionsProcess;
       'sections.products-showcase': SectionsProductsShowcase;
@@ -1389,6 +1967,7 @@ declare module '@strapi/strapi' {
       'sections.testimonials': SectionsTestimonials;
       'sections.trust-banner': SectionsTrustBanner;
       'sections.vision-mission': SectionsVisionMission;
+      'sections.what-we-migrate': SectionsWhatWeMigrate;
       'sections.who-we-are': SectionsWhoWeAre;
       'sections.why-choose': SectionsWhyChoose;
       'service.approach-card': ServiceApproachCard;
@@ -1403,6 +1982,7 @@ declare module '@strapi/strapi' {
       'shared.partner-logo': SharedPartnerLogo;
       'shared.seo': SharedSeo;
       'shared.social-link': SharedSocialLink;
+      'shared.text-item': SharedTextItem;
     }
   }
 }

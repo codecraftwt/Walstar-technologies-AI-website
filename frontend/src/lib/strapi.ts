@@ -236,21 +236,43 @@ export async function getLandingData(): Promise<{
   source: 'strapi' | 'fallback';
 }> {
   try {
-    const res = await fetchStrapi<StrapiResponse<Partial<LandingPayload>>>(
-      '/api/landing',
-      {
+    const [res, industriesRes, migrationsRes] = await Promise.allSettled([
+      fetchStrapi<StrapiResponse<Partial<LandingPayload>>>('/api/landing', {
         next: { revalidate: STRAPI_REVALIDATE_SECONDS },
         signal: AbortSignal.timeout(getStrapiTimeoutMs()),
-      }
-    );
+      }),
+      fetchStrapi<StrapiResponse<LandingPayload['industries']>>(
+        '/api/industries?sort=order:asc&populate=*',
+        {
+          next: { revalidate: STRAPI_REVALIDATE_SECONDS },
+          signal: AbortSignal.timeout(getStrapiTimeoutMs()),
+        }
+      ),
+      fetchStrapi<StrapiResponse<LandingPayload['migrations']>>(
+        '/api/migrations?sort=order:asc&populate=*',
+        {
+          next: { revalidate: STRAPI_REVALIDATE_SECONDS },
+          signal: AbortSignal.timeout(getStrapiTimeoutMs()),
+        }
+      ),
+    ]);
 
-    if (!res.data) {
+    const landingData = res.status === 'fulfilled' ? res.value.data : undefined;
+    if (!landingData) {
       return { data: DEFAULT_LANDING_DATA, source: 'fallback' };
+    }
+
+    const normalized = normalizeLandingPayload(landingData, DEFAULT_LANDING_DATA.page);
+    if (industriesRes.status === 'fulfilled' && Array.isArray(industriesRes.value.data)) {
+      normalized.industries = industriesRes.value.data;
+    }
+    if (migrationsRes.status === 'fulfilled' && Array.isArray(migrationsRes.value.data)) {
+      normalized.migrations = migrationsRes.value.data;
     }
 
     return {
       source: 'strapi',
-      data: normalizeLandingPayload(res.data, DEFAULT_LANDING_DATA.page),
+      data: normalized,
     };
   } catch (err) {
     console.error('getLandingData fetch error:', err);
