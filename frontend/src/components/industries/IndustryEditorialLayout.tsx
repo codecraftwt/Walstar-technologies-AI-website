@@ -902,7 +902,7 @@ export function IndustryEditorialLayout({
         </section>
 
         {/* ======================= PLATFORM / CAPABILITIES ======================= */}
-        <section className="py-[var(--section-py)]">
+        <section className="py-12 md:py-16">
           <div
             className={cx(
               WRAP,
@@ -1014,7 +1014,7 @@ export function IndustryEditorialLayout({
         </section>
 
         {/* ============================ CHALLENGES & SOLUTIONS ============================ */}
-        <section className="relative overflow-hidden bg-[var(--color-navy)] py-[var(--section-py)] text-white">
+        <section className="relative overflow-hidden bg-[var(--color-navy)] py-12 md:py-16 text-white">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[960px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(46,143,234,0.22),transparent)] blur-3xl"
@@ -1089,10 +1089,10 @@ export function IndustryEditorialLayout({
           id="work"
           ref={portfolioSectionRef}
           aria-label="Portfolio"
-          className="relative bg-[#f3f4f6] py-20 md:h-[260vh] md:py-0"
+          className="relative bg-[#f3f4f6] py-16 sm:py-20 md:h-[260vh] md:py-0"
         >
-          <div className="pt-4 md:pt-10 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden">
-            <div className={cx(WRAP, 'mb-10 flex flex-wrap items-end justify-between gap-6')}>
+          <div className="pt-4 sm:pt-6 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-start md:overflow-hidden md:pt-4 lg:pt-6">
+            <div className={cx(WRAP, 'mb-4 flex flex-wrap items-end justify-between gap-6 md:mb-5')}>
               <SectionHeading
                 pill={content.portfolio.pill}
                 title={
@@ -1119,11 +1119,8 @@ export function IndustryEditorialLayout({
               className="flex snap-x snap-mandatory gap-7 overflow-x-auto px-[5%] pb-4 md:overflow-visible md:pb-0 md:pl-[max(10%,calc((100vw-96rem)/2))] md:will-change-transform"
               style={{ transform: `translateX(${portfolioTranslate}px)` }}
             >
-              {content.portfolio.items.map((item) => (
-                <figure
-                  key={item.title}
-                  className="group m-0 w-[min(520px,84vw)] shrink-0 snap-start"
-                >
+              {content.portfolio.items.map((item) => {
+                const cardInner = (
                   <div className="overflow-hidden rounded-[24px] border border-[var(--color-navy)]/10 bg-white p-3 shadow-[0_28px_60px_-36px_rgba(0,26,51,0.26)] transition duration-500 group-hover:-translate-y-1.5 group-hover:border-[var(--color-brand-blue)]/35 group-hover:shadow-[0_38px_72px_-32px_rgba(0,26,51,0.36)] motion-reduce:transform-none">
                     <div className="flex items-center justify-between px-2 pb-2.5 pt-0.5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">
                       <span className="tabular-nums">Plate {item.index}</span>
@@ -1144,6 +1141,24 @@ export function IndustryEditorialLayout({
                       />
                     </div>
                   </div>
+                );
+                return (
+                  <figure
+                    key={item.title}
+                    className="group m-0 w-[min(520px,84vw)] shrink-0 snap-start"
+                  >
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block cursor-pointer"
+                      >
+                        {cardInner}
+                      </a>
+                    ) : (
+                      cardInner
+                    )}
 
                   <figcaption className="mt-5 flex items-center justify-between gap-4 px-2">
                     <div>
@@ -1166,8 +1181,9 @@ export function IndustryEditorialLayout({
                       <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                     </a>
                   </figcaption>
-                </figure>
-              ))}
+                  </figure>
+                );
+              })}
             </div>
 
             <div className={cx(WRAP, 'mt-10 hidden md:block')}>
@@ -1187,7 +1203,7 @@ export function IndustryEditorialLayout({
         </section>
 
         {/* ============================ WORKFLOW ============================ */}
-        <section className="border-t border-[var(--color-navy)]/10 bg-[var(--color-page-bg)] py-[var(--section-py)]">
+        <section className="border-t border-[var(--color-navy)]/10 bg-[var(--color-page-bg)] py-12 md:py-16">
           <div className={WRAP}>
             <SectionHeading
               center
@@ -1277,7 +1293,7 @@ export function IndustryEditorialLayout({
         {/* ============================ PACKAGES ============================ */}
         <section
           id="plans"
-          className="relative border-t border-[var(--color-navy)]/10 bg-[#f3f4f6] py-[var(--section-py)]"
+          className="relative border-t border-[var(--color-navy)]/10 bg-[#f3f4f6] py-12 md:py-16"
         >
           <div className={WRAP}>
             <SectionHeading
@@ -1414,7 +1430,7 @@ export function IndustryEditorialLayout({
         </section>
 
         {/* ============================ FAQ ============================ */}
-        <section className="border-t border-[var(--color-navy)]/10 bg-[var(--color-page-bg)] py-[var(--section-py)]">
+        <section className="border-t border-[var(--color-navy)]/10 bg-[var(--color-page-bg)] py-12 md:py-16">
           <div className={WRAP}>
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.3fr] lg:gap-16">
               <div className="lg:sticky lg:top-24 lg:self-start">
@@ -1500,7 +1516,7 @@ export function IndustryEditorialLayout({
         </section>
 
         {/* ============================ CONTACT CTA ============================ */}
-        <section id="contact" className="bg-[#f3f4f6] py-[var(--section-py)]">
+        <section id="contact" className="bg-[#f3f4f6] py-12 md:py-16">
           <div className={WRAP}>
             <div className="relative overflow-hidden rounded-[32px] bg-[var(--color-navy)] px-8 py-14 text-white shadow-[0_40px_90px_-38px_rgba(0,26,51,0.6)] sm:px-14 sm:py-16 lg:px-16 lg:py-20">
               {(content.cta as { backgroundImage?: string }).backgroundImage ? (
