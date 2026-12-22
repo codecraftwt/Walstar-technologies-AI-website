@@ -389,11 +389,31 @@ function MegaPanel({
     label.trim().toLowerCase() === 'what we do' ||
     label.trim().toLowerCase() === 'services';
 
-  const tabs: { key: MegaTabKey; label: string; items: (SubNavItem & WithFeatured)[] }[] = [
-    { key: 'services', label: 'SERVICES', items: subItems },
-    { key: 'products', label: 'PRODUCTS', items: productsToSubNavItems(products) },
-    { key: 'industries', label: 'INDUSTRIES', items: industriesToSubNavItems() },
-    { key: 'migration', label: 'PLATFORM MIGRATION', items: MIGRATION_SUB_ITEMS },
+  const tabs: {
+    key: MegaTabKey;
+    label: string;
+    href: string;
+    items: (SubNavItem & WithFeatured)[];
+  }[] = [
+    { key: 'services', label: 'SERVICES', href: '/services', items: subItems },
+    {
+      key: 'products',
+      label: 'PRODUCTS',
+      href: '/products',
+      items: productsToSubNavItems(products),
+    },
+    {
+      key: 'industries',
+      label: 'INDUSTRIES',
+      href: '/all-industries',
+      items: industriesToSubNavItems(),
+    },
+    {
+      key: 'migration',
+      label: 'PLATFORM MIGRATION',
+      href: '/all-migrations',
+      items: MIGRATION_SUB_ITEMS,
+    },
   ];
 
   const activeItems = isWhatWeDo
@@ -464,22 +484,27 @@ function MegaPanel({
                   {tabs.map((tab) => {
                     const selected = activeTab === tab.key;
                     return (
-                      <button
+                      <Link
                         key={tab.key}
-                        type="button"
-                        onClick={() => {
+                        href={tab.href}
+                        onMouseEnter={() => {
                           setActiveTab(tab.key);
                           setHovered(0);
                         }}
+                        onFocus={() => {
+                          setActiveTab(tab.key);
+                          setHovered(0);
+                        }}
+                        onClick={onNavigate}
                         className={cx(
-                          'rounded-full px-4 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] transition-colors',
+                          'rounded-full px-4 py-1.5 text-[0.72rem] font-semibold uppercase tracking-[0.12em] no-underline transition-colors',
                           selected
                             ? 'bg-[#e96d01] text-white shadow-sm'
                             : 'text-[#63a9ff] hover:text-white'
                         )}
                       >
                         {tab.label}
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>

@@ -38,6 +38,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "walstartechnologies.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "**.walstartechnologies.com",
         pathname: "/**",
       },
