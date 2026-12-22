@@ -60,6 +60,7 @@ async function ensurePublicPermissions(strapi: Core.Strapi): Promise<void> {
 }
 
 async function seedSingleTypes(strapi: Core.Strapi): Promise<void> {
+  if (Object.keys(INITIAL_SITE_SETTING).length === 0) return;
   const siteSettingService = strapi.documents('api::site-setting.site-setting');
   const existingSiteSetting = await siteSettingService.findFirst({});
   if (!existingSiteSetting) {

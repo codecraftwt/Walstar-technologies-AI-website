@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function EducationWebSolutionPage() {
-  return <IndustryPageLoader slug="education-elearning" />;
+  return <IndustryPageLoader slug="education-elearning" strapiSlug="education-web-solution" />;
 }

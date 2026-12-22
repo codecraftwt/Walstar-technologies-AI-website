@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function LegalWebSolutionsPage() {
-  return <IndustryPageLoader slug="legal-services" />;
+  return <IndustryPageLoader slug="legal-services" strapiSlug="legal-web-solutions" />;
 }

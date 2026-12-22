@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function LogisticAndTransportationPage() {
-  return <IndustryPageLoader slug="logistics-transportation" />;
+  return <IndustryPageLoader slug="logistics-transportation" strapiSlug="logistic-and-transportation" />;
 }
