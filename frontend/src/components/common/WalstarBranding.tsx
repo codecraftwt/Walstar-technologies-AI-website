@@ -226,6 +226,8 @@ export function WalstarHeaderNav({
   currentPath,
   services,
   products,
+  industries,
+  migrations,
   noTopPadding = false,
 }: {
   navbar?: NavbarData | null;
@@ -233,6 +235,8 @@ export function WalstarHeaderNav({
   currentPath?: string;
   services?: ServiceItem[];
   products?: ProductItem[];
+  industries?: import('@/types/strapi').MegaMenuCollectionItem[];
+  migrations?: import('@/types/strapi').MegaMenuCollectionItem[];
   noTopPadding?: boolean;
 }) {
   const baseNavbar =
@@ -250,6 +254,8 @@ export function WalstarHeaderNav({
       initialPath={currentPath}
       services={services}
       products={products}
+      industries={industries}
+      migrations={migrations}
       noTopPadding={noTopPadding}
     />
   );

@@ -723,6 +723,40 @@ export function Navbar({
 }) {
   const [pathname, setPathname] = useState(initialPath);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [fetchedIndustries, setFetchedIndustries] = useState<MegaMenuCollectionItem[] | undefined>(industries);
+  const [fetchedMigrations, setFetchedMigrations] = useState<MegaMenuCollectionItem[] | undefined>(migrations);
+
+  useEffect(() => {
+    if (industries && industries.length > 0) {
+      setFetchedIndustries(industries);
+      return;
+    }
+    const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
+    fetch(`${base}/api/industries?sort=order:asc&populate=*`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (Array.isArray(json?.data) && json.data.length > 0) {
+          setFetchedIndustries(json.data);
+        }
+      })
+      .catch(() => {});
+  }, [industries]);
+
+  useEffect(() => {
+    if (migrations && migrations.length > 0) {
+      setFetchedMigrations(migrations);
+      return;
+    }
+    const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
+    fetch(`${base}/api/migrations?sort=order:asc&populate=*`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (Array.isArray(json?.data) && json.data.length > 0) {
+          setFetchedMigrations(json.data);
+        }
+      })
+      .catch(() => {});
+  }, [migrations]);
   const [openDropdownKey, setOpenDropdownKey] = useState<string | null>(null);
   const [expandedMobileKeys, setExpandedMobileKeys] = useState<Record<string, boolean>>({});
   const [prevPathname, setPrevPathname] = useState(pathname);
