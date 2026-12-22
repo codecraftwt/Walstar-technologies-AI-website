@@ -1243,6 +1243,8 @@ export function Navbar({
                       label={item.label}
                       subItems={subItems}
                       products={products}
+                      industries={fetchedIndustries}
+                      migrations={fetchedMigrations}
                       pathname={pathname}
                       isOpen={openDropdownKey === itemKey}
                       top={navBottom}
