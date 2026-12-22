@@ -227,7 +227,7 @@ export const PAGE_POPULATE = {
           },
         },
       },
-      'sections.svc-cta': true,
+      'sections.svc-cta': { populate: ['image'] },
       'sections.service-grid': {
         populate: {
           services: {

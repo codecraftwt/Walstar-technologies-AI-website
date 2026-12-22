@@ -135,7 +135,10 @@ export interface IndustryScreenContent {
     headingAccent: string;
     description: string;
     primaryLabel: string;
+    primaryHref?: string;
     secondaryLabel: string;
+    secondaryHref?: string;
+    backgroundImage?: string;
   };
 }
 
@@ -591,8 +594,17 @@ export function mergeIndustryContentFromStrapi(
         typeof cta?.description1 === 'string' && cta.description1 ? cta.description1 : base.cta.description,
       primaryLabel:
         typeof cta?.btn1Label === 'string' && cta.btn1Label ? cta.btn1Label : base.cta.primaryLabel,
+      primaryHref:
+        typeof cta?.btn1Href === 'string' && cta.btn1Href.trim()
+          ? cta.btn1Href.trim()
+          : (base.cta as { primaryHref?: string }).primaryHref || 'mailto:sales@walstartechnologies.com',
       secondaryLabel:
         typeof cta?.btn2Label === 'string' && cta.btn2Label ? cta.btn2Label : base.cta.secondaryLabel,
+      secondaryHref:
+        typeof cta?.btn2Href === 'string' && cta.btn2Href.trim()
+          ? cta.btn2Href.trim()
+          : (base.cta as { secondaryHref?: string }).secondaryHref || '#plans',
+      backgroundImage: mediaUrl(cta?.image) || undefined,
     },
   };
 }
@@ -853,7 +865,18 @@ export function IndustryEditorialLayout({
           className="border-y border-[var(--color-navy)]/10 bg-[#f3f4f6]"
         >
           <div className={WRAP}>
-            <dl className="grid grid-cols-2 divide-[var(--color-navy)]/10 max-md:divide-y md:grid-cols-4 md:divide-x">
+            <dl
+              className={cx(
+                'grid grid-cols-2 divide-[var(--color-navy)]/10 max-md:divide-y md:divide-x',
+                content.stats.length === 1
+                  ? 'md:grid-cols-1'
+                  : content.stats.length === 2
+                    ? 'md:grid-cols-2'
+                    : content.stats.length === 3
+                      ? 'md:grid-cols-3'
+                      : 'md:grid-cols-4'
+              )}
+            >
               {content.stats.map((s, idx) => (
                 <div
                   key={s.label}
@@ -1068,7 +1091,7 @@ export function IndustryEditorialLayout({
           aria-label="Portfolio"
           className="relative bg-[#f3f4f6] py-20 md:h-[260vh] md:py-0"
         >
-          <div className="md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden">
+          <div className="pt-4 md:pt-10 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-center md:overflow-hidden">
             <div className={cx(WRAP, 'mb-10 flex flex-wrap items-end justify-between gap-6')}>
               <SectionHeading
                 pill={content.portfolio.pill}
@@ -1480,6 +1503,20 @@ export function IndustryEditorialLayout({
         <section id="contact" className="bg-[#f3f4f6] py-[var(--section-py)]">
           <div className={WRAP}>
             <div className="relative overflow-hidden rounded-[32px] bg-[var(--color-navy)] px-8 py-14 text-white shadow-[0_40px_90px_-38px_rgba(0,26,51,0.6)] sm:px-14 sm:py-16 lg:px-16 lg:py-20">
+              {(content.cta as { backgroundImage?: string }).backgroundImage ? (
+                <>
+                  <img
+                    src={(content.cta as { backgroundImage?: string }).backgroundImage}
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[var(--color-navy)]/80"
+                  />
+                </>
+              ) : null}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-24 -top-24 h-[380px] w-[380px] rounded-full bg-[radial-gradient(closest-side,rgba(46,143,234,0.32),transparent)] blur-2xl"
@@ -1504,13 +1541,13 @@ export function IndustryEditorialLayout({
                 <div className="flex flex-wrap items-center gap-3.5">
                   <WalstarButton
                     variant="orange"
-                    href="mailto:sales@walstartechnologies.com"
+                    href={(content.cta as { primaryHref?: string }).primaryHref || 'mailto:sales@walstartechnologies.com'}
                   >
                     {content.cta.primaryLabel}
                   </WalstarButton>
                   <WalstarButton
                     variant="ghost"
-                    href="#plans"
+                    href={(content.cta as { secondaryHref?: string }).secondaryHref || '#plans'}
                     className="!border-white/25 !bg-white/[0.05] !text-white hover:!border-white/50 hover:!bg-white/10"
                   >
                     {content.cta.secondaryLabel}

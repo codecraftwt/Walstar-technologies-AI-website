@@ -15,6 +15,11 @@
     "btn1Label": { "type": "string", "default": "Discuss Your Project ↗" },
     "btn1Href": { "type": "string", "default": "#contact-form" },
     "btn2Label": { "type": "string" },
-    "btn2Href": { "type": "string" }
+    "btn2Href": { "type": "string" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
   }
 }
