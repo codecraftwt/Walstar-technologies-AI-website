@@ -2562,200 +2562,46 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Modern websites for schools, academies, and EdTech platforms featuring course catalogs, admissions inquiries, and LMS readiness.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for schools, academies, and EdTech platforms.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Education & EdTech",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore academic and e-learning platforms we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for small academies & coaching centers",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Student Inquiry Form",
-                "included": true
-              },
-              {
-                "label": "Course Listing Page",
-                "included": false
-              },
-              {
-                "label": "Fee Payment Setup",
-                "included": false
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "LMS Integration",
-                "included": false
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "20",
+            "title": "The Uluru",
+            "subtitle": "Educational resources and learning experiences for students and professionals.",
+            "platform": "Custom Web",
+            "href": "https://www.theuluru.com/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing schools & training institutes",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Student Inquiry Form",
-                "included": true
-              },
-              {
-                "label": "Course Listing Page",
-                "included": true
-              },
-              {
-                "label": "Fee Payment Setup",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "LMS Integration: Basic LMS Setup",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "21",
+            "title": "Academy of Indian Philosophy",
+            "subtitle": "Exploring Indian philosophical traditions, knowledge and spiritual studies.",
+            "platform": "Web Portal",
+            "href": "https://academyofindianphilosophy.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete digital campus & EdTech platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Student Inquiry Form",
-                "included": true
-              },
-              {
-                "label": "Course Listing Page",
-                "included": true
-              },
-              {
-                "label": "Fee Payment Setup",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "LMS Integration: Full LMS Setup",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "22",
+            "title": "Research Ignited",
+            "subtitle": "Research-driven learning, academic development and knowledge exploration.",
+            "platform": "Web Portal",
+            "href": "https://researchignited.com/"
+          },
+          {
+            "index": "23",
+            "title": "Kibtech",
+            "subtitle": "Technology-focused education, digital learning and professional development.",
+            "platform": "Web Portal",
+            "href": "https://kibtech.ca/"
+          },
+          {
+            "index": "24",
+            "title": "Exceptionalgrad",
+            "subtitle": "Graduate development, career preparation and educational opportunities.",
+            "platform": "Web Portal",
+            "href": "https://exceptionalgrad.com/"
           }
         ]
       }
@@ -2769,236 +2615,53 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "High-converting websites for real estate developers, brokers, and agencies featuring property showcases, floor plans, and site-visit booking.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for real estate developers, brokers, and property agencies.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Real Estate & Property",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore real estate and property platforms we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for independent brokers & boutique agencies",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Property Listing Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Property Inquiry Form: Basic Form",
-                "included": true
-              },
-              {
-                "label": "Team Profile Pages",
-                "included": false
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Property Search & Filters",
-                "included": false
-              },
-              {
-                "label": "Google Maps Integration",
-                "included": false
-              },
-              {
-                "label": "Image Gallery: Basic Gallery",
-                "included": true
-              },
-              {
-                "label": "CRM",
-                "included": false
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "25",
+            "title": "LYTTT Property Management",
+            "subtitle": "Professional property management, rental services and real estate solutions.",
+            "platform": "Web Portal",
+            "href": "https://lytttpropertymanagement.com/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing real estate agencies & builders",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Property Listing Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Property Inquiry Form: Advanced Form",
-                "included": true
-              },
-              {
-                "label": "Team Profile Pages",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Property Search & Filters",
-                "included": true
-              },
-              {
-                "label": "Google Maps Integration",
-                "included": true
-              },
-              {
-                "label": "Image Gallery: Advanced Gallery",
-                "included": true
-              },
-              {
-                "label": "CRM",
-                "included": false
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "26",
+            "title": "Rockford Capital",
+            "subtitle": "Strategic real estate investment, property development and asset management.",
+            "platform": "WordPress",
+            "href": "https://rockfordcap.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete property portal with CRM & video showcase",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Property Listing Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Property Inquiry Form: Advanced + Automation",
-                "included": true
-              },
-              {
-                "label": "Team Profile Pages",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Property Search & Filters",
-                "included": true
-              },
-              {
-                "label": "Google Maps Integration",
-                "included": true
-              },
-              {
-                "label": "Image Gallery: Premium Showcase + Video",
-                "included": true
-              },
-              {
-                "label": "CRM: Basic CRM Integration",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "27",
+            "title": "VIP Homes and Land",
+            "subtitle": "Premium property listings, residential homes and land opportunities.",
+            "platform": "Web Portal",
+            "href": "https://viphomesandland.com/"
+          },
+          {
+            "index": "28",
+            "title": "KLC Architects",
+            "subtitle": "Architectural design, planning and innovative building solutions.",
+            "platform": "Web Portal",
+            "href": "https://klc-architects.co.uk/"
+          },
+          {
+            "index": "29",
+            "title": "We Manage Your Property",
+            "subtitle": "Property management services designed for landlords and property owners.",
+            "platform": "Web Portal",
+            "href": "https://wemanageyourproperty.com/"
+          },
+          {
+            "index": "30",
+            "title": "Chad Property",
+            "subtitle": "Property investment opportunities and wealth-building real estate solutions.",
+            "platform": "WordPress",
+            "href": "https://chadproperty.com.au/"
           }
         ]
       }
@@ -3012,200 +2675,39 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Clean, modern marketing websites for SaaS, AI, and tech companies built to explain complex products and drive demos.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for SaaS, AI, and technology companies.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our SaaS & Technology",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore software and AI product websites we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for early-stage SaaS & MVP launches",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Product / Software Showcase: 5 Features",
-                "included": true
-              },
-              {
-                "label": "Lead Generation Forms: 1 Form",
-                "included": true
-              },
-              {
-                "label": "Integrations & API Pages: 1",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Case Studies / Portfolio Entries: 5 Entries",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "36",
+            "title": "UK Website Designers",
+            "subtitle": "Professional website design, development and digital solutions for businesses.",
+            "platform": "WordPress",
+            "href": "https://ukwebsitedesigners.com/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing SaaS & B2B tech teams",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Product / Software Showcase: 15 Features",
-                "included": true
-              },
-              {
-                "label": "Lead Generation Forms: 5 Forms",
-                "included": true
-              },
-              {
-                "label": "Integrations & API Pages: 3",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Case Studies / Portfolio Entries: 15 Entries",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "37",
+            "title": "Khatore",
+            "subtitle": "Technology-driven business solutions and digital services.",
+            "platform": "Web Portal",
+            "href": "https://kitspl.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete enterprise SaaS & AI marketing platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Product / Software Showcase: 25 Features",
-                "included": true
-              },
-              {
-                "label": "Lead Generation Forms: Unlimited",
-                "included": true
-              },
-              {
-                "label": "Integrations & API Pages: 5",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Case Studies / Portfolio Entries: 30 Entries",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "38",
+            "title": "Data Jungle",
+            "subtitle": "Data-driven technology solutions and digital business services.",
+            "platform": "Web Portal",
+            "href": "https://www.datajungle.ai/"
+          },
+          {
+            "index": "39",
+            "title": "Software Consulting",
+            "subtitle": "Software development, IT consulting and technology solutions for businesses.",
+            "platform": "WordPress",
+            "href": "https://ejo.tyg.mybluehost.me/Softwareconsulting/"
           }
         ]
       }
@@ -3219,200 +2721,53 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Structured B2B manufacturing websites featuring product specification catalogs, ISO/quality credentials, and RFQ workflows.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for manufacturers, plants, and B2B industrial suppliers.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Manufacturing & B2B",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore industrial and B2B platforms we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for small workshops & local suppliers",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Project Portfolio Entries: 10",
-                "included": true
-              },
-              {
-                "label": "Product / Machinery Showcase",
-                "included": false
-              },
-              {
-                "label": "Team & Company Profile Section",
-                "included": false
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "RFQ / Quote Request Forms: 1",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "40",
+            "title": "North Western Golf",
+            "subtitle": "Golf equipment, products and specialized golf industry solutions.",
+            "platform": "Web Portal",
+            "href": "https://www.northwestern.golf/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing manufacturers & B2B exporters",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Project Portfolio Entries: 25",
-                "included": true
-              },
-              {
-                "label": "Product / Machinery Showcase",
-                "included": true
-              },
-              {
-                "label": "Team & Company Profile Section",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "RFQ / Quote Request Forms: 2",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "41",
+            "title": "4 Life Solutions",
+            "subtitle": "Innovative business solutions and specialized industrial services.",
+            "platform": "Web Portal",
+            "href": "https://4lifesolutions.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete enterprise industrial & export platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Project Portfolio Entries: 50",
-                "included": true
-              },
-              {
-                "label": "Product / Machinery Showcase",
-                "included": true
-              },
-              {
-                "label": "Team & Company Profile Section",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "RFQ / Quote Request Forms: 5",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "42",
+            "title": "F&R Services",
+            "subtitle": "Professional industrial services and business support solutions.",
+            "platform": "Web Portal",
+            "href": "https://fandrservices.co.uk/"
+          },
+          {
+            "index": "43",
+            "title": "Raptor Epoxy Flooring",
+            "subtitle": "Professional epoxy flooring, industrial coatings and surface solutions.",
+            "platform": "Web Portal",
+            "href": "https://raptorepoxyflooring.com/"
+          },
+          {
+            "index": "44",
+            "title": "Yorktowne Apparel",
+            "subtitle": "Apparel manufacturing, clothing products and custom garment solutions.",
+            "platform": "Web Portal",
+            "href": "https://yt-apparel.com/"
+          },
+          {
+            "index": "45",
+            "title": "Foz Group",
+            "subtitle": "Industrial business solutions and professional commercial services.",
+            "platform": "Web Portal",
+            "href": "https://fozgroup.com/"
           }
         ]
       }
@@ -3426,200 +2781,39 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Authoritative websites for financial advisors, accounting firms, and business consultants designed for trust and client intake.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for financial advisors, accounting firms, and business consultants.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Finance & Advisory",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore consulting and financial service websites we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for solo advisors & boutique consultants",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Service Sections: 5 Services",
-                "included": true
-              },
-              {
-                "label": "Team Member Profiles: 2 Profiles",
-                "included": true
-              },
-              {
-                "label": "Testimonials & Case Studies: 5 Entries",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Consultation Request Forms: 1 Form",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "46",
+            "title": "Conbuco",
+            "subtitle": "Professional business consulting and financial management solutions.",
+            "platform": "Web Portal",
+            "href": "https://conbuco.de/en/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing accounting & advisory firms",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Service Sections: 10 Services",
-                "included": true
-              },
-              {
-                "label": "Team Member Profiles: 5 Profiles",
-                "included": true
-              },
-              {
-                "label": "Testimonials & Case Studies: 15 Entries",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Consultation Request Forms: 5 Forms",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "47",
+            "title": "Graze Financial",
+            "subtitle": "Financial planning, advisory and wealth management services.",
+            "platform": "Web Portal",
+            "href": "https://grazefi.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete multi-practice financial & consulting platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Service Sections: 20 Services",
-                "included": true
-              },
-              {
-                "label": "Team Member Profiles: 10 Profiles",
-                "included": true
-              },
-              {
-                "label": "Testimonials & Case Studies: 30 Entries",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Consultation Request Forms: Unlimited",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "48",
+            "title": "ChargeAct",
+            "subtitle": "Digital payment solutions and streamlined financial transaction services.",
+            "platform": "Web Portal",
+            "href": "https://chargeact.com/"
+          },
+          {
+            "index": "49",
+            "title": "Gorilla Payroll",
+            "subtitle": "Payroll outsourcing, contractor management and recruitment payroll solutions.",
+            "platform": "Web Portal",
+            "href": "https://gorillapayroll.com.au/"
           }
         ]
       }
@@ -3633,200 +2827,39 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Professional websites for law firms and attorneys featuring practice area pages, attorney profiles, and confidential case evaluations.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for solo attorneys, boutique practices, and multi-partner law firms.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Legal & Professional",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore professional service websites we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for solo practitioners & small firms",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Practice Area Sections: 5 Areas",
-                "included": true
-              },
-              {
-                "label": "Attorney Profile Setup: 2 Profiles",
-                "included": true
-              },
-              {
-                "label": "Case Results / Testimonials: 5 Entries",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Consultation Request Forms: 1 Form",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "50",
+            "title": "G&S Law",
+            "subtitle": "Professional legal services, legal representation and business law solutions.",
+            "platform": "Web Portal",
+            "href": "https://g-s-law.com/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing law firms & multi-attorney practices",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Practice Area Sections: 10 Areas",
-                "included": true
-              },
-              {
-                "label": "Attorney Profile Setup: 5 Profiles",
-                "included": true
-              },
-              {
-                "label": "Case Results / Testimonials: 15 Entries",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Consultation Request Forms: 5 Forms",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "51",
+            "title": "Sellnow Law",
+            "subtitle": "Legal representation and professional legal services for individuals and businesses.",
+            "platform": "Web Portal",
+            "href": "https://www.sellnowlaw.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete multi-practice law firm & client intake platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Practice Area Sections: 20 Areas",
-                "included": true
-              },
-              {
-                "label": "Attorney Profile Setup: 10 Profiles",
-                "included": true
-              },
-              {
-                "label": "Case Results / Testimonials: 30 Entries",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Consultation Request Forms: Unlimited",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "52",
+            "title": "Mayhew Trautman",
+            "subtitle": "Business law, commercial litigation and strategic legal counsel.",
+            "platform": "Web Portal",
+            "href": "https://mayhewtrautman.com/"
+          },
+          {
+            "index": "53",
+            "title": "Law Office of Rice",
+            "subtitle": "Boutique legal representation specializing in business litigation and transactions.",
+            "platform": "Web Portal",
+            "href": "https://lawofficerice.com/"
           }
         ]
       }
@@ -3840,200 +2873,32 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Modern B2B logistics and freight websites featuring shipment quote workflows, service coverage maps, and fleet credibility.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for freight, 3PL, and fleet operators.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Logistics & B2B",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore B2B service and logistics platforms we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for regional carriers & small fleets",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Fleet/Vehicle Listings: 10 Vehicles",
-                "included": true
-              },
-              {
-                "label": "Shipment Tracking Integration",
-                "included": false
-              },
-              {
-                "label": "Quote Request System",
-                "included": false
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Route & Service Area Pages: 5 Areas",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "17",
+            "title": "Great Energy Transport",
+            "subtitle": "Reliable transportation and logistics solutions for businesses.",
+            "platform": "Web Portal",
+            "href": "https://greatenergytransport.com/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing logistics & 3PL providers",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Fleet/Vehicle Listings: 30 Vehicles",
-                "included": true
-              },
-              {
-                "label": "Shipment Tracking Integration",
-                "included": true
-              },
-              {
-                "label": "Quote Request System",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Route & Service Area Pages: 15 Areas",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "18",
+            "title": "Impex9",
+            "subtitle": "International trading, import-export and business logistics solutions.",
+            "platform": "Web Portal",
+            "href": "https://impex9.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete enterprise freight & fleet portal",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Fleet/Vehicle Listings: 100 Vehicles",
-                "included": true
-              },
-              {
-                "label": "Shipment Tracking Integration",
-                "included": true
-              },
-              {
-                "label": "Quote Request System",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Route & Service Area Pages: Unlimited",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "19",
+            "title": "EZRack",
+            "subtitle": "Innovative shipping solutions, reusable packaging and reverse logistics management.",
+            "platform": "Webflow",
+            "href": "https://www.ezyrack.com/"
           }
         ]
       }
@@ -4047,200 +2912,46 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "High-converting websites for hotels, resorts, and travel agencies featuring tour packages, destination pages, and direct booking forms.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for hotels, resorts, and travel agencies.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Hospitality & Travel",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore hotel, resort, and travel platforms we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for boutique stays & local tour operators",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Tour Packages Upload: 10 Packages",
-                "included": true
-              },
-              {
-                "label": "Destination Pages Setup: 5 Destinations",
-                "included": true
-              },
-              {
-                "label": "Testimonials & Reviews Section: Basic",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Booking / Inquiry Forms: 1 Form",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "31",
+            "title": "Bloomfield Bali",
+            "subtitle": "Boutique Bali accommodation and tropical hospitality experiences.",
+            "platform": "Web Portal",
+            "href": "https://bloomfieldbali.com/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing travel agencies & resorts",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Tour Packages Upload: 25 Packages",
-                "included": true
-              },
-              {
-                "label": "Destination Pages Setup: 15 Destinations",
-                "included": true
-              },
-              {
-                "label": "Testimonials & Reviews Section: Advanced",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Booking / Inquiry Forms: 5 Forms",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "32",
+            "title": "Rocky Point Owner Direct",
+            "subtitle": "Direct vacation rental bookings and holiday accommodation experiences.",
+            "platform": "Web Portal",
+            "href": "https://rockypointownerdirect.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete multi-destination travel & hospitality platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Tour Packages Upload: 20 Packages",
-                "included": true
-              },
-              {
-                "label": "Destination Pages Setup: 30 Destinations",
-                "included": true
-              },
-              {
-                "label": "Testimonials & Reviews Section: Premium",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Booking / Inquiry Forms: Unlimited",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "33",
+            "title": "Clemonte Hotel",
+            "subtitle": "Comfortable hotel accommodation and premium hospitality experiences.",
+            "platform": "Web Portal",
+            "href": "https://clemonte-hotel.com/"
+          },
+          {
+            "index": "34",
+            "title": "Ecos Travel",
+            "subtitle": "Travel planning, holiday experiences and destination discovery.",
+            "platform": "WordPress",
+            "href": "https://ecostravel.com/"
+          },
+          {
+            "index": "35",
+            "title": "Etched By Travel",
+            "subtitle": "Personalized travel planning and curated destination experiences.",
+            "platform": "WordPress",
+            "href": "https://etchedbytravel.com/"
           }
         ]
       }
@@ -4254,200 +2965,53 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping, and grow online sales.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for fashion, apparel, and lifestyle brands.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Fashion & Apparel",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore fashion and lifestyle storefronts we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for emerging clothing & boutique labels",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Product Uploads: 20",
-                "included": true
-              },
-              {
-                "label": "Collection Setup",
-                "included": false
-              },
-              {
-                "label": "Size Guide Setup",
-                "included": false
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Instagram Shop Integration",
-                "included": false
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "07",
+            "title": "SIGNET",
+            "subtitle": "Premium British menswear featuring timeless apparel and modern urban fashion.",
+            "platform": "Shopify",
+            "href": "https://signetsunday.com/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing fashion & D2C apparel brands",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Product Uploads: 50",
-                "included": true
-              },
-              {
-                "label": "Collection Setup",
-                "included": true
-              },
-              {
-                "label": "Size Guide Setup",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Instagram Shop Integration",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "08",
+            "title": "XO, Tina",
+            "subtitle": "Luxury fashion boutique offering designer apparel and contemporary women's fashion.",
+            "platform": "Shopify",
+            "href": "https://www.xotina.co/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete multi-collection fashion & social commerce store",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Product Uploads: 100",
-                "included": true
-              },
-              {
-                "label": "Collection Setup",
-                "included": true
-              },
-              {
-                "label": "Size Guide Setup",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Instagram Shop Integration",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "09",
+            "title": "ODD Bird",
+            "subtitle": "Sustainable handcrafted clothing with timeless minimalist designs.",
+            "platform": "Shopify",
+            "href": "https://www.oddbirdco.com/"
+          },
+          {
+            "index": "10",
+            "title": "KUSUMA",
+            "subtitle": "Elegant ethnic fashion and handcrafted traditional jewelry.",
+            "platform": "Shopify",
+            "href": "https://kusumacollection.com/"
+          },
+          {
+            "index": "11",
+            "title": "Lola + The Boys",
+            "subtitle": "Playful luxury children's fashion, colorful outfits and statement collections.",
+            "platform": "Shopify",
+            "href": "https://lolaandtheboys.com/"
+          },
+          {
+            "index": "12",
+            "title": "Gloverall",
+            "subtitle": "Heritage British outerwear specializing in premium duffle coats and timeless clothing.",
+            "platform": "Web Portal",
+            "href": "https://www.gloverall.com/"
           }
         ]
       }
@@ -4461,200 +3025,53 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Patient-friendly, secure healthcare websites for doctors, clinics, and hospitals featuring appointment booking and doctor profiles.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for doctors, clinics, and multi-specialty hospitals.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our Healthcare & Medical",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore clinic, hospital, and healthcare platforms we've designed and engineered.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for individual doctors & small clinics",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Doctor/Staff Profile Pages",
-                "included": false
-              },
-              {
-                "label": "Appointment Booking System",
-                "included": true
-              },
-              {
-                "label": "Patient Inquiry Form",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Fee Payment Setup",
-                "included": false
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "01",
+            "title": "Nuvo Health",
+            "subtitle": "Modern healthcare solutions and patient-focused medical services.",
+            "platform": "Web Portal",
+            "href": "https://nuvohealth.com.au/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing clinics & specialty centers",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Doctor/Staff Profile Pages",
-                "included": true
-              },
-              {
-                "label": "Appointment Booking System",
-                "included": true
-              },
-              {
-                "label": "Patient Inquiry Form",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Fee Payment Setup",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "02",
+            "title": "West Coast Spine Center",
+            "subtitle": "Specialized spine care, treatment and patient wellness services.",
+            "platform": "Web Portal",
+            "href": "https://www.westcoastspinecenter.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete multi-specialty hospital & clinic platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Doctor/Staff Profile Pages",
-                "included": true
-              },
-              {
-                "label": "Appointment Booking System",
-                "included": true
-              },
-              {
-                "label": "Patient Inquiry Form",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Fee Payment Setup",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "03",
+            "title": "Atlantis Health Care Group",
+            "subtitle": "Comprehensive healthcare services and professional medical care.",
+            "platform": "Web Portal",
+            "href": "https://atlantishgi.com/"
+          },
+          {
+            "index": "04",
+            "title": "A2A MedNet",
+            "subtitle": "Healthcare networking and medical technology solutions.",
+            "platform": "Web Portal",
+            "href": "https://a2a-mednet.com/"
+          },
+          {
+            "index": "05",
+            "title": "New Beginnings",
+            "subtitle": "Mental health support, counseling and behavioral wellness services.",
+            "platform": "Web Portal",
+            "href": "https://newbeginningsmh.com/"
+          },
+          {
+            "index": "06",
+            "title": "Benjamin Schulze",
+            "subtitle": "Physiotherapy, rehabilitation and personalized physical wellness.",
+            "platform": "Web Portal",
+            "href": "https://schulze.physio/"
           }
         ]
       }
@@ -4668,200 +3085,39 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "seoDescription": "Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.",
     "sections": [
       {
-        "__component": "sections.industry-packages",
-        "pill": "Pricing & Packages",
-        "headingPrefix": "Our",
-        "headingAccent": "Packages",
-        "intro": "Transparent packages tailored for retail brands, D2C stores, and growing eCommerce businesses.",
+        "__component": "sections.industry-portfolio",
+        "pill": "Selected Work",
+        "headingPrefix": "Our eCommerce & Retail",
+        "headingAccent": "Website Portfolio",
+        "intro": "Explore some of the high-performing eCommerce and retail websites we've designed and developed.",
         "items": [
           {
-            "tier": "STARTER",
-            "name": "Starter",
-            "price": "$299",
-            "unit": "one-time",
-            "sub": "Ideal for new online stores & boutique brands",
-            "popular": false,
-            "cta": "Get Started",
-            "features": [
-              {
-                "label": "Pages: 5",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Product Uploads: 20",
-                "included": true
-              },
-              {
-                "label": "Category Setup",
-                "included": false
-              },
-              {
-                "label": "Payment Gateway Setup",
-                "included": false
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": false
-              },
-              {
-                "label": "Inventory Management Setup",
-                "included": false
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 1",
-                "included": true
-              },
-              {
-                "label": "Support: 7 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 5–7 Days",
-                "included": true
-              }
-            ]
+            "index": "13",
+            "title": "Bubly",
+            "subtitle": "Online retail store delivering a convenient and engaging shopping experience.",
+            "platform": "Web Portal",
+            "href": "https://bubly.co.uk/"
           },
           {
-            "tier": "BUSINESS",
-            "name": "Business",
-            "price": "$499",
-            "unit": "one-time",
-            "sub": "Best for growing retail & D2C eCommerce stores",
-            "popular": true,
-            "cta": "Choose Business",
-            "features": [
-              {
-                "label": "Pages: 10",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": false
-              },
-              {
-                "label": "Product Uploads: 50",
-                "included": true
-              },
-              {
-                "label": "Category Setup",
-                "included": true
-              },
-              {
-                "label": "Payment Gateway Setup",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Inventory Management Setup",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 2",
-                "included": true
-              },
-              {
-                "label": "Support: 15 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 10–14 Days",
-                "included": true
-              }
-            ]
+            "index": "14",
+            "title": "UVEN Games",
+            "subtitle": "Gaming products and accessories for gaming enthusiasts.",
+            "platform": "Web Portal",
+            "href": "https://uven.com/"
           },
           {
-            "tier": "PROFESSIONAL",
-            "name": "Professional",
-            "price": "$699",
-            "unit": "one-time",
-            "sub": "Complete scalable eCommerce & inventory platform",
-            "popular": false,
-            "cta": "Choose Professional",
-            "features": [
-              {
-                "label": "Pages: 20",
-                "included": true
-              },
-              {
-                "label": "Mobile Responsive",
-                "included": true
-              },
-              {
-                "label": "Basic SEO",
-                "included": true
-              },
-              {
-                "label": "SEO Optimization Plus",
-                "included": true
-              },
-              {
-                "label": "Product Uploads: 100",
-                "included": true
-              },
-              {
-                "label": "Category Setup",
-                "included": true
-              },
-              {
-                "label": "Payment Gateway Setup",
-                "included": true
-              },
-              {
-                "label": "WhatsApp Integration",
-                "included": true
-              },
-              {
-                "label": "Inventory Management Setup",
-                "included": true
-              },
-              {
-                "label": "Security & Backup",
-                "included": true
-              },
-              {
-                "label": "Revision Rounds: 3",
-                "included": true
-              },
-              {
-                "label": "Support: 30 Days",
-                "included": true
-              },
-              {
-                "label": "Delivery Time: 14–21 Days",
-                "included": true
-              }
-            ]
+            "index": "15",
+            "title": "Tumbleweed Houses",
+            "subtitle": "Innovative tiny homes and alternative housing solutions.",
+            "platform": "Web Portal",
+            "href": "https://tumbleweedhouses.com/"
+          },
+          {
+            "index": "16",
+            "title": "Myriam's Hope Hemp",
+            "subtitle": "Hemp-based products focused on natural wellness and lifestyle.",
+            "platform": "Web Portal",
+            "href": "https://www.myriamshopehemp.com/"
           }
         ]
       }

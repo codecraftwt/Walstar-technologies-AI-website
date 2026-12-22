@@ -279,29 +279,63 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
     const forceSync = process.env.FORCE_SEED_SYNC === 'true';
 
     if (existingSections.length === 0 || forceSync) {
-      const isPackagesOnlySeed =
+      const partialIndustryComponents = new Set([
+        'sections.industry-packages',
+        'sections.industry-portfolio',
+      ]);
+      const isPartialIndustrySeed =
         Array.isArray(item.sections) &&
-        item.sections.length === 1 &&
-        item.sections[0]?.__component === 'sections.industry-packages' &&
+        item.sections.length > 0 &&
+        item.sections.every((sec) => partialIndustryComponents.has(sec?.__component)) &&
         existingSections.length > 0;
 
-      const nextSections = isPackagesOnlySeed
+      const nextSections = isPartialIndustrySeed
         ? (() => {
-            const pkgSection = item.sections[0];
-            const pkgIdx = existingSections.findIndex(
-              (sec) => sec?.__component === 'sections.industry-packages'
-            );
-            if (pkgIdx >= 0) {
-              return existingSections.map((sec, idx) => (idx === pkgIdx ? pkgSection : sec));
+            const merged = [...existingSections];
+            for (const seedSec of item.sections) {
+              const comp = seedSec?.__component;
+              const existingIdx = merged.findIndex((sec) => sec?.__component === comp);
+              let nextSec = seedSec;
+              if (comp === 'sections.industry-portfolio' && existingIdx >= 0) {
+                const existingItems = Array.isArray(merged[existingIdx]?.items)
+                  ? merged[existingIdx].items
+                  : [];
+                const seedItems = (Array.isArray(seedSec.items) ? seedSec.items : []) as Array<
+                  Record<string, unknown>
+                >;
+                const existingTyped = existingItems as Array<Record<string, unknown>>;
+                nextSec = {
+                  ...seedSec,
+                  items: seedItems.map((si, idx) => {
+                    const match =
+                      existingTyped.find(
+                        (ei) => ei?.title === si.title || (si.index && ei?.index === si.index)
+                      ) || existingTyped[idx];
+                    if (match?.image) {
+                      const imgId =
+                        typeof match.image === 'object'
+                          ? (match.image as Record<string, unknown>).id
+                          : match.image;
+                      if (imgId) return { ...si, image: imgId };
+                    }
+                    return si;
+                  }),
+                };
+              }
+              if (existingIdx >= 0) {
+                merged[existingIdx] = nextSec;
+              } else {
+                merged.push(nextSec);
+              }
             }
-            return [...existingSections, pkgSection];
+            return merged;
           })()
         : preserveSectionMedia(item.sections ?? [], existingSections);
 
       try {
         await pageDoc.update({
           documentId: existing.documentId,
-          data: isPackagesOnlySeed
+          data: isPartialIndustrySeed
             ? ({ sections: nextSections } as never)
             : ({
                 title: item.title,
