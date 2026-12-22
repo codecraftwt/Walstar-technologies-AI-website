@@ -279,17 +279,38 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
     const forceSync = process.env.FORCE_SEED_SYNC === 'true';
 
     if (existingSections.length === 0 || forceSync) {
+      const isPackagesOnlySeed =
+        Array.isArray(item.sections) &&
+        item.sections.length === 1 &&
+        item.sections[0]?.__component === 'sections.industry-packages' &&
+        existingSections.length > 0;
+
+      const nextSections = isPackagesOnlySeed
+        ? (() => {
+            const pkgSection = item.sections[0];
+            const pkgIdx = existingSections.findIndex(
+              (sec) => sec?.__component === 'sections.industry-packages'
+            );
+            if (pkgIdx >= 0) {
+              return existingSections.map((sec, idx) => (idx === pkgIdx ? pkgSection : sec));
+            }
+            return [...existingSections, pkgSection];
+          })()
+        : preserveSectionMedia(item.sections ?? [], existingSections);
+
       try {
         await pageDoc.update({
           documentId: existing.documentId,
-          data: {
-            title: item.title,
-            ...(item.isHomepage !== undefined ? { isHomepage: item.isHomepage } : {}),
-            pageType: item.pageType,
-            ...(item.order !== undefined ? { order: item.order } : {}),
-            ...(item.seo !== undefined ? { seo: item.seo } : {}),
-            sections: preserveSectionMedia(item.sections ?? [], existingSections),
-          } as never,
+          data: isPackagesOnlySeed
+            ? ({ sections: nextSections } as never)
+            : ({
+                title: item.title,
+                ...(item.isHomepage !== undefined ? { isHomepage: item.isHomepage } : {}),
+                pageType: item.pageType,
+                ...(item.order !== undefined ? { order: item.order } : {}),
+                ...(item.seo !== undefined ? { seo: item.seo } : {}),
+                sections: nextSections,
+              } as never),
           status: 'published',
         });
       } catch (err) {

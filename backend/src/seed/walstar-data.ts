@@ -27,10 +27,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "without Losing SEO, Data, or Rankings",
         "description": "Get a Secure, SEO-Safe, and Zero-Downtime Drupal to WordPress Migration Handled by Experienced WordPress Experts.",
         "features": [
-          { "label": "Zero Downtime", "iconName": "clock" },
-          { "label": "SEO-Safe Migration", "iconName": "target" },
-          { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Website Performance", "iconName": "zap" }
+          {
+            "label": "Zero Downtime",
+            "iconName": "clock"
+          },
+          {
+            "label": "SEO-Safe Migration",
+            "iconName": "target"
+          },
+          {
+            "label": "100% Data Security",
+            "iconName": "shield"
+          },
+          {
+            "label": "Faster Website Performance",
+            "iconName": "zap"
+          }
         ],
         "formTitle": "Drupal To WordPress Migration",
         "formSubmitLabel": "Get free migration estimate"
@@ -38,12 +50,24 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "BigCommerce" },
-          { "name": "Shopify" },
-          { "name": "Blacksmith" },
-          { "name": "Razorpay" },
-          { "name": "Certified" },
-          { "name": "Clutch" }
+          {
+            "name": "BigCommerce"
+          },
+          {
+            "name": "Shopify"
+          },
+          {
+            "name": "Blacksmith"
+          },
+          {
+            "name": "Razorpay"
+          },
+          {
+            "name": "Certified"
+          },
+          {
+            "name": "Clutch"
+          }
         ]
       },
       {
@@ -54,55 +78,65 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration :",
         "items": [
-          { "text": "500+ Projects Delivered" },
-          { "text": "8+ Years Web Development Experience" },
-          { "text": "SEO-Safe Migration Process" },
-          { "text": "Dedicated Migration Expert" },
-          { "text": "Post-Migration Support Included" }
+          {
+            "text": "500+ Projects Delivered"
+          },
+          {
+            "text": "8+ Years Web Development Experience"
+          },
+          {
+            "text": "SEO-Safe Migration Process"
+          },
+          {
+            "text": "Dedicated Migration Expert"
+          },
+          {
+            "text": "Post-Migration Support Included"
+          }
         ],
         "ctaLabel": "Request Free Drupal Migration Audit",
         "ctaHref": "#migration-enquiry"
       },
       {
-              "__component": "sections.svc-capabilities",
-              "pill": "CHALLENGES",
-              "headingPrefix": "Why Businesses",
-              "headingSerif": "Leave Drupal",
-              "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
-              "gridColumns": "cols_3",
-              "showCardCta": false,
-              "capabilityItems": [
-                      {
-                              "title": "Complex Website Management",
-                              "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
-                              "icon": "settings"
-                      },
-                      {
-                              "title": "Expensive Maintenance & Development",
-                              "description": "Drupal websites often require ongoing developer support, custom maintenance, and technical expertise, increasing long-term operational costs.",
-                              "icon": "wallet"
-                      },
-                      {
-                              "title": "SEO & Performance Optimization Limitations",
-                              "description": "While Drupal supports SEO functionality, businesses often move to WordPress for easier SEO management, plugin flexibility, and streamlined optimization workflows.",
-                              "icon": "search"
-                      },
-                      {
-                              "title": "Scalability & Upgrade Challenges",
-                              "description": "Major Drupal version upgrades and custom module compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
-                              "icon": "layers"
-                      },
-                      {
-                              "title": "Limited Flexibility For Marketing Teams",
-                              "description": "Marketing and content teams may find Drupal less intuitive for managing landing pages, publishing workflows, and day-to-day website updates.",
-                              "icon": "megaphone"
-                      },
-                      {
-                              "title": "Ongoing Support & Maintenance",
-                              "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
-                              "icon": "headphones"
-                      }
-              ]
+        "__component": "sections.svc-capabilities",
+        "pill": "CHALLENGES",
+        "headingPrefix": "Why Businesses",
+        "headingSerif": "Leave Drupal",
+        "description": "Helping businesses migrate with minimal downtime and complete Data Security.",
+        "gridColumns": "cols_3",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "title": "Complex Website Management",
+            "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
+            "icon": "settings"
+          },
+          {
+            "title": "Expensive Maintenance & Development",
+            "description": "Drupal websites often require ongoing developer support, custom maintenance, and technical expertise, increasing long-term operational costs.",
+            "icon": "wallet"
+          },
+          {
+            "title": "SEO & Performance Optimization Limitations",
+            "description": "While Drupal supports SEO functionality, businesses often move to WordPress for easier SEO management, plugin flexibility, and streamlined optimization workflows.",
+            "icon": "search"
+          },
+          {
+            "title": "Scalability & Upgrade Challenges",
+            "description": "Major Drupal version upgrades and custom module compatibility can create complexity, redevelopment costs, and scalability challenges over time.",
+            "icon": "layers"
+          },
+          {
+            "title": "Limited Flexibility For Marketing Teams",
+            "description": "Marketing and content teams may find Drupal less intuitive for managing landing pages, publishing workflows, and day-to-day website updates.",
+            "icon": "megaphone"
+          },
+          {
+            "title": "Ongoing Support & Maintenance",
+            "description": "Managing content structures, modules, permissions, and backend workflows in Drupal can become difficult for non-technical teams and growing businesses.",
+            "icon": "headphones"
+          }
+        ]
       },
       {
         "__component": "sections.svc-benefits",
@@ -173,15 +207,31 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "authorName": "Brian Stark",
         "authorRole": "Client",
         "highlights": [
-          { "text": "500+ Projects Delivered" },
-          { "text": "8+ Years Web Development Experience" },
-          { "text": "SEO-Safe Migration Process" },
-          { "text": "Dedicated Migration Expert" },
-          { "text": "Post-Migration Support Included" }
+          {
+            "text": "500+ Projects Delivered"
+          },
+          {
+            "text": "8+ Years Web Development Experience"
+          },
+          {
+            "text": "SEO-Safe Migration Process"
+          },
+          {
+            "text": "Dedicated Migration Expert"
+          },
+          {
+            "text": "Post-Migration Support Included"
+          }
         ],
         "metrics": [
-          { "label": "Performance Score", "source": "PageSpeed Insights" },
-          { "label": "Core Web Vitals", "source": "PageSpeed Insights" }
+          {
+            "label": "Performance Score",
+            "source": "PageSpeed Insights"
+          },
+          {
+            "label": "Core Web Vitals",
+            "source": "PageSpeed Insights"
+          }
         ],
         "beforeLabel": "Before",
         "beforePlatform": "Drupal",
@@ -238,10 +288,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingPrefix": "Why Businesses Trust us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Projects Delivered" },
-          { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "460+", "label": "Happy Clients Worldwide" },
-          { "value": "140+", "label": "IT Network" }
+          {
+            "value": "500+",
+            "label": "Projects Delivered"
+          },
+          {
+            "value": "8+",
+            "label": "Years Of Web Development Experience"
+          },
+          {
+            "value": "460+",
+            "label": "Happy Clients Worldwide"
+          },
+          {
+            "value": "140+",
+            "label": "IT Network"
+          }
         ]
       },
       {
@@ -280,16 +342,56 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "Drupal to WordPress",
         "intro": "Own the platform, shape the roadmap, and publish content without relying on developers.",
         "items": [
-          { "label": "Pages & Posts", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
-          { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "User Data", "background": "#ffefec", "iconName": "users" },
-          { "label": "Design Layout", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Features", "background": "#fdfeff", "iconName": "custom" }
+          {
+            "label": "Pages & Posts",
+            "background": "#f6f7fd",
+            "iconName": "pages"
+          },
+          {
+            "label": "Images & Media Files",
+            "background": "#fdfeff",
+            "iconName": "media"
+          },
+          {
+            "label": "Menus & Navigation",
+            "background": "#ffefec",
+            "iconName": "menus"
+          },
+          {
+            "label": "SEO Titles",
+            "background": "#eef7f3",
+            "iconName": "seo"
+          },
+          {
+            "label": "URLs & Redirects",
+            "background": "#f9f6ef",
+            "iconName": "urls"
+          },
+          {
+            "label": "Blog Content",
+            "background": "#f9f6ef",
+            "iconName": "blog"
+          },
+          {
+            "label": "Contact Forms",
+            "background": "#eef7f3",
+            "iconName": "forms"
+          },
+          {
+            "label": "User Data",
+            "background": "#ffefec",
+            "iconName": "users"
+          },
+          {
+            "label": "Design Layout",
+            "background": "#f6f7fd",
+            "iconName": "layout"
+          },
+          {
+            "label": "Custom Features",
+            "background": "#fdfeff",
+            "iconName": "custom"
+          }
         ]
       },
       {
@@ -340,10 +442,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "for Better Performance and Security",
         "description": "Get a Secure, SEO-Safe, and Zero-Downtime Joomla-to-WordPress Migration Handled by Experienced WordPress Experts.",
         "features": [
-          { "label": "Zero Downtime", "iconName": "clock" },
-          { "label": "SEO-Safe Migration", "iconName": "target" },
-          { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Website Performance", "iconName": "zap" }
+          {
+            "label": "Zero Downtime",
+            "iconName": "clock"
+          },
+          {
+            "label": "SEO-Safe Migration",
+            "iconName": "target"
+          },
+          {
+            "label": "100% Data Security",
+            "iconName": "shield"
+          },
+          {
+            "label": "Faster Website Performance",
+            "iconName": "zap"
+          }
         ],
         "formTitle": "Joomla to WordPress Migration",
         "formSubmitLabel": "Get Free Migration Estimate"
@@ -351,12 +465,24 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "BigCommerce" },
-          { "name": "Shopify" },
-          { "name": "Blacksmith" },
-          { "name": "Razorpay" },
-          { "name": "Certified" },
-          { "name": "Clutch" }
+          {
+            "name": "BigCommerce"
+          },
+          {
+            "name": "Shopify"
+          },
+          {
+            "name": "Blacksmith"
+          },
+          {
+            "name": "Razorpay"
+          },
+          {
+            "name": "Certified"
+          },
+          {
+            "name": "Clutch"
+          }
         ]
       },
       {
@@ -367,55 +493,65 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration :",
         "items": [
-          { "text": "500+ Projects Delivered" },
-          { "text": "8+ Years Web Development Experience" },
-          { "text": "SEO-Safe Migration Process" },
-          { "text": "Dedicated Migration Expert" },
-          { "text": "Post-Migration Support Included" }
+          {
+            "text": "500+ Projects Delivered"
+          },
+          {
+            "text": "8+ Years Web Development Experience"
+          },
+          {
+            "text": "SEO-Safe Migration Process"
+          },
+          {
+            "text": "Dedicated Migration Expert"
+          },
+          {
+            "text": "Post-Migration Support Included"
+          }
         ],
         "ctaLabel": "Request Free Joomla Migration Audit",
         "ctaHref": "#migration-enquiry"
       },
       {
-              "__component": "sections.svc-capabilities",
-              "pill": "CHALLENGES",
-              "headingPrefix": "Why Businesses",
-              "headingSerif": "Leave Joomla",
-              "description": "Helping businesses migrate from Joomla to WordPress with minimal downtime and complete Data Security.",
-              "gridColumns": "cols_3",
-              "showCardCta": false,
-              "capabilityItems": [
-                      {
-                              "title": "Outdated Joomla Websites Are More Vulnerable to Security Attacks",
-                              "description": "Older Joomla installations and outdated extensions can create security vulnerabilities, making websites harder to protect and maintain over time.",
-                              "icon": "shield"
-                      },
-                      {
-                              "title": "Limited Updates & Extensions",
-                              "description": "Many Joomla extensions receive limited support or compatibility updates, restricting functionality and future scalability.",
-                              "icon": "layers"
-                      },
-                      {
-                              "title": "Difficult Backend Management",
-                              "description": "Managing content, users, and website settings in Joomla can feel complex, especially for non-technical teams.",
-                              "icon": "settings"
-                      },
-                      {
-                              "title": "Expensive Maintenance",
-                              "description": "Custom fixes, extension conflicts, and ongoing technical support often increase long-term maintenance costs.",
-                              "icon": "wallet"
-                      },
-                      {
-                              "title": "SEO Limitations",
-                              "description": "Joomla websites may require additional configuration and extensions to achieve the same SEO flexibility that WordPress offers more naturally.",
-                              "icon": "search"
-                      },
-                      {
-                              "title": "Mobile Responsiveness Issues",
-                              "description": "Older Joomla themes may not deliver a fully responsive experience across modern devices, affecting usability and engagement.",
-                              "icon": "smartphone"
-                      }
-              ]
+        "__component": "sections.svc-capabilities",
+        "pill": "CHALLENGES",
+        "headingPrefix": "Why Businesses",
+        "headingSerif": "Leave Joomla",
+        "description": "Helping businesses migrate from Joomla to WordPress with minimal downtime and complete Data Security.",
+        "gridColumns": "cols_3",
+        "showCardCta": false,
+        "capabilityItems": [
+          {
+            "title": "Outdated Joomla Websites Are More Vulnerable to Security Attacks",
+            "description": "Older Joomla installations and outdated extensions can create security vulnerabilities, making websites harder to protect and maintain over time.",
+            "icon": "shield"
+          },
+          {
+            "title": "Limited Updates & Extensions",
+            "description": "Many Joomla extensions receive limited support or compatibility updates, restricting functionality and future scalability.",
+            "icon": "layers"
+          },
+          {
+            "title": "Difficult Backend Management",
+            "description": "Managing content, users, and website settings in Joomla can feel complex, especially for non-technical teams.",
+            "icon": "settings"
+          },
+          {
+            "title": "Expensive Maintenance",
+            "description": "Custom fixes, extension conflicts, and ongoing technical support often increase long-term maintenance costs.",
+            "icon": "wallet"
+          },
+          {
+            "title": "SEO Limitations",
+            "description": "Joomla websites may require additional configuration and extensions to achieve the same SEO flexibility that WordPress offers more naturally.",
+            "icon": "search"
+          },
+          {
+            "title": "Mobile Responsiveness Issues",
+            "description": "Older Joomla themes may not deliver a fully responsive experience across modern devices, affecting usability and engagement.",
+            "icon": "smartphone"
+          }
+        ]
       },
       {
         "__component": "sections.svc-benefits",
@@ -486,16 +622,34 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "authorName": "Pat Dolan",
         "authorRole": "CEO",
         "highlights": [
-          { "text": "Website Performance Score Improved Significantly" },
-          { "text": "SEO Rankings & Search Visibility Successfully Preserved" },
-          { "text": "Faster Website Speed & Better Core Web Vitals" },
-          { "text": "Existing Website Design Maintained During Migration" },
-          { "text": "Improved Content Management & Publishing Workflow" },
-          { "text": "Scalable WordPress Architecture for Future Growth" }
+          {
+            "text": "Website Performance Score Improved Significantly"
+          },
+          {
+            "text": "SEO Rankings & Search Visibility Successfully Preserved"
+          },
+          {
+            "text": "Faster Website Speed & Better Core Web Vitals"
+          },
+          {
+            "text": "Existing Website Design Maintained During Migration"
+          },
+          {
+            "text": "Improved Content Management & Publishing Workflow"
+          },
+          {
+            "text": "Scalable WordPress Architecture for Future Growth"
+          }
         ],
         "metrics": [
-          { "label": "Performance Score", "source": "PageSpeed Insights" },
-          { "label": "Core Web Vitals", "source": "PageSpeed Insights" }
+          {
+            "label": "Performance Score",
+            "source": "PageSpeed Insights"
+          },
+          {
+            "label": "Core Web Vitals",
+            "source": "PageSpeed Insights"
+          }
         ],
         "beforeLabel": "Before",
         "beforePlatform": "Joomla",
@@ -557,10 +711,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingPrefix": "Why Businesses Trust Us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Website Delivered" },
-          { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "450+", "label": "Global Clients" },
-          { "value": "140+", "label": "IT Network" }
+          {
+            "value": "500+",
+            "label": "Website Delivered"
+          },
+          {
+            "value": "8+",
+            "label": "Years Of Web Development Experience"
+          },
+          {
+            "value": "450+",
+            "label": "Global Clients"
+          },
+          {
+            "value": "140+",
+            "label": "IT Network"
+          }
         ]
       },
       {
@@ -599,16 +765,56 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "Joomla to WordPress",
         "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
-          { "label": "Pages & Posts", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
-          { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "User Data", "background": "#ffefec", "iconName": "users" },
-          { "label": "Design Layout", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Features", "background": "#fdfeff", "iconName": "custom" }
+          {
+            "label": "Pages & Posts",
+            "background": "#f6f7fd",
+            "iconName": "pages"
+          },
+          {
+            "label": "Images & Media Files",
+            "background": "#fdfeff",
+            "iconName": "media"
+          },
+          {
+            "label": "Menus & Navigation",
+            "background": "#ffefec",
+            "iconName": "menus"
+          },
+          {
+            "label": "SEO Titles",
+            "background": "#eef7f3",
+            "iconName": "seo"
+          },
+          {
+            "label": "URLs & Redirects",
+            "background": "#f9f6ef",
+            "iconName": "urls"
+          },
+          {
+            "label": "Blog Content",
+            "background": "#f9f6ef",
+            "iconName": "blog"
+          },
+          {
+            "label": "Contact Forms",
+            "background": "#eef7f3",
+            "iconName": "forms"
+          },
+          {
+            "label": "User Data",
+            "background": "#ffefec",
+            "iconName": "users"
+          },
+          {
+            "label": "Design Layout",
+            "background": "#f6f7fd",
+            "iconName": "layout"
+          },
+          {
+            "label": "Custom Features",
+            "background": "#fdfeff",
+            "iconName": "custom"
+          }
         ]
       },
       {
@@ -663,10 +869,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "for Better Flexibility and Control",
         "description": "Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts.",
         "features": [
-          { "label": "SEO-Safe Website Transfer", "iconName": "target" },
-          { "label": "Secure Content And Data Migration", "iconName": "shield" },
-          { "label": "Faster Website Performance", "iconName": "zap" },
-          { "label": "Better Customization And Flexibility", "iconName": "clock" }
+          {
+            "label": "SEO-Safe Website Transfer",
+            "iconName": "target"
+          },
+          {
+            "label": "Secure Content And Data Migration",
+            "iconName": "shield"
+          },
+          {
+            "label": "Faster Website Performance",
+            "iconName": "zap"
+          },
+          {
+            "label": "Better Customization And Flexibility",
+            "iconName": "clock"
+          }
         ],
         "formTitle": "HubSpot to WordPress Migration",
         "formSubmitLabel": "Get Free Migration Estimate"
@@ -674,12 +892,24 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "Shopify" },
-          { "name": "BigCommerce" },
-          { "name": "Blacksmith" },
-          { "name": "Zoho Partners" },
-          { "name": "Certified" },
-          { "name": "Razorpay" }
+          {
+            "name": "Shopify"
+          },
+          {
+            "name": "BigCommerce"
+          },
+          {
+            "name": "Blacksmith"
+          },
+          {
+            "name": "Zoho Partners"
+          },
+          {
+            "name": "Certified"
+          },
+          {
+            "name": "Razorpay"
+          }
         ]
       },
       {
@@ -690,11 +920,21 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          { "text": "500+ Projects Delivered" },
-          { "text": "8+ Years Web Development Experience" },
-          { "text": "SEO-Safe Migration Process" },
-          { "text": "Dedicated Migration Expert" },
-          { "text": "Post-Migration Support Included" }
+          {
+            "text": "500+ Projects Delivered"
+          },
+          {
+            "text": "8+ Years Web Development Experience"
+          },
+          {
+            "text": "SEO-Safe Migration Process"
+          },
+          {
+            "text": "Dedicated Migration Expert"
+          },
+          {
+            "text": "Post-Migration Support Included"
+          }
         ],
         "ctaLabel": "Request Free HubSpot Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -809,16 +1049,34 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "authorName": "Brent Suen",
         "authorRole": "Client",
         "highlights": [
-          { "text": "Website Performance Improved Significantly" },
-          { "text": "SEO Rankings & Search Visibility Successfully Preserved" },
-          { "text": "Faster Website Speed & Better Core Web Vitals" },
-          { "text": "Existing Website Design Maintained During Migration" },
-          { "text": "Easier Content Management & Publishing Workflow" },
-          { "text": "Scalable WordPress Architecture for Future Growth" }
+          {
+            "text": "Website Performance Improved Significantly"
+          },
+          {
+            "text": "SEO Rankings & Search Visibility Successfully Preserved"
+          },
+          {
+            "text": "Faster Website Speed & Better Core Web Vitals"
+          },
+          {
+            "text": "Existing Website Design Maintained During Migration"
+          },
+          {
+            "text": "Easier Content Management & Publishing Workflow"
+          },
+          {
+            "text": "Scalable WordPress Architecture for Future Growth"
+          }
         ],
         "metrics": [
-          { "label": "Performance Score", "source": "PageSpeed Insights" },
-          { "label": "Core Web Vitals", "source": "PageSpeed Insights" }
+          {
+            "label": "Performance Score",
+            "source": "PageSpeed Insights"
+          },
+          {
+            "label": "Core Web Vitals",
+            "source": "PageSpeed Insights"
+          }
         ],
         "beforeLabel": "Before",
         "beforePlatform": "HubSpot",
@@ -885,10 +1143,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingPrefix": "Why Businesses Trust Us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Websites Delivered" },
-          { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "450+", "label": "Global Clients" },
-          { "value": "140+", "label": "IT Network" }
+          {
+            "value": "500+",
+            "label": "Websites Delivered"
+          },
+          {
+            "value": "8+",
+            "label": "Years Of Web Development Experience"
+          },
+          {
+            "value": "450+",
+            "label": "Global Clients"
+          },
+          {
+            "value": "140+",
+            "label": "IT Network"
+          }
         ]
       },
       {
@@ -927,16 +1197,56 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "HubSpot to WordPress",
         "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
-          { "label": "Pages & Posts", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
-          { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "User Data", "background": "#ffefec", "iconName": "users" },
-          { "label": "Design Layout", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Features", "background": "#fdfeff", "iconName": "custom" }
+          {
+            "label": "Pages & Posts",
+            "background": "#f6f7fd",
+            "iconName": "pages"
+          },
+          {
+            "label": "Images & Media Files",
+            "background": "#fdfeff",
+            "iconName": "media"
+          },
+          {
+            "label": "Menus & Navigation",
+            "background": "#ffefec",
+            "iconName": "menus"
+          },
+          {
+            "label": "SEO Titles",
+            "background": "#eef7f3",
+            "iconName": "seo"
+          },
+          {
+            "label": "URLs & Redirects",
+            "background": "#f9f6ef",
+            "iconName": "urls"
+          },
+          {
+            "label": "Blog Content",
+            "background": "#f9f6ef",
+            "iconName": "blog"
+          },
+          {
+            "label": "Contact Forms",
+            "background": "#eef7f3",
+            "iconName": "forms"
+          },
+          {
+            "label": "User Data",
+            "background": "#ffefec",
+            "iconName": "users"
+          },
+          {
+            "label": "Design Layout",
+            "background": "#f6f7fd",
+            "iconName": "layout"
+          },
+          {
+            "label": "Custom Features",
+            "background": "#fdfeff",
+            "iconName": "custom"
+          }
         ]
       },
       {
@@ -991,10 +1301,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "Squarespace Website to WordPress for Better Performance and Security",
         "description": "Get a Secure, SEO-Safe, and Zero-Downtime Squarespace-to-WordPress Migration Handled by Experienced WordPress Experts.",
         "features": [
-          { "label": "Zero Downtime", "iconName": "clock" },
-          { "label": "SEO-Safe Migration", "iconName": "target" },
-          { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Website Performance", "iconName": "zap" }
+          {
+            "label": "Zero Downtime",
+            "iconName": "clock"
+          },
+          {
+            "label": "SEO-Safe Migration",
+            "iconName": "target"
+          },
+          {
+            "label": "100% Data Security",
+            "iconName": "shield"
+          },
+          {
+            "label": "Faster Website Performance",
+            "iconName": "zap"
+          }
         ],
         "formTitle": "Squarespace To WordPress Migration",
         "formSubmitLabel": "Get Free Migration Estimate"
@@ -1002,12 +1324,24 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "Shopify" },
-          { "name": "BigCommerce" },
-          { "name": "Blacksmith" },
-          { "name": "Zoho Partners" },
-          { "name": "Certified" },
-          { "name": "Razorpay" }
+          {
+            "name": "Shopify"
+          },
+          {
+            "name": "BigCommerce"
+          },
+          {
+            "name": "Blacksmith"
+          },
+          {
+            "name": "Zoho Partners"
+          },
+          {
+            "name": "Certified"
+          },
+          {
+            "name": "Razorpay"
+          }
         ]
       },
       {
@@ -1018,11 +1352,21 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          { "text": "500+ Projects Delivered" },
-          { "text": "8+ Years Web Development Experience" },
-          { "text": "SEO-Safe Migration Process" },
-          { "text": "Dedicated Migration Expert" },
-          { "text": "Post-Migration Support Included" }
+          {
+            "text": "500+ Projects Delivered"
+          },
+          {
+            "text": "8+ Years Web Development Experience"
+          },
+          {
+            "text": "SEO-Safe Migration Process"
+          },
+          {
+            "text": "Dedicated Migration Expert"
+          },
+          {
+            "text": "Post-Migration Support Included"
+          }
         ],
         "ctaLabel": "Request Free Squarespace Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -1132,16 +1476,34 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "authorName": "Kit Sadgrove",
         "authorRole": "Client",
         "highlights": [
-          { "text": "Website Performance Score Improved Significantly" },
-          { "text": "SEO Rankings & Search Visibility Successfully Preserved" },
-          { "text": "Faster Website Speed & Better Core Web Vitals" },
-          { "text": "Existing Website Design Maintained During Migration" },
-          { "text": "Improved Content Management & Publishing Workflow" },
-          { "text": "Scalable WordPress Architecture for Future Growth" }
+          {
+            "text": "Website Performance Score Improved Significantly"
+          },
+          {
+            "text": "SEO Rankings & Search Visibility Successfully Preserved"
+          },
+          {
+            "text": "Faster Website Speed & Better Core Web Vitals"
+          },
+          {
+            "text": "Existing Website Design Maintained During Migration"
+          },
+          {
+            "text": "Improved Content Management & Publishing Workflow"
+          },
+          {
+            "text": "Scalable WordPress Architecture for Future Growth"
+          }
         ],
         "metrics": [
-          { "label": "Performance Score", "source": "PageSpeed Insights" },
-          { "label": "Core Web Vitals", "source": "PageSpeed Insights" }
+          {
+            "label": "Performance Score",
+            "source": "PageSpeed Insights"
+          },
+          {
+            "label": "Core Web Vitals",
+            "source": "PageSpeed Insights"
+          }
         ],
         "beforeLabel": "Before",
         "beforePlatform": "Squarespace",
@@ -1203,10 +1565,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingPrefix": "Why Businesses Trust Us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Websites Delivered" },
-          { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "450+", "label": "Global Clients" },
-          { "value": "140+", "label": "IT Network" }
+          {
+            "value": "500+",
+            "label": "Websites Delivered"
+          },
+          {
+            "value": "8+",
+            "label": "Years Of Web Development Experience"
+          },
+          {
+            "value": "450+",
+            "label": "Global Clients"
+          },
+          {
+            "value": "140+",
+            "label": "IT Network"
+          }
         ]
       },
       {
@@ -1245,16 +1619,56 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "Squarespace to WordPress",
         "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
-          { "label": "Pages & Posts", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Images & Media Files", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Navigation Menus", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Metadata", "background": "#eef7f3", "iconName": "seo" },
-          { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "User Data", "background": "#ffefec", "iconName": "users" },
-          { "label": "Design Layout", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Features", "background": "#fdfeff", "iconName": "custom" }
+          {
+            "label": "Pages & Posts",
+            "background": "#f6f7fd",
+            "iconName": "pages"
+          },
+          {
+            "label": "Images & Media Files",
+            "background": "#fdfeff",
+            "iconName": "media"
+          },
+          {
+            "label": "Navigation Menus",
+            "background": "#ffefec",
+            "iconName": "menus"
+          },
+          {
+            "label": "SEO Metadata",
+            "background": "#eef7f3",
+            "iconName": "seo"
+          },
+          {
+            "label": "URLs & Redirects",
+            "background": "#f9f6ef",
+            "iconName": "urls"
+          },
+          {
+            "label": "Blog Content",
+            "background": "#f9f6ef",
+            "iconName": "blog"
+          },
+          {
+            "label": "Contact Forms",
+            "background": "#eef7f3",
+            "iconName": "forms"
+          },
+          {
+            "label": "User Data",
+            "background": "#ffefec",
+            "iconName": "users"
+          },
+          {
+            "label": "Design Layout",
+            "background": "#f6f7fd",
+            "iconName": "layout"
+          },
+          {
+            "label": "Custom Features",
+            "background": "#fdfeff",
+            "iconName": "custom"
+          }
         ]
       },
       {
@@ -1305,10 +1719,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "Magento Store to Shopify without Data Loss. Scale Faster with Shopify.",
         "description": "Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts.",
         "features": [
-          { "label": "Zero Downtime", "iconName": "clock" },
-          { "label": "SEO-Safe Migration", "iconName": "target" },
-          { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Store Performance", "iconName": "zap" }
+          {
+            "label": "Zero Downtime",
+            "iconName": "clock"
+          },
+          {
+            "label": "SEO-Safe Migration",
+            "iconName": "target"
+          },
+          {
+            "label": "100% Data Security",
+            "iconName": "shield"
+          },
+          {
+            "label": "Faster Store Performance",
+            "iconName": "zap"
+          }
         ],
         "formTitle": "Magento To Shopify Migration",
         "formSubmitLabel": "Get Free Migration Estimate"
@@ -1316,12 +1742,24 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "Shopify" },
-          { "name": "BigCommerce" },
-          { "name": "Blacksmith" },
-          { "name": "Zoho Partners" },
-          { "name": "Certified" },
-          { "name": "Razorpay" }
+          {
+            "name": "Shopify"
+          },
+          {
+            "name": "BigCommerce"
+          },
+          {
+            "name": "Blacksmith"
+          },
+          {
+            "name": "Zoho Partners"
+          },
+          {
+            "name": "Certified"
+          },
+          {
+            "name": "Razorpay"
+          }
         ]
       },
       {
@@ -1332,11 +1770,21 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "description": "Share your Magento store details with our migration experts. We’ll analyze your current setup and recommend the safest, most scalable migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          { "text": "500+ Ecommerce Projects Delivered" },
-          { "text": "8+ Years Ecommerce Development Experience" },
-          { "text": "SEO-Safe Migration Process" },
-          { "text": "Dedicated Shopify Migration Experts" },
-          { "text": "Post-Migration Support Included" }
+          {
+            "text": "500+ Ecommerce Projects Delivered"
+          },
+          {
+            "text": "8+ Years Ecommerce Development Experience"
+          },
+          {
+            "text": "SEO-Safe Migration Process"
+          },
+          {
+            "text": "Dedicated Shopify Migration Experts"
+          },
+          {
+            "text": "Post-Migration Support Included"
+          }
         ],
         "ctaLabel": "Request Free Magento Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -1451,16 +1899,34 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "authorName": "Walter M.",
         "authorRole": "Client",
         "highlights": [
-          { "text": "Performance score improved from 52 to 95" },
-          { "text": "Faster mobile shopping experience" },
-          { "text": "Reduced maintenance and hosting costs" },
-          { "text": "Improved checkout conversion rate" },
-          { "text": "Existing SEO rankings successfully retained" },
-          { "text": "Migration completed with zero order disruption" }
+          {
+            "text": "Performance score improved from 52 to 95"
+          },
+          {
+            "text": "Faster mobile shopping experience"
+          },
+          {
+            "text": "Reduced maintenance and hosting costs"
+          },
+          {
+            "text": "Improved checkout conversion rate"
+          },
+          {
+            "text": "Existing SEO rankings successfully retained"
+          },
+          {
+            "text": "Migration completed with zero order disruption"
+          }
         ],
         "metrics": [
-          { "label": "Performance Score", "source": "PageSpeed Insights" },
-          { "label": "Core Web Vitals", "source": "PageSpeed Insights" }
+          {
+            "label": "Performance Score",
+            "source": "PageSpeed Insights"
+          },
+          {
+            "label": "Core Web Vitals",
+            "source": "PageSpeed Insights"
+          }
         ],
         "beforeLabel": "Before",
         "beforePlatform": "Magento",
@@ -1527,10 +1993,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingPrefix": "Why Businesses Trust Us for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Websites Delivered" },
-          { "value": "8+", "label": "Years Of Web Development Experience" },
-          { "value": "450+", "label": "Global Clients" },
-          { "value": "140+", "label": "IT Network" }
+          {
+            "value": "500+",
+            "label": "Websites Delivered"
+          },
+          {
+            "value": "8+",
+            "label": "Years Of Web Development Experience"
+          },
+          {
+            "value": "450+",
+            "label": "Global Clients"
+          },
+          {
+            "value": "140+",
+            "label": "IT Network"
+          }
         ]
       },
       {
@@ -1569,16 +2047,56 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "Magento to Shopify",
         "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
-          { "label": "Products & Categories", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Product Images & Media", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
-          { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "Customer Accounts", "background": "#ffefec", "iconName": "users" },
-          { "label": "Order History", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Store Features", "background": "#fdfeff", "iconName": "custom" }
+          {
+            "label": "Products & Categories",
+            "background": "#f6f7fd",
+            "iconName": "pages"
+          },
+          {
+            "label": "Product Images & Media",
+            "background": "#fdfeff",
+            "iconName": "media"
+          },
+          {
+            "label": "Menus & Navigation",
+            "background": "#ffefec",
+            "iconName": "menus"
+          },
+          {
+            "label": "SEO Titles",
+            "background": "#eef7f3",
+            "iconName": "seo"
+          },
+          {
+            "label": "URLs & Redirects",
+            "background": "#f9f6ef",
+            "iconName": "urls"
+          },
+          {
+            "label": "Blog Content",
+            "background": "#f9f6ef",
+            "iconName": "blog"
+          },
+          {
+            "label": "Contact Forms",
+            "background": "#eef7f3",
+            "iconName": "forms"
+          },
+          {
+            "label": "Customer Accounts",
+            "background": "#ffefec",
+            "iconName": "users"
+          },
+          {
+            "label": "Order History",
+            "background": "#f6f7fd",
+            "iconName": "layout"
+          },
+          {
+            "label": "Custom Store Features",
+            "background": "#fdfeff",
+            "iconName": "custom"
+          }
         ]
       },
       {
@@ -1629,10 +2147,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "for Better Performance and Security",
         "description": "Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify Migration Handled by Experienced Shopify Migration Experts.",
         "features": [
-          { "label": "Zero Downtime", "iconName": "clock" },
-          { "label": "SEO-Safe Migration", "iconName": "target" },
-          { "label": "100% Data Security", "iconName": "shield" },
-          { "label": "Faster Website Performance", "iconName": "zap" }
+          {
+            "label": "Zero Downtime",
+            "iconName": "clock"
+          },
+          {
+            "label": "SEO-Safe Migration",
+            "iconName": "target"
+          },
+          {
+            "label": "100% Data Security",
+            "iconName": "shield"
+          },
+          {
+            "label": "Faster Website Performance",
+            "iconName": "zap"
+          }
         ],
         "formTitle": "BigCommerce To Shopify Migration",
         "formSubmitLabel": "Get Free Migration Estimate"
@@ -1640,12 +2170,24 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       {
         "__component": "sections.partner-strip",
         "logos": [
-          { "name": "BigCommerce" },
-          { "name": "Shopify" },
-          { "name": "Blacksmith" },
-          { "name": "Razorpay" },
-          { "name": "Certified" },
-          { "name": "Clutch" }
+          {
+            "name": "BigCommerce"
+          },
+          {
+            "name": "Shopify"
+          },
+          {
+            "name": "Blacksmith"
+          },
+          {
+            "name": "Razorpay"
+          },
+          {
+            "name": "Certified"
+          },
+          {
+            "name": "Clutch"
+          }
         ]
       },
       {
@@ -1656,11 +2198,21 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "description": "Share your project details with us, and our experts will contact you to discuss the best migration strategy for your business.",
         "subtitle": "Why Businesses Trust Walstar for Website Migration",
         "items": [
-          { "text": "500+ Projects Delivered" },
-          { "text": "8+ Years Web Development Experience" },
-          { "text": "SEO-Safe Migration Process" },
-          { "text": "Dedicated Migration Expert" },
-          { "text": "Post-Migration Support Included" }
+          {
+            "text": "500+ Projects Delivered"
+          },
+          {
+            "text": "8+ Years Web Development Experience"
+          },
+          {
+            "text": "SEO-Safe Migration Process"
+          },
+          {
+            "text": "Dedicated Migration Expert"
+          },
+          {
+            "text": "Post-Migration Support Included"
+          }
         ],
         "ctaLabel": "Request Free Shopify Migration Audit",
         "ctaHref": "#migration-enquiry"
@@ -1775,16 +2327,34 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "authorName": "Michael R.",
         "authorRole": "Client",
         "highlights": [
-          { "text": "Performance score improved from 51 to 96" },
-          { "text": "Noticeably faster mobile shopping experience" },
-          { "text": "Simplified store management and reduced complexity" },
-          { "text": "Higher checkout completion rate" },
-          { "text": "SEO rankings preserved after migration" },
-          { "text": "Smooth migration with zero order disruption" }
+          {
+            "text": "Performance score improved from 51 to 96"
+          },
+          {
+            "text": "Noticeably faster mobile shopping experience"
+          },
+          {
+            "text": "Simplified store management and reduced complexity"
+          },
+          {
+            "text": "Higher checkout completion rate"
+          },
+          {
+            "text": "SEO rankings preserved after migration"
+          },
+          {
+            "text": "Smooth migration with zero order disruption"
+          }
         ],
         "metrics": [
-          { "label": "Performance Score", "source": "PageSpeed Insights" },
-          { "label": "Core Web Vitals", "source": "PageSpeed Insights" }
+          {
+            "label": "Performance Score",
+            "source": "PageSpeed Insights"
+          },
+          {
+            "label": "Core Web Vitals",
+            "source": "PageSpeed Insights"
+          }
         ],
         "beforeLabel": "Before",
         "beforePlatform": "BigCommerce",
@@ -1851,10 +2421,22 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingPrefix": "Why Businesses Trust Walstar Technologies for",
         "headingSerif": "Website Migration",
         "stats": [
-          { "value": "500+", "label": "Websites Delivered" },
-          { "value": "8+", "label": "Years Web Of Development Experience" },
-          { "value": "450+", "label": "Global Clients" },
-          { "value": "140+", "label": "IT Network" }
+          {
+            "value": "500+",
+            "label": "Websites Delivered"
+          },
+          {
+            "value": "8+",
+            "label": "Years Web Of Development Experience"
+          },
+          {
+            "value": "450+",
+            "label": "Global Clients"
+          },
+          {
+            "value": "140+",
+            "label": "IT Network"
+          }
         ]
       },
       {
@@ -1893,16 +2475,56 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingSerif": "BigCommerce to Shopify",
         "intro": "We preserve your content, design structure, and SEO elements to make your migration stress-free and reliable.",
         "items": [
-          { "label": "Products & Categories", "background": "#f6f7fd", "iconName": "pages" },
-          { "label": "Product Images & Media", "background": "#fdfeff", "iconName": "media" },
-          { "label": "Menus & Navigation", "background": "#ffefec", "iconName": "menus" },
-          { "label": "SEO Titles", "background": "#eef7f3", "iconName": "seo" },
-          { "label": "URLs & Redirects", "background": "#f9f6ef", "iconName": "urls" },
-          { "label": "Blog Content", "background": "#f9f6ef", "iconName": "blog" },
-          { "label": "Contact Forms", "background": "#eef7f3", "iconName": "forms" },
-          { "label": "Customer Accounts", "background": "#ffefec", "iconName": "users" },
-          { "label": "Order History", "background": "#f6f7fd", "iconName": "layout" },
-          { "label": "Custom Store Features", "background": "#fdfeff", "iconName": "custom" }
+          {
+            "label": "Products & Categories",
+            "background": "#f6f7fd",
+            "iconName": "pages"
+          },
+          {
+            "label": "Product Images & Media",
+            "background": "#fdfeff",
+            "iconName": "media"
+          },
+          {
+            "label": "Menus & Navigation",
+            "background": "#ffefec",
+            "iconName": "menus"
+          },
+          {
+            "label": "SEO Titles",
+            "background": "#eef7f3",
+            "iconName": "seo"
+          },
+          {
+            "label": "URLs & Redirects",
+            "background": "#f9f6ef",
+            "iconName": "urls"
+          },
+          {
+            "label": "Blog Content",
+            "background": "#f9f6ef",
+            "iconName": "blog"
+          },
+          {
+            "label": "Contact Forms",
+            "background": "#eef7f3",
+            "iconName": "forms"
+          },
+          {
+            "label": "Customer Accounts",
+            "background": "#ffefec",
+            "iconName": "users"
+          },
+          {
+            "label": "Order History",
+            "background": "#f6f7fd",
+            "iconName": "layout"
+          },
+          {
+            "label": "Custom Store Features",
+            "background": "#fdfeff",
+            "iconName": "custom"
+          }
         ]
       },
       {
@@ -1927,6 +2549,2319 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
           {
             "question": "5. Do you provide ongoing Shopify support?",
             "answer": "Yes, we offer maintenance, updates, troubleshooting, and long-term Shopify support services."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Education & E-Learning Website Development",
+    "slug": "education-web-solution",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Education & E-Learning Website Development",
+    "seoDescription": "Modern websites for schools, academies, and EdTech platforms featuring course catalogs, admissions inquiries, and LMS readiness.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for schools, academies, and EdTech platforms.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for small academies & coaching centers",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Student Inquiry Form",
+                "included": true
+              },
+              {
+                "label": "Course Listing Page",
+                "included": false
+              },
+              {
+                "label": "Fee Payment Setup",
+                "included": false
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "LMS Integration",
+                "included": false
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing schools & training institutes",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Student Inquiry Form",
+                "included": true
+              },
+              {
+                "label": "Course Listing Page",
+                "included": true
+              },
+              {
+                "label": "Fee Payment Setup",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "LMS Integration: Basic LMS Setup",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete digital campus & EdTech platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Student Inquiry Form",
+                "included": true
+              },
+              {
+                "label": "Course Listing Page",
+                "included": true
+              },
+              {
+                "label": "Fee Payment Setup",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "LMS Integration: Full LMS Setup",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Real Estate Website Development",
+    "slug": "real-estate",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Real Estate Website Development",
+    "seoDescription": "High-converting websites for real estate developers, brokers, and agencies featuring property showcases, floor plans, and site-visit booking.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for real estate developers, brokers, and property agencies.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for independent brokers & boutique agencies",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Property Listing Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Property Inquiry Form: Basic Form",
+                "included": true
+              },
+              {
+                "label": "Team Profile Pages",
+                "included": false
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Property Search & Filters",
+                "included": false
+              },
+              {
+                "label": "Google Maps Integration",
+                "included": false
+              },
+              {
+                "label": "Image Gallery: Basic Gallery",
+                "included": true
+              },
+              {
+                "label": "CRM",
+                "included": false
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing real estate agencies & builders",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Property Listing Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Property Inquiry Form: Advanced Form",
+                "included": true
+              },
+              {
+                "label": "Team Profile Pages",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Property Search & Filters",
+                "included": true
+              },
+              {
+                "label": "Google Maps Integration",
+                "included": true
+              },
+              {
+                "label": "Image Gallery: Advanced Gallery",
+                "included": true
+              },
+              {
+                "label": "CRM",
+                "included": false
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete property portal with CRM & video showcase",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Property Listing Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Property Inquiry Form: Advanced + Automation",
+                "included": true
+              },
+              {
+                "label": "Team Profile Pages",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Property Search & Filters",
+                "included": true
+              },
+              {
+                "label": "Google Maps Integration",
+                "included": true
+              },
+              {
+                "label": "Image Gallery: Premium Showcase + Video",
+                "included": true
+              },
+              {
+                "label": "CRM: Basic CRM Integration",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "SaaS & Technology Website Development",
+    "slug": "saas-technology",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | SaaS & Technology Website Development",
+    "seoDescription": "Clean, modern marketing websites for SaaS, AI, and tech companies built to explain complex products and drive demos.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for SaaS, AI, and technology companies.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for early-stage SaaS & MVP launches",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Product / Software Showcase: 5 Features",
+                "included": true
+              },
+              {
+                "label": "Lead Generation Forms: 1 Form",
+                "included": true
+              },
+              {
+                "label": "Integrations & API Pages: 1",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Case Studies / Portfolio Entries: 5 Entries",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing SaaS & B2B tech teams",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Product / Software Showcase: 15 Features",
+                "included": true
+              },
+              {
+                "label": "Lead Generation Forms: 5 Forms",
+                "included": true
+              },
+              {
+                "label": "Integrations & API Pages: 3",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Case Studies / Portfolio Entries: 15 Entries",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete enterprise SaaS & AI marketing platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Product / Software Showcase: 25 Features",
+                "included": true
+              },
+              {
+                "label": "Lead Generation Forms: Unlimited",
+                "included": true
+              },
+              {
+                "label": "Integrations & API Pages: 5",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Case Studies / Portfolio Entries: 30 Entries",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Manufacturing & Industrial Web Solutions",
+    "slug": "manufacturing-industry",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Manufacturing & Industrial Web Solutions",
+    "seoDescription": "Structured B2B manufacturing websites featuring product specification catalogs, ISO/quality credentials, and RFQ workflows.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for manufacturers, plants, and B2B industrial suppliers.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for small workshops & local suppliers",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Project Portfolio Entries: 10",
+                "included": true
+              },
+              {
+                "label": "Product / Machinery Showcase",
+                "included": false
+              },
+              {
+                "label": "Team & Company Profile Section",
+                "included": false
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "RFQ / Quote Request Forms: 1",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing manufacturers & B2B exporters",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Project Portfolio Entries: 25",
+                "included": true
+              },
+              {
+                "label": "Product / Machinery Showcase",
+                "included": true
+              },
+              {
+                "label": "Team & Company Profile Section",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "RFQ / Quote Request Forms: 2",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete enterprise industrial & export platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Project Portfolio Entries: 50",
+                "included": true
+              },
+              {
+                "label": "Product / Machinery Showcase",
+                "included": true
+              },
+              {
+                "label": "Team & Company Profile Section",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "RFQ / Quote Request Forms: 5",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Finance & Business Services Web Solutions",
+    "slug": "finance-business-services",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Finance & Business Services Web Solutions",
+    "seoDescription": "Authoritative websites for financial advisors, accounting firms, and business consultants designed for trust and client intake.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for financial advisors, accounting firms, and business consultants.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for solo advisors & boutique consultants",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Service Sections: 5 Services",
+                "included": true
+              },
+              {
+                "label": "Team Member Profiles: 2 Profiles",
+                "included": true
+              },
+              {
+                "label": "Testimonials & Case Studies: 5 Entries",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Consultation Request Forms: 1 Form",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing accounting & advisory firms",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Service Sections: 10 Services",
+                "included": true
+              },
+              {
+                "label": "Team Member Profiles: 5 Profiles",
+                "included": true
+              },
+              {
+                "label": "Testimonials & Case Studies: 15 Entries",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Consultation Request Forms: 5 Forms",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete multi-practice financial & consulting platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Service Sections: 20 Services",
+                "included": true
+              },
+              {
+                "label": "Team Member Profiles: 10 Profiles",
+                "included": true
+              },
+              {
+                "label": "Testimonials & Case Studies: 30 Entries",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Consultation Request Forms: Unlimited",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Legal Services & Law Firm Web Development",
+    "slug": "legal-web-solutions",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Legal Services & Law Firm Web Development",
+    "seoDescription": "Professional websites for law firms and attorneys featuring practice area pages, attorney profiles, and confidential case evaluations.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for solo attorneys, boutique practices, and multi-partner law firms.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for solo practitioners & small firms",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Practice Area Sections: 5 Areas",
+                "included": true
+              },
+              {
+                "label": "Attorney Profile Setup: 2 Profiles",
+                "included": true
+              },
+              {
+                "label": "Case Results / Testimonials: 5 Entries",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Consultation Request Forms: 1 Form",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing law firms & multi-attorney practices",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Practice Area Sections: 10 Areas",
+                "included": true
+              },
+              {
+                "label": "Attorney Profile Setup: 5 Profiles",
+                "included": true
+              },
+              {
+                "label": "Case Results / Testimonials: 15 Entries",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Consultation Request Forms: 5 Forms",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete multi-practice law firm & client intake platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Practice Area Sections: 20 Areas",
+                "included": true
+              },
+              {
+                "label": "Attorney Profile Setup: 10 Profiles",
+                "included": true
+              },
+              {
+                "label": "Case Results / Testimonials: 30 Entries",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Consultation Request Forms: Unlimited",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Logistics & Transportation Web Solutions",
+    "slug": "logistic-and-transportation",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Logistics & Transportation Web Solutions",
+    "seoDescription": "Modern B2B logistics and freight websites featuring shipment quote workflows, service coverage maps, and fleet credibility.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for freight, 3PL, and fleet operators.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for regional carriers & small fleets",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Fleet/Vehicle Listings: 10 Vehicles",
+                "included": true
+              },
+              {
+                "label": "Shipment Tracking Integration",
+                "included": false
+              },
+              {
+                "label": "Quote Request System",
+                "included": false
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Route & Service Area Pages: 5 Areas",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing logistics & 3PL providers",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Fleet/Vehicle Listings: 30 Vehicles",
+                "included": true
+              },
+              {
+                "label": "Shipment Tracking Integration",
+                "included": true
+              },
+              {
+                "label": "Quote Request System",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Route & Service Area Pages: 15 Areas",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete enterprise freight & fleet portal",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Fleet/Vehicle Listings: 100 Vehicles",
+                "included": true
+              },
+              {
+                "label": "Shipment Tracking Integration",
+                "included": true
+              },
+              {
+                "label": "Quote Request System",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Route & Service Area Pages: Unlimited",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Hospitality & Travel Web Solutions",
+    "slug": "hospitality-and-travel-web-solution",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Hospitality & Travel Web Solutions",
+    "seoDescription": "High-converting websites for hotels, resorts, and travel agencies featuring tour packages, destination pages, and direct booking forms.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for hotels, resorts, and travel agencies.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for boutique stays & local tour operators",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Tour Packages Upload: 10 Packages",
+                "included": true
+              },
+              {
+                "label": "Destination Pages Setup: 5 Destinations",
+                "included": true
+              },
+              {
+                "label": "Testimonials & Reviews Section: Basic",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Booking / Inquiry Forms: 1 Form",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing travel agencies & resorts",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Tour Packages Upload: 25 Packages",
+                "included": true
+              },
+              {
+                "label": "Destination Pages Setup: 15 Destinations",
+                "included": true
+              },
+              {
+                "label": "Testimonials & Reviews Section: Advanced",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Booking / Inquiry Forms: 5 Forms",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete multi-destination travel & hospitality platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Tour Packages Upload: 20 Packages",
+                "included": true
+              },
+              {
+                "label": "Destination Pages Setup: 30 Destinations",
+                "included": true
+              },
+              {
+                "label": "Testimonials & Reviews Section: Premium",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Booking / Inquiry Forms: Unlimited",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Fashion & Clothing Shopify Website Development",
+    "slug": "shopify-websites-for-fashion-and-clothing-brands",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Fashion & Clothing Shopify Website Development",
+    "seoDescription": "Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping, and grow online sales.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for fashion, apparel, and lifestyle brands.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for emerging clothing & boutique labels",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Product Uploads: 20",
+                "included": true
+              },
+              {
+                "label": "Collection Setup",
+                "included": false
+              },
+              {
+                "label": "Size Guide Setup",
+                "included": false
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Instagram Shop Integration",
+                "included": false
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing fashion & D2C apparel brands",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Product Uploads: 50",
+                "included": true
+              },
+              {
+                "label": "Collection Setup",
+                "included": true
+              },
+              {
+                "label": "Size Guide Setup",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Instagram Shop Integration",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete multi-collection fashion & social commerce store",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Product Uploads: 100",
+                "included": true
+              },
+              {
+                "label": "Collection Setup",
+                "included": true
+              },
+              {
+                "label": "Size Guide Setup",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Instagram Shop Integration",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "Doctors & Hospitals Website Development",
+    "slug": "doctors-and-hospitals-websites",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | Doctors & Hospitals Website Development",
+    "seoDescription": "Patient-friendly, secure healthcare websites for doctors, clinics, and hospitals featuring appointment booking and doctor profiles.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for doctors, clinics, and multi-specialty hospitals.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for individual doctors & small clinics",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Doctor/Staff Profile Pages",
+                "included": false
+              },
+              {
+                "label": "Appointment Booking System",
+                "included": true
+              },
+              {
+                "label": "Patient Inquiry Form",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Fee Payment Setup",
+                "included": false
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing clinics & specialty centers",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Doctor/Staff Profile Pages",
+                "included": true
+              },
+              {
+                "label": "Appointment Booking System",
+                "included": true
+              },
+              {
+                "label": "Patient Inquiry Form",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Fee Payment Setup",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete multi-specialty hospital & clinic platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Doctor/Staff Profile Pages",
+                "included": true
+              },
+              {
+                "label": "Appointment Booking System",
+                "included": true
+              },
+              {
+                "label": "Patient Inquiry Form",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Fee Payment Setup",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "title": "eCommerce & Retail Website Development",
+    "slug": "ecommerce-retail",
+    "pageType": "service",
+    "seoTitle": "Walstar Technologies | eCommerce & Retail Website Development",
+    "seoDescription": "Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.",
+    "sections": [
+      {
+        "__component": "sections.industry-packages",
+        "pill": "Pricing & Packages",
+        "headingPrefix": "Our",
+        "headingAccent": "Packages",
+        "intro": "Transparent packages tailored for retail brands, D2C stores, and growing eCommerce businesses.",
+        "items": [
+          {
+            "tier": "STARTER",
+            "name": "Starter",
+            "price": "$299",
+            "unit": "one-time",
+            "sub": "Ideal for new online stores & boutique brands",
+            "popular": false,
+            "cta": "Get Started",
+            "features": [
+              {
+                "label": "Pages: 5",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Product Uploads: 20",
+                "included": true
+              },
+              {
+                "label": "Category Setup",
+                "included": false
+              },
+              {
+                "label": "Payment Gateway Setup",
+                "included": false
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": false
+              },
+              {
+                "label": "Inventory Management Setup",
+                "included": false
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 1",
+                "included": true
+              },
+              {
+                "label": "Support: 7 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 5–7 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "BUSINESS",
+            "name": "Business",
+            "price": "$499",
+            "unit": "one-time",
+            "sub": "Best for growing retail & D2C eCommerce stores",
+            "popular": true,
+            "cta": "Choose Business",
+            "features": [
+              {
+                "label": "Pages: 10",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": false
+              },
+              {
+                "label": "Product Uploads: 50",
+                "included": true
+              },
+              {
+                "label": "Category Setup",
+                "included": true
+              },
+              {
+                "label": "Payment Gateway Setup",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Inventory Management Setup",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 2",
+                "included": true
+              },
+              {
+                "label": "Support: 15 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 10–14 Days",
+                "included": true
+              }
+            ]
+          },
+          {
+            "tier": "PROFESSIONAL",
+            "name": "Professional",
+            "price": "$699",
+            "unit": "one-time",
+            "sub": "Complete scalable eCommerce & inventory platform",
+            "popular": false,
+            "cta": "Choose Professional",
+            "features": [
+              {
+                "label": "Pages: 20",
+                "included": true
+              },
+              {
+                "label": "Mobile Responsive",
+                "included": true
+              },
+              {
+                "label": "Basic SEO",
+                "included": true
+              },
+              {
+                "label": "SEO Optimization Plus",
+                "included": true
+              },
+              {
+                "label": "Product Uploads: 100",
+                "included": true
+              },
+              {
+                "label": "Category Setup",
+                "included": true
+              },
+              {
+                "label": "Payment Gateway Setup",
+                "included": true
+              },
+              {
+                "label": "WhatsApp Integration",
+                "included": true
+              },
+              {
+                "label": "Inventory Management Setup",
+                "included": true
+              },
+              {
+                "label": "Security & Backup",
+                "included": true
+              },
+              {
+                "label": "Revision Rounds: 3",
+                "included": true
+              },
+              {
+                "label": "Support: 30 Days",
+                "included": true
+              },
+              {
+                "label": "Delivery Time: 14–21 Days",
+                "included": true
+              }
+            ]
           }
         ]
       }
