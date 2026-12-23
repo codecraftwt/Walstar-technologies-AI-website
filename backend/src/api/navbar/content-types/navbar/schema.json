@@ -55,6 +55,11 @@
     "ctaOpenInNewTab": {
       "type": "boolean",
       "default": false
+    },
+    "consultationPopupTheme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark"
     }
   }
 }

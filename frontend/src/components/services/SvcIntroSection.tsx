@@ -1,4 +1,8 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import {
   cleanPill,
   renderHeadingParts,
@@ -6,6 +10,8 @@ import {
   renderTextWithBreaks,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
+import { ProductQuotePopupModal } from '@/components/products/ProductQuotePopupModal';
 import {
   INTRO_VARIANT_CONFIGS,
   resolveIntroVariant,
@@ -18,6 +24,9 @@ import type { SvcIntroSection } from '@/types/strapi';
  * (AI Solutions, Custom Software, Digital Marketing, Web & SaaS, Mobile App).
  */
 export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const pathname = usePathname();
+  const isProductPage = /^\/products?(\/|$)/i.test(pathname || '');
   const variant = resolveIntroVariant(section);
   const config = INTRO_VARIANT_CONFIGS[variant];
 
@@ -69,14 +78,28 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
                 : config.defaultDescription}
             </p>
             <WalstarButton
+              type="button"
               variant="orange"
-              href={section.ctaHref || config.defaultCtaHref}
+              onClick={() => setQuoteOpen(true)}
               className="button button--primary"
             >
               {section.ctaLabel || config.defaultCtaLabel}
             </WalstarButton>
           </div>
         </div>
+        {isProductPage ? (
+          <ProductQuotePopupModal
+            isOpen={quoteOpen}
+            onClose={() => setQuoteOpen(false)}
+            theme="dark"
+          />
+        ) : (
+          <ServiceQuotePopupModal
+            isOpen={quoteOpen}
+            onClose={() => setQuoteOpen(false)}
+            theme="light"
+          />
+        )}
       </section>
     );
   }
@@ -119,12 +142,29 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
             <p>{config.defaultDescription}</p>
           ) : null}
           {section.ctaLabel || isCustom ? (
-            <WalstarButton variant="orange" href={section.ctaHref || config.defaultCtaHref}>
+            <WalstarButton
+              type="button"
+              variant="orange"
+              onClick={() => setQuoteOpen(true)}
+            >
               {section.ctaLabel || config.defaultCtaLabel}
             </WalstarButton>
           ) : null}
         </div>
       </div>
+      {isProductPage ? (
+        <ProductQuotePopupModal
+          isOpen={quoteOpen}
+          onClose={() => setQuoteOpen(false)}
+          theme="dark"
+        />
+      ) : (
+        <ServiceQuotePopupModal
+          isOpen={quoteOpen}
+          onClose={() => setQuoteOpen(false)}
+          theme="light"
+        />
+      )}
     </section>
   );
 }

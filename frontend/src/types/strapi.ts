@@ -252,8 +252,6 @@ export interface ProcessSection {
   headingSerif?: string | null;
   headingSuffix?: string | null;
   note?: string | null;
-  videoLabel?: string | null;
-  videoUrl?: string | null;
   hasTopOverlap?: boolean | null;
   steps?: ProcessStep[];
 }
@@ -321,6 +319,7 @@ export interface DigitalSolutionsSection {
   items?: Array<{
     id?: number;
     title: string;
+    href?: string | null;
     color?: string | null;
     icon?: StrapiMedia | null;
   }>;
@@ -353,7 +352,6 @@ export interface BeforeAfterSection {
 export interface CtaBandSection {
   __component: 'sections.cta-band';
   id?: number;
-  pill?: string | null;
   heading: string;
   subheading?: string | null;
   buttonLabel?: string | null;
@@ -1040,6 +1038,7 @@ export interface NavbarData {
   ctaLabel?: string | null;
   ctaRoute?: string | null;
   ctaOpenInNewTab?: boolean;
+  consultationPopupTheme?: 'dark' | 'light' | null;
   ctaBandShow?: boolean;
   ctaBandHeading?: string | null;
   ctaBandSubheading?: string | null;
@@ -1082,6 +1081,7 @@ export interface FooterData {
   ctaLabel?: string | null;
   ctaRoute?: string | null;
   ctaOpenInNewTab?: boolean;
+  consultationPopupTheme?: 'dark' | 'light' | null;
   ctaBandShow?: boolean;
   ctaBandHeading?: string | null;
   ctaBandSubheading?: string | null;

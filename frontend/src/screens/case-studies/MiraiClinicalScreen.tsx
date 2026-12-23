@@ -170,8 +170,8 @@ const CS_CTA: SvcCtaSection = {
   headingSerif: 'Digital Future',
   description1:
     'Whether you need a high-performance website, a scalable mobile application, or a complete digital marketing strategy, Walstar Technologies is ready to help.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
+  btn1Label: 'Get free consultation',
+  btn1Href: '/contact',
   btn2Label: 'Get a free consultation ↗',
   btn2Href: '/contact',
 };

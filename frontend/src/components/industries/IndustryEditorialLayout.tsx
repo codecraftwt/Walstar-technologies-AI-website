@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { ConsultationPopupModal } from '@/components/contact/ConsultationPopupModal';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
@@ -642,6 +644,8 @@ export function IndustryEditorialLayout({
   footer?: FooterData | null;
   heroSection?: HeroSection | null;
 }) {
+  const [industryPopupOpen, setIndustryPopupOpen] = useState(false);
+  const pathname = usePathname();
   const content = mergeIndustryContentFromStrapi(rawContent, strapiSections);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [portfolioProgress, setPortfolioProgress] = useState(0);
@@ -1559,8 +1563,9 @@ export function IndustryEditorialLayout({
 
                 <div className="flex flex-wrap items-center gap-3.5">
                   <WalstarButton
+                    type="button"
                     variant="orange"
-                    href={(content.cta as { primaryHref?: string }).primaryHref || 'mailto:sales@walstartechnologies.com'}
+                    onClick={() => setIndustryPopupOpen(true)}
                   >
                     {content.cta.primaryLabel}
                   </WalstarButton>
@@ -1572,6 +1577,45 @@ export function IndustryEditorialLayout({
       </main>
 
       <WalstarFooter footer={footer} siteSetting={siteSetting ?? undefined} />
+      <ConsultationPopupModal
+        isOpen={industryPopupOpen}
+        onClose={() => setIndustryPopupOpen(false)}
+        theme="dark"
+        selectLabel="Industry Type"
+        selectOptions={[
+          'Healthcare & Medical',
+          'eCommerce & Retail',
+          'Hospitality & Travel',
+          'Fashion & Apparel',
+          'Logistics & Transportation',
+          'Education & E-Learning',
+          'Real Estate & Property',
+          'SaaS & Technology',
+          'Manufacturing & Industrial',
+          'Finance & Business Services',
+          'Legal Services',
+          'Startups & SMEs',
+        ]}
+        defaultOption={
+          (() => {
+            const p = (pathname || '').toLowerCase();
+            if (p.includes('health') || p.includes('doctor') || p.includes('hospital')) return 'Healthcare & Medical';
+            if (p.includes('ecom') || p.includes('retail')) return 'eCommerce & Retail';
+            if (p.includes('hospitality') || p.includes('travel')) return 'Hospitality & Travel';
+            if (p.includes('fashion') || p.includes('apparel')) return 'Fashion & Apparel';
+            if (p.includes('logist') || p.includes('transport')) return 'Logistics & Transportation';
+            if (p.includes('edu') || p.includes('learning')) return 'Education & E-Learning';
+            if (p.includes('real-estate') || p.includes('property')) return 'Real Estate & Property';
+            if (p.includes('saas') || p.includes('tech')) return 'SaaS & Technology';
+            if (p.includes('manufactur') || p.includes('industrial')) return 'Manufacturing & Industrial';
+            if (p.includes('finance') || p.includes('business-services')) return 'Finance & Business Services';
+            if (p.includes('legal')) return 'Legal Services';
+            if (p.includes('startup') || p.includes('sme')) return 'Startups & SMEs';
+            return 'Healthcare & Medical';
+          })()
+        }
+        source={`industry-${(pathname || 'industries').replace(/^\/+|\/+$/g, '').split('/').pop() || 'page'}`}
+      />
     </div>
   );
 }

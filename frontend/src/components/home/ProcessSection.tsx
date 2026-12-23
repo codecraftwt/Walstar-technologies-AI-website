@@ -85,8 +85,6 @@ export function ProcessBlock({ section }: { section: ProcessSection }) {
   const note =
     section.note ||
     'Attaining the best, yet through a certain measure of time, it comes about with great labor and pain. Indeed, even to the slightest degree.';
-  const videoLabel = section.videoLabel || 'Video Presentation';
-  const videoUrl = section.videoUrl || '#cta';
   const hasTopOverlap = section.hasTopOverlap !== false;
 
   const stepsToUse: ProcessStep[] =
@@ -185,28 +183,6 @@ export function ProcessBlock({ section }: { section: ProcessSection }) {
               <p className="max-w-xl text-sm leading-relaxed text-[#0B1D36]/80">
                 {renderMultilineText(note)}
               </p>
-            ) : null}
-            {videoLabel ? (
-              <Link
-                href={videoUrl}
-                className="group inline-flex items-center gap-3"
-              >
-                <span
-                  className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#e8701a] text-white transition-transform duration-300 group-hover:scale-105"
-                  aria-hidden="true"
-                >
-                  <span className="inline-flex transition-transform duration-300 group-hover:rotate-45">
-                    <WalstarButtonArrow
-                      width={20}
-                      height={20}
-                      strokeWidth={1.8}
-                    />
-                  </span>
-                </span>
-                <span className="text-md font-medium text-[#0B1D36]">
-                  {videoLabel}
-                </span>
-              </Link>
             ) : null}
           </div>
         </div>

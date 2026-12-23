@@ -6,10 +6,6 @@
   },
   "options": {},
   "attributes": {
-    "pill": {
-      "type": "string",
-      "default": "Get in touch"
-    },
     "heading": {
       "type": "string",
       "required": true,

@@ -7,10 +7,7 @@ import {
   BrandWordmark,
   SocialIconContent,
 } from '@/components/common/WalstarBranding';
-import {
-  cleanPill,
-  renderMultilineText,
-} from '@/components/common/SectionPrimitives';
+import { renderMultilineText } from '@/components/common/SectionPrimitives';
 import { resolveCmsRoute } from '@/lib/cms-routes';
 import { DEFAULT_FOOTER, DEFAULT_SITE_SETTING } from '@/lib/default-landing';
 import { getStrapiMediaUrl } from '@/lib/strapi';
@@ -34,13 +31,10 @@ export function WalstarCtaBand({
       className={`section-container-80 relative z-10 rounded-2xl border border-[#A6D4FF] bg-[#DDEFFF] text-[#11142d] shadow-lg ${
         inline ? 'my-8' : '-mb-10 md:-mb-12'
       }`}
-      aria-label={cleanPill(section.pill) || 'Call to action'}
+      aria-label="Call to action"
     >
       <div className="flex flex-col items-start justify-between gap-6 px-6 py-7 md:flex-row md:items-center md:px-10 md:py-8">
         <div>
-          <span className="section-pill mb-3 inline-flex">
-            {cleanPill(section.pill) || 'CTA'}
-          </span>
           <h3 className="text-xl font-medium leading-snug text-[#11142d] md:text-2xl">
             {renderMultilineText(section.heading)}
           </h3>
@@ -214,7 +208,6 @@ export function WalstarFooter({
   const resolvedCtaBand: CtaBandSection | null = showCtaBand
     ? {
         __component: 'sections.cta-band',
-        pill: '',
         heading:
           footer?.ctaBandHeading ||
           'For Instant Support, Please Contact Us',

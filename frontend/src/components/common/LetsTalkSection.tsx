@@ -1,3 +1,7 @@
+'use client';
+
+import { useState } from 'react';
+import { usePathname } from 'next/navigation';
 import {
   cleanPill,
   renderHeadingParts,
@@ -5,6 +9,8 @@ import {
   resolveHeadingText,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { ProductQuotePopupModal } from '@/components/products/ProductQuotePopupModal';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import type { SvcCtaSection } from '@/types/strapi';
 
 export interface LetsTalkDefaults {
@@ -32,6 +38,11 @@ export function LetsTalkSection({
   defaults?: LetsTalkDefaults;
   className?: string;
 }) {
+  const [popupOpen, setPopupOpen] = useState(false);
+  const pathname = usePathname();
+  const isProductPage = /^\/products?(\/|$)/i.test(pathname || '');
+  const isServicePage = /^\/services?(\/|$)/i.test(pathname || '');
+  const opensPopup = isProductPage || isServicePage;
   const rawPill = cleanPill(section.pill) || defaults?.pill || "Let's Talk";
   const pillText = /^lets\s+talk$/i.test(rawPill) ? "Let's Talk" : rawPill;
   const prefix = resolveHeadingText(section.headingPrefix, defaults?.headingPrefix ?? 'Ready to Make Your');
@@ -73,9 +84,20 @@ export function LetsTalkSection({
           {btn1Label || btn2Label ? (
             <div className="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
               {btn1Label ? (
-                <WalstarButton variant="orange" href={btn1Href} className="w-full justify-center sm:w-auto">
-                  {btn1Label}
-                </WalstarButton>
+                opensPopup ? (
+                  <WalstarButton
+                    type="button"
+                    variant="orange"
+                    onClick={() => setPopupOpen(true)}
+                    className="w-full justify-center sm:w-auto"
+                  >
+                    {btn1Label}
+                  </WalstarButton>
+                ) : (
+                  <WalstarButton variant="orange" href={btn1Href} className="w-full justify-center sm:w-auto">
+                    {btn1Label}
+                  </WalstarButton>
+                )
               ) : null}
               {btn2Label ? (
                 <WalstarButton variant="ghost" href={btn2Href} className="w-full justify-center sm:w-auto">
@@ -86,6 +108,19 @@ export function LetsTalkSection({
           ) : null}
         </div>
       </div>
+      {isProductPage ? (
+        <ProductQuotePopupModal
+          isOpen={popupOpen}
+          onClose={() => setPopupOpen(false)}
+          theme="dark"
+        />
+      ) : isServicePage ? (
+        <ServiceQuotePopupModal
+          isOpen={popupOpen}
+          onClose={() => setPopupOpen(false)}
+          theme="light"
+        />
+      ) : null}
     </section>
   );
 }

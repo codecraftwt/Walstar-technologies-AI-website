@@ -912,6 +912,26 @@ async function ensureContactMedia(strapi: Core.Strapi): Promise<void> {
   }
 }
 
+async function updateCaseStudyCtaButtons(strapi: Core.Strapi) {
+  const knex = strapi.db.connection;
+  const hasTable = await knex.schema.hasTable('components_sections_svc_ctas');
+  if (!hasTable) return;
+
+  const updated = await knex('components_sections_svc_ctas')
+    .where('btn1_label', 'like', 'Connect Us%')
+    .orWhere('btn1_href', '#footer-consultation')
+    .update({
+      btn1_label: 'Get free consultation',
+      btn1_href: '/contact',
+    });
+
+  if (updated > 0) {
+    strapi.log.info(
+      `[SEED SYNC] Updated ${updated} svc-cta row(s) to "Get free consultation" (/contact).`
+    );
+  }
+}
+
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
     strapi.customFields.register({
@@ -944,6 +964,7 @@ export default {
       await ensureTickerAndWhyChooseIcons(strapi);
       await ensureServiceMedia(strapi);
       await ensureContactMedia(strapi);
+      await updateCaseStudyCtaButtons(strapi);
       if (process.env.FORCE_SEED_SYNC === 'true') {
         strapi.log.info('[SEED SYNC] Bootstrap seed completed.');
       }

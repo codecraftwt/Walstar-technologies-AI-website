@@ -25,14 +25,6 @@
     "note": {
       "type": "text"
     },
-    "videoLabel": {
-      "type": "string",
-      "default": "Video Presentation"
-    },
-    "videoUrl": {
-      "type": "string",
-      "default": "#cta"
-    },
     "hasTopOverlap": {
       "type": "boolean",
       "default": true

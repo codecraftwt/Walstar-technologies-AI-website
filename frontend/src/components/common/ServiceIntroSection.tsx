@@ -1,10 +1,16 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
+import { usePathname } from 'next/navigation';
 import {
   cleanPill,
   renderHeadingParts,
   renderMultilineText,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
+import { ProductQuotePopupModal } from '@/components/products/ProductQuotePopupModal';
 import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 import type { SvcIntroSection } from '@/types/strapi';
 
@@ -32,6 +38,9 @@ export function ServiceIntroSection({
   reverse?: boolean;
   bgClassName?: string;
 }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
+  const pathname = usePathname();
+  const isProductPage = /^\/products?(\/|$)/i.test(pathname || '');
   const imageUrl =
     getStrapiMediaUrl(section.image?.url) ||
     defaults?.image ||
@@ -94,12 +103,29 @@ export function ServiceIntroSection({
             </p>
           ) : null}
           {section.ctaLabel ? (
-            <WalstarButton variant="orange" href={section.ctaHref || '#contact-form'}>
+            <WalstarButton
+              type="button"
+              variant="orange"
+              onClick={() => setQuoteOpen(true)}
+            >
               {section.ctaLabel}
             </WalstarButton>
           ) : null}
         </div>
       </div>
+      {isProductPage ? (
+        <ProductQuotePopupModal
+          isOpen={quoteOpen}
+          onClose={() => setQuoteOpen(false)}
+          theme="dark"
+        />
+      ) : (
+        <ServiceQuotePopupModal
+          isOpen={quoteOpen}
+          onClose={() => setQuoteOpen(false)}
+          theme="light"
+        />
+      )}
     </section>
   );
 }

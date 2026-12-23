@@ -13,6 +13,7 @@ export interface IndustryGridItem {
   description: string;
   href: string;
   imageUrl?: string;
+  iconUrl?: string;
   ctaLabel?: string;
 }
 
@@ -168,7 +169,16 @@ export function IndustryGrid({
                   className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#001a33] text-white transition-colors duration-400 group-focus-within:bg-white group-focus-within:text-[#001a33] group-hover:bg-white group-hover:text-[#001a33] motion-reduce:transition-none [&>svg]:h-6 [&>svg]:w-6"
                   aria-hidden="true"
                 >
-                  {renderNamedSvgIcon(undefined, idx, item.name)}
+                  {item.iconUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={item.iconUrl}
+                      alt=""
+                      className="h-6 w-6 object-contain"
+                    />
+                  ) : (
+                    renderNamedSvgIcon(undefined, idx, item.name)
+                  )}
                 </div>
 
                 <h3 className="relative z-10 mt-[22px] mb-[10px] font-[var(--font-body)] text-[19px] font-medium leading-[1.35] text-[#0b1d36] transition-colors duration-400 group-focus-within:text-white group-hover:text-white motion-reduce:transition-none sm:text-[21px]">

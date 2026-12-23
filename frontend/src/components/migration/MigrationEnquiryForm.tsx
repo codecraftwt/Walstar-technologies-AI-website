@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { usePathname } from 'next/navigation';
 import { WalstarButton } from '@/components/common/WalstarButton';
 
 export interface MigrationEnquiryData {
@@ -13,14 +14,22 @@ export interface MigrationEnquiryData {
 export interface MigrationEnquiryFormProps {
   title?: string;
   submitLabel?: string;
+  migrationType?: string;
+  source?: string;
   onSubmit?: (data: MigrationEnquiryData) => void | Promise<void>;
 }
 
 export function MigrationEnquiryForm({
   title = 'Drupal To WordPress Migration',
   submitLabel = 'Get free migration estimate',
+  migrationType,
+  source,
   onSubmit,
 }: MigrationEnquiryFormProps) {
+  const pathname = usePathname();
+  const resolvedSource =
+    source ||
+    `migration-${(pathname || 'drupal-to-wordpress').replace(/^\/+|\/+$/g, '') || 'page'}`;
   const [formData, setFormData] = useState<MigrationEnquiryData>({
     name: '',
     email: '',
@@ -29,17 +38,39 @@ export function MigrationEnquiryForm({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setSubmitted(false);
+    setError('');
     try {
       if (onSubmit) {
         await onSubmit(formData);
+      } else {
+        const response = await fetch('/api/consultation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            phone: formData.phone.trim(),
+            websiteUrl: formData.website.trim() || undefined,
+            serviceInterest: migrationType || title,
+            source: resolvedSource,
+          }),
+        });
+        const body = (await response.json().catch(() => null)) as { error?: string } | null;
+        if (!response.ok) {
+          setError(body?.error || 'Could not submit request. Please try again.');
+          return;
+        }
       }
       setSubmitted(true);
       setFormData({ name: '', email: '', phone: '', website: '' });
+    } catch {
+      setError('Network error submitting request. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -115,6 +146,11 @@ export function MigrationEnquiryForm({
           className="h-[40px] w-full rounded-[20px] border border-[#c9c9c9] bg-white px-4 font-[Poppins,sans-serif] text-[14px] text-[#04152d] placeholder:text-[#8c8c8c] focus:outline-2 focus:outline-offset-1 focus:outline-[#43a3ff]"
         />
       </div>
+      {error && (
+        <p className="text-center text-[13px] text-red-600" role="alert">
+          {error}
+        </p>
+      )}
       <WalstarButton
         type="submit"
         disabled={isSubmitting}

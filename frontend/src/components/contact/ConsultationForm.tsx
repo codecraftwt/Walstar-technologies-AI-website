@@ -52,10 +52,9 @@ function getPhoneRule(countryCode: string) {
   return COUNTRY_PHONE_CODES.find((c) => c.code === countryCode) ?? COUNTRY_PHONE_CODES[COUNTRY_PHONE_CODES.length - 1];
 }
 
-function isValidPhone(value: string, countryCode = '+91'): boolean {
-  const digits = value.trim();
-  const rule = getPhoneRule(countryCode);
-  return new RegExp(`^\\d{${rule.min},${rule.max}}$`).test(digits);
+function isValidPhone(value: string): boolean {
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 7 && digits.length <= 15;
 }
 
 function validateField(
@@ -245,7 +244,7 @@ export function ConsultationForm({
               : undefined,
           phone:
             variant === 'contact' && phone.trim()
-              ? `${countryCode === '+' ? '+' : `${countryCode} `}${phone.trim()}`
+              ? phone.trim()
               : undefined,
           projectBudget:
             variant === 'contact' ? budget.trim() || undefined : undefined,
@@ -378,31 +377,13 @@ export function ConsultationForm({
               ) : null}
             </div>
             <div className="flex flex-col">
-              <div className="contact-field contact-field--pill !flex !items-center !gap-2 !rounded-full !border !border-slate-300 !bg-white !px-4 !py-0">
-                <span className="sr-only">Country Code and Phone</span>
-                <select
-                  value={countryCode}
-                  onChange={(event) => {
-                    const nextCode = event.target.value;
-                    setCountryCode(nextCode);
-                    if (phone.trim()) {
-                      setSingleFieldError('phone', validateField('phone', phone, variant, nextCode));
-                    }
-                  }}
-                  aria-label="Country code"
-                  className="shrink-0 bg-transparent text-[0.875rem] font-medium text-[var(--color-navy)] outline-none cursor-pointer pr-1 border-r border-slate-200"
-                >
-                  {COUNTRY_PHONE_CODES.map((c) => (
-                    <option key={c.code} value={c.code}>
-                      {c.label}
-                    </option>
-                  ))}
-                </select>
+              <label className="contact-field contact-field--pill">
+                <span className="sr-only">Phone</span>
                 <input
                   type="tel"
                   value={phone}
                   onChange={(event) => {
-                    setPhone(event.target.value.replace(/\D/g, '').slice(0, 20));
+                    setPhone(event.target.value.replace(/[^\d+\s-]/g, '').slice(0, 20));
                     if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
                   }}
                   onBlur={() => {
@@ -417,7 +398,7 @@ export function ConsultationForm({
                   required
                   className="min-w-0 flex-1 !border-0 !bg-transparent !px-0 !shadow-none !outline-none"
                 />
-              </div>
+              </label>
               {fieldErrors.phone ? (
                 <span className="mt-1 px-2 text-[11px] text-red-600 font-medium">
                   {fieldErrors.phone}

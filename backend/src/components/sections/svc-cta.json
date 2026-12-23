@@ -12,8 +12,8 @@
     "headingSuffix": { "type": "string" },
     "description1": { "type": "text" },
     "description2": { "type": "text" },
-    "btn1Label": { "type": "string", "default": "Discuss Your Project ↗" },
-    "btn1Href": { "type": "string", "default": "#contact-form" },
+    "btn1Label": { "type": "string", "default": "Get free consultation" },
+    "btn1Href": { "type": "string", "default": "/contact" },
     "image": {
       "type": "media",
       "multiple": false,

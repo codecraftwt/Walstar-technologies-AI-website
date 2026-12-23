@@ -163,8 +163,8 @@ const DEFAULTS: CaseStudyDefaults = {
     "headingPrefix": "Let's Build Your",
     "headingSerif": "Digital Future",
     "description1": "Ready to elevate your digital presence and drive real results? Let our team craft a tailored solution.",
-    "btn1Label": "Connect Us ↗",
-    "btn1Href": "#footer-consultation",
+    "btn1Label": "Get free consultation",
+    "btn1Href": "/contact",
     "btn2Label": "Get a free consultation ↗",
     "btn2Href": "/contact"
   }

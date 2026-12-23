@@ -13,6 +13,7 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { ConsultationPopupModal } from '@/components/contact/ConsultationPopupModal';
 import { resolveCmsRoute } from '@/lib/cms-routes';
 import { ALL_INDUSTRIES } from '@/components/industries/IndustryGrid';
 import { DEFAULT_PRODUCTS } from '@/lib/default-landing';
@@ -804,6 +805,8 @@ export function Navbar({
 
   useEffect(() => cancelClose, [cancelClose]);
 
+  const [consultationModalOpen, setConsultationModalOpen] = useState(false);
+
   // Keep the panel glued to the nav while scrolling / resizing
   useEffect(() => {
     if (!openDropdownKey) return;
@@ -1184,6 +1187,7 @@ export function Navbar({
 
           {showCta ? (
             <WalstarButton
+              type="button"
               variant="orange"
               className={cx(
                 '!hidden md:!inline-flex',
@@ -1191,9 +1195,7 @@ export function Navbar({
                   ? '!px-3 !py-1.5 !text-xs !min-h-auto !min-w-[100px]'
                   : '',
               )}
-              href={ctaHref}
-              target={data.ctaOpenInNewTab ? '_blank' : undefined}
-              rel={data.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
+              onClick={() => setConsultationModalOpen(true)}
             >
               {data.ctaLabel}
             </WalstarButton>
@@ -1475,12 +1477,13 @@ export function Navbar({
                   {showCta ? (
                     <div className="relative border-t border-white/10 bg-[#06081d]/80 px-5 py-4">
                       <WalstarButton
+                        type="button"
                         variant="orange"
                         className="w-full justify-center"
-                        href={ctaHref}
-                        target={data.ctaOpenInNewTab ? '_blank' : undefined}
-                        rel={data.ctaOpenInNewTab ? 'noopener noreferrer' : undefined}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={() => {
+                          setMobileOpen(false);
+                          setConsultationModalOpen(true);
+                        }}
                       >
                         {data.ctaLabel}
                       </WalstarButton>
@@ -1492,6 +1495,12 @@ export function Navbar({
             )
           : null}
       </nav>
+      <ConsultationPopupModal
+        isOpen={consultationModalOpen}
+        onClose={() => setConsultationModalOpen(false)}
+        source="navbar-free-consultation"
+        theme={data.consultationPopupTheme === 'light' ? 'light' : 'dark'}
+      />
     </div>
   );
 

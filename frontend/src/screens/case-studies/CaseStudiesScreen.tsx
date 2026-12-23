@@ -33,8 +33,8 @@ const CASE_STUDIES_CTA: SvcCtaSection = {
   headingSerif: 'Digital Future',
   description1:
     'Have a project in mind? Let our team design and engineer a tailored solution that drives measurable growth.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
+  btn1Label: 'Get free consultation',
+  btn1Href: '/contact',
   btn2Label: 'Get a free consultation ↗',
   btn2Href: '/contact',
 };

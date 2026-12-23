@@ -154,8 +154,8 @@ const CS_CTA: SvcCtaSection = {
   headingSerif: 'Digital Future',
   description1:
     'Ready to grow your local visibility and attract more customers? Let our SEO and growth team craft a tailored strategy.',
-  btn1Label: 'Connect Us ↗',
-  btn1Href: '#footer-consultation',
+  btn1Label: 'Get free consultation',
+  btn1Href: '/contact',
   btn2Label: 'Get a free consultation ↗',
   btn2Href: '/contact',
 };

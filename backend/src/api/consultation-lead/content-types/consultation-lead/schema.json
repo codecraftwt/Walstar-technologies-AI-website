@@ -34,6 +34,12 @@
     "serviceInterest": {
       "type": "string"
     },
+    "websiteUrl": {
+      "type": "string"
+    },
+    "websiteType": {
+      "type": "string"
+    },
     "source": {
       "type": "string",
       "default": "footer-consultation"

@@ -1,5 +1,151 @@
 export const INITIAL_SITE_SETTING: any = {};
-export const INITIAL_SERVICES: any[] = [];
+export const INITIAL_SERVICES: any[] = [
+  {
+    title: 'Startups & SMEs',
+    slug: 'startups-and-smes',
+    shortDescription:
+      'Launch-ready MVPs, scalable web & mobile platforms, and dedicated engineering teams tailored for startups and growing SMEs.',
+    isFeatured: true,
+    sortOrder: 12,
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Startups & SMEs',
+        headlinePrefix: 'Build & Scale Your',
+        headlineSerif: 'Startup Faster',
+        description:
+          'From rapid MVP development to full-scale product engineering, we help startups and SMEs launch with confidence and scale without technical debt.',
+        primaryCtaLabel: 'Get a Quote',
+        primaryCtaHref: '#contact-form',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'BUILT FOR GROWTH',
+        headingPrefix: 'Launch Smarter,',
+        headingSerif: 'Scale Faster',
+        description:
+          'We partner with founders and SME leaders to turn ideas into reliable digital products—combining lean architecture, modern UI/UX, and predictable delivery.',
+        ctaLabel: 'Request a Quote',
+        ctaHref: '#contact-form',
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        pill: 'WHAT WE DELIVER',
+        headingPrefix: 'End-to-End',
+        headingSerif: 'Startup & SME Solutions',
+        description:
+          'Everything you need to go from concept to market and scale sustainably.',
+        gridColumns: 'cols_3',
+        showCardCta: false,
+        capabilityItems: [
+          {
+            title: 'Rapid MVP Development',
+            description:
+              'Validate your idea quickly with a production-ready MVP built for speed, feedback, and investor demos.',
+            icon: 'rocket',
+          },
+          {
+            title: 'Scalable Web & Mobile Apps',
+            description:
+              'Modern React, Next.js, and cross-platform mobile applications engineered to grow with your user base.',
+            icon: 'code',
+          },
+          {
+            title: 'Dedicated Product Teams',
+            description:
+              'Flexible, senior engineering pods that integrate seamlessly with your roadmap and business goals.',
+            icon: 'team',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-benefits',
+        pill: 'WHY CHOOSE US',
+        headingPrefix: 'Built for',
+        headingSerif: 'Startup Speed & Reliability',
+        description:
+          'We combine lean product strategy with production-grade engineering so you can move fast without compromising quality.',
+        items: [
+          {
+            title: 'Faster Time-to-Market',
+            description: 'Launch your MVP in weeks, not months, with iterative sprints and clear milestones.',
+          },
+          {
+            title: 'Cost-Effective Scaling',
+            description: 'Flexible engagement models designed for seed-stage budgets and growing SMEs.',
+          },
+          {
+            title: 'Clean, Maintainable Code',
+            description: 'Modern architecture that your future in-house team can easily extend and scale.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'OUR PROCESS',
+        headingPrefix: 'How We',
+        headingSerif: 'Build Together',
+        description:
+          'A transparent, milestone-driven workflow from discovery to launch and beyond.',
+        steps: [
+          {
+            stepNumber: '01',
+            title: 'Discovery & Scope',
+            description: 'Align on core user flows, MVP priorities, and technical architecture.',
+          },
+          {
+            stepNumber: '02',
+            title: 'UI/UX & Prototyping',
+            description: 'Design intuitive, conversion-focused interfaces and interactive prototypes.',
+          },
+          {
+            stepNumber: '03',
+            title: 'Agile Development',
+            description: 'Ship working features in weekly sprints with continuous QA and demos.',
+          },
+          {
+            stepNumber: '04',
+            title: 'Launch & Scale',
+            description: 'Deploy to production, monitor performance, and iterate based on real user feedback.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-approach-grid',
+        pill: 'OUR APPROACH',
+        headingPrefix: 'What Sets',
+        headingSerif: 'Our Delivery Apart',
+        description:
+          'Practical engineering habits that keep startups and SMEs ahead.',
+        items: [
+          {
+            title: 'Lean Product Mindset',
+            description: 'Focus on features that drive real user adoption and business metrics.',
+          },
+          {
+            title: 'Full-Stack Ownership',
+            description: 'Frontend, backend, cloud, and DevOps handled under one roof.',
+          },
+          {
+            title: 'Transparent Communication',
+            description: 'Direct Slack/Meet access, weekly demos, and clear sprint reporting.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-cta',
+        pill: "Let's Talk",
+        headingPrefix: 'Ready to Launch Your',
+        headingSerif: 'Next Big Idea?',
+        description1:
+          'Tell us about your product vision and timeline. Our team will help you plan a lean, high-impact roadmap.',
+        btn1Label: 'Get a Quote',
+        btn1Href: '#contact-form',
+      },
+    ],
+  },
+];
 export const INITIAL_PRODUCTS: any[] = [];
 export const INITIAL_CASE_STUDIES: any[] = [];
 export const INITIAL_TESTIMONIALS: any[] = [];

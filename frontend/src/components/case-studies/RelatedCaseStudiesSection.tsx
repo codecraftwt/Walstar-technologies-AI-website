@@ -49,7 +49,7 @@ export function RelatedCaseStudiesSection({
     <section className="border-t border-[#e2e8f0] bg-[#f4f7fb] py-12 lg:py-14">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <h2 className="font-['Georgia',serif] text-2xl font-normal text-[#0b1d36] sm:text-3xl">
+          <h2 className="section-heading text-2xl text-[#0b1d36] sm:text-3xl">
             Related case studies
           </h2>
           <Link
@@ -101,7 +101,7 @@ export function RelatedCaseStudiesSection({
                   }`}
                 >
                   <span
-                    className="max-h-[14rem] overflow-hidden text-ellipsis whitespace-nowrap font-['Georgia',serif] text-base text-white/90"
+                    className="max-h-[14rem] overflow-hidden text-ellipsis whitespace-nowrap font-[var(--font-body)] text-base font-medium text-white/90"
                     style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
                   >
                     {item.title}
@@ -118,7 +118,7 @@ export function RelatedCaseStudiesSection({
                     {item.category}
                     {item.industry ? ` · ${item.industry}` : ''}
                   </p>
-                  <h3 className="max-w-[26ch] font-['Georgia',serif] text-xl font-normal leading-snug text-white">
+                  <h3 className="max-w-[26ch] font-[var(--font-body)] text-xl font-medium leading-snug text-white">
                     {item.title}
                   </h3>
                   <span className="mt-1 text-sm font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors group-hover:decoration-white">

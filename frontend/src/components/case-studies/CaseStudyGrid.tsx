@@ -151,7 +151,7 @@ export function CaseStudyGrid({
       return;
     }
     gridTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, [currentPage, activeTab]);
+  }, [currentPage]);
 
   const selectTab = (tab: string) => {
     setActiveTab(tab);

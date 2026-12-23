@@ -1,0 +1,92 @@
+{
+  "kind": "singleType",
+  "collectionName": "popup_form_settings",
+  "info": {
+    "singularName": "popup-form-setting",
+    "pluralName": "popup-form-settings",
+    "displayName": "Popup Form Settings",
+    "description": "Configure headings, button labels, themes, and required fields for consultation and service quote popups"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "consultationTitle": {
+      "type": "string",
+      "default": "Book Your Free Consultation"
+    },
+    "consultationSubtitle": {
+      "type": "string",
+      "default": "Share your details and website goals. Our team will get back to you within 24 hours."
+    },
+    "consultationButtonLabel": {
+      "type": "string",
+      "default": "Get Free Consultation"
+    },
+    "consultationTheme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark"
+    },
+    "consultationWebsiteUrlRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "serviceQuoteTitle": {
+      "type": "string",
+      "default": "Request a Quote"
+    },
+    "serviceQuoteButtonLabel": {
+      "type": "string",
+      "default": "Submit"
+    },
+    "serviceQuoteTheme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "light"
+    },
+    "serviceQuoteAddressRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "serviceQuoteMessageRequired": {
+      "type": "boolean",
+      "default": true
+    },
+    "productQuoteTitle": {
+      "type": "string",
+      "default": "Request a Product Demo"
+    },
+    "productQuoteButtonLabel": {
+      "type": "string",
+      "default": "Request Demo"
+    },
+    "productQuoteTheme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark"
+    },
+    "productQuoteMessageRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "industryConsultationTitle": {
+      "type": "string",
+      "default": "Book Your Free Consultation"
+    },
+    "industryConsultationSubtitle": {
+      "type": "string",
+      "default": "Share your details and industry goals. Our team will get back to you within 24 hours."
+    },
+    "industryConsultationButtonLabel": {
+      "type": "string",
+      "default": "Get Free Consultation"
+    },
+    "industryConsultationTheme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark"
+    }
+  }
+}

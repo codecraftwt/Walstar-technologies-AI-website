@@ -831,8 +831,6 @@ export const DEFAULT_PAGES: PageItem[] = [
         headingSuffix: 'to production',
         note:
           'Attaining the best, yet through a certain measure of time, it comes about with great labor and pain. Indeed, even to the slightest degree.',
-        videoLabel: 'Video Presentation',
-        videoUrl: '#cta',
         hasTopOverlap: true,
         steps: DEFAULT_PROCESS_STEPS,
       },
@@ -1323,7 +1321,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
         heading: 'Ready to make your next move?',
         subheading: 'Walstar Technologies is ready to power your digital growth.',
         buttonLabel: 'Connect With Us ↗',
@@ -1392,7 +1389,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       SHARED_GLOBAL_OFFICES,
       {
         ...SHARED_CTA_BAND,
-        pill: 'CTA',
         heading: 'Ready to make your next move?',
         subheading: 'Walstar Technologies is ready to power your digital growth.',
         buttonLabel: 'Connect With Us ↗',
@@ -1439,7 +1435,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: 'CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
@@ -1709,7 +1704,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
@@ -1942,7 +1936,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
@@ -2177,7 +2170,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
@@ -2409,7 +2401,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',
@@ -2691,7 +2682,6 @@ export const DEFAULT_PAGES: PageItem[] = [
       },
       {
         ...SHARED_CTA_BAND,
-        pill: '● CTA',
         heading: 'For Instant Support, Please Contact Us',
         subheading: 'Have a project in mind?',
         buttonLabel: 'Connect With Us ↗',

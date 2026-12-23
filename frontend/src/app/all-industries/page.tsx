@@ -4,9 +4,13 @@ import { Suspense } from 'react';
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
-import { IndustryGrid } from '@/components/industries/IndustryGrid';
+import {
+  ALL_INDUSTRIES,
+  IndustryGrid,
+  type IndustryGridItem,
+} from '@/components/industries/IndustryGrid';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
-import { getLandingData } from '@/lib/strapi';
+import { getLandingData, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
@@ -34,6 +38,18 @@ const HERO_SECTION: HeroSection = {
 async function AllIndustriesContent() {
   await connection();
   const { data } = await getLandingData();
+  const industryItems: IndustryGridItem[] =
+    data.industries && data.industries.length > 0
+      ? data.industries.map((ind) => ({
+          slug: ind.slug,
+          name: ind.title,
+          description: ind.description || '',
+          href: ind.route || `/${ind.slug}`,
+          imageUrl: getStrapiMediaUrl(ind.featuredImage?.url) || undefined,
+          iconUrl: getStrapiMediaUrl(ind.icon?.url) || undefined,
+        }))
+      : ALL_INDUSTRIES;
+
   return (
     <>
       <WalstarTopbar siteSetting={data.siteSetting} />
@@ -48,7 +64,7 @@ async function AllIndustriesContent() {
         products={data.products}
       />
       <main>
-        <IndustryGrid />
+        <IndustryGrid industries={industryItems} />
       </main>
       <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
     </>

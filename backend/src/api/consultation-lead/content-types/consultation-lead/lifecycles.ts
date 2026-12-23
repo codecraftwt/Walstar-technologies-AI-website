@@ -32,20 +32,40 @@ export default {
       : rawMessage;
     const selectedInterests = interestMatch?.[1]?.trim();
 
+    const submittedAt = new Date().toLocaleString('en-IN', {
+      dateStyle: 'medium',
+      timeStyle: 'short',
+      timeZone: 'Asia/Kolkata',
+    });
+
     const rows: Array<[string, string]> = [
       ['Name', String(lead.name || '-')],
-      ['Company', String(lead.company || '-')],
+      ...(lead.company ? [['Company', String(lead.company)] as [string, string]] : []),
       ['Email', lead.email],
       ['Phone', String(lead.phone || '-')],
-      ['Project Budget', String(lead.projectBudget || '-')],
-      ['Service Interest', String(lead.serviceInterest || '-')],
+      ...(lead.websiteUrl ? [['Website URL', String(lead.websiteUrl)] as [string, string]] : []),
+      ...(lead.websiteType ? [['Website Type', String(lead.websiteType)] as [string, string]] : []),
+      ...(lead.serviceInterest ? [['Service Interest', String(lead.serviceInterest)] as [string, string]] : []),
+      ...(lead.projectBudget ? [['Project Budget', String(lead.projectBudget)] as [string, string]] : []),
       ...(selectedInterests ? [['Selected Interests', selectedInterests] as [string, string]] : []),
       ['Source', String(lead.source || '-')],
-      ['Project Details', cleanMessage || '-'],
+      ['Submitted At', `${submittedAt} IST`],
+      ...(cleanMessage ? [['Project Details', cleanMessage] as [string, string]] : []),
     ];
 
+    const src = String(lead.source || '');
+    const inquiryTitle = src.startsWith('migration-')
+      ? 'Migration Enquiry'
+      : src.startsWith('service-')
+      ? 'Services Enquiry'
+      : src.startsWith('product-')
+      ? 'Product Enquiry'
+      : src.startsWith('industry-')
+      ? 'Industry Enquiry'
+      : 'Consultation Inquiry';
+
     const text = [
-      'New Consultation Inquiry',
+      `New ${inquiryTitle}`,
       '------------------------',
       ...rows.map(([k, v]) => `${k}: ${v}`),
     ].join('\n');
@@ -56,7 +76,7 @@ export default {
 <body style="margin:0;padding:24px;background:#f4f7fb;font-family:Arial,Helvetica,sans-serif;color:#1b2432;">
   <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;border:1px solid #e2e8f0;overflow:hidden;">
     <div style="background:#001930;color:#ffffff;padding:18px 24px;">
-      <h2 style="margin:0;font-size:18px;font-weight:600;">New Consultation Inquiry</h2>
+      <h2 style="margin:0;font-size:18px;font-weight:600;">New ${inquiryTitle}</h2>
       <p style="margin:4px 0 0;font-size:13px;color:#cbd5e1;">Submitted via Walstar Technologies website (${escapeHtml(String(lead.source || 'contact-page'))})</p>
     </div>
     <div style="padding:20px 24px;">
@@ -69,6 +89,7 @@ export default {
           )
           .join('')}
       </table>
+      <p style="margin:16px 0 0;font-size:12px;color:#64748b;">Tip: Hit <strong>Reply</strong> to respond directly to ${escapeHtml(String(lead.name || lead.email))}.</p>
     </div>
   </div>
 </body>
@@ -90,7 +111,7 @@ export default {
         from: senderName,
         to,
         replyTo: lead.email,
-        subject: `Consultation Inquiry: ${leadName} (${service})`,
+        subject: `${inquiryTitle}: ${leadName} (${service})`,
         text,
         html,
       });

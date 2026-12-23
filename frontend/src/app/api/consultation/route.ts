@@ -9,6 +9,8 @@ interface ConsultationRequestBody {
   phone?: unknown;
   projectBudget?: unknown;
   serviceInterest?: unknown;
+  websiteUrl?: unknown;
+  websiteType?: unknown;
   source?: unknown;
 }
 
@@ -44,8 +46,25 @@ export async function POST(request: Request) {
   const phone = optionalString(body.phone);
   const projectBudget = optionalString(body.projectBudget);
   const serviceInterest = optionalString(body.serviceInterest);
+  const websiteUrl = optionalString(body.websiteUrl);
+  const websiteType = optionalString(body.websiteType);
   const message = optionalString(body.message);
   const source = optionalString(body.source) || 'footer-consultation';
+
+  if (source === 'navbar-free-consultation') {
+    if (!name || !NAME_PATTERN.test(name)) {
+      return NextResponse.json(
+        { error: 'Please enter a valid full name (letters only, min 2 characters).' },
+        { status: 400 }
+      );
+    }
+    if (!phone || !/^\+?\d[\d\s-]{6,19}$/.test(phone)) {
+      return NextResponse.json(
+        { error: 'Please enter a valid phone number.' },
+        { status: 400 }
+      );
+    }
+  }
 
   if (source.includes('contact')) {
     if (!name || !NAME_PATTERN.test(name)) {
@@ -89,6 +108,8 @@ export async function POST(request: Request) {
       phone,
       projectBudget,
       serviceInterest,
+      websiteUrl,
+      websiteType,
       source,
     },
   };
