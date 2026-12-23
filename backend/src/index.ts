@@ -71,7 +71,7 @@ async function seedSingleTypes(strapi: Core.Strapi): Promise<void> {
   const existingSiteSetting = await siteSettingService.findFirst({});
   if (!existingSiteSetting) {
     await siteSettingService.create({
-      data: INITIAL_SITE_SETTING,
+      data: stripNullDescriptions(INITIAL_SITE_SETTING),
       status: 'published',
     });
   } else {
@@ -474,7 +474,7 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
   });
   if (!existingNavbar && (await navbarDoc.count({})) === 0) {
     await navbarDoc.create({
-      data: INITIAL_NAVBAR as never,
+      data: stripNullDescriptions(INITIAL_NAVBAR) as never,
       status: 'published',
     });
   } else if (existingNavbar) {
@@ -582,7 +582,7 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
   });
   if (!existingFooter && (await footerDoc.count({})) === 0) {
     await footerDoc.create({
-      data: INITIAL_FOOTER as never,
+      data: stripNullDescriptions(INITIAL_FOOTER) as never,
       status: 'published',
     });
   }
