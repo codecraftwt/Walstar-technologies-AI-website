@@ -914,15 +914,33 @@ async function ensureContactMedia(strapi: Core.Strapi): Promise<void> {
 
 async function updateCaseStudyCtaButtons(strapi: Core.Strapi) {
   const knex = strapi.db.connection;
-  const hasTable = await knex.schema.hasTable('components_sections_svc_ctas');
-  if (!hasTable) return;
+  const table = 'components_sections_svc_ctas';
+  if (!(await knex.schema.hasTable(table))) return;
 
-  const updated = await knex('components_sections_svc_ctas')
-    .where('btn1_label', 'like', 'Connect Us%')
-    .orWhere('btn1_href', '#footer-consultation')
+  const labelCol = (await knex.schema.hasColumn(table, 'btn1_label'))
+    ? 'btn1_label'
+    : (await knex.schema.hasColumn(table, 'btn_1_label'))
+      ? 'btn_1_label'
+      : (await knex.schema.hasColumn(table, 'btn1Label'))
+        ? 'btn1Label'
+        : null;
+
+  const hrefCol = (await knex.schema.hasColumn(table, 'btn1_href'))
+    ? 'btn1_href'
+    : (await knex.schema.hasColumn(table, 'btn_1_href'))
+      ? 'btn_1_href'
+      : (await knex.schema.hasColumn(table, 'btn1Href'))
+        ? 'btn1Href'
+        : null;
+
+  if (!labelCol || !hrefCol) return;
+
+  const updated = await knex(table)
+    .where(labelCol, 'like', 'Connect Us%')
+    .orWhere(hrefCol, '#footer-consultation')
     .update({
-      btn1_label: 'Get free consultation',
-      btn1_href: '/contact',
+      [labelCol]: 'Get free consultation',
+      [hrefCol]: '/contact',
     });
 
   if (updated > 0) {
