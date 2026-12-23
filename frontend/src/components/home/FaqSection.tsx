@@ -94,7 +94,7 @@ export function FaqSection({ section }: { section?: FaqSectionData }) {
         </div>
 
         {/* Right - FAQ Accordion */}
-        <div className="flex flex-col lg:max-h-[440px] lg:overflow-y-auto lg:pr-1">
+        <div className="flex flex-col">
           <div className="my-auto flex flex-col gap-3">
             {faqs.map((faq, index) => {
             const isOpen = activeIndex === index;
