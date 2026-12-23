@@ -189,7 +189,7 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
     if (!existing) {
       try {
         await pageDoc.create({
-          data: item as never,
+          data: stripNullDescriptions(item) as never,
           status: 'published',
         });
         if (process.env.FORCE_SEED_SYNC === 'true') {
