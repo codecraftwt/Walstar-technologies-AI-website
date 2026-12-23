@@ -214,23 +214,19 @@ export function WalstarFooter({
   const resolvedCtaBand: CtaBandSection | null = showCtaBand
     ? {
         __component: 'sections.cta-band',
-        pill: trailingCta?.pill || 'CTA',
+        pill: '',
         heading:
           footer?.ctaBandHeading ||
-          trailingCta?.heading ||
           'For Instant Support, Please Contact Us',
         subheading:
           footer?.ctaBandSubheading ||
-          trailingCta?.subheading ||
           'Have a project in mind?',
         buttonLabel:
           footer?.ctaBandButtonLabel ||
-          trailingCta?.buttonLabel ||
           'Connect With Us ↗',
         buttonHref:
           footer?.ctaBandButtonHref ||
-          trailingCta?.buttonHref ||
-          '#footer-consultation',
+          '/contact',
       }
     : null;
 

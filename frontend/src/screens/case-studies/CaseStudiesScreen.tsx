@@ -78,7 +78,15 @@ export function CaseStudiesScreen({
 
       <CaseStudyGrid strapiImages={strapiImages} />
 
-      <LetsTalkSection section={ctaSection} />
+      <LetsTalkSection
+        section={{
+          ...ctaSection,
+          btn1Label: 'Get free consultation',
+          btn1Href: '/contact',
+          btn2Label: undefined,
+          btn2Href: undefined,
+        }}
+      />
 
       <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
     </div>
