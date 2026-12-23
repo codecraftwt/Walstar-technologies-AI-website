@@ -117,7 +117,8 @@ jobs:
             cd /var/www/walstar-technologies-ai-website
 
             # 6. Restart Strapi with seed sync enabled, wait for boot, then reset flag
-            echo "--> Restarting walstar-strapi with FORCE_SEED_SYNC=true..."
+            echo "--> Flushing old Strapi logs and restarting walstar-strapi with FORCE_SEED_SYNC=true..."
+            pm2 flush walstar-strapi || true
             FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
             sleep 30
 
