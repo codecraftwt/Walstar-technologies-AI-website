@@ -386,7 +386,7 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
       filters: { slug: item.slug },
     });
     if (!existing) {
-      await serviceDoc.create({ data: stripNullDescriptions(item) as never, status: 'published' });
+      await safeSeedCreate(strapi, serviceDoc as never, `service:${item.slug}`, item);
     } else {
       const existingRecord = existing as Record<string, unknown>;
     if (!existingRecord.tag || !existingRecord.more) {
@@ -422,7 +422,7 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
   for (const item of INITIAL_PRODUCTS) {
     const existing = existingProductBySlug.get(item.slug) as any;
     if (!existing) {
-      await productDoc.create({ data: stripNullDescriptions(item), status: 'published' });
+      await safeSeedCreate(strapi, productDoc as never, `product:${item.slug}`, item);
     } else if (existing.ctaUrl !== item.ctaUrl || existing.ctaLabel !== item.ctaLabel) {
       await productDoc.update({
         documentId: existing.documentId,
@@ -435,14 +435,14 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
   const caseStudyDoc = strapi.documents('api::case-study.case-study');
   if ((await caseStudyDoc.count({})) === 0) {
     for (const item of INITIAL_CASE_STUDIES) {
-      await caseStudyDoc.create({ data: stripNullDescriptions(item), status: 'published' });
+      await safeSeedCreate(strapi, caseStudyDoc as never, `caseStudy:${item.slug}`, item);
     }
   }
 
   const testimonialDoc = strapi.documents('api::testimonial.testimonial');
   if ((await testimonialDoc.count({})) === 0) {
     for (const item of INITIAL_TESTIMONIALS) {
-      await testimonialDoc.create({ data: stripNullDescriptions(item), status: 'published' });
+      await safeSeedCreate(strapi, testimonialDoc as never, `testimonial:${item.name || 'item'}`, item);
     }
   }
 
@@ -452,7 +452,7 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
       filters: { slug: item.slug },
     });
     if (!existing) {
-      await industryDoc.create({ data: stripNullDescriptions(item) as never, status: 'published' });
+      await safeSeedCreate(strapi, industryDoc as never, `industry:${item.slug}`, item);
     }
   }
 
@@ -462,7 +462,7 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
       filters: { slug: item.slug },
     });
     if (!existing) {
-      await migrationDoc.create({ data: stripNullDescriptions(item) as never, status: 'published' });
+      await safeSeedCreate(strapi, migrationDoc as never, `migration:${item.slug}`, item);
     }
   }
 
@@ -945,6 +945,24 @@ function stripNullDescriptions<T>(value: T): T {
     return out as T;
   }
   return value;
+}
+
+async function safeSeedCreate(
+  strapi: Core.Strapi,
+  doc: { create: (args: { data: never; status: 'published' }) => Promise<unknown> },
+  label: string,
+  data: unknown
+) {
+  try {
+    await doc.create({
+      data: stripNullDescriptions(data) as never,
+      status: 'published',
+    });
+  } catch (err) {
+    strapi.log.warn(
+      `[SEED SYNC] Skipped ${label}: ${err instanceof Error ? err.message : String(err)}`
+    );
+  }
 }
 
 export default {
