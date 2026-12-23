@@ -1,11 +1,16 @@
 import type { ReactNode } from 'react';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 
 export interface MigrationComparisonCard {
   id?: string | number;
   problemIcon?: string | ReactNode;
+  problemImage?: { url?: string | null } | string | null;
+  problemImageUrl?: string | null;
   problemTitle: ReactNode;
   problemDescription: ReactNode;
   solutionIcon?: string | ReactNode;
+  solutionImage?: { url?: string | null } | string | null;
+  solutionImageUrl?: string | null;
   solutionTitle: ReactNode;
   solutionDescription: ReactNode;
 }
@@ -83,12 +88,34 @@ export function MigrationComparison({
               key={card.id ?? idx}
             >
               <div className="p-5 px-8 md:p-8 md:px-12">
-                {renderComparisonIcon(card.problemIcon)}
+                {(() => {
+                  const rawUrl =
+                    typeof card.problemImage === 'string'
+                      ? card.problemImage
+                      : card.problemImage?.url ?? card.problemImageUrl;
+                  const resolved = getStrapiMediaUrl(rawUrl);
+                  return resolved ? (
+                    <img src={resolved} alt="" className="h-8 w-8 object-contain" />
+                  ) : (
+                    renderComparisonIcon(card.problemIcon)
+                  );
+                })()}
                 <h3 className="mt-4 mb-3 text-lg font-medium">{card.problemTitle}</h3>
                 <p className="text-sm leading-relaxed text-[#666]">{card.problemDescription}</p>
               </div>
               <div className="bg-[#001930] p-5 px-8 text-white md:p-8 md:px-12 ">
-                {renderComparisonIcon(card.solutionIcon)}
+                {(() => {
+                  const rawUrl =
+                    typeof card.solutionImage === 'string'
+                      ? card.solutionImage
+                      : card.solutionImage?.url ?? card.solutionImageUrl;
+                  const resolved = getStrapiMediaUrl(rawUrl);
+                  return resolved ? (
+                    <img src={resolved} alt="" className="h-8 w-8 object-contain" />
+                  ) : (
+                    renderComparisonIcon(card.solutionIcon)
+                  );
+                })()}
                 <h3 className="mt-4 mb-3 text-lg font-medium">{card.solutionTitle}</h3>
                 <p className="text-sm leading-relaxed text-white">{card.solutionDescription}</p>
               </div>

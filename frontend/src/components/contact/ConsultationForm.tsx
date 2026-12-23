@@ -35,14 +35,34 @@ function readStoredInterests(): string[] {
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_REGEX = /^[A-Za-z\s.'-]{2,80}$/;
 
-function isValidPhone(value: string): boolean {
-  return /^\d{10}$/.test(value.trim());
+const COUNTRY_PHONE_CODES = [
+  { code: '+91', label: '🇮🇳 +91', min: 10, max: 10 },
+  { code: '+1', label: '🇺🇸 +1', min: 10, max: 10 },
+  { code: '+44', label: '🇬🇧 +44', min: 10, max: 11 },
+  { code: '+61', label: '🇦🇺 +61', min: 9, max: 9 },
+  { code: '+971', label: '🇦🇪 +971', min: 9, max: 9 },
+  { code: '+49', label: '🇩🇪 +49', min: 10, max: 11 },
+  { code: '+33', label: '🇫🇷 +33', min: 9, max: 9 },
+  { code: '+65', label: '🇸🇬 +65', min: 8, max: 8 },
+  { code: '+81', label: '🇯🇵 +81', min: 10, max: 10 },
+  { code: '+', label: '🌐 Other', min: 7, max: 20 },
+] as const;
+
+function getPhoneRule(countryCode: string) {
+  return COUNTRY_PHONE_CODES.find((c) => c.code === countryCode) ?? COUNTRY_PHONE_CODES[COUNTRY_PHONE_CODES.length - 1];
+}
+
+function isValidPhone(value: string, countryCode = '+91'): boolean {
+  const digits = value.trim();
+  const rule = getPhoneRule(countryCode);
+  return new RegExp(`^\\d{${rule.min},${rule.max}}$`).test(digits);
 }
 
 function validateField(
   field: string,
   value: string,
   variant: 'footer' | 'card' | 'contact',
+  countryCode = '+91',
 ): string | undefined {
   const trimmed = String(value).trim();
 
@@ -141,6 +161,7 @@ export function ConsultationForm({
   const [company, setCompany] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [countryCode, setCountryCode] = useState('+91');
   const [budget, setBudget] = useState('');
   const [service, setService] = useState('');
   const [message, setMessage] = useState('');
@@ -222,7 +243,10 @@ export function ConsultationForm({
             variant === 'card' || variant === 'contact'
               ? company.trim() || undefined
               : undefined,
-          phone: variant === 'contact' ? phone.trim() || undefined : undefined,
+          phone:
+            variant === 'contact' && phone.trim()
+              ? `${countryCode === '+' ? '+' : `${countryCode} `}${phone.trim()}`
+              : undefined,
           projectBudget:
             variant === 'contact' ? budget.trim() || undefined : undefined,
           serviceInterest:
@@ -354,27 +378,46 @@ export function ConsultationForm({
               ) : null}
             </div>
             <div className="flex flex-col">
-              <label className="contact-field contact-field--pill">
-                <span className="sr-only">Phone</span>
+              <div className="contact-field contact-field--pill !flex !items-center !gap-2 !rounded-full !border !border-slate-300 !bg-white !px-4 !py-0">
+                <span className="sr-only">Country Code and Phone</span>
+                <select
+                  value={countryCode}
+                  onChange={(event) => {
+                    const nextCode = event.target.value;
+                    setCountryCode(nextCode);
+                    if (phone.trim()) {
+                      setSingleFieldError('phone', validateField('phone', phone, variant, nextCode));
+                    }
+                  }}
+                  aria-label="Country code"
+                  className="shrink-0 bg-transparent text-[0.875rem] font-medium text-[var(--color-navy)] outline-none cursor-pointer pr-1 border-r border-slate-200"
+                >
+                  {COUNTRY_PHONE_CODES.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.label}
+                    </option>
+                  ))}
+                </select>
                 <input
                   type="tel"
                   value={phone}
                   onChange={(event) => {
-                    setPhone(event.target.value.replace(/\D/g, '').slice(0, 10));
+                    setPhone(event.target.value.replace(/\D/g, '').slice(0, 20));
                     if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
                   }}
                   onBlur={() => {
-                    const error = validateField('phone', phone, variant);
+                    const error = validateField('phone', phone, variant, countryCode);
                     setSingleFieldError('phone', error);
                   }}
                   inputMode="numeric"
-                  maxLength={10}
+                  maxLength={20}
                   placeholder="PHONE *"
                   aria-label="Phone"
                   aria-invalid={Boolean(fieldErrors.phone)}
                   required
+                  className="min-w-0 flex-1 !border-0 !bg-transparent !px-0 !shadow-none !outline-none"
                 />
-              </label>
+              </div>
               {fieldErrors.phone ? (
                 <span className="mt-1 px-2 text-[11px] text-red-600 font-medium">
                   {fieldErrors.phone}
@@ -451,6 +494,16 @@ export function ConsultationForm({
               </span>
             ) : null}
           </div>
+          {feedback ? (
+            <p
+              aria-live="polite"
+              className={`mt-2 text-xs font-medium ${
+                status === 'success' ? 'text-emerald-700' : 'text-red-600'
+              }`}
+            >
+              {feedback}
+            </p>
+          ) : null}
           <div className="contact-form-actions">
             <WalstarButton
               type="submit"
@@ -462,16 +515,6 @@ export function ConsultationForm({
             </WalstarButton>
           </div>
         </form>
-        {feedback ? (
-          <p
-            aria-live="polite"
-            className={`mt-3 text-xs font-medium ${
-              status === 'success' ? 'text-emerald-700' : 'text-amber-700'
-            }`}
-          >
-            {feedback}
-          </p>
-        ) : null}
       </div>
     );
   }

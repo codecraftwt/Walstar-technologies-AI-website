@@ -306,9 +306,9 @@ export const REALISTIC_LOCATIONS: Record<string, OfficeGeoConfig> = {
     themeColor: '#1a2a8a',
     dotX: 760.0,
     dotY: 377.5,
-    cardX: 768,
+    cardX: 580,
     cardY: 236,
-    pointerType: 'turn-right',
+    pointerType: 'turn-left',
   },
   sydney: {
     lat: -33.8688,
@@ -1866,6 +1866,10 @@ export function GlobalOfficesWorldMap({ section }: { section: GlobalOfficesSecti
                 onMouseLeave={() => {
                   if (isCompactViewport) return;
                   setActiveOfficeId(null);
+                }}
+                onClick={(e) => {
+                  if ((e.target as HTMLElement).closest('a, button')) return;
+                  window.open(mapHref, '_blank', 'noopener,noreferrer');
                 }}
                 style={{ cursor: 'pointer', transition: 'all 0.25s ease' }}
               >

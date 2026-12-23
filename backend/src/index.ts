@@ -288,6 +288,7 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
       const partialIndustryComponents = new Set([
         'sections.industry-packages',
         'sections.industry-portfolio',
+        'sections.svc-cta',
       ]);
       const isPartialIndustrySeed =
         Array.isArray(item.sections) &&
@@ -302,7 +303,19 @@ async function seedPages(strapi: Core.Strapi): Promise<void> {
               const comp = seedSec?.__component;
               const existingIdx = merged.findIndex((sec) => sec?.__component === comp);
               let nextSec = seedSec;
-              if (comp === 'sections.industry-portfolio' && existingIdx >= 0) {
+              if (comp === 'sections.svc-cta' && existingIdx >= 0) {
+                const existingCta = merged[existingIdx] || {};
+                const imgId =
+                  existingCta.image && typeof existingCta.image === 'object'
+                    ? (existingCta.image as Record<string, unknown>).id
+                    : existingCta.image;
+                nextSec = {
+                  ...existingCta,
+                  btn1Label: seedSec.btn1Label ?? existingCta.btn1Label,
+                  btn1Href: seedSec.btn1Href ?? existingCta.btn1Href,
+                  ...(imgId ? { image: imgId } : {}),
+                };
+              } else if (comp === 'sections.industry-portfolio' && existingIdx >= 0) {
                 const existingItems = Array.isArray(merged[existingIdx]?.items)
                   ? merged[existingIdx].items
                   : [];

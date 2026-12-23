@@ -2553,6 +2553,138 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         ]
       }
     ]
+  },
+  {
+    "title": "doctors-and-hospitals-websites",
+    "slug": "doctors-and-hospitals-websites",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "shopify-websites-for-fashion-and-clothing-brands",
+    "slug": "shopify-websites-for-fashion-and-clothing-brands",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "ecommerce-retail",
+    "slug": "ecommerce-retail",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "logistic-and-transportation",
+    "slug": "logistic-and-transportation",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "education-web-solution",
+    "slug": "education-web-solution",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "real-estate",
+    "slug": "real-estate",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "hospitality-and-travel-web-solution",
+    "slug": "hospitality-and-travel-web-solution",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "saas-technology",
+    "slug": "saas-technology",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "manufacturing-industry",
+    "slug": "manufacturing-industry",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "finance-business-services",
+    "slug": "finance-business-services",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "legal-web-solutions",
+    "slug": "legal-web-solutions",
+    "pageType": "service",
+    "sections": [
+      {
+        "__component": "sections.svc-cta",
+        "btn1Label": "Book a Free Consultation",
+        "btn1Href": "/contact"
+      }
+    ]
   }
 ];
 

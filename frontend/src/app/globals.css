@@ -16,6 +16,12 @@ body {
   font-family: var(--font-body);
 }
 
+input,
+textarea,
+select {
+  text-transform: none !important;
+}
+
 /* Global Section Typography & Pill */
 .section-pill {
   letter-spacing: 0.08em !important;
@@ -37,7 +43,8 @@ body {
   display: inline-flex !important;
   transform: rotate(0deg) !important;
   box-shadow: rgba(20, 21, 74, 0.04) 0px 2px 8px !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
+  text-align: center !important;
   background: rgb(255, 255, 255) !important;
   border-width: 1px !important;
   border-style: solid !important;

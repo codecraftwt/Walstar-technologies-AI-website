@@ -36,10 +36,6 @@
       "enum": ["cols_4", "cols_3"],
       "default": "cols_4"
     },
-    "showCardCta": {
-      "type": "boolean",
-      "default": true
-    },
     "showOverlapBanner": {
       "type": "boolean",
       "default": true

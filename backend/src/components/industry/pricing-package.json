@@ -11,7 +11,6 @@
     "unit": { "type": "string" },
     "sub": { "type": "string" },
     "popular": { "type": "boolean", "default": false },
-    "cta": { "type": "string" },
     "features": {
       "type": "component",
       "repeatable": true,

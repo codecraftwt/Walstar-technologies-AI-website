@@ -18,7 +18,6 @@
       "enum": ["cols_4", "cols_3", "cols_2"],
       "default": "cols_4"
     },
-    "showCardCta": { "type": "boolean", "default": false },
     "capabilityItems": {
       "type": "component",
       "repeatable": true,

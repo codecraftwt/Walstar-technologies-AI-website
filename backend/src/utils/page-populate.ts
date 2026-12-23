@@ -267,7 +267,11 @@ export const PAGE_POPULATE = {
         populate: ['image', 'items'],
       },
       'sections.migration-comparison': {
-        populate: ['cards'],
+        populate: {
+          cards: {
+            populate: ['problemImage', 'solutionImage'],
+          },
+        },
       },
       'sections.migration-results': {
         populate: ['metrics', 'highlights'],

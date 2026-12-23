@@ -373,6 +373,24 @@ async function SquarespaceToWordpressContent() {
   const faqFromStrapi = sections.find(
     (s): s is FaqSectionData => s.__component === 'sections.faq-section'
   );
+  const partnerStripFromStrapi = sections.find(
+    (s): s is PartnerStripSection => s.__component === 'sections.partner-strip'
+  );
+  const introFromStrapi = (sections as Array<Record<string, any>>).find(
+    (s) => s.__component === 'sections.migration-intro'
+  );
+  const comparisonFromStrapi = (sections as Array<Record<string, any>>).find(
+    (s) => s.__component === 'sections.migration-comparison'
+  );
+  const resultsFromStrapi = (sections as Array<Record<string, any>>).find(
+    (s) => s.__component === 'sections.migration-results'
+  );
+  const comparisonTableFromStrapi = (sections as Array<Record<string, any>>).find(
+    (s) => s.__component === 'sections.comparison-table'
+  );
+  const statsFromStrapi = (sections as Array<Record<string, any>>).find(
+    (s) => s.__component === 'sections.migration-stats'
+  );
 
   return (
     <>
@@ -389,7 +407,7 @@ async function SquarespaceToWordpressContent() {
       />
       <main>
         <MigrationIntro
-          badgeText="Migrate from Squarespace to WordPress Without Losing SEO or Data"
+          badgeText={introFromStrapi?.badgeText || "Migrate from Squarespace to WordPress Without Losing SEO or Data"}
           title={
             <>
               Upgrade <em>Squarespace Website to WordPress</em> for Better Performance and Security
@@ -405,7 +423,7 @@ async function SquarespaceToWordpressContent() {
           }
         />
 
-        <MigrationPartnerStrip section={PARTNER_STRIP_SECTION} />
+        <MigrationPartnerStrip section={partnerStripFromStrapi ?? PARTNER_STRIP_SECTION} />
 
         <MigrationAudit
           imageSrc={getStrapiMediaUrl(auditFromStrapi?.image?.url) ?? undefined}

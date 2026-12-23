@@ -749,32 +749,6 @@ export function CapabilitiesBlock({
                       ? card.description.replace(/\s+/g, ' ').trim()
                       : card.description}
                   </p>
-                  {showCardCta && cardCtaLabel && card.ctaStyle !== 'none' ? (
-                    <div
-                      className={`mt-auto flex w-full pt-4 ${ctaAlign} ${
-                        card.isWide ? 'border-t border-[#0B1D36]/15 pt-[clamp(16px,1.2vw,20px)]' : ''
-                      }`}
-                    >
-                      {card.ctaStyle === 'button' ? (
-                        <WalstarButton
-                          variant="orange"
-                          href={card.href}
-                          className="!min-w-0 !px-5 !py-2.5 !text-[13px]"
-                          arrowWidth={15}
-                          arrowHeight={18}
-                        >
-                          {cardCtaLabel}
-                        </WalstarButton>
-                      ) : (
-                        <Link
-                          className="inline-flex items-center gap-1.5 font-[Poppins,system-ui,sans-serif] text-[15px] font-medium leading-[15px] text-[#0b6ad8] transition-colors hover:text-[#005bb5]"
-                          href={card.href}
-                        >
-                          {cardCtaLabel} <WwdArrowIcon />
-                        </Link>
-                      )}
-                    </div>
-                  ) : null}
                 </article>
               );
             })}

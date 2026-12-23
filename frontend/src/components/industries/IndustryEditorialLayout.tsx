@@ -31,7 +31,9 @@ export interface IndustryScreenContent {
     headlineSuffix: string;
     description: string;
     primaryCtaLabel: string;
+    primaryCtaHref?: string;
     secondaryCtaLabel: string;
+    secondaryCtaHref?: string;
     backgroundImageUrl: string;
     backgroundImageAlt: string;
   };
@@ -496,8 +498,20 @@ export function mergeIndustryContentFromStrapi(
       }
     : base.collage;
 
+  const hero = find('sections.hero');
   return {
     ...base,
+    hero: {
+      ...base.hero,
+      primaryCtaHref:
+        typeof hero?.primaryCtaHref === 'string' && hero.primaryCtaHref.trim()
+          ? hero.primaryCtaHref.trim()
+          : base.hero.primaryCtaHref || '#contact',
+      secondaryCtaHref:
+        typeof hero?.secondaryCtaHref === 'string' && hero.secondaryCtaHref.trim()
+          ? hero.secondaryCtaHref.trim()
+          : base.hero.secondaryCtaHref || '#work',
+    },
     heroPoints,
     showcase,
     collage,
@@ -713,9 +727,9 @@ export function IndustryEditorialLayout({
                 headlineSuffix: content.hero.headlineSuffix,
                 description: content.hero.description,
                 primaryCtaLabel: content.hero.primaryCtaLabel,
-                primaryCtaHref: '#contact',
+                primaryCtaHref: content.hero.primaryCtaHref || '#contact',
                 secondaryCtaLabel: content.hero.secondaryCtaLabel,
-                secondaryCtaHref: '#work',
+                secondaryCtaHref: content.hero.secondaryCtaHref || '#work',
                 backgroundImage: {
                   id: 0,
                   url: content.hero.backgroundImageUrl,
@@ -1412,17 +1426,6 @@ export function IndustryEditorialLayout({
                       ))}
                     </ul>
                   </div>
-
-                  <WalstarButton
-                    variant={p.popular ? 'orange' : 'outline-blue'}
-                    href="#contact"
-                    className={cx(
-                      'mt-9 w-full justify-center',
-                      !p.popular && '!border-[var(--color-navy)]/20 !text-[var(--color-navy)]'
-                    )}
-                  >
-                    {p.cta}
-                  </WalstarButton>
                 </article>
               ))}
             </div>
@@ -1560,13 +1563,6 @@ export function IndustryEditorialLayout({
                     href={(content.cta as { primaryHref?: string }).primaryHref || 'mailto:sales@walstartechnologies.com'}
                   >
                     {content.cta.primaryLabel}
-                  </WalstarButton>
-                  <WalstarButton
-                    variant="ghost"
-                    href={(content.cta as { secondaryHref?: string }).secondaryHref || '#plans'}
-                    className="!border-white/25 !bg-white/[0.05] !text-white hover:!border-white/50 hover:!bg-white/10"
-                  >
-                    {content.cta.secondaryLabel}
                   </WalstarButton>
                 </div>
               </div>
