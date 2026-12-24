@@ -1,6 +1,10 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { OverlappingCtaBanner } from '@/components/common/OverlappingCtaBanner';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import {
   cleanPill,
   renderHeadingParts,
@@ -21,6 +25,7 @@ export function CaseStudiesBlock({
   section: CaseStudiesSection;
   fallbackCaseStudies: LandingPayload['caseStudies'];
 }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const rawCaseStudies =
     section.showAllCaseStudies === false && section.caseStudies?.length
       ? section.caseStudies
@@ -204,6 +209,13 @@ export function CaseStudiesBlock({
       }
       ctaLabel={section.ctaBannerLabel || 'Discuss Your Project'}
       ctaHref={section.ctaBannerHref || '/contact'}
+      onCtaClick={() => setQuoteOpen(true)}
+    />
+    <ServiceQuotePopupModal
+      isOpen={quoteOpen}
+      onClose={() => setQuoteOpen(false)}
+      source="homepage"
+      defaultService=""
     />
     </div>
   );

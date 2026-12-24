@@ -2831,110 +2831,309 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "btn1Href": "/contact"
       }
     ]
-  }
-];
-
-export const INITIAL_NAVBAR = {
-  name: 'Primary Navbar',
-  slug: 'main',
-  isDefault: true,
-  logoHref: '/',
-  items: [
-    {
-      label: 'Home',
-      route: '/',
-      hasDropdown: false,
-      isHighlighted: false,
-      openInNewTab: false,
-      subItems: [],
+  },
+  {
+    "title": "Agency Partners",
+    "slug": "agency-partners",
+    "pageType": "service",
+    "order": 35,
+    "seo": {
+      "metaTitle": "Agency Partners | Walstar Technologies",
+      "metaDescription": "Walstar Technologies becomes your AI-powered white-label execution layer helping you deliver faster, smarter, and at scale without hiring."
     },
-    {
-      label: 'Services',
-      route: '/services',
-      hasDropdown: true,
-      isHighlighted: false,
-      openInNewTab: false,
-      subItems: [],
+    "sections": [
+      {
+        "__component": "sections.agency-partners",
+        "heroPill": "Agency Partners",
+        "heroHeadlinePrefix": "Build capacity. Deliver intelligence.",
+        "heroHeadlineSerif": "Scale without limits.",
+        "heroSubtitle": "Modern agencies don't just need execution. They need speed, flexibility, and intelligent delivery.",
+        "heroDescription": "Walstar Technologies becomes your AI-powered execution layer helping you deliver faster, smarter, and at scale—without hiring.",
+        "heroPrimaryCtaLabel": "Start Partnership",
+        "heroSecondaryCtaLabel": "Book Strategy Call",
+        "heroSecondaryCtaHref": "/contact",
+        "orbitPill": "Who Can Benefit From Walstar Technologies?",
+        "orbitHeadingPrefix": "Why Smart Agencies ",
+        "orbitHeadingSerif": "Choose Walstar",
+        "centerStarImageUrl": "https://strapicrm.walstartechnologies.com/uploads/star_c0a2891fe0.gif",
+        "orbitReasons": [
+          {
+            "title": "Instant Execution Power",
+            "description": "Start projects faster. Deliver without delays.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_2.png"
+          },
+          {
+            "title": "100% White-Label",
+            "description": "Fully white-label. Your brand owns everything.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_3.png"
+          },
+          {
+            "title": "Scale Without Hiring",
+            "description": "Expand capacity instantly—no overhead, no risk.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_4.png"
+          },
+          {
+            "title": "Seamless Team Integration",
+            "description": "We plug into your workflow like your internal team.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_5.png"
+          },
+          {
+            "title": "AI-Driven Delivery",
+            "description": "From automation to optimization, we use AI to reduce time, improve output, and increase efficiency.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_6.png"
+          }
+        ],
+        "capabilitiesPill": "Core Capabilities",
+        "capabilitiesHeadingPrefix": "What We Deliver ",
+        "capabilitiesHeadingSerif": "Under Your Brand",
+        "capabilities": [
+          {
+            "title": "Web & Product Development",
+            "description": "High-performance websites, SaaS platforms, and scalable apps.",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_10.png"
+          },
+          {
+            "title": "AI & Automation Systems",
+            "description": "Chatbots, WhatsApp automation, and intelligent workflows.",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_9.png"
+          },
+          {
+            "title": "UI/UX & Conversion Design",
+            "description": "Modern, user-first interfaces that drive engagement.",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_8.png"
+          },
+          {
+            "title": "Growth & Performance",
+            "description": "SEO, speed optimization, analytics, and CRO strategies.",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_7.png"
+          }
+        ],
+        "processPill": "The Process",
+        "processSteps": [
+          {
+            "num": "01",
+            "title": "Share The Opportunity",
+            "description": "Send us your scope, goals, and timeline.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_12-1.png"
+          },
+          {
+            "num": "02",
+            "title": "We Execute With Intelligence",
+            "description": "AI-assisted workflows + expert team = faster delivery.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_13-1.png"
+          },
+          {
+            "num": "03",
+            "title": "You Win The Client",
+            "description": "Deliver confidently, impress clients, and scale revenue.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_14-1.png"
+          }
+        ],
+        "benefitsImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_15-1.png",
+        "benefitsTickIconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_16-1.png",
+        "benefits": [
+          { "title": "Take on bigger projects without hesitation" },
+          { "title": "Deliver faster with consistent quality" },
+          { "title": "Increase profit margins without scaling your team" },
+          { "title": "Focus on closing deals, not managing execution" }
+        ],
+        "modelsPill": "Flexible Models",
+        "modelsHeading": "Flexible Engagement Models",
+        "engagementModels": [
+          {
+            "title": "Project-Based",
+            "description": "Fixed scope. Clear timelines. Reliable delivery.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/cropped_circle_image-2.png",
+            "featured": false
+          },
+          {
+            "title": "On-Demand Execution",
+            "description": "Extra bandwidth when you need it most.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/cropped_circle_image-3.png",
+            "featured": true
+          },
+          {
+            "title": "Dedicated Partnership",
+            "description": "Ongoing support with priority access and consistent output.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/cropped_circle_image-4.png",
+            "featured": false
+          }
+        ],
+        "socialProofPill": "Social Proof",
+        "socialProofHeadingPrefix": "Trusted Execution. ",
+        "socialProofHeadingSerif": "Proven Reliability.",
+        "socialProofDescription": "Agencies partner with Walstar because we deliver when it matters most.",
+        "socialProofIconUrl": "https://strapicrm.walstartechnologies.com/uploads/half_star_6f4f9fd8fe.png",
+        "socialProofItems": [
+          { "num": "01", "title": "Consistent Delivery Across Industries" },
+          { "num": "02", "title": "Experience With Global Clients" },
+          { "num": "03", "title": "Built For Long-Term Partnerships" }
+        ],
+        "trustPill": "Trust & Quality",
+        "trustHeadingPrefix": "Built On Trust. ",
+        "trustHeadingSerif": "Backed By Execution.",
+        "trustPillars": [
+          {
+            "num": "01",
+            "title": "Confidential By Default",
+            "description": "Your clients, your brand—always protected.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/cropped_circle_image-5.png"
+          },
+          {
+            "num": "02",
+            "title": "Quality Without Compromise",
+            "description": "Every delivery meets high performance and design standards.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/cropped_circle_image-7.png"
+          },
+          {
+            "num": "03",
+            "title": "Clear, Fast Communication",
+            "description": "No gaps. No delays. Just smooth execution.",
+            "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/cropped_circle_image-6.png"
+          }
+        ],
+        "ctaIntroHeadingPrefix": "More Than A Vendor, ",
+        "ctaIntroHeadingSerif": "Your Execution Engine",
+        "ctaIntroTagline": "We Don't Just Support Your Agency.",
+        "ctaIntroDescription": "We Become Your Behind-The-Scenes Growth Infrastructure Aligned, Responsive, And Built To Scale With You.",
+        "ctaHeading": "Ready To Scale Without Limits?",
+        "ctaDescription": "More deals. Faster delivery. Higher margins. Powered by AI. Delivered by experts.",
+        "ctaPrimaryLabel": "Start Your Partnership",
+        "ctaSecondaryLabel": "Talk To Our Team",
+        "ctaSecondaryHref": "/contact"
+      }
+    ]
+  },
+  {
+    "title": "Shopify Partner",
+    "slug": "shopify-partner",
+    "pageType": "service",
+    "order": 36,
+    "seo": {
+      "metaTitle": "Shopify Partner | Walstar Technologies",
+      "metaDescription": "Build and scale high-converting Shopify stores with Walstar Technologies—custom store development, redesigns, migrations, and ongoing optimization."
     },
-    {
-      label: 'Products',
-      route: '/products',
-      hasDropdown: true,
-      isHighlighted: false,
-      openInNewTab: false,
-      subItems: [],
-    },
-    {
-      label: 'Industries',
-      route: '/all-industries',
-      hasDropdown: true,
-      isHighlighted: false,
-      openInNewTab: false,
-      subItems: [
-        { label: 'Healthcare & Medical', description: 'Doctors, clinics & hospitals', route: '/doctors-and-hospitals-websites', openInNewTab: false },
-        { label: 'eCommerce & Retail', description: 'Online stores & retail brands', route: '/ecommerce-retail', openInNewTab: false },
-        { label: 'Hospitality & Travel', description: 'Hotels, resorts & tour operators', route: '/hospitality-and-travel-web-solution', openInNewTab: false },
-        { label: 'Fashion & Apparel', description: 'Lookbooks & D2C storefronts', route: '/shopify-websites-for-fashion-and-clothing-brands', openInNewTab: false },
-        { label: 'Logistics & Transportation', description: 'Fleet, freight & supply chain', route: '/logistic-and-transportation', openInNewTab: false },
-        { label: 'Education & E-Learning', description: 'Schools, EdTech & courses', route: '/education-web-solution', openInNewTab: false },
-        { label: 'Real Estate & Property', description: 'Developers, brokers & listings', route: '/real-estate', openInNewTab: false },
-        { label: 'SaaS & Technology', description: 'Software & AI products', route: '/saas-technology', openInNewTab: false },
-        { label: 'Manufacturing & Industrial', description: 'B2B catalogs & RFQ portals', route: '/manufacturing-industry', openInNewTab: false },
-        { label: 'Finance & Business Services', description: 'Advisory, accounting & FinTech', route: '/finance-business-services', openInNewTab: false },
-        { label: 'Legal Services', description: 'Law firms & attorneys', route: '/legal-web-solutions', openInNewTab: false },
+    "sections": [
+      {
+            "__component": "sections.shopify-partner",
+            "heroBadge": "Official Shopify Partner",
+            "heroHeadlinePrefix": "Build & Scale High-Converting ",
+            "heroHeadlineSerif": "Shopify Stores",
+            "heroDescription": "Custom Shopify store development, redesigns, app integrations, and conversion optimization tailored to your brand.",
+            "heroPrimaryCtaLabel": "Get Free Shopify Audit",
+            "heroSecondaryCtaLabel": "Explore Services",
+            "services": [
+                  {
+                        "title": "Custom Shopify Store Development",
+                        "description": "Custom designed Shopify stores built around your brand, products, and business requirements."
+                  },
+                  {
+                        "title": "Shopify Store Redesign",
+                        "description": "Upgrade your existing store with modern UI/UX, improved navigation, and faster load times."
+                  },
+                  {
+                        "title": "Shopify Theme Customization",
+                        "description": "Tailor-made Liquid themes, custom sections, and responsive layouts for every device."
+                  },
+                  {
+                        "title": "Shopify Migration",
+                        "description": "Migrate from WooCommerce, Magento, BigCommerce, or Wix with zero data or SEO loss."
+                  },
+                  {
+                        "title": "Shopify Apps & Integrations",
+                        "description": "Custom payment gateways, shipping, inventory, ERP, and third-party app integrations."
+                  }
+            ],
+            "whyChooseItems": [
+                  {
+                        "title": "Experienced Development Team",
+                        "description": "Dedicated developers, designers and project managers."
+                  },
+                  {
+                        "title": "Custom Store Experiences",
+                        "description": "No generic designs. Development aligned with your brand."
+                  },
+                  {
+                        "title": "Mobile-First Development",
+                        "description": "Responsive storefronts optimized for mobile shoppers."
+                  },
+                  {
+                        "title": "Business Integrations",
+                        "description": "Connect Shopify with your existing business systems."
+                  },
+                  {
+                        "title": "Reliable Development",
+                        "description": "Testing, deployment and technical support."
+                  },
+                  {
+                        "title": "Ongoing Support",
+                        "description": "Assistance beyond the initial store launch."
+                  }
+            ],
+            "processSteps": [
+                  {
+                        "num": "01",
+                        "title": "Discover",
+                        "description": "Understand your goals & requirements"
+                  },
+                  {
+                        "num": "02",
+                        "title": "Design",
+                        "description": "Create a custom conversion-ready UI"
+                  },
+                  {
+                        "num": "03",
+                        "title": "Develop",
+                        "description": "Build, integrate & test your store"
+                  },
+                  {
+                        "num": "04",
+                        "title": "Launch & Support",
+                        "description": "Go live smoothly with ongoing support"
+                  }
+            ],
+            "successStories": [
+            {
+                  "num": "Fashion & Apparel",
+                  "title": "Ashley Hills",
+                  "description": "Modern D2C fashion storefront built for high-converting mobile shopping.",
+                  "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/Ashley-hills.jpg"
+            },
+            {
+                  "num": "Home & Lifestyle",
+                  "title": "Devon Wick",
+                  "description": "Custom bundle builder and subscription-ready Shopify experience.",
+                  "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/Devon-wick.jpg"
+            },
+            {
+                  "num": "Cosmetics & Beauty",
+                  "title": "NAMA",
+                  "description": "Clean beauty eCommerce store with localized multi-currency checkout.",
+                  "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/NAMA-Shopify.jpg"
+            }
       ],
-    },
-    {
-      label: 'Case Studies',
-      route: 'case-studies',
-      hasDropdown: false,
-      isHighlighted: false,
-      openInNewTab: false,
-      subItems: [],
-    },
-    {
-      label: 'About Us',
-      route: '/about-us',
-      hasDropdown: false,
-      isHighlighted: false,
-      openInNewTab: false,
-      subItems: [],
-    },
-    {
-      label: 'Contact',
-      route: '/contact',
-      hasDropdown: false,
-      isHighlighted: false,
-      openInNewTab: false,
-      subItems: [],
-    },
-  ],
-  ctaShow: true,
-  ctaLabel: 'Book a strategy call',
-  ctaRoute: '/contact',
-  ctaOpenInNewTab: false,
-};
-
-
-export const INITIAL_INDUSTRIES = [
-  { title: 'Healthcare & Medical', slug: 'doctors-and-hospitals-websites', description: 'Doctors, clinics & hospitals', route: '/doctors-and-hospitals-websites', order: 1 },
-  { title: 'Fashion & Apparel', slug: 'shopify-websites-for-fashion-and-clothing-brands', description: 'Clothing, footwear & lifestyle brands', route: '/shopify-websites-for-fashion-and-clothing-brands', order: 2 },
-  { title: 'eCommerce & Retail', slug: 'ecommerce-retail', description: 'Online stores & retail brands', route: '/ecommerce-retail', order: 3 },
-  { title: 'Logistics & Transportation', slug: 'logistic-and-transportation', description: 'Freight, 3PL & fleet portals', route: '/logistic-and-transportation', order: 4 },
-  { title: 'Education & E-Learning', slug: 'education-web-solution', description: 'Schools, academies & EdTech', route: '/education-web-solution', order: 5 },
-  { title: 'Real Estate', slug: 'real-estate', description: 'Developers, brokers & property', route: '/real-estate', order: 6 },
-  { title: 'Hospitality & Travel', slug: 'hospitality-and-travel-web-solution', description: 'Hotels, resorts & tour operators', route: '/hospitality-and-travel-web-solution', order: 7 },
-  { title: 'SaaS & Technology', slug: 'saas-technology', description: 'Software, AI & tech companies', route: '/saas-technology', order: 8 },
-  { title: 'Manufacturing & Industrial', slug: 'manufacturing-industry', description: 'B2B catalogs & RFQ workflows', route: '/manufacturing-industry', order: 9 },
-  { title: 'Finance & Business Services', slug: 'finance-business-services', description: 'Advisors, accounting & consulting', route: '/finance-business-services', order: 10 },
-  { title: 'Legal Services', slug: 'legal-web-solutions', description: 'Law firms & legal practices', route: '/legal-web-solutions', order: 11 },
-];
-
-export const INITIAL_MIGRATIONS = [
-  { title: 'Drupal to WordPress', slug: 'drupal-to-wordpress', description: 'Seamless Drupal to WordPress CMS migration', route: '/drupal-to-wordpress', order: 1 },
-  { title: 'Joomla to WordPress', slug: 'joomla-to-wordpress', description: 'Zero-downtime Joomla to WordPress migration', route: '/joomla-to-wordpress', order: 2 },
-  { title: 'HubSpot to WordPress', slug: 'hubspot-to-wordpress', description: 'HubSpot CMS to WordPress with SEO preserved', route: '/hubspot-to-wordpress', order: 3 },
-  { title: 'Squarespace to WordPress', slug: 'squarespace-to-wordpress', description: 'Squarespace to custom WordPress migration', route: '/squarespace-to-wordpress', order: 4 },
-  { title: 'Magento to Shopify', slug: 'magento-to-shopify', description: 'Magento store, catalog & order migration to Shopify', route: '/magento-to-shopify', order: 5 },
-  { title: 'BigCommerce to Shopify', slug: 'bigcommerce-to-shopify', description: 'BigCommerce to Shopify Plus migration', route: '/bigcommerce-to-shopify', order: 6 },
+            "testimonials": [
+                  {
+                        "title": "Saurabh Singh",
+                        "description": "\"We partnered with Walstar Technologies for our Shopify store redesign. Their team delivered a fast, modern storefront that immediately improved our conversion rate and mobile checkout experience.\""
+                  },
+                  {
+                        "title": "Girish Gangod",
+                        "description": "\"From custom metafields to ERP integration, Walstar handled our entire Shopify migration seamlessly. Zero downtime and great post-launch support.\""
+                  },
+                  {
+                        "title": "Ananya Deshmukh",
+                        "description": "\"Their Shopify Plus architecture cut our page load time in half and made international multi-currency selling effortless across the US and UK.\""
+                  },
+                  {
+                        "title": "Marcus Vance",
+                        "description": "\"Clean code, proactive communication, and a design that actually converts. Walstar feels like an extension of our internal product team.\""
+                  }
+            ],
+            "formHeading": "Start Your Shopify Project",
+            "formDescription": "Share your store goals and our Shopify specialists will get back to you within 24 hours.",
+            "formButtonLabel": "Request Free Consultation"
+      }
+    ]
+  }
 ];

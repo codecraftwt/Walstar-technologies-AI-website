@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import Image from 'next/image';
 import {
   cleanPill,
@@ -5,6 +8,7 @@ import {
   renderMultilineText,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { SvcIntroSection } from '@/types/strapi';
 
@@ -15,6 +19,7 @@ const DEFAULT_AI_IMAGE =
  * Tailwind-styled Service Intro section for the AI Solutions screen.
  */
 export function AiIntroSection({ section }: { section: SvcIntroSection }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const imageUrl = getStrapiMediaUrl(section.image?.url) || DEFAULT_AI_IMAGE;
   const altText =
     section.image?.alternativeText ||
@@ -62,12 +67,17 @@ export function AiIntroSection({ section }: { section: SvcIntroSection }) {
             </p>
           ) : null}
           {section.ctaLabel ? (
-            <WalstarButton variant="orange" href={section.ctaHref || '#contact-form'}>
+            <WalstarButton variant="orange" onClick={() => setQuoteOpen(true)}>
               {section.ctaLabel}
             </WalstarButton>
           ) : null}
         </div>
       </div>
+
+      <ServiceQuotePopupModal
+        isOpen={quoteOpen}
+        onClose={() => setQuoteOpen(false)}
+      />
     </section>
   );
 }

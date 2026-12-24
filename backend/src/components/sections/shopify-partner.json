@@ -1,0 +1,44 @@
+{
+  "collectionName": "components_sections_shopify_partners",
+  "info": {
+    "displayName": "Shopify Partner",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "heroBadge": { "type": "string", "default": "Official Shopify Partner" },
+    "heroHeadlinePrefix": { "type": "string", "default": "Build & Scale High-Converting " },
+    "heroHeadlineSerif": { "type": "string", "default": "Shopify Stores" },
+    "heroDescription": { "type": "text" },
+    "heroPrimaryCtaLabel": { "type": "string", "default": "Get Free Shopify Audit" },
+    "heroSecondaryCtaLabel": { "type": "string", "default": "Explore Services" },
+    "services": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "whyChooseItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "processSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "successStories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "testimonials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "formHeading": { "type": "string", "default": "Start Your Shopify Project" },
+    "formDescription": { "type": "text" },
+    "formButtonLabel": { "type": "string", "default": "Request Free Consultation" }
+  }
+}

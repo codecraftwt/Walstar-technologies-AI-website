@@ -77,6 +77,8 @@
       "type": "dynamiczone",
       "components": [
         "sections.hero",
+        "sections.shopify-partner",
+        "sections.agency-partners",
         "sections.partner-strip",
         "sections.about",
         "sections.capabilities",

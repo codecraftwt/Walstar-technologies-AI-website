@@ -34,12 +34,71 @@
     "icon": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
     },
     "featuredImage": {
       "type": "media",
       "multiple": false,
-      "allowedTypes": ["images"]
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.partner-strip",
+        "sections.about",
+        "sections.capabilities",
+        "sections.process",
+        "sections.products-showcase",
+        "sections.trust-banner",
+        "sections.case-studies",
+        "sections.digital-solutions",
+        "sections.testimonials",
+        "sections.before-after",
+        "sections.cta-band",
+        "sections.rich-content",
+        "sections.contact-section",
+        "sections.contact-interest",
+        "sections.who-we-are",
+        "sections.journey-stats",
+        "sections.solutions-grid",
+        "sections.why-choose",
+        "sections.vision-mission",
+        "sections.team-showcase",
+        "sections.global-offices",
+        "sections.svc-intro",
+        "sections.svc-challenges",
+        "sections.svc-capabilities",
+        "sections.svc-benefits",
+        "sections.svc-process",
+        "sections.svc-approach",
+        "sections.svc-approach-grid",
+        "sections.svc-flexibility",
+        "sections.svc-cta",
+        "sections.service-grid",
+        "sections.faq-section",
+        "sections.cs-overview",
+        "sections.cs-challenges",
+        "sections.cs-solution",
+        "sections.cs-results",
+        "sections.cs-outcomes",
+        "sections.cs-capabilities",
+        "sections.cs-platform",
+        "sections.migration-intro",
+        "sections.migration-audit",
+        "sections.migration-comparison",
+        "sections.migration-results",
+        "sections.comparison-table",
+        "sections.migration-stats",
+        "sections.what-we-migrate",
+        "sections.industry-highlights",
+        "sections.industry-portfolio",
+        "sections.industry-packages"
+      ]
     }
   }
 }

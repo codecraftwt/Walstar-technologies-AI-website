@@ -349,6 +349,93 @@ export interface BeforeAfterSection {
   afterImage?: StrapiMedia | null;
 }
 
+export interface AgencyCardItem {
+  id?: number;
+  num?: string | null;
+  title: string;
+  description?: string | null;
+  featured?: boolean | null;
+  iconName?: string | null;
+  icon?: StrapiMedia | null;
+  iconUrl?: string | null;
+  image?: StrapiMedia | null;
+  imageUrl?: string | null;
+}
+
+export interface ShopifyPartnerSection {
+  __component: 'sections.shopify-partner';
+  id?: number;
+  heroBadge?: string | null;
+  heroHeadlinePrefix?: string | null;
+  heroHeadlineSerif?: string | null;
+  heroDescription?: string | null;
+  heroPrimaryCtaLabel?: string | null;
+  heroSecondaryCtaLabel?: string | null;
+  services?: AgencyCardItem[];
+  whyChooseItems?: AgencyCardItem[];
+  processSteps?: AgencyCardItem[];
+  successStories?: AgencyCardItem[];
+  testimonials?: AgencyCardItem[];
+  formHeading?: string | null;
+  formDescription?: string | null;
+  formButtonLabel?: string | null;
+}
+
+export interface AgencyPartnersSection {
+  __component: 'sections.agency-partners';
+  id?: number;
+  heroPill?: string | null;
+  heroHeadlinePrefix?: string | null;
+  heroHeadlineSerif?: string | null;
+  heroSubtitle?: string | null;
+  heroDescription?: string | null;
+  heroPrimaryCtaLabel?: string | null;
+  heroSecondaryCtaLabel?: string | null;
+  heroSecondaryCtaHref?: string | null;
+  orbitPill?: string | null;
+  orbitHeadingPrefix?: string | null;
+  orbitHeadingSerif?: string | null;
+  centerStarImage?: StrapiMedia | null;
+  centerStarImageUrl?: string | null;
+  orbitReasons?: AgencyCardItem[];
+  capabilitiesPill?: string | null;
+  capabilitiesHeadingPrefix?: string | null;
+  capabilitiesHeadingSerif?: string | null;
+  capabilities?: AgencyCardItem[];
+  processPill?: string | null;
+  processSteps?: AgencyCardItem[];
+  successStories?: AgencyCardItem[];
+  testimonials?: AgencyCardItem[];
+  benefitsImage?: StrapiMedia | null;
+  benefitsImageUrl?: string | null;
+  benefitsTickIcon?: StrapiMedia | null;
+  benefitsTickIconUrl?: string | null;
+  benefits?: AgencyCardItem[];
+  modelsPill?: string | null;
+  modelsHeading?: string | null;
+  engagementModels?: AgencyCardItem[];
+  socialProofPill?: string | null;
+  socialProofHeadingPrefix?: string | null;
+  socialProofHeadingSerif?: string | null;
+  socialProofDescription?: string | null;
+  socialProofIcon?: StrapiMedia | null;
+  socialProofIconUrl?: string | null;
+  socialProofItems?: AgencyCardItem[];
+  trustPill?: string | null;
+  trustHeadingPrefix?: string | null;
+  trustHeadingSerif?: string | null;
+  trustPillars?: AgencyCardItem[];
+  ctaIntroHeadingPrefix?: string | null;
+  ctaIntroHeadingSerif?: string | null;
+  ctaIntroTagline?: string | null;
+  ctaIntroDescription?: string | null;
+  ctaHeading?: string | null;
+  ctaDescription?: string | null;
+  ctaPrimaryLabel?: string | null;
+  ctaSecondaryLabel?: string | null;
+  ctaSecondaryHref?: string | null;
+}
+
 export interface CtaBandSection {
   __component: 'sections.cta-band';
   id?: number;
@@ -947,6 +1034,8 @@ export type PageSection =
   | TestimonialsSection
   | BeforeAfterSection
   | CtaBandSection
+  | AgencyPartnersSection
+  | ShopifyPartnerSection
   | RichContentSection
   | ContactSectionBlock
   | ContactInterestSection

@@ -5,12 +5,14 @@ export function OverlappingCtaBanner({
   description,
   ctaLabel = 'Discuss Your Project',
   ctaHref = '/contact',
+  onCtaClick,
   ariaLabel = 'Discuss your project',
 }: {
   title: string;
   description: string;
   ctaLabel?: string;
   ctaHref?: string;
+  onCtaClick?: () => void;
   ariaLabel?: string;
 }) {
   return (
@@ -28,9 +30,15 @@ export function OverlappingCtaBanner({
           </p>
         </div>
         <div className="shrink-0">
-          <WalstarButton variant="orange" href={ctaHref}>
-            {ctaLabel}
-          </WalstarButton>
+          {onCtaClick ? (
+            <WalstarButton variant="orange" onClick={onCtaClick}>
+              {ctaLabel}
+            </WalstarButton>
+          ) : (
+            <WalstarButton variant="orange" href={ctaHref}>
+              {ctaLabel}
+            </WalstarButton>
+          )}
         </div>
       </div>
     </div>

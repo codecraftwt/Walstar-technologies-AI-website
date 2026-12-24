@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_elements_agency_card_items",
+  "info": {
+    "displayName": "Agency Card Item",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "num": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "featured": { "type": "boolean", "default": false },
+    "iconName": { "type": "string" },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "iconUrl": { "type": "string" },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageUrl": { "type": "string" }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "collectionName": "components_sections_agency_partners",
+  "info": {
+    "displayName": "Agency Partners",
+    "icon": "briefcase"
+  },
+  "options": {},
+  "attributes": {
+    "heroPill": { "type": "string", "default": "Agency Partners" },
+    "heroHeadlinePrefix": { "type": "string", "default": "Build capacity. Deliver intelligence." },
+    "heroHeadlineSerif": { "type": "string", "default": "Scale without limits." },
+    "heroSubtitle": { "type": "string", "default": "Modern agencies don't just need execution. They need speed, flexibility, and intelligent delivery." },
+    "heroDescription": { "type": "text" },
+    "heroPrimaryCtaLabel": { "type": "string", "default": "Start Partnership" },
+    "heroSecondaryCtaLabel": { "type": "string", "default": "Book Strategy Call" },
+    "heroSecondaryCtaHref": { "type": "string", "default": "/contact" },
+
+    "orbitPill": { "type": "string", "default": "Who Can Benefit From Walstar Technologies?" },
+    "orbitHeadingPrefix": { "type": "string", "default": "Why Smart Agencies " },
+    "orbitHeadingSerif": { "type": "string", "default": "Choose Walstar" },
+    "centerStarImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "centerStarImageUrl": { "type": "string" },
+    "orbitReasons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+
+    "capabilitiesPill": { "type": "string", "default": "Core Capabilities" },
+    "capabilitiesHeadingPrefix": { "type": "string", "default": "What We Deliver " },
+    "capabilitiesHeadingSerif": { "type": "string", "default": "Under Your Brand" },
+    "capabilities": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+
+    "processPill": { "type": "string", "default": "The Process" },
+    "processSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+
+    "benefitsImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "benefitsImageUrl": { "type": "string" },
+    "benefitsTickIcon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "benefitsTickIconUrl": { "type": "string" },
+    "benefits": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+
+    "modelsPill": { "type": "string", "default": "Flexible Models" },
+    "modelsHeading": { "type": "string", "default": "Flexible Engagement Models" },
+    "engagementModels": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+
+    "socialProofPill": { "type": "string", "default": "Social Proof" },
+    "socialProofHeadingPrefix": { "type": "string", "default": "Trusted Execution. " },
+    "socialProofHeadingSerif": { "type": "string", "default": "Proven Reliability." },
+    "socialProofDescription": { "type": "text" },
+    "socialProofIcon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "socialProofIconUrl": { "type": "string" },
+    "socialProofItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+
+    "trustPill": { "type": "string", "default": "Trust & Quality" },
+    "trustHeadingPrefix": { "type": "string", "default": "Built On Trust. " },
+    "trustHeadingSerif": { "type": "string", "default": "Backed By Execution." },
+    "trustPillars": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+
+    "ctaIntroHeadingPrefix": { "type": "string", "default": "More Than A Vendor, " },
+    "ctaIntroHeadingSerif": { "type": "string", "default": "Your Execution Engine" },
+    "ctaIntroTagline": { "type": "string", "default": "We Don't Just Support Your Agency." },
+    "ctaIntroDescription": { "type": "text" },
+    "ctaHeading": { "type": "string", "default": "Ready To Scale Without Limits?" },
+    "ctaDescription": { "type": "text" },
+    "ctaPrimaryLabel": { "type": "string", "default": "Start Your Partnership" },
+    "ctaSecondaryLabel": { "type": "string", "default": "Talk To Our Team" },
+    "ctaSecondaryHref": { "type": "string", "default": "/contact" }
+  }
+}

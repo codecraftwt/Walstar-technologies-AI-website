@@ -99,11 +99,6 @@ export function LetsTalkSection({
                   </WalstarButton>
                 )
               ) : null}
-              {btn2Label ? (
-                <WalstarButton variant="ghost" href={btn2Href} className="w-full justify-center sm:w-auto">
-                  {btn2Label}
-                </WalstarButton>
-              ) : null}
             </div>
           ) : null}
         </div>

@@ -1,8 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { OverlappingCtaBanner } from '@/components/common/OverlappingCtaBanner';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   CapabilitiesSection,
@@ -528,6 +530,7 @@ export function CapabilitiesBlock({
   fallbackServices?: ServiceItem[];
   forceSection80Width?: boolean;
 }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const isSvcCapabilities = section.__component === 'sections.svc-capabilities';
   const showCardCta = isSvcCapabilities
     ? section.showCardCta === true
@@ -757,15 +760,24 @@ export function CapabilitiesBlock({
       </section>
 
       {showOverlapBanner ? (
-        <OverlappingCtaBanner
-          title={homeSection?.overlapBannerTitle || "Have a Project in Mind? Let's Build It Together."}
-          description={
-            homeSection?.overlapBannerDescription ||
-            "Whether you're planning an AI solution, developing custom business software, modernizing an existing application, or improving your digital growth, Walstar Technologies can help you explore the right approach. Tell us what you want to achieve. We'll discuss your requirements and the next steps."
-          }
-          ctaLabel={homeSection?.overlapBannerCtaLabel || 'Discuss Your Project ↗'}
-          ctaHref={homeSection?.overlapBannerCtaHref || '/contact'}
-        />
+        <>
+          <OverlappingCtaBanner
+            title={homeSection?.overlapBannerTitle || "Have a Project in Mind? Let's Build It Together."}
+            description={
+              homeSection?.overlapBannerDescription ||
+              "Whether you're planning an AI solution, developing custom business software, modernizing an existing application, or improving your digital growth, Walstar Technologies can help you explore the right approach. Tell us what you want to achieve. We'll discuss your requirements and the next steps."
+            }
+            ctaLabel={homeSection?.overlapBannerCtaLabel || 'Discuss Your Project ↗'}
+            ctaHref={homeSection?.overlapBannerCtaHref || '/contact'}
+            onCtaClick={() => setQuoteOpen(true)}
+          />
+          <ServiceQuotePopupModal
+            isOpen={quoteOpen}
+            onClose={() => setQuoteOpen(false)}
+            source="homepage"
+            defaultService=""
+          />
+        </>
       ) : null}
     </>
   );

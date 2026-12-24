@@ -131,6 +131,13 @@ export function ModernBlogLayout({
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14">
             {/* Main Editorial Article */}
             <article className="lg:col-span-8">
+              <div className="mb-6">
+                <span className="section-pill">{content.category}</span>
+                <h1 className="mt-3 font-[var(--font-body)] text-3xl font-semibold leading-[1.15] tracking-tight text-[#0b1d36] sm:text-4xl lg:text-[42px]">
+                  {content.title}
+                </h1>
+              </div>
+
               <div className="mb-10 overflow-hidden rounded-2xl bg-[#f8fafc] shadow-[0_8px_24px_rgba(11,29,54,0.06)]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -143,7 +150,7 @@ export function ModernBlogLayout({
               <div className="space-y-10">
                 {content.sections.map((sec) => (
                   <section key={sec.id} id={sec.id} className="scroll-mt-24">
-                    <h2 className="section-heading mb-4 text-left">
+                    <h2 className="section-heading !text-[26px] sm:!text-[34px] mb-4 text-left">
                       {sec.heading}
                     </h2>
 
@@ -207,7 +214,7 @@ export function ModernBlogLayout({
                   id="faqs"
                   className="mt-14 border-t border-[#e2e8f0] pt-10 scroll-mt-24"
                 >
-                  <h2 className="section-heading mb-6 text-left">
+                  <h2 className="section-heading !text-[26px] sm:!text-[34px] mb-6 text-left">
                     Frequently Asked Questions
                   </h2>
                   <div className="divide-y divide-[#e2e8f0] rounded-xl border border-[#e2e8f0] bg-white">

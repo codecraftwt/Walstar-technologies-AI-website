@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 import {
-  BlogEditorialLayout,
-  type BlogPostContent,
-} from '@/components/blog/BlogEditorialLayout';
+  ModernBlogLayout,
+  type ModernBlogContent,
+} from '@/components/blog/ModernBlogLayout';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { getLandingData } from '@/lib/strapi';
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     'In today’s digital world, mobile applications have become a major part of everyday life. Learn how mobile app development transforms ideas into powerful digital solutions.',
 };
 
-const BLOG_CONTENT: BlogPostContent = {
+const BLOG_CONTENT: ModernBlogContent = {
   currentPath:
     '/mobile-app-development-services-transforming-ideas-into-powerful-digital-solutions',
   category: 'Mobile app development',
@@ -23,15 +23,11 @@ const BLOG_CONTENT: BlogPostContent = {
     'Mobile App Development Services: Transforming Ideas Into Powerful Digital Solutions',
   headlinePrefix: 'Mobile App Development Services: ',
   headlineSerif: 'Transforming Ideas Into Powerful Digital Solutions',
-  headlineSuffix: '',
   excerpt:
     'In today’s digital world, mobile applications have become a major part of everyday life—helping brands connect directly with users, increase accessibility, and create long-term growth opportunities.',
   publishedAt: 'December 2026',
   readTime: '8 min read',
-  author: {
-    name: 'Walstar Editorial Team',
-    role: 'Mobile & Digital Engineering',
-  },
+  author: 'Walstar Editorial Team',
   heroBannerUrl:
     'https://strapicrm.walstartechnologies.com/uploads/a00eea14db63df3057256351819442326d4d194d_e7c6cb16b1.png',
   featuredImageUrl:
@@ -63,10 +59,25 @@ const BLOG_CONTENT: BlogPostContent = {
       id: 'why-mobile-apps-matter-for-businesses',
       heading: 'Why Mobile Apps Matter for Businesses',
       paragraphs: [
-        'Businesses today operate in a highly competitive digital environment where customer experience has become one of the biggest factors influencing success. Mobile applications help businesses create direct communication channels with customers while improving accessibility and service quality.',
-        'A well-developed mobile application allows businesses to provide faster support, simplify user interactions, and offer services more efficiently. Customers can browse products, make payments, track orders, schedule appointments, or contact support teams directly through their smartphones without any complications.',
-        'Mobile applications also help businesses improve customer loyalty. When users regularly interact with a company through a mobile app, they become more connected to the brand. Features such as personalised offers, reward systems, and instant notifications further improve customer engagement and retention.',
-        'In addition to improving customer experiences, mobile apps also support business growth by increasing operational efficiency. Many companies now use mobile applications internally for employee management, communication, analytics, logistics, and workflow automation.',
+        'For modern businesses, having a mobile application is no longer optional—it is a strategic necessity.',
+      ],
+      highlights: [
+        {
+          title: 'Direct Customer Engagement',
+          text: 'Connect directly with users through push notifications, personalized offers, and in-app messaging.',
+        },
+        {
+          title: 'Brand Visibility & Loyalty',
+          text: 'Stay top-of-mind on your customers’ home screens and reward repeat engagement.',
+        },
+        {
+          title: 'Streamlined Operations',
+          text: 'Automate bookings, orders, and customer support workflows from a single mobile platform.',
+        },
+        {
+          title: 'Scalable Revenue Channels',
+          text: 'Unlock new monetization models including subscriptions, in-app purchases, and mobile commerce.',
+        },
       ],
     },
     {
@@ -82,6 +93,13 @@ const BLOG_CONTENT: BlogPostContent = {
     {
       id: 'mobile-app-development-technologies',
       heading: 'Mobile App Development Technologies',
+      bullets: [
+        'Native iOS (Swift / SwiftUI) and Android (Kotlin / Jetpack Compose) for maximum performance',
+        'Cross-platform frameworks like React Native and Flutter for faster time-to-market',
+        'Scalable cloud backends with Node.js, Python, GraphQL, and RESTful APIs',
+        'AI & Machine Learning integrations for personalization, chat, and predictive analytics',
+        'Enterprise-grade security, biometric authentication, and encrypted data storage',
+      ],
       paragraphs: [
         'Technology plays a major role in determining how efficiently a mobile application performs. Choosing the right framework helps improve development speed, scalability, maintenance, and overall user experience.',
         'One of the most popular technologies in modern app development is Flutter, developed by Google. Flutter allows developers to create applications for both Android and iOS using a single codebase. Businesses prefer Flutter because it reduces development time while still delivering high-quality user interfaces and excellent performance.',
@@ -133,6 +151,16 @@ const BLOG_CONTENT: BlogPostContent = {
     {
       id: 'technological-trends-in-mobile-app-development',
       heading: 'Technological Trends in Mobile App Development',
+      highlights: [
+        {
+          title: 'AI-Powered Personalization',
+          text: 'Smart recommendations, conversational assistants, and predictive user journeys.',
+        },
+        {
+          title: '5G & Edge Computing',
+          text: 'Ultra-low latency streaming, real-time collaboration, and richer AR/VR experiences.',
+        },
+      ],
       paragraphs: [
         'Modern mobile applications are becoming smarter and more interactive because of emerging technologies. Innovations such as Artificial Intelligence, Machine Learning, cloud computing, and the Internet of Things are transforming how applications function.',
         'Artificial Intelligence is helping apps provide personalised recommendations, automated customer support, and advanced analytics. Machine Learning enables applications to learn from user behaviour and improve experiences over time.',
@@ -160,21 +188,16 @@ const BLOG_CONTENT: BlogPostContent = {
       ],
     },
   ],
-  cta: {
-    pill: 'Free Consultation',
-    heading: 'Ready to Build Your Mobile Application?',
-    description:
-      'Partner with Walstar Technologies to design and engineer a fast, scalable mobile app tailored to your business.',
-    buttonLabel: 'Get Free Consultation',
-    buttonHref: '/contact',
-  },
+  ctaHeading: 'Ready to Build Your Mobile Application?',
+  ctaDescription:
+    'Partner with Walstar Technologies to design and engineer a fast, scalable mobile app tailored to your business.',
 };
 
 async function BlogPostContentView() {
   await connection();
   const { data } = await getLandingData();
   return (
-    <BlogEditorialLayout
+    <ModernBlogLayout
       content={BLOG_CONTENT}
       navbar={data.navbar}
       footer={data.footer}
