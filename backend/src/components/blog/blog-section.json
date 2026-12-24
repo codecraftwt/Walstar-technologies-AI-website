@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_blog_blog_sections",
+  "info": {
+    "displayName": "Blog Section",
+    "icon": "layer",
+    "description": "Structured section for ModernBlogLayout"
+  },
+  "options": {},
+  "attributes": {
+    "sectionId": {
+      "type": "string",
+      "required": true
+    },
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "paragraphs": {
+      "type": "json"
+    },
+    "bullets": {
+      "type": "json"
+    },
+    "highlights": {
+      "type": "component",
+      "repeatable": true,
+      "component": "blog.blog-highlight"
+    },
+    "callout": {
+      "type": "text"
+    }
+  }
+}

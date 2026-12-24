@@ -13,6 +13,7 @@ import {
   INITIAL_MIGRATIONS,
   INITIAL_SITE_SETTING,
   INITIAL_TESTIMONIALS,
+  INITIAL_BLOG_POSTS,
 } from './seed/walstar-data';
 
 const PUBLIC_PERMISSIONS = [
@@ -38,6 +39,8 @@ const PUBLIC_PERMISSIONS = [
   'api::page.page.find',
   'api::page.page.findOne',
   'api::page.page.resolve',
+  'api::blog-post.blog-post.find',
+  'api::blog-post.blog-post.findOne',
   'api::consultation-lead.consultation-lead.create',
 ];
 
@@ -463,6 +466,21 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
     });
     if (!existing) {
       await safeSeedCreate(strapi, migrationDoc as never, `migration:${item.slug}`, item);
+    }
+  }
+
+  const blogPostDoc = strapi.documents('api::blog-post.blog-post');
+  for (const item of INITIAL_BLOG_POSTS) {
+    const existing = await blogPostDoc.findFirst({
+      filters: { slug: item.slug },
+    });
+    if (!existing) {
+      await safeSeedCreate(
+        strapi,
+        blogPostDoc as never,
+        `blogPost:${item.slug}`,
+        item
+      );
     }
   }
 

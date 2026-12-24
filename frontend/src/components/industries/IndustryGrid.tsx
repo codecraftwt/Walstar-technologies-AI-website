@@ -117,6 +117,15 @@ export const ALL_INDUSTRIES: IndustryGridItem[] = [
     href: '/legal-web-solutions',
     imageUrl: '/images/contact-hero-building.jpg',
   },
+  {
+    slug: 'startups-and-smes',
+    name: 'Startups & SMEs',
+    tagline: 'MVPs, Growth & Digital Launchpads',
+    description:
+      'Agile, scalable websites and web applications built to help startups and growing businesses launch faster, validate ideas, and convert early adopters.',
+    href: '/startups-and-smes',
+    imageUrl: '/images/contact-hero-building.jpg',
+  },
 ];
 
 export function IndustryGrid({
@@ -174,7 +183,7 @@ export function IndustryGrid({
                     <img
                       src={item.iconUrl}
                       alt=""
-                      className="h-6 w-6 object-contain"
+                      className="h-6 w-6 object-contain brightness-0 invert transition-all duration-400 group-focus-within:brightness-100 group-focus-within:invert-0 group-hover:brightness-100 group-hover:invert-0"
                     />
                   ) : (
                     renderNamedSvgIcon(undefined, idx, item.name)

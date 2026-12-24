@@ -6,7 +6,7 @@ import { HeroBlock } from '@/components/common/HeroBlock';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
-import { getLandingData } from '@/lib/strapi';
+import { getBlogPosts, getLandingData, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
@@ -33,7 +33,27 @@ const HERO_SECTION: HeroSection = {
 
 async function BlogsPageContent() {
   await connection();
-  const { data } = await getLandingData();
+  const [{ data }, strapiBlogs] = await Promise.all([
+    getLandingData(),
+    getBlogPosts(),
+  ]);
+  const blogItems =
+    strapiBlogs.length > 0
+      ? strapiBlogs.map((b) => ({
+          slug: b.slug,
+          href: `/${b.slug}`,
+          title: b.title,
+          category: b.category,
+          excerpt: b.excerpt ?? undefined,
+          readTime: b.readTime ?? undefined,
+          publishedAt: b.publishedLabel ?? undefined,
+          imageUrl:
+            getStrapiMediaUrl(b.featuredImage?.url) ||
+            b.featuredImageUrl ||
+            b.heroBannerUrl ||
+            undefined,
+        }))
+      : undefined;
   return (
     <>
       <WalstarTopbar siteSetting={data.siteSetting} />
@@ -48,7 +68,7 @@ async function BlogsPageContent() {
         products={data.products}
       />
       <main>
-        <BlogsGrid />
+        <BlogsGrid blogs={blogItems} />
       </main>
       <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
     </>

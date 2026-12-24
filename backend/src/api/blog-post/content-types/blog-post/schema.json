@@ -1,0 +1,81 @@
+{
+  "kind": "collectionType",
+  "collectionName": "blog_posts",
+  "info": {
+    "singularName": "blog-post",
+    "pluralName": "blog-posts",
+    "displayName": "Blog Post",
+    "description": "Dynamic blog posts for Blogs Grid and ModernBlogLayout"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "category": {
+      "type": "string",
+      "required": true
+    },
+    "headlinePrefix": {
+      "type": "string"
+    },
+    "headlineSerif": {
+      "type": "string"
+    },
+    "excerpt": {
+      "type": "text"
+    },
+    "publishedLabel": {
+      "type": "string"
+    },
+    "readTime": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "heroBannerUrl": {
+      "type": "string"
+    },
+    "featuredImageUrl": {
+      "type": "string"
+    },
+    "featuredImageAlt": {
+      "type": "string"
+    },
+    "featuredImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "sections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "blog.blog-section"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "blog.blog-faq"
+    },
+    "ctaHeading": {
+      "type": "string"
+    },
+    "ctaDescription": {
+      "type": "text"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

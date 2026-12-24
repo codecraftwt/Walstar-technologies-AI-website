@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_blog_blog_highlights",
+  "info": {
+    "displayName": "Blog Highlight",
+    "icon": "star",
+    "description": "Highlight card inside a blog section"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

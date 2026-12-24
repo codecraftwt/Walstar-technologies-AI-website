@@ -3137,3 +3137,111 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     ]
   }
 ];
+
+export const INITIAL_NAVBAR = {
+  name: 'Primary Navbar',
+  slug: 'main',
+  isDefault: true,
+  logoHref: '/',
+  items: [
+    {
+      label: 'Home',
+      route: '/',
+      hasDropdown: false,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [],
+    },
+    {
+      label: 'Services',
+      route: '/services',
+      hasDropdown: true,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [],
+    },
+    {
+      label: 'Products',
+      route: '/products',
+      hasDropdown: true,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [],
+    },
+    {
+      label: 'Industries',
+      route: '/all-industries',
+      hasDropdown: true,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [
+        { label: 'Healthcare & Medical', description: 'Doctors, clinics & hospitals', route: '/doctors-and-hospitals-websites', openInNewTab: false },
+        { label: 'eCommerce & Retail', description: 'Online stores & retail brands', route: '/ecommerce-retail', openInNewTab: false },
+        { label: 'Hospitality & Travel', description: 'Hotels, resorts & tour operators', route: '/hospitality-and-travel-web-solution', openInNewTab: false },
+        { label: 'Fashion & Apparel', description: 'Lookbooks & D2C storefronts', route: '/shopify-websites-for-fashion-and-clothing-brands', openInNewTab: false },
+        { label: 'Logistics & Transportation', description: 'Fleet, freight & supply chain', route: '/logistic-and-transportation', openInNewTab: false },
+        { label: 'Education & E-Learning', description: 'Schools, EdTech & courses', route: '/education-web-solution', openInNewTab: false },
+        { label: 'Real Estate & Property', description: 'Developers, brokers & listings', route: '/real-estate', openInNewTab: false },
+        { label: 'SaaS & Technology', description: 'Software & AI products', route: '/saas-technology', openInNewTab: false },
+        { label: 'Manufacturing & Industrial', description: 'B2B catalogs & RFQ portals', route: '/manufacturing-industry', openInNewTab: false },
+        { label: 'Finance & Business Services', description: 'Advisory, accounting & FinTech', route: '/finance-business-services', openInNewTab: false },
+        { label: 'Legal Services', description: 'Law firms & attorneys', route: '/legal-web-solutions', openInNewTab: false },
+      ],
+    },
+    {
+      label: 'Case Studies',
+      route: 'case-studies',
+      hasDropdown: false,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [],
+    },
+    {
+      label: 'About Us',
+      route: '/about-us',
+      hasDropdown: false,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [],
+    },
+    {
+      label: 'Contact',
+      route: '/contact',
+      hasDropdown: false,
+      isHighlighted: false,
+      openInNewTab: false,
+      subItems: [],
+    },
+  ],
+  ctaShow: true,
+  ctaLabel: 'Book a strategy call',
+  ctaRoute: '/contact',
+  ctaOpenInNewTab: false,
+};
+
+
+export const INITIAL_INDUSTRIES = [
+  { title: 'Healthcare & Medical', slug: 'doctors-and-hospitals-websites', description: 'Doctors, clinics & hospitals', route: '/doctors-and-hospitals-websites', order: 1 },
+  { title: 'Fashion & Apparel', slug: 'shopify-websites-for-fashion-and-clothing-brands', description: 'Clothing, footwear & lifestyle brands', route: '/shopify-websites-for-fashion-and-clothing-brands', order: 2 },
+  { title: 'eCommerce & Retail', slug: 'ecommerce-retail', description: 'Online stores & retail brands', route: '/ecommerce-retail', order: 3 },
+  { title: 'Logistics & Transportation', slug: 'logistic-and-transportation', description: 'Freight, 3PL & fleet portals', route: '/logistic-and-transportation', order: 4 },
+  { title: 'Education & E-Learning', slug: 'education-web-solution', description: 'Schools, academies & EdTech', route: '/education-web-solution', order: 5 },
+  { title: 'Real Estate', slug: 'real-estate', description: 'Developers, brokers & property', route: '/real-estate', order: 6 },
+  { title: 'Hospitality & Travel', slug: 'hospitality-and-travel-web-solution', description: 'Hotels, resorts & tour operators', route: '/hospitality-and-travel-web-solution', order: 7 },
+  { title: 'SaaS & Technology', slug: 'saas-technology', description: 'Software, AI & tech companies', route: '/saas-technology', order: 8 },
+  { title: 'Manufacturing & Industrial', slug: 'manufacturing-industry', description: 'B2B catalogs & RFQ workflows', route: '/manufacturing-industry', order: 9 },
+  { title: 'Finance & Business Services', slug: 'finance-business-services', description: 'Advisors, accounting & consulting', route: '/finance-business-services', order: 10 },
+  { title: 'Legal Services', slug: 'legal-web-solutions', description: 'Law firms & legal practices', route: '/legal-web-solutions', order: 11 },
+  { title: 'Startups & SMEs', slug: 'startups-and-smes', description: 'MVPs, growth & digital launchpads', route: '/startups-and-smes', order: 12 },
+];
+
+export const INITIAL_MIGRATIONS = [
+  { title: 'Drupal to WordPress', slug: 'drupal-to-wordpress', description: 'Seamless Drupal to WordPress CMS migration', route: '/drupal-to-wordpress', order: 1 },
+  { title: 'Joomla to WordPress', slug: 'joomla-to-wordpress', description: 'Zero-downtime Joomla to WordPress migration', route: '/joomla-to-wordpress', order: 2 },
+  { title: 'HubSpot to WordPress', slug: 'hubspot-to-wordpress', description: 'HubSpot CMS to WordPress with SEO preserved', route: '/hubspot-to-wordpress', order: 3 },
+  { title: 'Squarespace to WordPress', slug: 'squarespace-to-wordpress', description: 'Squarespace to custom WordPress migration', route: '/squarespace-to-wordpress', order: 4 },
+  { title: 'Magento to Shopify', slug: 'magento-to-shopify', description: 'Magento store, catalog & order migration to Shopify', route: '/magento-to-shopify', order: 5 },
+  { title: 'BigCommerce to Shopify', slug: 'bigcommerce-to-shopify', description: 'BigCommerce to Shopify Plus migration', route: '/bigcommerce-to-shopify', order: 6 },
+];
+
+export { INITIAL_BLOG_POSTS } from './blog-posts';

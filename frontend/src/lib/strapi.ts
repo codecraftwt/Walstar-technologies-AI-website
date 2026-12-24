@@ -601,3 +601,61 @@ export async function getServiceBySlug(slug: string): Promise<ServiceItem | null
   }
   return DEFAULT_LANDING_DATA.services.find((s) => s.slug === slug) ?? null;
 }
+
+export interface StrapiBlogPost {
+  id?: number;
+  documentId?: string;
+  slug: string;
+  title: string;
+  category: string;
+  headlinePrefix?: string | null;
+  headlineSerif?: string | null;
+  excerpt?: string | null;
+  publishedLabel?: string | null;
+  readTime?: string | null;
+  author?: string | null;
+  heroBannerUrl?: string | null;
+  featuredImageUrl?: string | null;
+  featuredImageAlt?: string | null;
+  featuredImage?: { url?: string | null } | null;
+  sections?: Array<{
+    sectionId: string;
+    heading: string;
+    paragraphs?: string[] | null;
+    bullets?: string[] | null;
+    highlights?: Array<{ title: string; text: string }> | null;
+    callout?: string | null;
+  }> | null;
+  faqs?: Array<{ question: string; answer: string }> | null;
+  ctaHeading?: string | null;
+  ctaDescription?: string | null;
+  sortOrder?: number | null;
+}
+
+export async function getBlogPosts(): Promise<StrapiBlogPost[]> {
+  try {
+    const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
+      '/api/blog-posts?sort=sortOrder:asc&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=*'
+    );
+    return Array.isArray(res?.data) ? res.data : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function getBlogPostBySlug(
+  slug: string
+): Promise<StrapiBlogPost | null> {
+  try {
+    const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
+      `/api/blog-posts?filters[slug][$eq]=${encodeURIComponent(
+        slug
+      )}&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=*`
+    );
+    return Array.isArray(res?.data) && res.data.length > 0
+      ? res.data[0]
+      : null;
+  } catch {
+    return null;
+  }
+}
