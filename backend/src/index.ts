@@ -469,10 +469,10 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
     }
   }
 
-  const blogPostDoc = strapi.documents('api::blog-post.blog-post');
+  const blogPostDoc = strapi.documents('api::blog-post.blog-post' as never);
   for (const item of INITIAL_BLOG_POSTS) {
     const existing = await blogPostDoc.findFirst({
-      filters: { slug: item.slug },
+      filters: { slug: item.slug } as never,
     });
     if (!existing) {
       await safeSeedCreate(
