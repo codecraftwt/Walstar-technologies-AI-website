@@ -2,6 +2,7 @@ import { notFound, redirect } from 'next/navigation';
 import { DetailShell } from '@/components/common/DetailShell';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
 import { AboutScreen } from '@/screens/about/AboutScreen';
+import { CareerScreen, DEFAULT_CAREER_PAYLOAD } from '@/screens/career/CareerScreen';
 import { AiScreen } from '@/screens/services/ai/AiScreen';
 import { AmazonEbcScreen } from '@/screens/services/amazon-ebc/AmazonEbcScreen';
 import { CloudDevopsScreen } from '@/screens/services/cloud-devops/CloudDevopsScreen';
@@ -47,6 +48,26 @@ export async function ResolvedPageView({
   }
 
   if (!data) {
+    if (decodedSlug === 'career' || decodedSlug === 'careers') {
+      const homeFallback = await getResolvedPageBySlug('home');
+      const careerPayload = homeFallback.data
+        ? {
+            ...homeFallback.data,
+            page: {
+              ...DEFAULT_CAREER_PAYLOAD.page,
+              navbar: homeFallback.data.navbar ?? homeFallback.data.page.navbar,
+              footer: homeFallback.data.footer ?? homeFallback.data.page.footer,
+            },
+          }
+        : DEFAULT_CAREER_PAYLOAD;
+      return (
+        <CareerScreen
+          data={careerPayload}
+          source="fallback"
+          currentPath={`/${encodeURIComponent(decodedSlug)}`}
+        />
+      );
+    }
     notFound();
   }
 
@@ -67,6 +88,10 @@ export async function ResolvedPageView({
 
   if (data.page.pageType === 'contact' || data.page.slug === 'contact') {
     return <ContactScreen data={data} source={source} currentPath={currentPath} />;
+  }
+
+  if (data.page.slug === 'career' || data.page.slug === 'careers') {
+    return <CareerScreen data={data} source={source} currentPath={currentPath} />;
   }
 
   if (

@@ -833,4 +833,207 @@ export const INDUSTRY_SCREENS: Record<string, IndustryScreenContent> = {
       secondaryLabel: 'Compare Packages',
     },
   },
+  'startups-and-smes': {
+    currentPath: '/startups-and-smes',
+    hero: {
+      chip: 'Startups & SMEs',
+      headlinePrefix: 'Launch faster and scale with ',
+      headlineSerif: 'conversion-ready',
+      headlineSuffix: ' digital products',
+      description:
+        'We help startups and growing SMEs validate ideas, launch high-converting websites and MVPs, and turn early traffic into paying customers.',
+      primaryCtaLabel: 'Start Your Project',
+      primaryCtaHref: '/contact',
+      secondaryCtaLabel: 'Explore Packages',
+      secondaryCtaHref: '#packages',
+      backgroundImageUrl: '/images/contact-hero-building.jpg',
+      backgroundImageAlt: 'Startups and SMEs web development by Walstar Technologies',
+    },
+    heroPoints: [
+      'Rapid MVP & marketing site launches in weeks',
+      'Conversion-focused UX built for early-stage growth',
+      'Scalable architecture ready for funding and scale',
+    ],
+    stats: [
+      { index: '01', value: '3–4', unit: 'weeks', label: 'Average MVP & launchpad turnaround' },
+      { index: '02', value: '99+', unit: 'score', label: 'Core Web Vitals performance target' },
+      { index: '03', value: '100%', unit: 'custom', label: 'Tailored to your product & growth stage' },
+    ],
+    capabilities: {
+      pill: 'Core Capabilities',
+      headingPrefix: 'Everything a growing ',
+      headingAccent: 'startup needs',
+      intro:
+        'From pitch-ready landing pages to full-stack web apps, we build lean, scalable digital foundations.',
+      items: [
+        {
+          index: '01',
+          title: 'MVP & Product Websites',
+          desc: 'Fast, investor-ready websites and product landing pages designed to validate demand and capture early signups.',
+          icon: 'layout',
+        },
+        {
+          index: '02',
+          title: 'E-Commerce & SaaS Launchpads',
+          desc: 'Seamless checkout, subscription billing, and onboarding flows engineered for higher activation.',
+          icon: 'bag',
+        },
+        {
+          index: '03',
+          title: 'Security & Cloud Readiness',
+          desc: 'Clean, maintainable codebases with SSL, role-based access, and cloud-ready deployment.',
+          icon: 'shield',
+        },
+        {
+          index: '04',
+          title: 'CRM & Growth Integrations',
+          desc: 'Connect HubSpot, analytics, WhatsApp, and lead forms so every inquiry is tracked automatically.',
+          icon: 'boxes',
+        },
+      ],
+    },
+    challenges: {
+      pill: 'Common Bottlenecks',
+      headingPrefix: 'Why early-stage teams ',
+      headingAccent: 'lose momentum',
+      intro:
+        'Generic templates and slow agencies hold back product launches when speed and clarity matter most.',
+      items: [
+        {
+          num: '01',
+          tag: 'Speed',
+          problem: 'Waiting months for a basic site delays customer feedback and investor demos.',
+          solution: 'We ship conversion-ready launchpads and MVPs in 3–4 weeks.',
+        },
+        {
+          num: '02',
+          tag: 'Clarity',
+          problem: 'Visitors bounce when your product story and pricing are buried.',
+          solution: 'Clear messaging hierarchy and interactive demos that convert.',
+        },
+        {
+          num: '03',
+          tag: 'Scale',
+          problem: 'Rigid builders force costly rebuilds as soon as traffic or features grow.',
+          solution: 'Modular Next.js + Strapi architecture built to scale with you.',
+        },
+      ],
+    },
+    portfolio: {
+      pill: 'Selected Work',
+      headingPrefix: 'Built for ',
+      headingAccent: 'high-growth teams',
+      intro: 'Recent launchpads and storefronts built for ambitious teams.',
+      items: [
+        {
+          index: '01',
+          title: 'SaaS & AI Launchpads',
+          subtitle: 'High-converting product sites with interactive demos and waitlist flows.',
+          platform: 'Next.js · Strapi',
+          image: '/images/contact-hero-building.jpg',
+        },
+        {
+          index: '02',
+          title: 'D2C & SME Storefronts',
+          subtitle: 'Fast mobile-first stores engineered for repeat purchases.',
+          platform: 'Shopify · Custom',
+          image: '/images/contact-hero-building.jpg',
+        },
+      ],
+    },
+    workflow: {
+      pill: 'How We Work',
+      headingPrefix: 'From idea to ',
+      headingAccent: 'live launch',
+      intro: 'A lean, transparent four-step process built for speed.',
+      steps: [
+        { step: '01', phase: 'Discover', title: 'Discovery & Scope', desc: 'Align on goals, target users, and MVP priorities.' },
+        { step: '02', phase: 'Design', title: 'Design & Prototype', desc: 'Clean, conversion-focused UI tailored to your brand.' },
+        { step: '03', phase: 'Build', title: 'Build & Integrate', desc: 'Fast frontend, CMS, analytics, and CRM wiring.' },
+        { step: '04', phase: 'Launch', title: 'Launch & Iterate', desc: 'QA, deployment, and post-launch growth support.' },
+      ],
+    },
+    packages: {
+      pill: 'Packages',
+      headingPrefix: 'Flexible plans for ',
+      headingAccent: 'every stage',
+      intro: 'Start lean and scale as your business grows.',
+      items: [
+        {
+          tier: '01',
+          name: 'Launchpad',
+          price: 'Starter',
+          unit: 'project',
+          sub: 'Ideal for MVPs & early validation',
+          popular: false,
+          features: [
+            { label: 'Custom landing page', included: true },
+            { label: 'Lead & waitlist capture', included: true },
+            { label: 'Mobile & SEO ready', included: true },
+          ],
+          cta: 'Get Started',
+        },
+        {
+          tier: '02',
+          name: 'Growth',
+          price: 'Popular',
+          unit: 'project',
+          sub: 'For scaling startups & SMEs',
+          popular: true,
+          features: [
+            { label: 'Multi-page CMS site', included: true },
+            { label: 'CRM & analytics setup', included: true },
+            { label: 'Speed & CRO optimization', included: true },
+          ],
+          cta: 'Book Consultation',
+        },
+        {
+          tier: '03',
+          name: 'Scale',
+          price: 'Custom',
+          unit: 'project',
+          sub: 'Full-stack web apps & portals',
+          popular: false,
+          features: [
+            { label: 'Custom web application', included: true },
+            { label: 'API & payment integrations', included: true },
+            { label: 'Dedicated support', included: true },
+          ],
+          cta: 'Talk to Us',
+        },
+      ],
+    },
+    faqs: {
+      pill: 'FAQs',
+      headingPrefix: 'Common ',
+      headingAccent: 'questions',
+      intro: 'Everything founders and SME leaders ask before starting a build.',
+      sidebarTitle: 'Need a custom scope?',
+      sidebarDesc: 'Share your product stage and timeline for a tailored estimate.',
+      sidebarCta: 'Book a Free Consultation',
+      items: [
+        {
+          q: 'How fast can you launch a startup website or MVP?',
+          a: 'Most launchpad websites go live in 3–4 weeks, depending on scope and integrations.',
+        },
+        {
+          q: 'Can we easily update content ourselves after launch?',
+          a: 'Yes—we pair your site with Strapi CMS so your team can edit pages, blogs, and case studies without code.',
+        },
+        {
+          q: 'Do you support post-launch iterations and scaling?',
+          a: 'Yes, we offer flexible retainer and on-demand support as your product and traffic grow.',
+        },
+      ],
+    },
+    cta: {
+      pill: 'Start Your Build',
+      headingPrefix: 'Ready to launch your ',
+      headingAccent: 'next big idea?',
+      description:
+        "Share your product vision and timeline, and we'll send a clear roadmap and estimate within one business day.",
+      primaryLabel: 'Book a Free Consultation',
+      secondaryLabel: 'Compare Packages',
+    },
+  },
 };

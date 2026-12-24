@@ -59,7 +59,7 @@ export const DEFAULT_SITE_SETTING: SiteSetting = {
   ],
   footerSecondaryLinks: [
     { label: 'Services', href: '/services', hasDropdown: false },
-    { label: 'Career', href: '/about-us', hasDropdown: false },
+    { label: 'Career', href: '/career', hasDropdown: false },
     { label: 'Contact', href: '/contact', hasDropdown: false },
     { label: 'Events & Programs', href: '/#prod', hasDropdown: false },
   ],
@@ -2920,7 +2920,7 @@ export const DEFAULT_FOOTER: FooterData = {
       title: 'Explore',
       links: [
         { label: 'Services', route: '/services', openInNewTab: false },
-        { label: 'Career', route: '/about-us', openInNewTab: false },
+        { label: 'Career', route: '/career', openInNewTab: false },
         { label: 'Contact', route: '/contact', openInNewTab: false },
         { label: 'Events & Programs', route: '/#prod', openInNewTab: false },
       ],

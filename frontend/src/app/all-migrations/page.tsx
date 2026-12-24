@@ -6,7 +6,7 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { IndustryGrid, type IndustryGridItem } from '@/components/industries/IndustryGrid';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
-import { getLandingData } from '@/lib/strapi';
+import { getLandingData, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
@@ -91,6 +91,18 @@ const HERO_SECTION: HeroSection = {
 async function AllMigrationsContent() {
   await connection();
   const { data } = await getLandingData();
+  const migrationItems: IndustryGridItem[] =
+    data.migrations && data.migrations.length > 0
+      ? data.migrations.map((mig) => ({
+          slug: mig.slug,
+          name: mig.title,
+          description: mig.description || '',
+          href: mig.route || `/${mig.slug}`,
+          imageUrl: getStrapiMediaUrl(mig.featuredImage?.url) || undefined,
+          iconUrl: getStrapiMediaUrl(mig.icon?.url) || undefined,
+        }))
+      : MIGRATION_GRID_ITEMS;
+
   return (
     <>
       <WalstarTopbar siteSetting={data.siteSetting} />
@@ -106,7 +118,7 @@ async function AllMigrationsContent() {
       />
       <main>
         <IndustryGrid
-          industries={MIGRATION_GRID_ITEMS}
+          industries={migrationItems}
           pill="PLATFORM MIGRATIONS"
           headingPrefix="Explore Our "
           headingSerif="Migration Services"

@@ -3135,7 +3135,230 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
             "formButtonLabel": "Request Free Consultation"
       }
     ]
-  }
+  },
+  {
+    "title": "Startups & SMEs",
+    "slug": "startups-and-smes",
+    "pageType": "service",
+    "order": 37,
+    "seo": {
+      "metaTitle": "Startups & SMEs Website Development | Walstar Technologies",
+      "metaDescription": "Agile, scalable websites and web applications built to help startups and growing businesses launch faster, validate ideas, and convert early adopters."
+    },
+    "sections": [
+      {
+        "__component": "sections.hero",
+        "variant": "compact",
+        "chip": "Startups & SMEs",
+        "headlinePrefix": "Launch faster and scale with ",
+        "headlineSerif": "conversion-ready",
+        "headlineSuffix": " digital products",
+        "description": "We help startups and growing SMEs validate ideas, launch high-converting websites and MVPs, and turn early traffic into paying customers.",
+        "primaryCtaLabel": "Start Your Project",
+        "primaryCtaHref": "/contact",
+        "secondaryCtaLabel": "Explore Packages",
+        "secondaryCtaHref": "#packages"
+      },
+      {
+        "__component": "sections.svc-cta",
+        "pill": "Start Your Build",
+        "headingPrefix": "Ready to launch your ",
+        "headingSerif": "next big idea?",
+        "description1": "Share your product vision and timeline, and we will send a clear roadmap and estimate within one business day.",
+        "btn1Label": "Get free consultation",
+        "btn1Href": "/contact"
+      }
+    ]
+  },
+  {
+    title: 'Career',
+    slug: 'career',
+    isHomepage: false,
+    pageType: 'standard',
+    pageCategory: 'Company',
+    summary:
+      'Build your career at Walstar Technologies. Explore open roles, our people-first culture, and growth opportunities.',
+    order: 35,
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        eyebrow: 'CAREERS',
+        headline: 'Build Your Career At',
+        highlightText: 'Walstar Technologies',
+        subheadline: '',
+        primaryCtaLabel: 'View open roles',
+        primaryCtaHref: '#open-roles',
+      },
+      {
+        __component: 'sections.svc-intro',
+        pill: 'CREATE. INNOVATE. GROW',
+        headingPrefix: 'Your Ideas Matter ',
+        headingSerif: 'Your Work Creates Impact',
+        description:
+          'Join a team where your ideas matter, your growth is prioritized, and your work creates real impact.',
+        primaryCtaLabel: 'View open roles',
+        primaryCtaHref: '#open-roles',
+        secondaryCtaLabel: 'Send Your Resume',
+        secondaryCtaHref: '#lets-connect',
+      },
+      {
+        __component: 'sections.svc-benefits',
+        pill: 'WHY WALSTAR?',
+        headingPrefix: 'We Believe Great Products Come ',
+        headingSerif: 'From Empowered People',
+        benefitItems: [
+          {
+            title: 'Flexible Work Environment',
+            description:
+              'Work in a way that suits you: flexible hours and remote-friendly culture.',
+          },
+          {
+            isDark: true,
+            title: 'Growth-Driven Mindset',
+            description:
+              'We invest in your learning through challenges, mentorship, and growth.',
+          },
+          {
+            title: 'Meaningful Work',
+            description:
+              'Build impactful products across industries, from startups to global clients.',
+          },
+          {
+            title: 'People-First Culture',
+            description:
+              'Collaborate with a supportive team that values ideas, creativity, and ownership.',
+          },
+          {
+            title: 'Perks & Benefits',
+            description:
+              'Paid time off, performance bonuses, and a culture that values balance.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-process',
+        pill: 'YOUR GROWTH JOURNEY STARTS HERE',
+        headingPrefix: 'Your Career Is Not Just A Job ',
+        headingSerif: "It's A Journey",
+        description: "You'll get opportunities to:",
+        benefitItems: [
+          {
+            stepNumber: '01',
+            title: 'Work on real-world, high-impact projects',
+            description: 'Work on real-world, high-impact projects',
+          },
+          {
+            stepNumber: '02',
+            title: 'Learn modern technologies and tools',
+            description: 'Learn modern technologies and tools',
+          },
+          {
+            stepNumber: '03',
+            title: 'Collaborate with experienced professionals',
+            description: 'Collaborate with experienced professionals',
+          },
+          {
+            stepNumber: '04',
+            title: 'Grow into leadership roles',
+            description: 'Grow into leadership roles',
+          },
+        ],
+      },
+      {
+        __component: 'sections.svc-capabilities',
+        pill: 'CURRENT OPPORTUNITIES',
+        headingPrefix: "We're Always Looking For\n",
+        headingSerif: 'Passionate Individuals',
+        gridColumns: 'cols_3',
+        showOverlapBanner: false,
+        capabilityItems: [
+          {
+            title: 'Web Development',
+            description: 'Location: Kolhapur · Full-time',
+            ctaLabel: 'Apply now',
+            ctaHref: '#lets-connect',
+          },
+          {
+            title: 'UI/UX Design',
+            description: 'Location: Kolhapur · Full-time',
+            ctaLabel: 'Apply now',
+            ctaHref: '#lets-connect',
+          },
+          {
+            title: 'Digital Marketing',
+            description: 'Location: Kolhapur · Full-time',
+            ctaLabel: 'Apply now',
+            ctaHref: '#lets-connect',
+          },
+          {
+            title: 'Full Stack Development',
+            description: 'Location: Kolhapur · Full-time',
+            ctaLabel: 'Apply now',
+            ctaHref: '#lets-connect',
+          },
+          {
+            title: 'QA & Testing',
+            description: 'Location: Kolhapur · Full-time',
+            ctaLabel: 'Apply now',
+            ctaHref: '#lets-connect',
+          },
+          {
+            title: "Don't See Your Role?",
+            description: 'We still want to hear from you.',
+            ctaLabel: 'Share your resume',
+            ctaHref: '#lets-connect',
+          },
+        ],
+      },
+      {
+        __component: 'sections.faq-section',
+        pill: 'FAQS',
+        headingPrefix: 'Frequently Asked ',
+        headingSerif: 'Questions',
+        faqs: [
+          {
+            question: 'How is the interview process conducted?',
+            answer:
+              'Simple and transparent, focused on your skills, thinking, and problem-solving approach.',
+          },
+          {
+            question: 'What are the working days?',
+            answer:
+              'We follow a 5-day workweek (Monday to Friday) with flexible working hours.',
+          },
+          {
+            question: 'Do you offer only full-time roles?',
+            answer:
+              'While most of our openings are full-time, we also offer internships and project-based opportunities.',
+          },
+          {
+            question: 'Is remote work allowed?',
+            answer:
+              'Yes, we support hybrid and remote-friendly arrangements depending on the role and team requirements.',
+          },
+        ],
+      },
+      {
+        __component: 'sections.contact-section',
+        pill: 'CONTACT',
+        headingPrefix: "Let's ",
+        headingSerif: 'Connect',
+        description:
+          'Have questions or ready to apply? Share your details and our talent team will get in touch with you.',
+        submitLabel: 'Submit Application',
+      },
+      {
+        __component: 'sections.cta-band',
+        pill: 'JOIN US',
+        heading: 'Join Walstar. Build the Future.',
+        description:
+          'Explore our open positions and take the next step in your career.',
+        ctaLabel: 'Apply Now',
+        ctaHref: '#lets-connect',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_NAVBAR = {
