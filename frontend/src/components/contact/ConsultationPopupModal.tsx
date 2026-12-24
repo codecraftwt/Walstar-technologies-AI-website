@@ -1,5 +1,7 @@
 'use client';
 
+import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
+
 import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { WalstarButton } from '@/components/common/WalstarButton';
@@ -144,6 +146,20 @@ export function ConsultationPopupModal({
       setStatus('error');
       setFeedback('Network error submitting request. Please try again.');
     }
+  }
+
+  if (status === 'success') {
+    return (
+      <ThankYouPopupModal
+        open={true}
+        onClose={() => {
+          setStatus('idle');
+          onClose();
+        }}
+        title="Thank You for Booking a Consultation!"
+        message="Your consultation request has been received. Our team will reach back to you shortly."
+      />
+    );
   }
 
   if (!rendered || typeof document === 'undefined') return null;
@@ -328,13 +344,7 @@ export function ConsultationPopupModal({
           </div>
 
           {feedback ? (
-            <p
-              className={`rounded-xl px-3.5 py-2.5 text-xs font-medium ${
-                status === 'success'
-                  ? 'border border-emerald-400/30 bg-emerald-500/10 text-emerald-300'
-                  : 'border border-red-400/30 bg-red-500/10 text-red-300'
-              }`}
-            >
+            <p className="rounded-xl border border-red-400/30 bg-red-500/10 px-3.5 py-2.5 text-xs font-medium text-red-300">
               {feedback}
             </p>
           ) : null}

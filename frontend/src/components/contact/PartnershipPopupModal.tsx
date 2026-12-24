@@ -1,0 +1,312 @@
+'use client';
+
+import { useState, type FormEvent } from 'react';
+import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
+
+const PARTNERSHIP_TYPES = [
+  'White Label',
+  'Agency Partner',
+  'Referral Partner',
+  'Outsourcing Partner',
+  'Technology Partner',
+];
+
+const SERVICES_INTERESTED = [
+  'Web Development',
+  'Mobile App Development',
+  'UI/UX Design',
+  'E-Commerce',
+  'AI & Automation',
+  'Digital Marketing',
+  'Custom Software',
+];
+
+export function PartnershipPopupModal({
+  open,
+  onClose,
+}: {
+  open: boolean;
+  onClose: () => void;
+}) {
+  const [name, setName] = useState('');
+  const [company, setCompany] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
+  const [websiteUrl, setWebsiteUrl] = useState('');
+  const [country, setCountry] = useState('');
+  const [partnershipType, setPartnershipType] = useState(PARTNERSHIP_TYPES[0]);
+  const [serviceInterest, setServiceInterest] = useState(SERVICES_INTERESTED[0]);
+  const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [submitted, setSubmitted] = useState(false);
+
+  if (!open && !submitted) return null;
+
+  if (submitted) {
+    return (
+      <ThankYouPopupModal
+        open={submitted}
+        onClose={() => {
+          setSubmitted(false);
+          onClose();
+        }}
+        title="Thank You!"
+        message="Your partnership request has been received. Our team will reach back to you shortly."
+      />
+    );
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    if (!/^[A-Za-z\s.'-]{2,80}$/.test(name.trim())) {
+      setErrorMsg('Please enter a valid name (letters only, min 2 characters).');
+      return;
+    }
+    if (!company.trim()) {
+      setErrorMsg('Please enter your company name.');
+      return;
+    }
+    if (!/^\+?\d[\d\s-]{8,15}$/.test(phone.trim())) {
+      setErrorMsg('Please enter a valid phone number (10-15 digits).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setErrorMsg('Please enter a valid email address.');
+      return;
+    }
+    if (!websiteUrl.trim()) {
+      setErrorMsg('Please enter your website URL.');
+      return;
+    }
+    if (!country.trim()) {
+      setErrorMsg('Please enter your country.');
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const res = await fetch('/api/consultation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          source: 'agency-partnership',
+          name: name.trim(),
+          company: company.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          websiteUrl: websiteUrl.trim(),
+          websiteType: partnershipType,
+          serviceInterest,
+          message: `Country: ${country.trim()} | Partnership: ${partnershipType} | ${message.trim()}`,
+        }),
+      });
+      const json = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setErrorMsg(json.error || 'Failed to submit. Please try again.');
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setErrorMsg('Network error. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="relative w-full max-w-[660px] rounded-md bg-white p-6 shadow-2xl sm:p-8"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close modal"
+          className="absolute right-4 top-4 rounded p-1 text-[#4B5563] transition hover:bg-gray-100 hover:text-[#111827]"
+        >
+          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+
+        {submitted ? (
+          <div className="py-10 text-center">
+            <h3 className="text-lg font-semibold text-[#001930]">
+              Partnership Request Submitted!
+            </h3>
+            <p className="mt-2 text-sm text-[#4B5563]">
+              Thank you for reaching out. Our partnership team will contact you
+              shortly.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setSubmitted(false);
+                onClose();
+              }}
+              className="mt-6 rounded bg-[#0A5688] px-6 py-2.5 text-sm font-medium text-white transition hover:bg-[#08446C]"
+            >
+              Close
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-3.5 pt-2">
+            {errorMsg ? (
+              <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                {errorMsg}
+              </div>
+            ) : null}
+
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Name <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Enter your name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Company Name <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Enter your company name"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Phone Number <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="tel"
+                  required
+                  placeholder="Enter your phone number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Email <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  required
+                  placeholder="Enter your email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Website URL <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Enter your website URL"
+                  value={websiteUrl}
+                  onChange={(e) => setWebsiteUrl(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Country <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Enter your country"
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Partnership Type <span className="text-red-500">*</span>
+                </label>
+                <select
+                  value={partnershipType}
+                  onChange={(e) => setPartnershipType(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                >
+                  {PARTNERSHIP_TYPES.map((t) => (
+                    <option key={t} value={t}>
+                      {t}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-medium text-[#374151]">
+                  Services Interested In <span className="text-red-500">*</span>
+                </label>
+                <select
+                  value={serviceInterest}
+                  onChange={(e) => setServiceInterest(e.target.value)}
+                  className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+                >
+                  {SERVICES_INTERESTED.map((s) => (
+                    <option key={s} value={s}>
+                      {s}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-medium text-[#374151]">
+                Message
+              </label>
+              <textarea
+                rows={3}
+                placeholder="Tell us about your partnership requirements*"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
+              />
+            </div>
+
+            <button
+              type="submit"
+              disabled={submitting}
+              className="w-full rounded bg-[#0A5688] py-2.5 text-xs font-semibold text-white transition hover:bg-[#08446C] disabled:opacity-60"
+            >
+              {submitting ? 'Submitting...' : 'Submit'}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

@@ -7,6 +7,7 @@ import {
   renderHeadingParts,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButtonArrow } from '@/components/common/WalstarButton';
+import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type { ContactSectionBlock } from '@/types/strapi';
 
@@ -286,6 +287,20 @@ export function CareerApplicationSection({
           </div>
         </div>
       </div>
+      <ThankYouPopupModal
+        open={submitted}
+        onClose={() => {
+          setSubmitted(false);
+          setName('');
+          setEmail('');
+          setPhone('');
+          setPosition('');
+          setExperience('');
+          setAddress('');
+        }}
+        title="Thank You for Applying!"
+        message="Your application has been received. Our talent team will reach back to you shortly."
+      />
     </section>
   );
 }

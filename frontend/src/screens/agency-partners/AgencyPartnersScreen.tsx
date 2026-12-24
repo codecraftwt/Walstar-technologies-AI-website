@@ -5,7 +5,7 @@ import { renderHeadingParts } from '@/components/common/SectionPrimitives';
 import { renderNamedSvgIcon } from '@/components/services/ServiceIcons';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarButton } from '@/components/common/WalstarButton';
-import { ConsultationPopupModal } from '@/components/contact/ConsultationPopupModal';
+import { PartnershipPopupModal } from '@/components/contact/PartnershipPopupModal';
 import { Navbar } from '@/components/layout/Navbar';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { DEFAULT_NAVBAR } from '@/lib/default-landing';
@@ -309,9 +309,6 @@ export function AgencyPartnersScreen({
                 onClick={() => setIsConsultOpen(true)}
               >
                 Start Partnership
-              </WalstarButton>
-              <WalstarButton variant="blue" href="/contact">
-                Book Strategy Call
               </WalstarButton>
             </div>
 
@@ -709,8 +706,8 @@ export function AgencyPartnersScreen({
 
       <WalstarFooter footer={footer} siteSetting={siteSetting} />
 
-      <ConsultationPopupModal
-        isOpen={isConsultOpen}
+      <PartnershipPopupModal
+        open={isConsultOpen}
         onClose={() => setIsConsultOpen(false)}
       />
     </>
