@@ -635,7 +635,7 @@ export interface StrapiBlogPost {
 export async function getBlogPosts(): Promise<StrapiBlogPost[]> {
   try {
     const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
-      '/api/blog-posts?sort=sortOrder:asc&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=*'
+      '/api/blog-posts?sort=sortOrder:asc&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=true'
     );
     return Array.isArray(res?.data) ? res.data : [];
   } catch {
@@ -650,7 +650,7 @@ export async function getBlogPostBySlug(
     const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
       `/api/blog-posts?filters[slug][$eq]=${encodeURIComponent(
         slug
-      )}&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=*`
+      )}&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=true`
     );
     return Array.isArray(res?.data) && res.data.length > 0
       ? res.data[0]

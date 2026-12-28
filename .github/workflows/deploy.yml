@@ -116,14 +116,10 @@ jobs:
             # 5. Return to project root
             cd /var/www/walstar-technologies-ai-website
 
-            # 6. Restart (or start) Strapi with seed sync enabled, wait for boot, then reset flag
+            # 6. Restart Strapi with seed sync enabled, wait for boot, then reset flag
             echo "--> Flushing old Strapi logs and restarting walstar-strapi with FORCE_SEED_SYNC=true..."
             pm2 flush walstar-strapi || true
-            if pm2 describe walstar-strapi >/dev/null 2>&1; then
-              FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
-            else
-              (cd backend && FORCE_SEED_SYNC=true pm2 start npm --name walstar-strapi -- run start)
-            fi
+            FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
             sleep 30
 
             echo "--> Strapi logs after seed sync:"
@@ -143,13 +139,8 @@ jobs:
             echo "--> Resetting FORCE_SEED_SYNC=false on walstar-strapi..."
             FORCE_SEED_SYNC=false pm2 restart walstar-strapi --update-env
 
-            # 7. Restart (or start) Frontend PM2 process
+            # 7. Restart Frontend PM2 process if managed by PM2
             echo "--> Restarting walstar-frontend..."
-            if pm2 describe walstar-frontend >/dev/null 2>&1; then
-              pm2 restart walstar-frontend --update-env
-            else
-              (cd frontend && pm2 start npm --name walstar-frontend -- run start)
-            fi
-            pm2 save || true
+            pm2 restart walstar-frontend --update-env
 
             echo "=== Deployment Completed Successfully! ==="

@@ -3,6 +3,10 @@ export const INITIAL_BLOG_POSTS = [
     title:
       'Mobile App Development Services: Transforming Ideas Into Powerful Digital Solutions',
     slug: 'mobile-app-development-services-transforming-ideas-into-powerful-digital-solutions',
+    seoTitle:
+      'Mobile App Development Services: Transforming Ideas Into Powerful Digital Solutions | Walstar Technologies',
+    seoDescription:
+      'In today’s digital world, mobile applications have become a major part of everyday life. Learn how mobile app development transforms ideas into powerful digital solutions.',
     category: 'Mobile App Development',
     headlinePrefix: 'Mobile App Development Services: ',
     headlineSerif: 'Transforming Ideas Into Powerful Digital Solutions',
@@ -106,6 +110,10 @@ export const INITIAL_BLOG_POSTS = [
   {
     title: 'Why Home Builders & Architects Need Professional Web Design',
     slug: 'why-home-builders-architects-need-professional-web-design-2',
+    seoTitle:
+      'Why Home Builders & Architects Need Professional Web Design | Walstar Technologies',
+    seoDescription:
+      'Explore the real challenges faced by construction professionals and how Walstar Technologies delivers purpose-built web design solutions for home builders and architects.',
     category: 'Web Design',
     headlinePrefix: 'Why Home Builders & Architects Need ',
     headlineSerif: 'Professional Web Design',
@@ -176,6 +184,10 @@ export const INITIAL_BLOG_POSTS = [
   {
     title: 'Web Design Mistakes That Kill User Experience & How to Avoid Them',
     slug: 'web-design-mistakes-that-kill-user-experience-how-to-avoid-them',
+    seoTitle:
+      'Web Design Mistakes That Kill User Experience & How to Avoid Them | Walstar Technologies',
+    seoDescription:
+      'Discover the most common web design mistakes that frustrate visitors and hurt conversions—and learn practical fixes to create a fast, accessible, user-friendly website.',
     category: 'Digital Strategy',
     headlinePrefix: 'Web Design Mistakes That Kill ',
     headlineSerif: 'User Experience & How to Avoid Them',
