@@ -134,7 +134,7 @@ export const PAGE_POPULATE = {
       'sections.cta-band': true,
       'sections.rich-content': true,
       'sections.contact-section': {
-        populate: ['callIcon', 'emailIcon', 'budgetOptions', 'serviceOptions'],
+        populate: ['image', 'callIcon', 'emailIcon', 'budgetOptions', 'serviceOptions'],
       },
       'sections.contact-interest': {
         populate: ['image', 'options'],

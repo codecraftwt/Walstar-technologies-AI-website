@@ -788,15 +788,15 @@ export function ShopifyPartnerClient({
                   <div className="h-full rounded-xl border border-[#001930]/8 bg-[#fafcff] p-5 hover:bg-white hover:shadow-lg hover:border-[#0077ed]/25 hover:-translate-y-1 transition-all duration-300 group">
                     <div className="w-11 h-11 rounded-xl bg-[#0077ed]/10 text-[#0077ed] group-hover:bg-[#0077ed] group-hover:text-white flex items-center justify-center transition-colors duration-300">
                       {item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" className="w-6 h-6 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+                        <img src={item.iconUrl} alt="" className="w-8 h-8 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
                       ) : (
                         item.fallbackIcon
                       )}
                     </div>
-                    <h3 className="mt-4 text-sm font-semibold text-[#001930] font-[Urbanist,sans-serif]">
+                    <h3 className="mt-4 text-md md:text-lg font-semibold text-[#001930] font-[Urbanist,sans-serif]">
                       {item.title}
                     </h3>
-                    <p className="mt-2 text-xs text-[#43536b] leading-relaxed">
+                    <p className="mt-2 text-sm md:text-base  text-[#43536b] leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -903,16 +903,16 @@ export function ShopifyPartnerClient({
                       <div className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm border border-[#001930]/6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1d5bd6] text-white shadow-sm">
                           {item.iconUrl ? (
-                            <img src={item.iconUrl} alt="" className="w-6 h-6 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
+                            <img src={item.iconUrl} alt="" className="w-7 h-7 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
                           ) : (
                             item.fallbackIcon
                           )}
                         </span>
                         <div>
-                          <h3 className="text-sm font-semibold text-[#001930] font-[Urbanist,sans-serif]">
+                          <h3 className="text-sm md:text-base font-semibold text-[#001930] font-[Urbanist,sans-serif]">
                             {item.title}
                           </h3>
-                          <p className="mt-0.5 text-xs text-[#43536b]">
+                          <p className="mt-0.5 text-sm md:text-[14px] text-[#43536b]">
                             {item.description}
                           </p>
                         </div>
@@ -946,7 +946,7 @@ export function ShopifyPartnerClient({
                       feat.fallbackIcon
                     )}
                   </span>
-                  <span className="text-sm font-medium text-white/95">
+                  <span className="text-sm md:text-[14px] font-medium text-white/95">
                     {feat.title}
                   </span>
                 </div>
@@ -1053,7 +1053,7 @@ export function ShopifyPartnerClient({
                       className="h-11 w-11 rounded-full object-cover border border-[#0077ed]/20 shadow-sm shrink-0"
                     />
                     <div>
-                      <div className="text-sm font-semibold text-[#001930] font-[Urbanist,sans-serif]">
+                      <div className="text-sm md:text-base font-semibold text-[#001930] font-[Urbanist,sans-serif]">
                         {t.author}
                       </div>
                       <div className="text-xs text-[#43536b]">{t.role}</div>
