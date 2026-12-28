@@ -27,25 +27,17 @@ export const INITIAL_BLOG_POSTS = [
         sectionId: 'introduction',
         heading:
           'How Mobile Applications Are Transforming Modern Digital Experiences',
-        paragraphs: [
-          'In today’s digital world, mobile applications have become a major part of everyday life. From ordering food and booking travel tickets to managing business tasks and attending online meetings, people rely heavily on mobile apps for convenience and speed.',
-          'With increasing smartphone usage globally, businesses are investing more in mobile app development to connect directly with their users, increase accessibility, and create long-term growth opportunities.',
-        ],
+        paragraphs: 'In today’s digital world, mobile applications have become a major part of everyday life. From ordering food and booking travel tickets to managing business tasks and attending online meetings, people rely heavily on mobile apps for convenience and speed.\n\nWith increasing smartphone usage globally, businesses are investing more in mobile app development to connect directly with their users, increase accessibility, and create long-term growth opportunities.',
       },
       {
         sectionId: 'todays-generation',
         heading: 'How Today’s Generation Uses Mobile Applications',
-        paragraphs: [
-          'Modern users expect quick, smooth, and easy digital interactions. Today’s generation prefers mobile apps over websites because apps provide faster loading speed, personalized experiences, and instant access to services.',
-          'Whether it is shopping, banking, healthcare, education, or entertainment, users prefer reliable and user-friendly apps that work seamlessly across devices.',
-        ],
+        paragraphs: 'Modern users expect quick, smooth, and easy digital interactions. Today’s generation prefers mobile apps over websites because apps provide faster loading speed, personalized experiences, and instant access to services.\n\nWhether it is shopping, banking, healthcare, education, or entertainment, users prefer reliable and user-friendly apps that work seamlessly across devices.',
       },
       {
         sectionId: 'why-mobile-apps-matter',
         heading: 'Why Mobile Apps Matter for Businesses',
-        paragraphs: [
-          'For modern businesses, having a mobile application is no longer optional—it is a strategic necessity.',
-        ],
+        paragraphs: 'For modern businesses, having a mobile application is no longer optional—it is a strategic necessity.',
         highlights: [
           {
             title: 'Direct Customer Engagement',
@@ -68,13 +60,7 @@ export const INITIAL_BLOG_POSTS = [
       {
         sectionId: 'mobile-app-development-technologies',
         heading: 'Mobile App Development Technologies',
-        bullets: [
-          'Native iOS (Swift / SwiftUI) and Android (Kotlin / Jetpack Compose) for maximum performance',
-          'Cross-platform frameworks like React Native and Flutter for faster time-to-market',
-          'Scalable cloud backends with Node.js, Python, GraphQL, and RESTful APIs',
-          'AI & Machine Learning integrations for personalization, chat, and predictive analytics',
-          'Enterprise-grade security, biometric authentication, and encrypted data storage',
-        ],
+        bullets: [{ text: 'Native iOS (Swift / SwiftUI) and Android (Kotlin / Jetpack Compose) for maximum performance' }, { text: 'Cross-platform frameworks like React Native and Flutter for faster time-to-market' }, { text: 'Scalable cloud backends with Node.js, Python, GraphQL, and RESTful APIs' }, { text: 'AI & Machine Learning integrations for personalization, chat, and predictive analytics' }, { text: 'Enterprise-grade security, biometric authentication, and encrypted data storage' }],
       },
       {
         sectionId: 'technological-trends',
@@ -106,6 +92,7 @@ export const INITIAL_BLOG_POSTS = [
     ctaHeading: 'Ready to Build Your Mobile Application?',
     ctaDescription:
       'Partner with Walstar Technologies to design and engineer a fast, scalable mobile app tailored to your business.',
+    ctaButtonLabel: 'Get Free Consultation',
   },
   {
     title: 'Why Home Builders & Architects Need Professional Web Design',
@@ -133,9 +120,7 @@ export const INITIAL_BLOG_POSTS = [
       {
         sectionId: 'new-mindset',
         heading: 'The New Mindset Shaping Modern Home Building',
-        paragraphs: [
-          'The construction industry is evolving. Today, success is no longer defined only by materials and budgets; it is driven by purpose, collaboration, and client experience.',
-        ],
+        paragraphs: 'The construction industry is evolving. Today, success is no longer defined only by materials and budgets; it is driven by purpose, collaboration, and client experience.',
         highlights: [
           {
             title: 'Purpose-Driven Design Is the New Standard',
@@ -158,16 +143,8 @@ export const INITIAL_BLOG_POSTS = [
       {
         sectionId: 'core-challenges',
         heading: 'Core Challenges Faced by Builders & Architects Online',
-        paragraphs: [
-          'Generic websites fail to address industry-specific needs. Without a purpose-built website, builders and architects spend more time explaining their value than delivering it.',
-        ],
-        bullets: [
-          'Poorly structured project showcases that fail to highlight craftsmanship',
-          'Difficulty building online trust in competitive markets',
-          'Repeated explanations of workflows, timelines, and materials',
-          'Overdependence on referrals instead of predictable lead generation',
-          'Lack of systems to qualify and manage inquiries efficiently',
-        ],
+        paragraphs: 'Generic websites fail to address industry-specific needs. Without a purpose-built website, builders and architects spend more time explaining their value than delivering it.',
+        bullets: [{ text: 'Poorly structured project showcases that fail to highlight craftsmanship' }, { text: 'Difficulty building online trust in competitive markets' }, { text: 'Repeated explanations of workflows, timelines, and materials' }, { text: 'Overdependence on referrals instead of predictable lead generation' }, { text: 'Lack of systems to qualify and manage inquiries efficiently' }],
       },
     ],
     faqs: [
@@ -180,6 +157,7 @@ export const INITIAL_BLOG_POSTS = [
     ctaHeading: 'Ready to Elevate Your Architecture & Builder Brand?',
     ctaDescription:
       'Let Walstar Technologies craft a high-converting website that showcases your craftsmanship and generates qualified leads.',
+    ctaButtonLabel: 'Get Free Consultation',
   },
   {
     title: 'Web Design Mistakes That Kill User Experience & How to Avoid Them',
@@ -207,9 +185,7 @@ export const INITIAL_BLOG_POSTS = [
       {
         sectionId: 'common-ux-mistakes',
         heading: 'Top Web Design Mistakes Hurting Your Conversions',
-        paragraphs: [
-          'Even visually attractive websites can lose visitors within seconds if usability, speed, and clarity are overlooked.',
-        ],
+        paragraphs: 'Even visually attractive websites can lose visitors within seconds if usability, speed, and clarity are overlooked.',
         highlights: [
           {
             title: 'Slow Page Load Speeds',
@@ -232,12 +208,7 @@ export const INITIAL_BLOG_POSTS = [
       {
         sectionId: 'how-to-fix',
         heading: 'How to Build a High-Converting User Experience',
-        bullets: [
-          'Prioritize Core Web Vitals and compress media assets',
-          'Keep navigation simple, predictable, and scannable',
-          'Design mobile-first with generous tap targets and readable typography',
-          'Use clear, action-oriented CTAs above the fold and at decision points',
-        ],
+        bullets: [{ text: 'Prioritize Core Web Vitals and compress media assets' }, { text: 'Keep navigation simple, predictable, and scannable' }, { text: 'Design mobile-first with generous tap targets and readable typography' }, { text: 'Use clear, action-oriented CTAs above the fold and at decision points' }],
       },
     ],
     faqs: [
@@ -250,5 +221,6 @@ export const INITIAL_BLOG_POSTS = [
     ctaHeading: 'Want a UX Audit for Your Website?',
     ctaDescription:
       'Partner with Walstar Technologies to turn your website into a fast, intuitive, high-converting digital experience.',
+    ctaButtonLabel: 'Get Free Consultation',
   },
 ];

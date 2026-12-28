@@ -42,6 +42,12 @@
     "author": {
       "type": "string"
     },
+    "heroBanner": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
     "heroBannerUrl": {
       "type": "string"
     },
@@ -72,6 +78,9 @@
     },
     "ctaDescription": {
       "type": "text"
+    },
+    "ctaButtonLabel": {
+      "type": "string"
     },
     "sortOrder": {
       "type": "integer",

@@ -47,6 +47,7 @@ export interface ModernBlogContent {
   faqs?: ModernBlogFaq[];
   ctaHeading: string;
   ctaDescription: string;
+  ctaButtonLabel?: string;
 }
 
 export function ModernBlogLayout({
@@ -284,7 +285,7 @@ export function ModernBlogLayout({
                       variant="orange"
                       onClick={() => setIsConsultOpen(true)}
                     >
-                      Get Free Consultation
+                      {content.ctaButtonLabel || 'Get Free Consultation'}
                     </WalstarButton>
                   </div>
                 </div>

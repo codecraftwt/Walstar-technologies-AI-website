@@ -16,10 +16,12 @@
       "required": true
     },
     "paragraphs": {
-      "type": "json"
+      "type": "text"
     },
     "bullets": {
-      "type": "json"
+      "type": "component",
+      "repeatable": true,
+      "component": "blog.blog-bullet"
     },
     "highlights": {
       "type": "component",

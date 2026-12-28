@@ -635,7 +635,7 @@ export interface StrapiBlogPost {
 export async function getBlogPosts(): Promise<StrapiBlogPost[]> {
   try {
     const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
-      '/api/blog-posts?sort=sortOrder:asc&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=true'
+      '/api/blog-posts?sort=sortOrder:asc&populate[sections][populate]=*&populate[faqs]=*&populate[featuredImage]=true&populate[heroBanner]=true'
     );
     return Array.isArray(res?.data) ? res.data : [];
   } catch {
@@ -650,7 +650,7 @@ export async function getBlogPostBySlug(
     const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
       `/api/blog-posts?filters[slug][$eq]=${encodeURIComponent(
         slug
-      )}&populate[sections][populate]=highlights&populate[faqs]=*&populate[featuredImage]=true`
+      )}&populate[sections][populate]=*&populate[faqs]=*&populate[featuredImage]=true&populate[heroBanner]=true`
     );
     return Array.isArray(res?.data) && res.data.length > 0
       ? res.data[0]
@@ -678,10 +678,12 @@ export function mapStrapiBlogToModernContent<
     faqs?: any[];
     ctaHeading?: string;
     ctaDescription?: string;
+    ctaButtonLabel?: string;
   },
 >(post: StrapiBlogPost | null, fallback: T): T {
   if (!post) return fallback;
   const mediaUrl = getStrapiMediaUrl(post.featuredImage?.url);
+  const heroMediaUrl = getStrapiMediaUrl((post as any).heroBanner?.url);
   return {
     ...fallback,
     category: post.category || fallback.category,
@@ -692,12 +694,31 @@ export function mapStrapiBlogToModernContent<
     publishedAt: post.publishedLabel ?? fallback.publishedAt,
     readTime: post.readTime ?? fallback.readTime,
     author: post.author ?? fallback.author,
-    heroBannerUrl: post.heroBannerUrl ?? fallback.heroBannerUrl,
+    heroBannerUrl: heroMediaUrl || post.heroBannerUrl || fallback.heroBannerUrl,
     featuredImageUrl: mediaUrl || post.featuredImageUrl || fallback.featuredImageUrl,
     featuredImageAlt: post.title || fallback.featuredImageAlt,
     sections:
       Array.isArray(post.sections) && post.sections.length > 0
-        ? post.sections
+        ? post.sections.map((sec: any) => ({
+            ...sec,
+            paragraphs:
+              typeof sec.paragraphs === 'string'
+                ? sec.paragraphs
+                    .split(/\r?\n+/)
+                    .map((s: string) => s.trim())
+                    .filter(Boolean)
+                : sec.paragraphs,
+            bullets: Array.isArray(sec.bullets)
+              ? sec.bullets
+                  .map((b: any) => (typeof b === 'string' ? b : b?.text))
+                  .filter(Boolean)
+              : typeof sec.bullets === 'string'
+                ? sec.bullets
+                    .split(/\r?\n+/)
+                    .map((s: string) => s.trim())
+                    .filter(Boolean)
+                : sec.bullets,
+          }))
         : fallback.sections,
     faqs:
       Array.isArray(post.faqs) && post.faqs.length > 0
@@ -705,5 +726,6 @@ export function mapStrapiBlogToModernContent<
         : fallback.faqs,
     ctaHeading: post.ctaHeading ?? fallback.ctaHeading,
     ctaDescription: post.ctaDescription ?? fallback.ctaDescription,
+    ctaButtonLabel: (post as any).ctaButtonLabel ?? fallback.ctaButtonLabel,
   };
 }

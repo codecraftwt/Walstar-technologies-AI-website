@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_blog_blog_bullets",
+  "info": {
+    "displayName": "Blog Bullet",
+    "icon": "bulletList",
+    "description": "Single bullet point item for Blog Section"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}
