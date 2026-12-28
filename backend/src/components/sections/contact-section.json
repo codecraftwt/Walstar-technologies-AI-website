@@ -21,6 +21,11 @@
     "subtitle": {
       "type": "text"
     },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "showOfficeDetails": {
       "type": "boolean",
       "default": true

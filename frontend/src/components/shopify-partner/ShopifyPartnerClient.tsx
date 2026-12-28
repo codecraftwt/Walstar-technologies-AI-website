@@ -788,7 +788,7 @@ export function ShopifyPartnerClient({
                   <div className="h-full rounded-xl border border-[#001930]/8 bg-[#fafcff] p-5 hover:bg-white hover:shadow-lg hover:border-[#0077ed]/25 hover:-translate-y-1 transition-all duration-300 group">
                     <div className="w-11 h-11 rounded-xl bg-[#0077ed]/10 text-[#0077ed] group-hover:bg-[#0077ed] group-hover:text-white flex items-center justify-center transition-colors duration-300">
                       {item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" className="w-5 h-5 object-contain" />
+                        <img src={item.iconUrl} alt="" className="w-6 h-6 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
                       ) : (
                         item.fallbackIcon
                       )}
@@ -903,7 +903,7 @@ export function ShopifyPartnerClient({
                       <div className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm border border-[#001930]/6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1d5bd6] text-white shadow-sm">
                           {item.iconUrl ? (
-                            <img src={item.iconUrl} alt="" className="w-5 h-5 object-contain" />
+                            <img src={item.iconUrl} alt="" className="w-6 h-6 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
                           ) : (
                             item.fallbackIcon
                           )}
@@ -976,26 +976,55 @@ export function ShopifyPartnerClient({
           </div>
 
           <style>{`
-            @keyframes shopifyTestimonialMarquee {
-              0% {
-                transform: translate3d(0, 0, 0);
-              }
-              100% {
-                transform: translate3d(-50%, 0, 0);
-              }
-            }
             .shopify-marquee-track {
               display: flex;
               width: max-content;
-              animation: shopifyTestimonialMarquee 32s linear infinite;
-            }
-            .shopify-marquee-track:hover {
-              animation-play-state: paused;
             }
           `}</style>
 
           <div
-            className="mt-10 relative w-full overflow-hidden"
+            ref={(el) => {
+              if (!el || el.dataset.rafInit === 'true') return;
+              el.dataset.rafInit = 'true';
+              let rafId = 0;
+              const tick = () => {
+                if (el.dataset.dragging !== 'true' && el.dataset.hovered !== 'true') {
+                  el.scrollLeft += 0.8;
+                  const half = el.scrollWidth / 2;
+                  if (half > 0 && el.scrollLeft >= half) {
+                    el.scrollLeft -= half;
+                  }
+                }
+                rafId = requestAnimationFrame(tick);
+              };
+              rafId = requestAnimationFrame(tick);
+              void rafId;
+            }}
+            className="mt-10 relative w-full cursor-grab overflow-x-auto select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+            onMouseEnter={(e) => {
+              e.currentTarget.dataset.hovered = 'true';
+            }}
+            onMouseDown={(e) => {
+              const el = e.currentTarget;
+              el.dataset.dragging = 'true';
+              el.dataset.startX = String(e.pageX - el.offsetLeft);
+              el.dataset.scrollLeft = String(el.scrollLeft);
+            }}
+            onMouseMove={(e) => {
+              const el = e.currentTarget;
+              if (el.dataset.dragging !== 'true') return;
+              e.preventDefault();
+              const x = e.pageX - el.offsetLeft;
+              const walk = (x - Number(el.dataset.startX || 0)) * 1.2;
+              el.scrollLeft = Number(el.dataset.scrollLeft || 0) - walk;
+            }}
+            onMouseUp={(e) => {
+              e.currentTarget.dataset.dragging = 'false';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.dataset.dragging = 'false';
+              e.currentTarget.dataset.hovered = 'false';
+            }}
             style={{
               maskImage:
                 'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
@@ -1004,7 +1033,7 @@ export function ShopifyPartnerClient({
             }}
           >
             <div className="shopify-marquee-track gap-6 py-2">
-              {[...testimonialsList, ...testimonialsList].map((t, idx) => (
+              {[...testimonialsList, ...testimonialsList, ...testimonialsList, ...testimonialsList].map((t, idx) => (
                 <div
                   key={`${t.author}-${idx}`}
                   className="w-[340px] sm:w-[420px] shrink-0 rounded-2xl bg-white border border-[#001930]/8 p-7 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between"

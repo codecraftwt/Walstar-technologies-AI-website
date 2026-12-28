@@ -18,7 +18,19 @@ const DEFAULT_AI_IMAGE =
 /**
  * Tailwind-styled Service Intro section for the AI Solutions screen.
  */
-export function AiIntroSection({ section }: { section: SvcIntroSection }) {
+export function AiIntroSection({
+  section,
+  modalTitle,
+  ctaHref,
+  secondaryCtaLabel,
+  secondaryCtaHref,
+}: {
+  section: SvcIntroSection;
+  modalTitle?: string;
+  ctaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaHref?: string;
+}) {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const imageUrl = getStrapiMediaUrl(section.image?.url) || DEFAULT_AI_IMAGE;
   const altText =
@@ -66,17 +78,35 @@ export function AiIntroSection({ section }: { section: SvcIntroSection }) {
               {renderMultilineText(section.description)}
             </p>
           ) : null}
-          {section.ctaLabel ? (
-            <WalstarButton variant="orange" onClick={() => setQuoteOpen(true)}>
-              {section.ctaLabel}
-            </WalstarButton>
-          ) : null}
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            {section.ctaLabel ? (
+              ctaHref ? (
+                <WalstarButton variant="orange" href={ctaHref}>
+                  {section.ctaLabel}
+                </WalstarButton>
+              ) : (
+                <WalstarButton variant="orange" onClick={() => setQuoteOpen(true)}>
+                  {section.ctaLabel}
+                </WalstarButton>
+              )
+            ) : null}
+            {(section as any).secondaryCtaLabel || secondaryCtaLabel ? (
+              <WalstarButton
+                variant="blue"
+                href={(section as any).secondaryCtaHref || secondaryCtaHref || '#lets-connect'}
+                className="!border !border-[#F97316] !bg-transparent !text-[#F97316] hover:!bg-transparent"
+              >
+                {(section as any).secondaryCtaLabel || secondaryCtaLabel}
+              </WalstarButton>
+            ) : null}
+          </div>
         </div>
       </div>
 
       <ServiceQuotePopupModal
         isOpen={quoteOpen}
         onClose={() => setQuoteOpen(false)}
+        title={modalTitle}
       />
     </section>
   );

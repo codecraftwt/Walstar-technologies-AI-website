@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import Image from 'next/image';
 import {
   cleanPill,
@@ -29,17 +29,24 @@ const EXPERIENCE_OPTIONS = [
 
 export function CareerApplicationSection({
   section,
+  openPositions,
 }: {
   section: ContactSectionBlock;
+  openPositions?: string[];
 }) {
+  const positionsList =
+    openPositions && openPositions.length > 0 ? openPositions : POSITIONS;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [position, setPosition] = useState('');
   const [experience, setExperience] = useState('');
   const [address, setAddress] = useState('');
+  const [resumeFile, setResumeFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
   const pillText = cleanPill((section as any).pill) || 'APPLY';
@@ -47,37 +54,49 @@ export function CareerApplicationSection({
     getStrapiMediaUrl((section as any).image?.url) ||
     STRAPI_IMAGE_PLACEHOLDER;
 
-  async function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    setErrorMsg(null);
-
+  function validateFields() {
+    const errors: Record<string, string> = {};
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedPhone = phone.trim();
 
     if (!/^[A-Za-z\s.'-]{2,80}$/.test(trimmedName)) {
-      setErrorMsg('Please enter a valid full name (letters only, min 2 characters).');
-      return;
+      errors.name = 'Please enter a valid full name (letters only, min 2 characters).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
-      setErrorMsg('Please enter a valid email address.');
-      return;
+      errors.email = 'Please enter a valid email address.';
     }
     if (!/^\+?\d[\d\s-]{8,15}$/.test(trimmedPhone)) {
-      setErrorMsg('Please enter a valid phone number (10-15 digits).');
-      return;
+      errors.phone = 'Please enter a valid mobile number (10–15 digits).';
     }
     if (!position) {
-      setErrorMsg('Please select a position.');
-      return;
+      errors.position = 'Please select a position.';
     }
     if (!experience) {
-      setErrorMsg('Please select your experience.');
+      errors.experience = 'Please select your experience.';
+    }
+    return errors;
+  }
+
+  async function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    setErrorMsg(null);
+
+    const errors = validateFields();
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
       return;
     }
 
+    const trimmedName = name.trim();
+    const trimmedEmail = email.trim();
+    const trimmedPhone = phone.trim();
+
     setSubmitting(true);
     try {
+      const resumeInfo = resumeFile
+        ? ` | Resume: ${resumeFile.name} (${Math.round(resumeFile.size / 1024)} KB)`
+        : '';
       const res = await fetch('/api/consultation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -88,7 +107,7 @@ export function CareerApplicationSection({
           phone: trimmedPhone,
           serviceInterest: position,
           projectBudget: experience,
-          message: address.trim() || `Career application for ${position} (${experience})`,
+          message: `${address.trim() || `Career application for ${position} (${experience})`}${resumeInfo}`,
         }),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
@@ -188,10 +207,17 @@ export function CareerApplicationSection({
                       <input
                         type="text"
                         required
+                        placeholder="Enter your full name"
                         value={name}
-                        onChange={(e) => setName(e.target.value)}
+                        onChange={(e) => {
+                          setName(e.target.value);
+                          if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
+                        }}
                         className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111827] outline-none transition focus:border-[#2563EB]"
                       />
+                      {fieldErrors.name ? (
+                        <p className="mt-1 text-xs text-red-600">{fieldErrors.name}</p>
+                      ) : null}
                     </div>
 
                     <div>
@@ -201,10 +227,17 @@ export function CareerApplicationSection({
                       <input
                         type="email"
                         required
+                        placeholder="you@example.com"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+                        }}
                         className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111827] outline-none transition focus:border-[#2563EB]"
                       />
+                      {fieldErrors.email ? (
+                        <p className="mt-1 text-xs text-red-600">{fieldErrors.email}</p>
+                      ) : null}
                     </div>
 
                     <div>
@@ -214,10 +247,17 @@ export function CareerApplicationSection({
                       <input
                         type="tel"
                         required
+                        placeholder="10–15 digit mobile number"
                         value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
+                        onChange={(e) => {
+                          setPhone(e.target.value);
+                          if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                        }}
                         className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111827] outline-none transition focus:border-[#2563EB]"
                       />
+                      {fieldErrors.phone ? (
+                        <p className="mt-1 text-xs text-red-600">{fieldErrors.phone}</p>
+                      ) : null}
                     </div>
 
                     <div>
@@ -231,7 +271,7 @@ export function CareerApplicationSection({
                         className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#4B5563] outline-none transition focus:border-[#2563EB]"
                       >
                         <option value="">Select position</option>
-                        {POSITIONS.map((pos) => (
+                        {positionsList.map((pos) => (
                           <option key={pos} value={pos}>
                             {pos}
                           </option>
@@ -268,6 +308,36 @@ export function CareerApplicationSection({
                         onChange={(e) => setAddress(e.target.value)}
                         className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-2.5 text-sm text-[#111827] outline-none transition focus:border-[#2563EB]"
                       />
+                    </div>
+
+                    <div>
+                      <label className="mb-1.5 block text-sm font-medium text-[#111827]">
+                        Upload Resume (PDF, DOC, DOCX)
+                      </label>
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept=".pdf,.doc,.docx"
+                        onChange={(e) => setResumeFile(e.target.files?.[0] ?? null)}
+                        className="w-full rounded-xl border border-[#E5E7EB] bg-white px-4 py-2 text-xs text-[#4B5563] file:mr-3 file:rounded-full file:border-0 file:bg-[#E8F3FF] file:px-3 file:py-1 file:text-xs file:font-medium file:text-[#0A76E8] hover:file:bg-[#D6E9FF]"
+                      />
+                      {resumeFile ? (
+                        <div className="mt-2 flex items-center justify-between rounded-lg bg-[#F3F4F6] px-3 py-1.5 text-xs text-[#374151]">
+                          <span className="truncate">{resumeFile.name}</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setResumeFile(null);
+                              if (fileInputRef.current) {
+                                fileInputRef.current.value = '';
+                              }
+                            }}
+                            className="ml-2 shrink-0 font-medium text-red-600 hover:underline"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ) : null}
                     </div>
 
                     <div className="pt-2">

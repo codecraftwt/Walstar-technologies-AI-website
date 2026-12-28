@@ -199,7 +199,15 @@ function renderCareerSection(
         />
       );
     case 'sections.svc-intro':
-      return <AiIntroSection key={`svc-intro-${idx}`} section={section} />;
+      return (
+        <AiIntroSection
+          key={`svc-intro-${idx}`}
+          section={section}
+          ctaHref={(section as any).ctaHref || '#open-roles'}
+          secondaryCtaLabel={(section as any).secondaryCtaLabel || 'Send Your Resume'}
+          secondaryCtaHref={(section as any).secondaryCtaHref || '#lets-connect'}
+        />
+      );
     case 'sections.why-choose':
     case 'sections.svc-benefits':
       return <BenefitsSection key={`benefits-${idx}`} section={section as any} />;
@@ -235,12 +243,27 @@ function renderCareerSection(
           <FaqSection section={section} />
         </div>
       );
-    case 'sections.contact-section':
+    case 'sections.contact-section': {
+      const capSection = (data.page.sections ?? []).find(
+        (s) =>
+          s.__component === 'sections.svc-capabilities' ||
+          s.__component === 'sections.capabilities'
+      ) as any;
+      const capItems: any[] =
+        capSection?.capabilityItems ?? capSection?.cards ?? [];
+      const openPositions = capItems
+        .map((it) => it?.title?.trim())
+        .filter((t): t is string => Boolean(t) && !t.toLowerCase().includes("don't see"));
+
       return (
         <div key={`contact-section-${idx}`} id="lets-connect">
-          <CareerApplicationSection section={section} />
+          <CareerApplicationSection
+            section={section}
+            openPositions={openPositions}
+          />
         </div>
       );
+    }
     default:
       return null;
   }
