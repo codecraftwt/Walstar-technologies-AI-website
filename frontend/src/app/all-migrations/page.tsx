@@ -6,7 +6,7 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { IndustryGrid, type IndustryGridItem } from '@/components/industries/IndustryGrid';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
-import { getLandingData, getStrapiMediaUrl } from '@/lib/strapi';
+import { getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
@@ -90,7 +90,14 @@ const HERO_SECTION: HeroSection = {
 
 async function AllMigrationsContent() {
   await connection();
-  const { data } = await getLandingData();
+  const [{ data }, pageRes] = await Promise.all([
+    getLandingData(),
+    getResolvedPageBySlug('all-migrations'),
+  ]);
+  const heroSection =
+    (pageRes.data?.page?.sections?.find(
+      (s) => s.__component === 'sections.hero',
+    ) as HeroSection | undefined) ?? HERO_SECTION;
   const migrationItems: IndustryGridItem[] =
     data.migrations && data.migrations.length > 0
       ? data.migrations.map((mig) => ({
@@ -107,7 +114,7 @@ async function AllMigrationsContent() {
     <>
       <WalstarTopbar siteSetting={data.siteSetting} />
       <HeroBlock
-        section={HERO_SECTION}
+        section={heroSection}
         navbar={data.navbar}
         siteSetting={data.siteSetting}
         includeNavbar={true}

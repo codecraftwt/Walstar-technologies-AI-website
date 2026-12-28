@@ -271,10 +271,12 @@ const PROCESS_STEPS = [
 /* -------------------------------------------------------------------------- */
 
 export function ShopifyPartnerClient({
+  section: _section,
   footer,
   siteSetting,
   source,
 }: {
+  section?: ShopifyPartnerSection;
   footer?: FooterData | null;
   siteSetting?: SiteSetting;
   source?: 'strapi' | 'fallback';

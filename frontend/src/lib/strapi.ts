@@ -659,3 +659,51 @@ export async function getBlogPostBySlug(
     return null;
   }
 }
+
+export function mapStrapiBlogToModernContent<
+  T extends {
+    currentPath: string;
+    category: string;
+    title: string;
+    headlinePrefix: string;
+    headlineSerif: string;
+    excerpt: string;
+    publishedAt: string;
+    readTime: string;
+    author: string;
+    heroBannerUrl?: string;
+    featuredImageUrl?: string;
+    featuredImageAlt?: string;
+    sections: any[];
+    faqs?: any[];
+    ctaHeading?: string;
+    ctaDescription?: string;
+  },
+>(post: StrapiBlogPost | null, fallback: T): T {
+  if (!post) return fallback;
+  const mediaUrl = getStrapiMediaUrl(post.featuredImage?.url);
+  return {
+    ...fallback,
+    category: post.category || fallback.category,
+    title: post.title || fallback.title,
+    headlinePrefix: post.headlinePrefix ?? fallback.headlinePrefix,
+    headlineSerif: post.headlineSerif ?? fallback.headlineSerif,
+    excerpt: post.excerpt ?? fallback.excerpt,
+    publishedAt: post.publishedLabel ?? fallback.publishedAt,
+    readTime: post.readTime ?? fallback.readTime,
+    author: post.author ?? fallback.author,
+    heroBannerUrl: post.heroBannerUrl ?? fallback.heroBannerUrl,
+    featuredImageUrl: mediaUrl || post.featuredImageUrl || fallback.featuredImageUrl,
+    featuredImageAlt: post.title || fallback.featuredImageAlt,
+    sections:
+      Array.isArray(post.sections) && post.sections.length > 0
+        ? post.sections
+        : fallback.sections,
+    faqs:
+      Array.isArray(post.faqs) && post.faqs.length > 0
+        ? post.faqs
+        : fallback.faqs,
+    ctaHeading: post.ctaHeading ?? fallback.ctaHeading,
+    ctaDescription: post.ctaDescription ?? fallback.ctaDescription,
+  };
+}

@@ -6,7 +6,11 @@ import {
   type ModernBlogContent,
 } from '@/components/blog/ModernBlogLayout';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
-import { getLandingData } from '@/lib/strapi';
+import {
+  getBlogPostBySlug,
+  getLandingData,
+  mapStrapiBlogToModernContent,
+} from '@/lib/strapi';
 
 export const metadata: Metadata = {
   title:
@@ -195,10 +199,16 @@ const BLOG_CONTENT: ModernBlogContent = {
 
 async function BlogPostContentView() {
   await connection();
-  const { data } = await getLandingData();
+  const [{ data }, strapiPost] = await Promise.all([
+    getLandingData(),
+    getBlogPostBySlug(
+      'mobile-app-development-services-transforming-ideas-into-powerful-digital-solutions',
+    ),
+  ]);
+  const content = mapStrapiBlogToModernContent(strapiPost, BLOG_CONTENT);
   return (
     <ModernBlogLayout
-      content={BLOG_CONTENT}
+      content={content}
       navbar={data.navbar}
       footer={data.footer}
       siteSetting={data.siteSetting}

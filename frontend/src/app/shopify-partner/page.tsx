@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { ShopifyPartnerClient } from '@/components/shopify-partner/ShopifyPartnerClient';
 import { getResolvedPageBySlug } from '@/lib/strapi';
+import type { ShopifyPartnerSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
   title: 'Shopify Partner | Walstar Technologies',
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ShopifyPartnerPage() {
-  const { data, source } = await getResolvedPageBySlug('services').catch(
+  const { data, source } = await getResolvedPageBySlug('shopify-partner').catch(
     () => ({
       data: null,
       source: 'fallback' as const,
@@ -18,9 +19,14 @@ export default async function ShopifyPartnerPage() {
 
   const footer = data?.footer ?? data?.page?.footer ?? null;
   const siteSetting = data?.siteSetting ?? undefined;
+  const section = data?.page?.sections?.find(
+    (s): s is ShopifyPartnerSection =>
+      s.__component === 'sections.shopify-partner'
+  );
 
   return (
     <ShopifyPartnerClient
+      section={section}
       footer={footer}
       siteSetting={siteSetting}
       source={source}

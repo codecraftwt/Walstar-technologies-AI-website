@@ -95,10 +95,10 @@ export const DEFAULT_CAREER_PAYLOAD: LandingPayload = {
         headingSerif: "It's A Journey",
         description: "You'll get opportunities to:",
         benefitItems: [
-          { id: 1, stepNumber: '01', title: 'Work on real-world, high-impact projects', description: 'Work on real-world, high-impact projects' },
-          { id: 2, stepNumber: '02', title: 'Learn modern technologies and tools', description: 'Learn modern technologies and tools' },
-          { id: 3, stepNumber: '03', title: 'Collaborate with experienced professionals', description: 'Collaborate with experienced professionals' },
-          { id: 4, stepNumber: '04', title: 'Grow into leadership roles', description: 'Grow into leadership roles' },
+          { id: 1, stepNumber: '01', title: 'Work on real-world, high-impact projects', description: ''},
+          { id: 2, stepNumber: '02', title: 'Learn modern technologies and tools', description: ''},
+          { id: 3, stepNumber: '03', title: 'Collaborate with experienced professionals', description: ''},
+          { id: 4, stepNumber: '04', title: 'Grow into leadership roles', description: ''},
         ],
       },
       {
@@ -202,8 +202,21 @@ function renderCareerSection(
     case 'sections.why-choose':
     case 'sections.svc-benefits':
       return <BenefitsSection key={`benefits-${idx}`} section={section as any} />;
-    case 'sections.svc-process':
-      return <BenefitGridSection key={`benefit-grid-${idx}`} section={section as any} />;
+    case 'sections.svc-process': {
+      const s = section as any;
+      const mappedSection = s.benefitItems?.length
+        ? s
+        : {
+            ...s,
+            benefitItems: (s.steps ?? []).map((st: any, i: number) => ({
+              id: st.id ?? i + 1,
+              stepNumber: st.stepNumber ?? st.number ?? String(i + 1).padStart(2, '0'),
+              title: st.title,
+              description: st.description || st.title,
+            })),
+          };
+      return <BenefitGridSection key={`benefit-grid-${idx}`} section={mappedSection} />;
+    }
     case 'sections.svc-capabilities':
     case 'sections.capabilities':
       return (

@@ -6,7 +6,7 @@ import { HeroBlock } from '@/components/common/HeroBlock';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
-import { getBlogPosts, getLandingData, getStrapiMediaUrl } from '@/lib/strapi';
+import { getBlogPosts, getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
 export const metadata: Metadata = {
@@ -33,10 +33,15 @@ const HERO_SECTION: HeroSection = {
 
 async function BlogsPageContent() {
   await connection();
-  const [{ data }, strapiBlogs] = await Promise.all([
+  const [{ data }, strapiBlogs, pageRes] = await Promise.all([
     getLandingData(),
     getBlogPosts(),
+    getResolvedPageBySlug('blogs'),
   ]);
+  const heroSection =
+    (pageRes.data?.page?.sections?.find(
+      (s) => s.__component === 'sections.hero',
+    ) as HeroSection | undefined) ?? HERO_SECTION;
   const blogItems =
     strapiBlogs.length > 0
       ? strapiBlogs.map((b) => ({
@@ -58,7 +63,7 @@ async function BlogsPageContent() {
     <>
       <WalstarTopbar siteSetting={data.siteSetting} />
       <HeroBlock
-        section={HERO_SECTION}
+        section={heroSection}
         navbar={data.navbar}
         siteSetting={data.siteSetting}
         includeNavbar={true}

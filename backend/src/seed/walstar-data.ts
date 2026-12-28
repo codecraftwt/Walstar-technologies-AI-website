@@ -3359,6 +3359,66 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       },
     ],
   },
+  {
+    title: 'All Industries',
+    slug: 'all-industries',
+    pageType: 'service',
+    pageCategory: 'Industries',
+    seoTitle: 'All Industries | Walstar Technologies',
+    seoDescription:
+      'Explore industry-specific web development, eCommerce, and digital solutions crafted by Walstar Technologies.',
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'All Industries',
+        headlinePrefix: 'Tailored Digital Solutions',
+        headlineSerif: 'For Every Industry',
+        description:
+          'We design and engineer high-converting websites, eCommerce stores, and custom web platforms tailored to your sector.',
+      },
+    ],
+  },
+  {
+    title: 'Platform Migrations',
+    slug: 'all-migrations',
+    pageType: 'service',
+    pageCategory: 'Platform Migrations',
+    seoTitle: 'Platform Migrations | Walstar Technologies',
+    seoDescription:
+      'Zero-downtime, SEO-safe website and eCommerce platform migrations to WordPress and Shopify.',
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Platform Migrations',
+        headlinePrefix: 'Seamless Website &',
+        headlineSerif: 'eCommerce Migrations',
+        description:
+          'Zero-downtime, SEO-safe migrations from legacy CMS and eCommerce platforms to WordPress and Shopify.',
+      },
+    ],
+  },
+  {
+    title: 'Blogs',
+    slug: 'blogs',
+    pageType: 'standard',
+    pageCategory: 'Other',
+    seoTitle: 'Blogs | Walstar Technologies',
+    seoDescription:
+      'Insights, guides, and engineering perspectives on web design, mobile app development, and digital transformation.',
+    sections: [
+      {
+        __component: 'sections.hero',
+        variant: 'compact',
+        chip: 'Our Blog',
+        headlinePrefix: 'Insights, Ideas & ',
+        headlineSerif: 'Engineering Stories',
+        description:
+          'Practical guides and perspectives on mobile app development, modern web design, and digital growth.',
+      },
+    ],
+  },
 ];
 
 export const INITIAL_NAVBAR = {
