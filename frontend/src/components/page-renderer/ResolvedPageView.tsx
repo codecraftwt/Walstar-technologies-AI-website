@@ -1,4 +1,5 @@
 import { notFound, redirect } from 'next/navigation';
+import { ModernBlogLayout } from '@/components/blog/ModernBlogLayout';
 import { DetailShell } from '@/components/common/DetailShell';
 import { PageSectionsRenderer } from '@/components/page-renderer/PageSectionsRenderer';
 import { AboutScreen } from '@/screens/about/AboutScreen';
@@ -18,7 +19,12 @@ import { ServicesScreen } from '@/screens/services/ServicesScreen';
 import { UIUXScreen } from '@/screens/services/ui-ux/UIUXScreen';
 import { WhiteLabelScreen } from '@/screens/services/white-label/WhiteLabelScreen';
 import { resolveCanonicalServiceSlug } from '@/lib/cms-routes';
-import { getResolvedPageBySlug } from '@/lib/strapi';
+import {
+  buildModernBlogFromStrapi,
+  getBlogPostBySlug,
+  getLandingData,
+  getResolvedPageBySlug,
+} from '@/lib/strapi';
 
 export async function ResolvedPageView({
   params,
@@ -68,6 +74,22 @@ export async function ResolvedPageView({
         />
       );
     }
+
+    const blogPost = await getBlogPostBySlug(decodedSlug);
+    if (blogPost) {
+      const { data: landingData } = await getLandingData();
+      return (
+        <ModernBlogLayout
+          content={buildModernBlogFromStrapi(blogPost)}
+          navbar={landingData.navbar}
+          footer={landingData.footer}
+          siteSetting={landingData.siteSetting}
+          services={landingData.services}
+          products={landingData.products}
+        />
+      );
+    }
+
     notFound();
   }
 

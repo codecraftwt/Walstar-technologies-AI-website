@@ -2843,7 +2843,7 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     },
     "sections": [
       {
-        "__component": "sections.agency-partners",
+        "__component": "sections.agency-hero",
         "heroPill": "Agency Partners",
         "heroHeadlinePrefix": "Build capacity. Deliver intelligence.",
         "heroHeadlineSerif": "Scale without limits.",
@@ -2852,6 +2852,14 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "heroPrimaryCtaLabel": "Start Partnership",
         "heroSecondaryCtaLabel": "Book Strategy Call",
         "heroSecondaryCtaHref": "/contact",
+        "heroBadges": [
+          { "title": "100% White-Label" },
+          { "title": "AI-Driven Delivery" },
+          { "title": "Scale Without Hiring" }
+        ]
+      },
+      {
+        "__component": "sections.agency-orbit",
         "orbitPill": "Who Can Benefit From Walstar Technologies?",
         "orbitHeadingPrefix": "Why Smart Agencies ",
         "orbitHeadingSerif": "Choose Walstar",
@@ -2882,7 +2890,10 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
             "description": "From automation to optimization, we use AI to reduce time, improve output, and increase efficiency.",
             "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_6.png"
           }
-        ],
+        ]
+      },
+      {
+        "__component": "sections.agency-capabilities",
         "capabilitiesPill": "Core Capabilities",
         "capabilitiesHeadingPrefix": "What We Deliver ",
         "capabilitiesHeadingSerif": "Under Your Brand",
@@ -2907,7 +2918,10 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
             "description": "SEO, speed optimization, analytics, and CRO strategies.",
             "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_7.png"
           }
-        ],
+        ]
+      },
+      {
+        "__component": "sections.agency-process",
         "processPill": "The Process",
         "processSteps": [
           {
@@ -2928,7 +2942,10 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
             "description": "Deliver confidently, impress clients, and scale revenue.",
             "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_14-1.png"
           }
-        ],
+        ]
+      },
+      {
+        "__component": "sections.agency-benefits",
         "benefitsImageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_15-1.png",
         "benefitsTickIconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/Screenshot_16-1.png",
         "benefits": [
@@ -2936,7 +2953,10 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
           { "title": "Deliver faster with consistent quality" },
           { "title": "Increase profit margins without scaling your team" },
           { "title": "Focus on closing deals, not managing execution" }
-        ],
+        ]
+      },
+      {
+        "__component": "sections.agency-models",
         "modelsPill": "Flexible Models",
         "modelsHeading": "Flexible Engagement Models",
         "engagementModels": [
@@ -2958,7 +2978,10 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
             "iconUrl": "https://walstartechnologies.com/wp-content/uploads/2026/05/cropped_circle_image-4.png",
             "featured": false
           }
-        ],
+        ]
+      },
+      {
+        "__component": "sections.agency-social-proof",
         "socialProofPill": "Social Proof",
         "socialProofHeadingPrefix": "Trusted Execution. ",
         "socialProofHeadingSerif": "Proven Reliability.",
@@ -2968,7 +2991,10 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
           { "num": "01", "title": "Consistent Delivery Across Industries" },
           { "num": "02", "title": "Experience With Global Clients" },
           { "num": "03", "title": "Built For Long-Term Partnerships" }
-        ],
+        ]
+      },
+      {
+        "__component": "sections.agency-trust-cta",
         "trustPill": "Trust & Quality",
         "trustHeadingPrefix": "Built On Trust. ",
         "trustHeadingSerif": "Backed By Execution.",
@@ -3015,124 +3041,202 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     },
     "sections": [
       {
-            "__component": "sections.shopify-partner",
-            "heroBadge": "Official Shopify Partner",
-            "heroHeadlinePrefix": "Build & Scale High-Converting ",
-            "heroHeadlineSerif": "Shopify Stores",
-            "heroDescription": "Custom Shopify store development, redesigns, app integrations, and conversion optimization tailored to your brand.",
-            "heroPrimaryCtaLabel": "Get Free Shopify Audit",
-            "heroSecondaryCtaLabel": "Explore Services",
-            "services": [
-                  {
-                        "title": "Custom Shopify Store Development",
-                        "description": "Custom designed Shopify stores built around your brand, products, and business requirements."
-                  },
-                  {
-                        "title": "Shopify Store Redesign",
-                        "description": "Upgrade your existing store with modern UI/UX, improved navigation, and faster load times."
-                  },
-                  {
-                        "title": "Shopify Theme Customization",
-                        "description": "Tailor-made Liquid themes, custom sections, and responsive layouts for every device."
-                  },
-                  {
-                        "title": "Shopify Migration",
-                        "description": "Migrate from WooCommerce, Magento, BigCommerce, or Wix with zero data or SEO loss."
-                  },
-                  {
-                        "title": "Shopify Apps & Integrations",
-                        "description": "Custom payment gateways, shipping, inventory, ERP, and third-party app integrations."
-                  }
-            ],
-            "whyChooseItems": [
-                  {
-                        "title": "Experienced Development Team",
-                        "description": "Dedicated developers, designers and project managers."
-                  },
-                  {
-                        "title": "Custom Store Experiences",
-                        "description": "No generic designs. Development aligned with your brand."
-                  },
-                  {
-                        "title": "Mobile-First Development",
-                        "description": "Responsive storefronts optimized for mobile shoppers."
-                  },
-                  {
-                        "title": "Business Integrations",
-                        "description": "Connect Shopify with your existing business systems."
-                  },
-                  {
-                        "title": "Reliable Development",
-                        "description": "Testing, deployment and technical support."
-                  },
-                  {
-                        "title": "Ongoing Support",
-                        "description": "Assistance beyond the initial store launch."
-                  }
-            ],
-            "processSteps": [
-                  {
-                        "num": "01",
-                        "title": "Discover",
-                        "description": "Understand your goals & requirements"
-                  },
-                  {
-                        "num": "02",
-                        "title": "Design",
-                        "description": "Create a custom conversion-ready UI"
-                  },
-                  {
-                        "num": "03",
-                        "title": "Develop",
-                        "description": "Build, integrate & test your store"
-                  },
-                  {
-                        "num": "04",
-                        "title": "Launch & Support",
-                        "description": "Go live smoothly with ongoing support"
-                  }
-            ],
-            "successStories": [
-            {
-                  "num": "Fashion & Apparel",
-                  "title": "Ashley Hills",
-                  "description": "Modern D2C fashion storefront built for high-converting mobile shopping.",
-                  "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/Ashley-hills.jpg"
-            },
-            {
-                  "num": "Home & Lifestyle",
-                  "title": "Devon Wick",
-                  "description": "Custom bundle builder and subscription-ready Shopify experience.",
-                  "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/Devon-wick.jpg"
-            },
-            {
-                  "num": "Cosmetics & Beauty",
-                  "title": "NAMA",
-                  "description": "Clean beauty eCommerce store with localized multi-currency checkout.",
-                  "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/NAMA-Shopify.jpg"
-            }
-      ],
-            "testimonials": [
-                  {
-                        "title": "Saurabh Singh",
-                        "description": "\"We partnered with Walstar Technologies for our Shopify store redesign. Their team delivered a fast, modern storefront that immediately improved our conversion rate and mobile checkout experience.\""
-                  },
-                  {
-                        "title": "Girish Gangod",
-                        "description": "\"From custom metafields to ERP integration, Walstar handled our entire Shopify migration seamlessly. Zero downtime and great post-launch support.\""
-                  },
-                  {
-                        "title": "Ananya Deshmukh",
-                        "description": "\"Their Shopify Plus architecture cut our page load time in half and made international multi-currency selling effortless across the US and UK.\""
-                  },
-                  {
-                        "title": "Marcus Vance",
-                        "description": "\"Clean code, proactive communication, and a design that actually converts. Walstar feels like an extension of our internal product team.\""
-                  }
-            ],
-            "formHeading": "Start Your Shopify Project",
-            "formDescription": "Share your store goals and our Shopify specialists will get back to you within 24 hours.",
-            "formButtonLabel": "Request Free Consultation"
+        "__component": "sections.shopify-hero",
+        "heroBadge": "Shopify & Shopify Plus Partner",
+        "heroHeadlinePrefix": "Build a Shopify Store That ",
+        "heroHeadlineSerif": "Turns Visitors Into Customers",
+        "heroDescription": "Build a custom Shopify store that reflects your brand, drives sales, and supports business growth with tailored development, extensions, migrations, and integrations.",
+        "heroPrimaryCtaLabel": "Get a Project Estimate",
+        "heroSecondaryCtaLabel": "View Our Work",
+        "badges": [
+          { "title": "Shopify Plus" },
+          { "title": "Custom Shopify Development" },
+          { "title": "Conversion Focused" }
+        ],
+        "trustRating": "4.9/5",
+        "trustText": "Your Trusted Shopify Development Partner for Global Commerce Brands",
+        "previewDomain": "store.walstar-client.com",
+        "previewTag": "Shopify Plus",
+        "conversionLabel": "Storefront Conversion Lift",
+        "conversionValue": "+38.4%",
+        "conversionBadge": "↑ Verified",
+        "vitalsLabel": "Core Web Vitals",
+        "vitalsValue": "98 / 100",
+        "uptimeLabel": "Migration Uptime",
+        "uptimeValue": "99.9%"
+      },
+      {
+        "__component": "sections.shopify-services",
+        "pill": "Shopify Development Services",
+        "headingPrefix": "Shopify Development ",
+        "headingSerif": "Services",
+        "services": [
+          {
+            "title": "Custom Shopify Store Development",
+            "description": "Custom designed Shopify stores built around your brand, products, and business requirements."
+          },
+          {
+            "title": "Shopify Store Redesign",
+            "description": "Upgrade your existing store with modern UI/UX, improved navigation, and faster load times."
+          },
+          {
+            "title": "Shopify Theme Customization",
+            "description": "Tailor-made Liquid themes, custom sections, and responsive layouts for every device."
+          },
+          {
+            "title": "Shopify Migration",
+            "description": "Migrate from WooCommerce, Magento, BigCommerce, or Wix with zero data or SEO loss."
+          },
+          {
+            "title": "Shopify Apps & Integrations",
+            "description": "Custom payment gateways, shipping, inventory, ERP, and third-party app integrations."
+          }
+        ]
+      },
+      {
+        "__component": "sections.shopify-stories",
+        "pill": "Selected Shopify Projects",
+        "headingPrefix": "Our Shopify ",
+        "headingSerif": "Success Stories",
+        "ctaLabel": "View Our Work",
+        "successStories": [
+          {
+            "num": "Fashion & Apparel",
+            "title": "Ashley Hills",
+            "description": "Modern D2C fashion storefront built for high-converting mobile shopping.",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/Ashley-hills.jpg"
+          },
+          {
+            "num": "Home & Lifestyle",
+            "title": "Devon Wick",
+            "description": "Custom bundle builder and subscription-ready Shopify experience.",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/Devon-wick.jpg"
+          },
+          {
+            "num": "Cosmetics & Beauty",
+            "title": "NAMA",
+            "description": "Clean beauty eCommerce store with localized multi-currency checkout.",
+            "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/06/NAMA-Shopify.jpg"
+          }
+        ]
+      },
+      {
+        "__component": "sections.shopify-why-choose",
+        "pill": "Why Choose Us",
+        "headingPrefix": "Why Choose Walstar For ",
+        "headingSerif": "Shopify Development?",
+        "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/11/Modern-E-Commerce-Workspace-Still-Life-2.jpg",
+        "whyChooseItems": [
+          {
+            "title": "Experienced Development Team",
+            "description": "Dedicated developers, designers and project managers."
+          },
+          {
+            "title": "Custom Store Experiences",
+            "description": "No generic designs. Development aligned with your brand."
+          },
+          {
+            "title": "Mobile-First Development",
+            "description": "Responsive storefronts optimized for mobile shoppers."
+          },
+          {
+            "title": "Business Integrations",
+            "description": "Connect Shopify with your existing business systems."
+          },
+          {
+            "title": "Reliable Development",
+            "description": "Testing, deployment and technical support."
+          },
+          {
+            "title": "Ongoing Support",
+            "description": "Assistance beyond the initial store launch."
+          }
+        ]
+      },
+      {
+        "__component": "sections.shopify-feature-band",
+        "heading": "Shopify Stores Built For Speed, Simplicity & Scale",
+        "features": [
+          { "title": "Faster Mobile Experience" },
+          { "title": "Simplified Product Discovery" },
+          { "title": "Scalable Store Architecture" }
+        ]
+      },
+      {
+        "__component": "sections.shopify-testimonials",
+        "pill": "Testimonials",
+        "headingPrefix": "Designs That Look Great And ",
+        "headingSerif": "Convert Better",
+        "testimonials": [
+          {
+            "title": "Saurabh Singh",
+            "num": "Founder, UrbanCraft Apparel",
+            "description": "\"We partnered with Walstar Technologies for our Shopify store redesign. Their team delivered a fast, modern storefront that immediately improved our conversion rate and mobile checkout experience.\"",
+            "imageUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80"
+          },
+          {
+            "title": "Girish Gangod",
+            "num": "Head of eCommerce, PureVeda",
+            "description": "\"From custom metafields to ERP integration, Walstar handled our entire Shopify migration seamlessly. Zero downtime and great post-launch support.\"",
+            "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80"
+          },
+          {
+            "title": "Ananya Deshmukh",
+            "num": "Director of Digital, Lumina Skin",
+            "description": "\"Their Shopify Plus architecture cut our page load time in half and made international multi-currency selling effortless across the US and UK.\"",
+            "imageUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80"
+          },
+          {
+            "title": "Marcus Vance",
+            "num": "COO, PeakGear Outdoors",
+            "description": "\"Clean code, proactive communication, and a design that actually converts. Walstar feels like an extension of our internal product team.\"",
+            "imageUrl": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&q=80"
+          }
+        ]
+      },
+      {
+        "__component": "sections.shopify-process",
+        "pill": "Our Process",
+        "headingPrefix": "A Simple, ",
+        "headingSerif": "Transparent Process",
+        "processSteps": [
+          {
+            "num": "1",
+            "title": "Discover",
+            "description": "Understand your goals & requirements"
+          },
+          {
+            "num": "2",
+            "title": "Design",
+            "description": "Create a custom conversion-ready UI"
+          },
+          {
+            "num": "3",
+            "title": "Develop",
+            "description": "Build, integrate & test your store"
+          },
+          {
+            "num": "4",
+            "title": "Launch & Support",
+            "description": "Go live smoothly with ongoing support"
+          }
+        ]
+      },
+      {
+        "__component": "sections.shopify-form",
+        "pill": "Get Started Today",
+        "headingPrefix": "Let's Build Your ",
+        "headingSerif": "Shopify Store",
+        "description": "Tell us about your project. Our team will review your requirements and get back to you.",
+        "imageUrl": "https://walstartechnologies.com/wp-content/uploads/2026/11/Isometric-E-Commerce-Laptop-Illustration.png",
+        "buttonLabel": "Request My Estimate →",
+        "serviceOptions": [
+          { "title": "Custom Shopify Store Development" },
+          { "title": "Shopify Store Redesign" },
+          { "title": "Shopify Theme Customization" },
+          { "title": "Shopify Migration" },
+          { "title": "Shopify Apps & Integrations" }
+        ]
       }
     ]
   },
@@ -3238,30 +3342,27 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
       },
       {
         __component: 'sections.svc-process',
+        layoutVariant: 'split_grid',
         pill: 'YOUR GROWTH JOURNEY STARTS HERE',
-        headingPrefix: 'Your Career Is Not Just A Job ',
+        headingPrefix: 'Your Career Is Not Just A Job\n',
         headingSerif: "It's A Journey",
         description: "You'll get opportunities to:",
-        benefitItems: [
+        steps: [
           {
             stepNumber: '01',
             title: 'Work on real-world, high-impact projects',
-            description: 'Work on real-world, high-impact projects',
           },
           {
             stepNumber: '02',
             title: 'Learn modern technologies and tools',
-            description: 'Learn modern technologies and tools',
           },
           {
             stepNumber: '03',
             title: 'Collaborate with experienced professionals',
-            description: 'Collaborate with experienced professionals',
           },
           {
             stepNumber: '04',
             title: 'Grow into leadership roles',
-            description: 'Grow into leadership roles',
           },
         ],
       },

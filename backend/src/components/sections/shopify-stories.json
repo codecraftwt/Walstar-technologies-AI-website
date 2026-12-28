@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_shopify_stories",
+  "info": {
+    "displayName": "Shopify - Success Stories",
+    "icon": "briefcase"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Selected Shopify Projects" },
+    "headingPrefix": { "type": "string", "default": "Our Shopify " },
+    "headingSerif": { "type": "string", "default": "Success Stories" },
+    "ctaLabel": { "type": "string", "default": "View Our Work" },
+    "successStories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

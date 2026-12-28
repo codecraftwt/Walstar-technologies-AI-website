@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_shopify_feature_bands",
+  "info": {
+    "displayName": "Shopify - Feature Band",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "heading": { "type": "string", "default": "Shopify Stores Built For Speed, Simplicity & Scale" },
+    "features": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

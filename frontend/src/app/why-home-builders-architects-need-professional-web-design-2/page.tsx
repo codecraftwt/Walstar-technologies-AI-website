@@ -6,18 +6,23 @@ import {
   type ModernBlogContent,
 } from '@/components/blog/ModernBlogLayout';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
+import { buildBlogPostMetadata } from '@/lib/blog-metadata';
 import {
   getBlogPostBySlug,
   getLandingData,
   mapStrapiBlogToModernContent,
 } from '@/lib/strapi';
 
-export const metadata: Metadata = {
-  title:
-    'Why Home Builders & Architects Need Professional Web Design | Walstar Technologies',
-  description:
-    'Explore the real challenges faced by construction professionals and how Walstar Technologies delivers purpose-built web design solutions for home builders and architects.',
-};
+const SLUG = 'why-home-builders-architects-need-professional-web-design-2';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildBlogPostMetadata(SLUG, {
+    title:
+      'Why Home Builders & Architects Need Professional Web Design | Walstar Technologies',
+    description:
+      'Explore the real challenges faced by construction professionals and how Walstar Technologies delivers purpose-built web design solutions for home builders and architects.',
+  });
+}
 
 const BLOG_CONTENT: ModernBlogContent = {
   currentPath: '/why-home-builders-architects-need-professional-web-design-2',

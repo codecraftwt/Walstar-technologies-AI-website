@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_sections_agency_processes",
+  "info": {
+    "displayName": "Agency - The Process",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "processPill": { "type": "string", "default": "The Process" },
+    "processSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

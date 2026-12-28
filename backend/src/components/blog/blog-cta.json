@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_blog_blog_ctas",
+  "info": {
+    "displayName": "Blog CTA & Labels",
+    "icon": "cursor",
+    "description": "Sidebar CTA box and section headings for a blog post"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "Get Free Consultation"
+    },
+    "tocTitle": {
+      "type": "string",
+      "default": "In This Article"
+    },
+    "faqHeading": {
+      "type": "string",
+      "default": "Frequently Asked Questions"
+    }
+  }
+}

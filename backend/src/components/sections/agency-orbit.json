@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_agency_orbits",
+  "info": {
+    "displayName": "Agency - Why Smart Agencies Choose Walstar",
+    "icon": "globe"
+  },
+  "options": {},
+  "attributes": {
+    "orbitPill": { "type": "string", "default": "Who Can Benefit From Walstar Technologies?" },
+    "orbitHeadingPrefix": { "type": "string", "default": "Why Smart Agencies " },
+    "orbitHeadingSerif": { "type": "string", "default": "Choose Walstar" },
+    "centerStarImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "centerStarImageUrl": { "type": "string" },
+    "orbitReasons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

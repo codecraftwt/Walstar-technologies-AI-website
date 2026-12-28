@@ -24,15 +24,6 @@
       "type": "string",
       "required": true
     },
-    "headlinePrefix": {
-      "type": "string"
-    },
-    "headlineSerif": {
-      "type": "string"
-    },
-    "excerpt": {
-      "type": "text"
-    },
     "publishedLabel": {
       "type": "string"
     },
@@ -42,14 +33,15 @@
     "author": {
       "type": "string"
     },
-    "heroBanner": {
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "featuredImage": {
       "type": "media",
       "multiple": false,
       "required": false,
       "allowedTypes": ["images"]
-    },
-    "heroBannerUrl": {
-      "type": "string"
     },
     "featuredImageUrl": {
       "type": "string"
@@ -57,11 +49,13 @@
     "featuredImageAlt": {
       "type": "string"
     },
-    "featuredImage": {
-      "type": "media",
-      "multiple": false,
-      "required": false,
-      "allowedTypes": ["images"]
+    "heroBannerUrl": {
+      "type": "string"
+    },
+    "hero": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.hero"
     },
     "sections": {
       "type": "component",
@@ -73,18 +67,15 @@
       "repeatable": true,
       "component": "blog.blog-faq"
     },
-    "ctaHeading": {
-      "type": "string"
+    "cta": {
+      "type": "component",
+      "repeatable": false,
+      "component": "blog.blog-cta"
     },
-    "ctaDescription": {
-      "type": "text"
-    },
-    "ctaButtonLabel": {
-      "type": "string"
-    },
-    "sortOrder": {
-      "type": "integer",
-      "default": 0
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
     }
   }
 }

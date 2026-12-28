@@ -140,52 +140,14 @@ function TeamMemberCard({
           alt={member.photo?.alternativeText || displayName || displayRole || 'Team member'}
           fill
           sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 24vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
         />
       ) : null}
-
-      <div
-        className={`absolute right-3 bottom-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#001930] shadow-sm backdrop-blur-sm transition-opacity md:hidden ${
-          isMobileActive ? 'opacity-0 pointer-events-none' : 'opacity-100'
-        }`}
-        aria-hidden="true"
-      >
-        <span className="text-sm font-semibold leading-none">+</span>
-      </div>
-
-      <div
-        className={`absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-xl bg-white/95 px-3.5 py-2.5 shadow-sm backdrop-blur-sm transition-all duration-300 ${
-          isMobileActive
-            ? 'translate-y-0 opacity-100'
-            : 'translate-y-2 opacity-0 pointer-events-none md:pointer-events-auto'
-        } md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100`}
-      >
-        <div className="flex min-w-0 flex-col">
-          <span className="truncate text-sm font-bold text-[#001930]">{displayName}</span>
-          {displayRole ? (
-            <span className="text-xs leading-snug text-[#5c6473]">
-              {renderMultilineText(displayRole)}
-            </span>
-          ) : null}
-        </div>
-        {linkedinHref ? (
-          <span
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#364e9c]/10 transition-colors group-hover:bg-[#364e9c]/15"
-            aria-hidden="true"
-          >
-            <img
-              src={linkedinIconUrl}
-              alt=""
-              className="h-4 w-4 object-contain"
-            />
-          </span>
-        ) : null}
-      </div>
     </>
   );
 
-  const sharedCardClass = `group relative block overflow-hidden rounded-2xl bg-[#f1f3f6] ${
-    isExec ? 'aspect-[3/4]' : 'aspect-[4/5]'
+  const sharedCardClass = `group relative block overflow-hidden rounded-2xl ${
+    variant === 'advisory' ? 'aspect-[4/3]' : 'aspect-[3/4]'
   }`;
 
   const handleMobileTap = (e: React.MouseEvent) => {

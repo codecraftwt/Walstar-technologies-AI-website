@@ -170,6 +170,25 @@ function preserveSectionMedia(
           (ex as Record<string, unknown>).__component === comp
       );
     }
+    if (matchIdx === -1 && typeof comp === 'string') {
+      const legacyComp = comp.startsWith('sections.agency-')
+        ? 'sections.agency-partners'
+        : comp.startsWith('sections.shopify-')
+          ? 'sections.shopify-partner'
+          : null;
+      if (legacyComp) {
+        const legacySec = existingSections.find(
+          (ex) =>
+            ex &&
+            typeof ex === 'object' &&
+            (ex as Record<string, unknown>).__component === legacyComp
+        );
+        if (legacySec) {
+          return mergeMediaFields(seedRecord, legacySec as Record<string, unknown>);
+        }
+      }
+      return seedSec;
+    }
     if (matchIdx === -1) return seedSec;
     usedIndices.add(matchIdx);
     return mergeMediaFields(
@@ -471,9 +490,17 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
 
   const blogPostDoc = strapi.documents('api::blog-post.blog-post' as never);
   for (const item of INITIAL_BLOG_POSTS) {
-    const existing = await blogPostDoc.findFirst({
+    const existing = (await blogPostDoc.findFirst({
       filters: { slug: item.slug } as never,
-    });
+      populate: {
+        featuredImage: true,
+        hero: { populate: ['backgroundImage', 'backgroundVideo'] },
+        sections: { populate: ['highlights', 'bullets', 'image'] },
+        faqs: true,
+        cta: true,
+        seo: { populate: ['ogImage'] },
+      } as never,
+    })) as Record<string, any> | null;
     if (!existing) {
       await safeSeedCreate(
         strapi,
@@ -481,6 +508,32 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
         `blogPost:${item.slug}`,
         item
       );
+    } else if (process.env.FORCE_SEED_SYNC === 'true') {
+      const existingSections = Array.isArray(existing.sections)
+        ? existing.sections
+        : [];
+      const hasLegacyJson = existingSections.some(
+        (s: any) => typeof s?.paragraphs === 'string' && s.paragraphs.trim().startsWith('[')
+      );
+      const needsStructureSync =
+        !existing.hero ||
+        !existing.cta ||
+        !existing.seo ||
+        hasLegacyJson ||
+        existingSections.length < (item.sections?.length ?? 0);
+
+      if (needsStructureSync) {
+        const mergedData = mergeMediaFields(
+          item as Record<string, unknown>,
+          existing as Record<string, unknown>
+        );
+        await blogPostDoc.update({
+          documentId: existing.documentId,
+          data: stripNullDescriptions(mergedData) as never,
+          status: 'published',
+        });
+        strapi.log.info(`[SEED SYNC] Migrated blog post "${item.slug}"`);
+      }
     }
   }
 

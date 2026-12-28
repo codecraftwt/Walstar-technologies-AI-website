@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_sections_agency_social_proofs",
+  "info": {
+    "displayName": "Agency - Social Proof",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "socialProofPill": { "type": "string", "default": "Social Proof" },
+    "socialProofHeadingPrefix": { "type": "string", "default": "Trusted Execution. " },
+    "socialProofHeadingSerif": { "type": "string", "default": "Proven Reliability." },
+    "socialProofDescription": { "type": "text" },
+    "socialProofIcon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "socialProofIconUrl": { "type": "string" },
+    "socialProofItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

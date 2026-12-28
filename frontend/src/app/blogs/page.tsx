@@ -49,12 +49,13 @@ async function BlogsPageContent() {
           href: `/${b.slug}`,
           title: b.title,
           category: b.category,
-          excerpt: b.excerpt ?? undefined,
+          excerpt: b.hero?.description ?? b.excerpt ?? undefined,
           readTime: b.readTime ?? undefined,
           publishedAt: b.publishedLabel ?? undefined,
           imageUrl:
             getStrapiMediaUrl(b.featuredImage?.url) ||
             b.featuredImageUrl ||
+            getStrapiMediaUrl(b.hero?.backgroundImage?.url) ||
             b.heroBannerUrl ||
             undefined,
         }))

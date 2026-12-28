@@ -237,6 +237,9 @@ export function AgencyPartnersScreen({
     section?.socialProofIconUrl,
     'https://strapicrm.walstartechnologies.com/uploads/half_star_6f4f9fd8fe.png'
   );
+  const heroBadges: string[] = section?.heroBadges?.length
+    ? section.heroBadges.map((b) => b.title).filter(Boolean)
+    : ['100% White-Label', 'AI-Driven Delivery', 'Scale Without Hiring'];
 
   useEffect(() => {
     const els = document.querySelectorAll('.ap-reveal');
@@ -285,22 +288,24 @@ export function AgencyPartnersScreen({
         {/* Light, Centered Sober Hero */}
         <section className="relative overflow-hidden bg-[#DDEFFF] py-16 text-center sm:py-24">
           <div className="section-container-80 flex flex-col items-center">
-            <span className="section-pill">Agency Partners</span>
+            <span className="section-pill">
+              {section?.heroPill || 'Agency Partners'}
+            </span>
 
             <h1 className="mt-5 max-w-4xl font-[var(--font-body)] text-3xl font-semibold leading-[1.15] tracking-tight text-[#0b1d36] sm:text-5xl lg:text-[52px]">
-              Build capacity. Deliver intelligence.{' '}
+              {section?.heroHeadlinePrefix || 'Build capacity. Deliver intelligence.'}{' '}
               <span className="block font-[var(--font-serif)] font-normal italic text-[#2B92F3]">
-                Scale without limits.
+                {section?.heroHeadlineSerif || 'Scale without limits.'}
               </span>
             </h1>
 
             <p className="mt-5 text-base font-medium text-[#334155] sm:text-lg">
-              Modern agencies don&apos;t just need execution. They need speed,
-              flexibility, and intelligent delivery.
+              {section?.heroSubtitle ||
+                "Modern agencies don't just need execution. They need speed, flexibility, and intelligent delivery."}
             </p>
             <p className="section-description mt-2 max-w-2xl text-center">
-              Walstar Technologies becomes your AI-powered execution layer
-              helping you deliver faster, smarter, and at scale—without hiring.
+              {section?.heroDescription ||
+                'Walstar Technologies becomes your AI-powered execution layer helping you deliver faster, smarter, and at scale—without hiring.'}
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
@@ -308,21 +313,19 @@ export function AgencyPartnersScreen({
                 variant="orange"
                 onClick={() => setIsConsultOpen(true)}
               >
-                Start Partnership
+                {section?.heroPrimaryCtaLabel || 'Start Partnership'}
               </WalstarButton>
             </div>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              {['100% White-Label', 'AI-Driven Delivery', 'Scale Without Hiring'].map(
-                (badge) => (
-                  <span
-                    key={badge}
-                    className="ap-float rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0b1d36] shadow-[0_10px_25px_-8px_rgba(42,88,178,0.28)]"
-                  >
-                    {badge}
-                  </span>
-                )
-              )}
+              {heroBadges.map((badge) => (
+                <span
+                  key={badge}
+                  className="ap-float rounded-full bg-white px-5 py-2 text-xs font-semibold text-[#0b1d36] shadow-[0_10px_25px_-8px_rgba(42,88,178,0.28)]"
+                >
+                  {badge}
+                </span>
+              ))}
             </div>
           </div>
         </section>
@@ -334,35 +337,45 @@ export function AgencyPartnersScreen({
           <div className="section-container-80">
             <div className="ap-reveal mb-12 flex flex-col items-center text-center">
               <span className="section-pill">
-                Who Can Benefit From Walstar Technologies?
+                {section?.orbitPill || 'Who Can Benefit From Walstar Technologies?'}
               </span>
               <h2 className="section-heading mt-3 text-center">
-                {renderHeadingParts('Why Smart Agencies ', 'Choose Walstar')}
+                {renderHeadingParts(
+                  section?.orbitHeadingPrefix || 'Why Smart Agencies ',
+                  section?.orbitHeadingSerif || 'Choose Walstar'
+                )}
               </h2>
             </div>
             <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1fr_300px_1fr]">
               {/* Left 2 */}
               <div className="space-y-5">
-                {ORBIT_REASONS.slice(0, 2).map((item, idx) => (
-                  <article
-                    key={item.title}
-                    style={{ transitionDelay: `${idx * 100}ms` }}
-                    className="ap-reveal group rounded-2xl border border-[#e2e8f0] bg-white p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2B92F3]/50 hover:bg-[#EDF6FF]/35 hover:shadow-[0_20px_40px_-15px_rgba(43,146,243,0.18)]"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div
-                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#001a33] text-white transition-colors duration-300 group-hover:bg-[#2B92F3] [&>svg]:h-6 [&>svg]:w-6"
-                        aria-hidden="true"
-                      >
-                        {renderNamedSvgIcon(undefined, idx, item.title)}
+                {orbitReasons.slice(0, 2).map((item, idx) => {
+                  const uploadedIcon = getStrapiMediaUrl(item.icon?.url);
+                  return (
+                    <article
+                      key={item.title}
+                      style={{ transitionDelay: `${idx * 100}ms` }}
+                      className="ap-reveal group rounded-2xl border border-[#e2e8f0] bg-white p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2B92F3]/50 hover:bg-[#EDF6FF]/35 hover:shadow-[0_20px_40px_-15px_rgba(43,146,243,0.18)]"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div
+                          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#001a33] text-white transition-colors duration-300 group-hover:bg-[#2B92F3] [&>svg]:h-6 [&>svg]:w-6"
+                          aria-hidden="true"
+                        >
+                          {uploadedIcon ? (
+                            <img src={uploadedIcon} alt="" className="h-6 w-6 object-contain" />
+                          ) : (
+                            renderNamedSvgIcon(item.iconName ?? undefined, idx, item.title)
+                          )}
+                        </div>
+                        <h3 className="text-lg font-semibold text-[#0b1d36]">
+                          {item.title}
+                        </h3>
                       </div>
-                      <h3 className="text-lg font-semibold text-[#0b1d36]">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="section-description mt-3">{item.desc}</p>
-                  </article>
-                ))}
+                      <p className="section-description mt-3">{item.description}</p>
+                    </article>
+                  );
+                })}
               </div>
 
               {/* Center Animated Orbit Hub */}
@@ -373,7 +386,7 @@ export function AgencyPartnersScreen({
                 />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://strapicrm.walstartechnologies.com/uploads/star_c0a2891fe0.gif"
+                  src={centerStarUrl}
                   alt="Walstar star"
                   className="h-32 w-32 object-contain"
                 />
@@ -381,31 +394,38 @@ export function AgencyPartnersScreen({
 
               {/* Right 2 */}
               <div className="space-y-5">
-                {ORBIT_REASONS.slice(2, 4).map((item, idx) => (
-                  <article
-                    key={item.title}
-                    style={{ transitionDelay: `${(idx + 2) * 100}ms` }}
-                    className="ap-reveal group rounded-2xl border border-[#e2e8f0] bg-white p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2B92F3]/50 hover:bg-[#EDF6FF]/35 hover:shadow-[0_20px_40px_-15px_rgba(43,146,243,0.18)]"
-                  >
-                    <div className="flex items-center gap-4">
-                      <div
-                        className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#001a33] text-white transition-colors duration-300 group-hover:bg-[#2B92F3] [&>svg]:h-6 [&>svg]:w-6"
-                        aria-hidden="true"
-                      >
-                        {renderNamedSvgIcon(undefined, idx + 2, item.title)}
+                {orbitReasons.slice(2, 4).map((item, idx) => {
+                  const uploadedIcon = getStrapiMediaUrl(item.icon?.url);
+                  return (
+                    <article
+                      key={item.title}
+                      style={{ transitionDelay: `${(idx + 2) * 100}ms` }}
+                      className="ap-reveal group rounded-2xl border border-[#e2e8f0] bg-white p-6 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#2B92F3]/50 hover:bg-[#EDF6FF]/35 hover:shadow-[0_20px_40px_-15px_rgba(43,146,243,0.18)]"
+                    >
+                      <div className="flex items-center gap-4">
+                        <div
+                          className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#001a33] text-white transition-colors duration-300 group-hover:bg-[#2B92F3] [&>svg]:h-6 [&>svg]:w-6"
+                          aria-hidden="true"
+                        >
+                          {uploadedIcon ? (
+                            <img src={uploadedIcon} alt="" className="h-6 w-6 object-contain" />
+                          ) : (
+                            renderNamedSvgIcon(item.iconName ?? undefined, idx + 2, item.title)
+                          )}
+                        </div>
+                        <h3 className="text-lg font-semibold text-[#0b1d36]">
+                          {item.title}
+                        </h3>
                       </div>
-                      <h3 className="text-lg font-semibold text-[#0b1d36]">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="section-description mt-3">{item.desc}</p>
-                  </article>
-                ))}
+                      <p className="section-description mt-3">{item.description}</p>
+                    </article>
+                  );
+                })}
               </div>
             </div>
 
             {/* Bottom Center 5th Item */}
-            {ORBIT_REASONS[4] ? (
+            {orbitReasons[4] ? (
               <div className="mx-auto mt-6 max-w-lg">
                 <article
                   style={{ transitionDelay: '400ms' }}
@@ -416,14 +436,26 @@ export function AgencyPartnersScreen({
                       className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#001a33] text-white transition-colors duration-300 group-hover:bg-[#2B92F3] [&>svg]:h-6 [&>svg]:w-6"
                       aria-hidden="true"
                     >
-                      {renderNamedSvgIcon(undefined, 4, ORBIT_REASONS[4].title)}
+                      {getStrapiMediaUrl(orbitReasons[4].icon?.url) ? (
+                        <img
+                          src={getStrapiMediaUrl(orbitReasons[4].icon?.url) || undefined}
+                          alt=""
+                          className="h-6 w-6 object-contain"
+                        />
+                      ) : (
+                        renderNamedSvgIcon(
+                          orbitReasons[4].iconName ?? undefined,
+                          4,
+                          orbitReasons[4].title
+                        )
+                      )}
                     </div>
                     <h3 className="text-lg font-semibold text-[#0b1d36]">
-                      {ORBIT_REASONS[4].title}
+                      {orbitReasons[4].title}
                     </h3>
                   </div>
                   <p className="section-description mt-3">
-                    {ORBIT_REASONS[4].desc}
+                    {orbitReasons[4].description}
                   </p>
                 </article>
               </div>
@@ -435,31 +467,39 @@ export function AgencyPartnersScreen({
         <section className="bg-[#F3F4F6] py-6 md:py-10">
           <div className="section-container-80">
             <div className="ap-reveal mb-12 flex flex-col items-center text-center">
-              <span className="section-pill">Core Capabilities</span>
+              <span className="section-pill">
+                {section?.capabilitiesPill || 'Core Capabilities'}
+              </span>
               <h2 className="section-heading mt-3 text-center">
-                {renderHeadingParts('What We Deliver ', 'Under Your Brand')}
+                {renderHeadingParts(
+                  section?.capabilitiesHeadingPrefix || 'What We Deliver ',
+                  section?.capabilitiesHeadingSerif || 'Under Your Brand'
+                )}
               </h2>
             </div>
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {CAPABILITIES.map((item) => (
-                <article
-                  key={item.title}
-                  className="ap-reveal group flex flex-col rounded-2xl border border-[#e3edf8] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#2B92F3]/40 hover:shadow-[0_20px_40px_-15px_rgba(11,29,54,0.12)]"
-                >
-                  <div className="mb-5 flex h-40 w-full items-center justify-center overflow-hidden rounded-xl bg-[#EDF6FF]/70 p-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={item.img}
-                      alt={item.title}
-                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
-                  </div>
-                  <h3 className="text-lg font-semibold text-[#0b1d36] transition-colors group-hover:text-[#0073DE]">
-                    {item.title}
-                  </h3>
-                  <p className="section-description mt-2">{item.desc}</p>
-                </article>
-              ))}
+              {capabilities.map((item) => {
+                const capImg = resolveMediaOrUrl(item.image, item.imageUrl);
+                return (
+                  <article
+                    key={item.title}
+                    className="ap-reveal group flex flex-col rounded-2xl border border-[#e3edf8] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-[#2B92F3]/40 hover:shadow-[0_20px_40px_-15px_rgba(11,29,54,0.12)]"
+                  >
+                    <div className="mb-5 flex h-40 w-full items-center justify-center overflow-hidden rounded-xl bg-[#EDF6FF]/70 p-4">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={capImg}
+                        alt={item.title}
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
+                    </div>
+                    <h3 className="text-lg font-semibold text-[#0b1d36] transition-colors group-hover:text-[#0073DE]">
+                      {item.title}
+                    </h3>
+                    <p className="section-description mt-2">{item.description}</p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -468,32 +508,41 @@ export function AgencyPartnersScreen({
         <section className="py-6 md:py-10">
           <div className="section-container-80">
             <div className="ap-reveal mb-12 flex flex-col items-center text-center">
-              <span className="section-pill">The Process</span>
+              <span className="section-pill">
+                {section?.processPill || 'The Process'}
+              </span>
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {PROCESS_STEPS.map((step, idx) => (
-                <article
-                  key={step.num}
-                  className="ap-reveal group relative overflow-hidden rounded-2xl border border-dashed border-[#9cc8ee] bg-[#f8fafc] p-7 text-center transition-all duration-300 hover:-translate-y-2 hover:border-solid hover:bg-[#f1f9fd]"
-                >
-                  <span
-                    className="pointer-events-none absolute -bottom-3 right-3 select-none text-7xl font-bold leading-none text-[#0073DE]/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                    aria-hidden="true"
+              {processSteps.map((step, idx) => {
+                const uploadedIcon = getStrapiMediaUrl(step.icon?.url);
+                return (
+                  <article
+                    key={step.num || step.title}
+                    className="ap-reveal group relative overflow-hidden rounded-2xl border border-dashed border-[#9cc8ee] bg-[#f8fafc] p-7 text-center transition-all duration-300 hover:-translate-y-2 hover:border-solid hover:bg-[#f1f9fd]"
                   >
-                    {step.num}
-                  </span>
-                  <div
-                    className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#001a33] text-white [&>svg]:h-6 [&>svg]:w-6"
-                    aria-hidden="true"
-                  >
-                    {renderNamedSvgIcon(undefined, idx, step.title)}
-                  </div>
-                  <h3 className="relative z-10 mt-4 text-lg font-semibold text-[#0b1d36]">
-                    {step.title}
-                  </h3>
-                  <p className="section-description relative z-10 mt-2">{step.desc}</p>
-                </article>
-              ))}
+                    <span
+                      className="pointer-events-none absolute -bottom-3 right-3 select-none text-7xl font-bold leading-none text-[#0073DE]/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                      aria-hidden="true"
+                    >
+                      {step.num}
+                    </span>
+                    <div
+                      className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#001a33] text-white [&>svg]:h-6 [&>svg]:w-6"
+                      aria-hidden="true"
+                    >
+                      {uploadedIcon ? (
+                        <img src={uploadedIcon} alt="" className="h-6 w-6 object-contain" />
+                      ) : (
+                        renderNamedSvgIcon(step.iconName ?? undefined, idx, step.title)
+                      )}
+                    </div>
+                    <h3 className="relative z-10 mt-4 text-lg font-semibold text-[#0b1d36]">
+                      {step.title}
+                    </h3>
+                    <p className="section-description relative z-10 mt-2">{step.description}</p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -504,24 +553,24 @@ export function AgencyPartnersScreen({
             <div className="ap-reveal lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={`${IMG_BASE}Screenshot_15-1.png`}
+                src={benefitsImageUrl}
                 alt="Team reviewing growth"
                 className="ap-float mx-auto w-full max-w-md rounded-2xl object-contain"
               />
             </div>
             <ul className="space-y-4 lg:col-span-6">
-              {AGENCY_BENEFITS.map((benefit) => (
+              {benefits.map((benefit) => (
                 <li
-                  key={benefit}
+                  key={benefit.title}
                   className="ap-reveal flex items-center gap-4 rounded-xl bg-white p-4 font-medium text-[#0b1d36] shadow-[0_8px_22px_-14px_rgba(42,88,178,0.55)] transition-transform duration-300 hover:translate-x-2"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={`${IMG_BASE}Screenshot_16-1.png`}
+                    src={resolveMediaOrUrl(benefit.icon, benefit.iconUrl, benefitsTickUrl)}
                     alt=""
                     className="h-10 w-10 shrink-0 rounded-full object-cover"
                   />
-                  <span>{benefit}</span>
+                  <span>{benefit.title}</span>
                 </li>
               ))}
             </ul>
@@ -532,33 +581,42 @@ export function AgencyPartnersScreen({
         <section className="bg-[#2B92F3] py-16 text-white sm:py-20">
           <div className="section-container-80">
             <div className="ap-reveal mb-12 flex flex-col items-center text-center">
-              <span className="section-pill">Flexible Models</span>
+              <span className="section-pill">
+                {section?.modelsPill || 'Flexible Models'}
+              </span>
               <h2 className="mt-3 font-[var(--font-body)] text-3xl font-semibold text-white sm:text-4xl">
-                Flexible Engagement Models
+                {section?.modelsHeading || 'Flexible Engagement Models'}
               </h2>
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {ENGAGEMENT_MODELS.map((model, idx) => (
-                <article
-                  key={model.title}
-                  className={`ap-reveal rounded-2xl bg-white p-7 text-center text-[#0b1d36] transition-transform duration-300 hover:-translate-y-2 ${
-                    model.featured
-                      ? 'shadow-[0_30px_50px_-20px_rgba(8,31,77,0.6)] md:scale-105'
-                      : 'shadow-md'
-                  }`}
-                >
-                  <div
-                    className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#001a33] text-white [&>svg]:h-6 [&>svg]:w-6"
-                    aria-hidden="true"
+              {engagementModels.map((model, idx) => {
+                const uploadedIcon = getStrapiMediaUrl(model.icon?.url);
+                return (
+                  <article
+                    key={model.title}
+                    className={`ap-reveal rounded-2xl bg-white p-7 text-center text-[#0b1d36] transition-transform duration-300 hover:-translate-y-2 ${
+                      model.featured
+                        ? 'shadow-[0_30px_50px_-20px_rgba(8,31,77,0.6)] md:scale-105'
+                        : 'shadow-md'
+                    }`}
                   >
-                    {renderNamedSvgIcon(undefined, idx, model.title)}
-                  </div>
-                  <h3 className="mt-4 text-xl font-semibold text-[#0b1d36]">
-                    {model.title}
-                  </h3>
-                  <p className="section-description mt-2">{model.desc}</p>
-                </article>
-              ))}
+                    <div
+                      className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#001a33] text-white [&>svg]:h-6 [&>svg]:w-6"
+                      aria-hidden="true"
+                    >
+                      {uploadedIcon ? (
+                        <img src={uploadedIcon} alt="" className="h-6 w-6 object-contain" />
+                      ) : (
+                        renderNamedSvgIcon(model.iconName ?? undefined, idx, model.title)
+                      )}
+                    </div>
+                    <h3 className="mt-4 text-xl font-semibold text-[#0b1d36]">
+                      {model.title}
+                    </h3>
+                    <p className="section-description mt-2">{model.description}</p>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -567,19 +625,24 @@ export function AgencyPartnersScreen({
         <section className="py-6 md:py-10">
           <div className="section-container-80">
             <div className="ap-reveal mb-12 flex flex-col items-center text-center">
-              <span className="section-pill">Social Proof</span>
+              <span className="section-pill">
+                {section?.socialProofPill || 'Social Proof'}
+              </span>
               <h2 className="section-heading mt-3 text-center">
-                {renderHeadingParts('Trusted Execution. ', 'Proven Reliability.')}
+                {renderHeadingParts(
+                  section?.socialProofHeadingPrefix || 'Trusted Execution. ',
+                  section?.socialProofHeadingSerif || 'Proven Reliability.'
+                )}
               </h2>
               <p className="section-description mt-2 max-w-xl text-center">
-                Agencies partner with Walstar because we deliver when it matters
-                most.
+                {section?.socialProofDescription ||
+                  'Agencies partner with Walstar because we deliver when it matters most.'}
               </p>
             </div>
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-              {SOCIAL_PROOF.map((proof) => (
+              {socialProofItems.map((proof) => (
                 <article
-                  key={proof.num}
+                  key={proof.num || proof.title}
                   className="ap-reveal relative flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e3edf8] border-t-4 border-t-[#0a66d0] bg-white p-7 text-left shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-md"
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -588,7 +651,7 @@ export function AgencyPartnersScreen({
                     </span>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="https://strapicrm.walstartechnologies.com/uploads/half_star_6f4f9fd8fe.png"
+                      src={resolveMediaOrUrl(proof.icon, proof.iconUrl, socialProofIconUrl)}
                       alt=""
                       className="h-9 w-9 object-contain"
                     />
@@ -606,9 +669,14 @@ export function AgencyPartnersScreen({
         <section className="bg-[#F3F4F6] py-6 md:py-10">
           <div className="section-container-80">
             <div className="ap-reveal mb-12 flex flex-col items-center text-center">
-              <span className="section-pill">Trust &amp; Quality</span>
+              <span className="section-pill">
+                {section?.trustPill || 'Trust & Quality'}
+              </span>
               <h2 className="section-heading mt-3 text-center">
-                {renderHeadingParts('Built On Trust. ', 'Backed By Execution.')}
+                {renderHeadingParts(
+                  section?.trustHeadingPrefix || 'Built On Trust. ',
+                  section?.trustHeadingSerif || 'Backed By Execution.'
+                )}
               </h2>
             </div>
             <div className="relative mx-auto max-w-3xl space-y-14 md:space-y-24">
@@ -616,11 +684,12 @@ export function AgencyPartnersScreen({
                 className="pointer-events-none absolute left-1/2 top-8 bottom-8 hidden w-0.5 -translate-x-1/2 bg-gradient-to-b from-[#F4691F] to-[#2B92F3] md:block"
                 aria-hidden="true"
               />
-              {TRUST_PILLARS.map((item, idx) => {
+              {trustPillars.map((item, idx) => {
                 const isEven = idx % 2 === 1;
+                const uploadedIcon = getStrapiMediaUrl(item.icon?.url);
                 return (
                   <article
-                    key={item.num}
+                    key={item.num || item.title}
                     style={{ transitionDelay: `${idx * 150}ms` }}
                     className="ap-reveal relative grid grid-cols-1 items-center gap-6 rounded-2xl bg-white p-6 shadow-sm md:grid-cols-[1fr_90px_1fr] md:bg-transparent md:p-0 md:shadow-none"
                   >
@@ -634,7 +703,7 @@ export function AgencyPartnersScreen({
                       <h3 className="text-lg font-semibold text-[#0b1d36]">
                         {item.title}
                       </h3>
-                      <p className="section-description mt-1.5">{item.desc}</p>
+                      <p className="section-description mt-1.5">{item.description}</p>
                     </div>
 
                     <div className="relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#F3F4F6] text-3xl font-bold text-[#F4691F] md:col-start-2 md:row-start-1">
@@ -649,7 +718,11 @@ export function AgencyPartnersScreen({
                       }`}
                       aria-hidden="true"
                     >
-                      {renderNamedSvgIcon(undefined, idx, item.title)}
+                      {uploadedIcon ? (
+                        <img src={uploadedIcon} alt="" className="h-6 w-6 object-contain" />
+                      ) : (
+                        renderNamedSvgIcon(item.iconName ?? undefined, idx, item.title)
+                      )}
                     </div>
                   </article>
                 );
@@ -664,39 +737,42 @@ export function AgencyPartnersScreen({
             <div className="ap-reveal mb-10 text-center">
               <h2 className="section-heading text-center">
                 {renderHeadingParts(
-                  'More Than A Vendor, ',
-                  'Your Execution Engine'
+                  section?.ctaIntroHeadingPrefix || 'More Than A Vendor, ',
+                  section?.ctaIntroHeadingSerif || 'Your Execution Engine'
                 )}
               </h2>
               <p className="mt-2 text-sm font-medium text-[#F4691F]">
-                We Don&apos;t Just Support Your Agency.
+                {section?.ctaIntroTagline || "We Don't Just Support Your Agency."}
               </p>
               <p className="section-description mx-auto mt-2 max-w-2xl text-center">
-                We Become Your Behind-The-Scenes Growth Infrastructure Aligned,
-                Responsive, And Built To Scale With You.
+                {section?.ctaIntroDescription ||
+                  'We Become Your Behind-The-Scenes Growth Infrastructure Aligned, Responsive, And Built To Scale With You.'}
               </p>
             </div>
 
             <div className="ap-reveal rounded-2xl bg-[#001a33] p-8 text-center text-white sm:p-14">
               <p className="text-xs font-medium uppercase tracking-widest text-white/90">
-                We Don&apos;t Just Support Your Agency
+                {section?.ctaIntroTagline || "We Don't Just Support Your Agency"}
               </p>
               <h2 className="mt-3 font-[var(--font-body)] text-2xl font-semibold text-white sm:text-4xl">
-                Ready To Scale Without Limits?
+                {section?.ctaHeading || 'Ready To Scale Without Limits?'}
               </h2>
               <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
-                More deals. Faster delivery. Higher margins. Powered by AI.
-                Delivered by experts.
+                {section?.ctaDescription ||
+                  'More deals. Faster delivery. Higher margins. Powered by AI. Delivered by experts.'}
               </p>
               <div className="mt-7 flex flex-wrap justify-center gap-4">
                 <WalstarButton
                   variant="orange"
                   onClick={() => setIsConsultOpen(true)}
                 >
-                  Start Your Partnership
+                  {section?.ctaPrimaryLabel || 'Start Your Partnership'}
                 </WalstarButton>
-                <WalstarButton variant="blue" href="/contact">
-                  Talk To Our Team
+                <WalstarButton
+                  variant="blue"
+                  href={section?.ctaSecondaryHref || '/contact'}
+                >
+                  {section?.ctaSecondaryLabel || 'Talk To Our Team'}
                 </WalstarButton>
               </div>
             </div>

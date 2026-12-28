@@ -7,10 +7,12 @@ import {
 import type {
   CaseStudyItem,
   FooterData,
+  HeroSection,
   LandingPayload,
   NavbarData,
   PageItem,
   ProductItem,
+  SeoMetadata,
   ServiceItem,
   SiteSetting,
   StrapiHealthStatus,
@@ -618,24 +620,39 @@ export interface StrapiBlogPost {
   featuredImageUrl?: string | null;
   featuredImageAlt?: string | null;
   featuredImage?: { url?: string | null } | null;
+  hero?: HeroSection | null;
   sections?: Array<{
+    id?: number;
     sectionId: string;
     heading: string;
-    paragraphs?: string[] | null;
-    bullets?: string[] | null;
+    paragraphs?: string | string[] | null;
+    bullets?: Array<string | { text?: string }> | string | null;
     highlights?: Array<{ title: string; text: string }> | null;
     callout?: string | null;
+    image?: { url?: string | null } | null;
+    imageUrl?: string | null;
   }> | null;
   faqs?: Array<{ question: string; answer: string }> | null;
+  cta?: {
+    heading?: string | null;
+    description?: string | null;
+    buttonLabel?: string | null;
+    tocTitle?: string | null;
+    faqHeading?: string | null;
+  } | null;
+  seo?: SeoMetadata | null;
   ctaHeading?: string | null;
   ctaDescription?: string | null;
   sortOrder?: number | null;
 }
 
+const BLOG_POPULATE_QUERY =
+  'populate[featuredImage]=true&populate[hero][populate][backgroundImage]=true&populate[hero][populate][backgroundVideo]=true&populate[sections][populate][highlights]=true&populate[sections][populate][bullets]=true&populate[sections][populate][image]=true&populate[faqs]=true&populate[cta]=true&populate[seo][populate][ogImage]=true';
+
 export async function getBlogPosts(): Promise<StrapiBlogPost[]> {
   try {
     const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
-      '/api/blog-posts?sort=sortOrder:asc&populate[sections][populate]=*&populate[faqs]=*&populate[featuredImage]=true&populate[heroBanner]=true'
+      `/api/blog-posts?sort=sortOrder:asc&${BLOG_POPULATE_QUERY}`
     );
     return Array.isArray(res?.data) ? res.data : [];
   } catch {
@@ -650,7 +667,7 @@ export async function getBlogPostBySlug(
     const res = await fetchStrapi<{ data?: StrapiBlogPost[] }>(
       `/api/blog-posts?filters[slug][$eq]=${encodeURIComponent(
         slug
-      )}&populate[sections][populate]=*&populate[faqs]=*&populate[featuredImage]=true&populate[heroBanner]=true`
+      )}&${BLOG_POPULATE_QUERY}`
     );
     return Array.isArray(res?.data) && res.data.length > 0
       ? res.data[0]
@@ -674,33 +691,61 @@ export function mapStrapiBlogToModernContent<
     heroBannerUrl?: string;
     featuredImageUrl?: string;
     featuredImageAlt?: string;
+    hero?: Partial<HeroSection>;
     sections: any[];
     faqs?: any[];
     ctaHeading?: string;
     ctaDescription?: string;
     ctaButtonLabel?: string;
+    tocTitle?: string;
+    faqHeading?: string;
   },
 >(post: StrapiBlogPost | null, fallback: T): T {
   if (!post) return fallback;
   const mediaUrl = getStrapiMediaUrl(post.featuredImage?.url);
-  const heroMediaUrl = getStrapiMediaUrl((post as any).heroBanner?.url);
+  const heroBgUrl = getStrapiMediaUrl(post.hero?.backgroundImage?.url);
+  const heroVideoUrl =
+    getStrapiMediaUrl(post.hero?.backgroundVideo?.url) ||
+    post.hero?.backgroundVideoUrl ||
+    undefined;
+
+  const resolvedHeroBanner =
+    heroBgUrl || post.heroBannerUrl || fallback.heroBannerUrl;
+
   return {
     ...fallback,
-    category: post.category || fallback.category,
+    category: post.category || post.hero?.chip || fallback.category,
     title: post.title || fallback.title,
-    headlinePrefix: post.headlinePrefix ?? fallback.headlinePrefix,
-    headlineSerif: post.headlineSerif ?? fallback.headlineSerif,
-    excerpt: post.excerpt ?? fallback.excerpt,
+    headlinePrefix:
+      post.hero?.headlinePrefix ?? post.headlinePrefix ?? fallback.headlinePrefix,
+    headlineSerif:
+      post.hero?.headlineSerif ?? post.headlineSerif ?? fallback.headlineSerif,
+    excerpt: post.hero?.description ?? post.excerpt ?? fallback.excerpt,
     publishedAt: post.publishedLabel ?? fallback.publishedAt,
     readTime: post.readTime ?? fallback.readTime,
     author: post.author ?? fallback.author,
-    heroBannerUrl: heroMediaUrl || post.heroBannerUrl || fallback.heroBannerUrl,
-    featuredImageUrl: mediaUrl || post.featuredImageUrl || fallback.featuredImageUrl,
-    featuredImageAlt: post.title || fallback.featuredImageAlt,
+    heroBannerUrl: resolvedHeroBanner,
+    featuredImageUrl:
+      mediaUrl || post.featuredImageUrl || fallback.featuredImageUrl,
+    featuredImageAlt:
+      post.featuredImageAlt || post.title || fallback.featuredImageAlt,
+    hero: post.hero
+      ? {
+          ...post.hero,
+          chip: post.hero.chip || post.category || fallback.category,
+          backgroundImage: post.hero.backgroundImage?.url
+            ? post.hero.backgroundImage
+            : resolvedHeroBanner
+              ? { id: 0, url: resolvedHeroBanner, alternativeText: post.title }
+              : undefined,
+          backgroundVideoUrl: heroVideoUrl,
+        }
+      : fallback.hero,
     sections:
       Array.isArray(post.sections) && post.sections.length > 0
-        ? post.sections.map((sec: any) => ({
+        ? post.sections.map((sec: any, idx: number) => ({
             ...sec,
+            id: sec.sectionId || `section-${sec.id ?? idx}`,
             paragraphs:
               typeof sec.paragraphs === 'string'
                 ? sec.paragraphs
@@ -718,14 +763,58 @@ export function mapStrapiBlogToModernContent<
                     .map((s: string) => s.trim())
                     .filter(Boolean)
                 : sec.bullets,
+            imageUrl:
+              getStrapiMediaUrl(sec.image?.url) || sec.imageUrl || undefined,
           }))
         : fallback.sections,
     faqs:
       Array.isArray(post.faqs) && post.faqs.length > 0
         ? post.faqs
         : fallback.faqs,
-    ctaHeading: post.ctaHeading ?? fallback.ctaHeading,
-    ctaDescription: post.ctaDescription ?? fallback.ctaDescription,
-    ctaButtonLabel: (post as any).ctaButtonLabel ?? fallback.ctaButtonLabel,
+    ctaHeading:
+      post.cta?.heading ?? post.ctaHeading ?? fallback.ctaHeading,
+    ctaDescription:
+      post.cta?.description ?? post.ctaDescription ?? fallback.ctaDescription,
+    ctaButtonLabel:
+      post.cta?.buttonLabel ??
+      (post as any).ctaButtonLabel ??
+      fallback.ctaButtonLabel,
+    tocTitle: post.cta?.tocTitle ?? fallback.tocTitle,
+    faqHeading: post.cta?.faqHeading ?? fallback.faqHeading,
   };
+}
+
+export function buildModernBlogFromStrapi(post: StrapiBlogPost) {
+  const defaultBanner =
+    'https://strapicrm.walstartechnologies.com/uploads/a00eea14db63df3057256351819442326d4d194d_e7c6cb16b1.png';
+  return mapStrapiBlogToModernContent(post, {
+    currentPath: `/${post.slug}`,
+    category: post.category || 'Blog',
+    title: post.title,
+    headlinePrefix: post.hero?.headlinePrefix ?? post.headlinePrefix ?? '',
+    headlineSerif: post.hero?.headlineSerif ?? post.headlineSerif ?? post.title,
+    excerpt: post.hero?.description ?? post.excerpt ?? '',
+    publishedAt: post.publishedLabel ?? '',
+    readTime: post.readTime ?? '5 min read',
+    author: post.author ?? 'Walstar Editorial Team',
+    heroBannerUrl:
+      getStrapiMediaUrl(post.hero?.backgroundImage?.url) ||
+      post.heroBannerUrl ||
+      defaultBanner,
+    featuredImageUrl:
+      getStrapiMediaUrl(post.featuredImage?.url) ||
+      post.featuredImageUrl ||
+      post.heroBannerUrl ||
+      defaultBanner,
+    featuredImageAlt: post.featuredImageAlt || post.title,
+    sections: [],
+    faqs: [],
+    ctaHeading: post.cta?.heading ?? 'Ready to Start Your Project?',
+    ctaDescription:
+      post.cta?.description ??
+      'Partner with Walstar Technologies to design and engineer a tailored digital solution.',
+    ctaButtonLabel: post.cta?.buttonLabel ?? 'Get Free Consultation',
+    tocTitle: post.cta?.tocTitle ?? 'In This Article',
+    faqHeading: post.cta?.faqHeading ?? 'Frequently Asked Questions',
+  });
 }

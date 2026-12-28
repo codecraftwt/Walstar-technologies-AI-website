@@ -93,7 +93,7 @@ export function AboutBlock({ section }: { section: AboutSection }) {
               src={primaryImgUrl}
               alt={section.primaryImage?.alternativeText || 'Company office building'}
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(max-width: 768px) 260px, 335px"
             />
           </div>
@@ -104,7 +104,7 @@ export function AboutBlock({ section }: { section: AboutSection }) {
               src={secondaryImgUrl}
               alt={section.secondaryImage?.alternativeText || 'Team working in office'}
               fill
-              className="object-cover"
+              className="object-contain"
               sizes="(max-width: 768px) 180px, 225px"
             />
           </div>

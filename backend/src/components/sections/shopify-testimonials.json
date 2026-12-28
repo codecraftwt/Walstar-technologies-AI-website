@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_shopify_testimonials",
+  "info": {
+    "displayName": "Shopify - Testimonials",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Testimonials" },
+    "headingPrefix": { "type": "string", "default": "Designs That Look Great And " },
+    "headingSerif": { "type": "string", "default": "Convert Better" },
+    "testimonials": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

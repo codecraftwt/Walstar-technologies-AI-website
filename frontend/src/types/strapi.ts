@@ -363,7 +363,16 @@ export interface AgencyCardItem {
 }
 
 export interface ShopifyPartnerSection {
-  __component: 'sections.shopify-partner';
+  __component:
+    | 'sections.shopify-partner'
+    | 'sections.shopify-hero'
+    | 'sections.shopify-services'
+    | 'sections.shopify-stories'
+    | 'sections.shopify-why-choose'
+    | 'sections.shopify-feature-band'
+    | 'sections.shopify-testimonials'
+    | 'sections.shopify-process'
+    | 'sections.shopify-form';
   id?: number;
   heroBadge?: string | null;
   heroHeadlinePrefix?: string | null;
@@ -371,18 +380,50 @@ export interface ShopifyPartnerSection {
   heroDescription?: string | null;
   heroPrimaryCtaLabel?: string | null;
   heroSecondaryCtaLabel?: string | null;
+  badges?: AgencyCardItem[];
+  trustRating?: string | null;
+  trustText?: string | null;
+  previewDomain?: string | null;
+  previewTag?: string | null;
+  conversionLabel?: string | null;
+  conversionValue?: string | null;
+  conversionBadge?: string | null;
+  vitalsLabel?: string | null;
+  vitalsValue?: string | null;
+  uptimeLabel?: string | null;
+  uptimeValue?: string | null;
+  pill?: string | null;
+  headingPrefix?: string | null;
+  headingSerif?: string | null;
+  heading?: string | null;
+  ctaLabel?: string | null;
+  description?: string | null;
+  image?: StrapiMedia | null;
+  imageUrl?: string | null;
+  buttonLabel?: string | null;
   services?: AgencyCardItem[];
   whyChooseItems?: AgencyCardItem[];
   processSteps?: AgencyCardItem[];
   successStories?: AgencyCardItem[];
   testimonials?: AgencyCardItem[];
+  features?: AgencyCardItem[];
+  serviceOptions?: AgencyCardItem[];
   formHeading?: string | null;
   formDescription?: string | null;
   formButtonLabel?: string | null;
 }
 
 export interface AgencyPartnersSection {
-  __component: 'sections.agency-partners';
+  __component:
+    | 'sections.agency-partners'
+    | 'sections.agency-hero'
+    | 'sections.agency-orbit'
+    | 'sections.agency-capabilities'
+    | 'sections.agency-process'
+    | 'sections.agency-benefits'
+    | 'sections.agency-models'
+    | 'sections.agency-social-proof'
+    | 'sections.agency-trust-cta';
   id?: number;
   heroPill?: string | null;
   heroHeadlinePrefix?: string | null;
@@ -392,6 +433,7 @@ export interface AgencyPartnersSection {
   heroPrimaryCtaLabel?: string | null;
   heroSecondaryCtaLabel?: string | null;
   heroSecondaryCtaHref?: string | null;
+  heroBadges?: AgencyCardItem[];
   orbitPill?: string | null;
   orbitHeadingPrefix?: string | null;
   orbitHeadingSerif?: string | null;

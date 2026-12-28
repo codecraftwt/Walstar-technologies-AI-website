@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_shopify_services",
+  "info": {
+    "displayName": "Shopify - Development Services",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Shopify Development Services" },
+    "headingPrefix": { "type": "string", "default": "Shopify Development " },
+    "headingSerif": { "type": "string", "default": "Services" },
+    "services": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

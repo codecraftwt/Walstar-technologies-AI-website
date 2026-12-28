@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_shopify_processes",
+  "info": {
+    "displayName": "Shopify - Our Process",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Our Process" },
+    "headingPrefix": { "type": "string", "default": "A Simple, " },
+    "headingSerif": { "type": "string", "default": "Transparent Process" },
+    "processSteps": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

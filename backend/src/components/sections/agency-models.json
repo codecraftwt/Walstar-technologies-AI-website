@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_sections_agency_models",
+  "info": {
+    "displayName": "Agency - Engagement Models",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "modelsPill": { "type": "string", "default": "Flexible Models" },
+    "modelsHeading": { "type": "string", "default": "Flexible Engagement Models" },
+    "engagementModels": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

@@ -8,7 +8,7 @@ import {
 } from '@/components/common/SectionPrimitives';
 import { WalstarButtonArrow } from '@/components/common/WalstarButton';
 import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
-import { getStrapiMediaUrl } from '@/lib/strapi';
+import { getStrapiMediaUrl, STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 import type { ContactSectionBlock } from '@/types/strapi';
 
 const POSITIONS = [
@@ -45,7 +45,7 @@ export function CareerApplicationSection({
   const pillText = cleanPill((section as any).pill) || 'APPLY';
   const imageUrl =
     getStrapiMediaUrl((section as any).image?.url) ||
-    '/images/hero-bg.jpg';
+    STRAPI_IMAGE_PLACEHOLDER;
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -108,7 +108,7 @@ export function CareerApplicationSection({
     <section className="w-full bg-[#F3F4F6] py-6 sm:py-12">
       <div className="section-container-80">
         <div className="rounded-[24px] bg-[#DFEEFF] p-6 sm:p-10 lg:p-12">
-          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left column */}
             <div className="lg:col-span-5">
               <span className="section-pill">{pillText}</span>
@@ -148,7 +148,7 @@ export function CareerApplicationSection({
 
             {/* Right column: Application Form */}
             <div className="lg:col-span-7">
-              <div className="rounded-[20px] bg-white p-6 shadow-sm sm:p-8">
+              <div className="flex h-full flex-col justify-center rounded-[20px] bg-white p-6 shadow-sm sm:p-8">
                 {submitted ? (
                   <div className="py-12 text-center">
                     <p className="text-lg font-semibold text-[#001930]">
@@ -175,14 +175,14 @@ export function CareerApplicationSection({
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form onSubmit={handleSubmit} className="space-y-5">
                     {errorMsg ? (
                       <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
                         {errorMsg}
                       </div>
                     ) : null}
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#111827]">
+                      <label className="mb-1.5 block text-sm md:texl-xl font-medium text-[#111827]">
                         Name
                       </label>
                       <input
@@ -195,7 +195,7 @@ export function CareerApplicationSection({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#111827]">
+                      <label className="mb-1.5 block text-sm md:texl-xl font-medium text-[#111827]">
                         Email
                       </label>
                       <input
@@ -208,7 +208,7 @@ export function CareerApplicationSection({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#111827]">
+                      <label className="mb-1.5 block text-sm md:texl-xl font-medium text-[#111827]">
                         Phone Number
                       </label>
                       <input
@@ -221,7 +221,7 @@ export function CareerApplicationSection({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#111827]">
+                      <label className="mb-1.5 block text-sm md:texl-xl font-medium text-[#111827]">
                         Position looking for
                       </label>
                       <select
@@ -240,7 +240,7 @@ export function CareerApplicationSection({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#111827]">
+                      <label className="mb-1.5 block text-sm md:texl-xl font-medium text-[#111827]">
                         Experience
                       </label>
                       <select
@@ -259,7 +259,7 @@ export function CareerApplicationSection({
                     </div>
 
                     <div>
-                      <label className="mb-1.5 block text-xs font-medium text-[#111827]">
+                      <label className="mb-1.5 block text-sm md:texl-xl font-medium text-[#111827]">
                         Address
                       </label>
                       <input

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_sections_agency_capabilities",
+  "info": {
+    "displayName": "Agency - Core Capabilities",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "capabilitiesPill": { "type": "string", "default": "Core Capabilities" },
+    "capabilitiesHeadingPrefix": { "type": "string", "default": "What We Deliver " },
+    "capabilitiesHeadingSerif": { "type": "string", "default": "Under Your Brand" },
+    "capabilities": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

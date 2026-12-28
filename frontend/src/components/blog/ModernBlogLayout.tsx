@@ -23,6 +23,7 @@ export interface ModernBlogSection {
   bullets?: string[];
   highlights?: { title: string; text: string }[];
   callout?: string;
+  imageUrl?: string;
 }
 
 export interface ModernBlogFaq {
@@ -43,11 +44,14 @@ export interface ModernBlogContent {
   heroBannerUrl: string;
   featuredImageUrl: string;
   featuredImageAlt: string;
+  hero?: Partial<HeroSection>;
   sections: ModernBlogSection[];
   faqs?: ModernBlogFaq[];
   ctaHeading: string;
   ctaDescription: string;
   ctaButtonLabel?: string;
+  tocTitle?: string;
+  faqHeading?: string;
 }
 
 export function ModernBlogLayout({
@@ -87,17 +91,25 @@ export function ModernBlogLayout({
   const heroSection: HeroSection = {
     id: 0,
     __component: 'sections.hero',
-    variant: 'compact',
-    chip: content.category,
-    headlinePrefix: content.headlinePrefix,
-    headlineSerif: content.headlineSerif,
-    headlineSuffix: '',
-    description: content.excerpt,
-    backgroundImage: {
-      id: 0,
-      url: content.heroBannerUrl,
-      alternativeText: content.featuredImageAlt,
-    },
+    variant: content.hero?.variant || 'compact',
+    chip: content.hero?.chip || content.category,
+    headlinePrefix: content.hero?.headlinePrefix ?? content.headlinePrefix,
+    headlineSerif: content.hero?.headlineSerif ?? content.headlineSerif,
+    headlineSuffix: content.hero?.headlineSuffix ?? '',
+    description: content.hero?.description ?? content.excerpt,
+    primaryCtaLabel: content.hero?.primaryCtaLabel,
+    primaryCtaHref: content.hero?.primaryCtaHref,
+    secondaryCtaLabel: content.hero?.secondaryCtaLabel,
+    secondaryCtaHref: content.hero?.secondaryCtaHref,
+    backgroundVideo: content.hero?.backgroundVideo,
+    backgroundVideoUrl: content.hero?.backgroundVideoUrl,
+    backgroundImage: content.hero?.backgroundImage?.url
+      ? content.hero.backgroundImage
+      : {
+          id: 0,
+          url: content.heroBannerUrl,
+          alternativeText: content.featuredImageAlt,
+        },
   };
 
   return (
@@ -144,7 +156,7 @@ export function ModernBlogLayout({
                 <img
                   src={content.featuredImageUrl}
                   alt={content.featuredImageAlt}
-                  className="aspect-[16/9] w-full object-cover"
+                  className="h-auto max-h-[560px] w-full object-contain"
                 />
               </div>
 
@@ -205,6 +217,17 @@ export function ModernBlogLayout({
                         {sec.callout}
                       </blockquote>
                     ) : null}
+
+                    {sec.imageUrl ? (
+                      <div className="mt-6 overflow-hidden rounded-xl bg-[#f8fafc]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={sec.imageUrl}
+                          alt={sec.heading}
+                          className="h-auto max-h-[460px] w-full object-contain"
+                        />
+                      </div>
+                    ) : null}
                   </section>
                 ))}
               </div>
@@ -216,7 +239,7 @@ export function ModernBlogLayout({
                   className="mt-14 border-t border-[#e2e8f0] pt-10 scroll-mt-24"
                 >
                   <h2 className="section-heading !text-[26px] sm:!text-[34px] mb-6 text-left">
-                    Frequently Asked Questions
+                    {content.faqHeading || 'Frequently Asked Questions'}
                   </h2>
                   <div className="divide-y divide-[#e2e8f0] rounded-xl border border-[#e2e8f0] bg-white">
                     {content.faqs.map((faq, idx) => {
@@ -251,7 +274,7 @@ export function ModernBlogLayout({
               <div className="sticky top-24 space-y-6">
                 <div className="border-l border-[#e2e8f0] pl-5">
                   <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-[#64748b]">
-                    In This Article
+                    {content.tocTitle || 'In This Article'}
                   </h3>
                   <nav aria-label="Table of contents">
                     <ul className="space-y-2.5">

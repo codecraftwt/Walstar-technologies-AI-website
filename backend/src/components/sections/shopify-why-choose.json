@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_sections_shopify_why_chooses",
+  "info": {
+    "displayName": "Shopify - Why Choose Us",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Why Choose Us" },
+    "headingPrefix": { "type": "string", "default": "Why Choose Walstar For " },
+    "headingSerif": { "type": "string", "default": "Shopify Development?" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageUrl": { "type": "string" },
+    "whyChooseItems": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

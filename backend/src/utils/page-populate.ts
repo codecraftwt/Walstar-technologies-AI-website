@@ -306,6 +306,112 @@ export const PAGE_POPULATE = {
           },
         },
       },
+      'sections.agency-partners': {
+        populate: {
+          centerStarImage: true,
+          benefitsImage: true,
+          benefitsTickIcon: true,
+          socialProofIcon: true,
+          orbitReasons: { populate: ['icon', 'image'] },
+          capabilities: { populate: ['icon', 'image'] },
+          processSteps: { populate: ['icon', 'image'] },
+          benefits: { populate: ['icon', 'image'] },
+          engagementModels: { populate: ['icon', 'image'] },
+          socialProofItems: { populate: ['icon', 'image'] },
+          trustPillars: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.agency-hero': {
+        populate: ['heroBadges'],
+      },
+      'sections.agency-orbit': {
+        populate: {
+          centerStarImage: true,
+          orbitReasons: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.agency-capabilities': {
+        populate: {
+          capabilities: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.agency-process': {
+        populate: {
+          processSteps: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.agency-benefits': {
+        populate: {
+          benefitsImage: true,
+          benefitsTickIcon: true,
+          benefits: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.agency-models': {
+        populate: {
+          engagementModels: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.agency-social-proof': {
+        populate: {
+          socialProofIcon: true,
+          socialProofItems: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.agency-trust-cta': {
+        populate: {
+          trustPillars: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-partner': {
+        populate: {
+          services: { populate: ['icon', 'image'] },
+          whyChooseItems: { populate: ['icon', 'image'] },
+          processSteps: { populate: ['icon', 'image'] },
+          successStories: { populate: ['icon', 'image'] },
+          testimonials: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-hero': {
+        populate: ['badges'],
+      },
+      'sections.shopify-services': {
+        populate: {
+          services: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-stories': {
+        populate: {
+          successStories: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-why-choose': {
+        populate: {
+          image: true,
+          whyChooseItems: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-feature-band': {
+        populate: {
+          features: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-testimonials': {
+        populate: {
+          testimonials: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-process': {
+        populate: {
+          processSteps: { populate: ['icon', 'image'] },
+        },
+      },
+      'sections.shopify-form': {
+        populate: {
+          image: true,
+          serviceOptions: { populate: ['icon', 'image'] },
+        },
+      },
     },
   },
 } as const;

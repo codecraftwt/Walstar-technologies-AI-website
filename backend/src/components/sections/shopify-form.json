@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_shopify_forms",
+  "info": {
+    "displayName": "Shopify - Project Form",
+    "icon": "envelop"
+  },
+  "options": {},
+  "attributes": {
+    "pill": { "type": "string", "default": "Get Started Today" },
+    "headingPrefix": { "type": "string", "default": "Let's Build Your " },
+    "headingSerif": { "type": "string", "default": "Shopify Store" },
+    "description": { "type": "text" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageUrl": { "type": "string" },
+    "buttonLabel": { "type": "string", "default": "Request My Estimate →" },
+    "serviceOptions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

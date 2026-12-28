@@ -306,7 +306,7 @@ export const REALISTIC_LOCATIONS: Record<string, OfficeGeoConfig> = {
     themeColor: '#1a2a8a',
     dotX: 760.0,
     dotY: 377.5,
-    cardX: 580,
+    cardX: 625,
     cardY: 236,
     pointerType: 'turn-left',
   },

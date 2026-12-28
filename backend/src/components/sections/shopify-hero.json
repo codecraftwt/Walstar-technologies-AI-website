@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_shopify_heroes",
+  "info": {
+    "displayName": "Shopify - Hero",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "heroBadge": { "type": "string", "default": "Shopify & Shopify Plus Partner" },
+    "heroHeadlinePrefix": { "type": "string", "default": "Build a Shopify Store That " },
+    "heroHeadlineSerif": { "type": "string", "default": "Turns Visitors Into Customers" },
+    "heroDescription": { "type": "text" },
+    "heroPrimaryCtaLabel": { "type": "string", "default": "Get a Project Estimate" },
+    "heroSecondaryCtaLabel": { "type": "string", "default": "View Our Work" },
+    "badges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "trustRating": { "type": "string", "default": "4.9/5" },
+    "trustText": { "type": "string", "default": "Your Trusted Shopify Development Partner for Global Commerce Brands" },
+    "previewDomain": { "type": "string", "default": "store.walstar-client.com" },
+    "previewTag": { "type": "string", "default": "Shopify Plus" },
+    "conversionLabel": { "type": "string", "default": "Storefront Conversion Lift" },
+    "conversionValue": { "type": "string", "default": "+38.4%" },
+    "conversionBadge": { "type": "string", "default": "Verified" },
+    "vitalsLabel": { "type": "string", "default": "Core Web Vitals" },
+    "vitalsValue": { "type": "string", "default": "98 / 100" },
+    "uptimeLabel": { "type": "string", "default": "Migration Uptime" },
+    "uptimeValue": { "type": "string", "default": "99.9%" }
+  }
+}

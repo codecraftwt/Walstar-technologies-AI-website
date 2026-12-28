@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
-import { getLandingData, getPageBySlug } from '@/lib/strapi';
+import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import { AgencyPartnersScreen } from '@/screens/agency-partners/AgencyPartnersScreen';
 import type { AgencyPartnersSection } from '@/types/strapi';
 
@@ -14,15 +14,25 @@ export const metadata: Metadata = {
 
 async function AgencyPartnersContent() {
   await connection();
-  const [{ data }, page] = await Promise.all([
+  const [{ data }, pageRes] = await Promise.all([
     getLandingData(),
-    getPageBySlug('agency-partners'),
+    getResolvedPageBySlug('agency-partners'),
   ]);
 
-  const section = page.data?.sections?.find(
+  const sections = pageRes.data?.page?.sections ?? [];
+  const legacySection = sections.find(
     (s): s is AgencyPartnersSection =>
       s.__component === 'sections.agency-partners'
   );
+  const splitSections = sections.filter(
+    (s) =>
+      s.__component?.startsWith('sections.agency-') &&
+      s.__component !== 'sections.agency-partners'
+  );
+  const section =
+    splitSections.length > 0
+      ? (Object.assign({}, legacySection ?? {}, ...splitSections) as AgencyPartnersSection)
+      : legacySection;
 
   return (
     <AgencyPartnersScreen

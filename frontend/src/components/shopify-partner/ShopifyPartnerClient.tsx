@@ -3,8 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { WalstarFooter } from '@/components/layout';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   FooterData,
+  PageSection,
   ShopifyPartnerSection,
   SiteSetting,
 } from '@/types/strapi';
@@ -266,21 +268,174 @@ const PROCESS_STEPS = [
   },
 ];
 
+const DEFAULT_FEATURES = [
+  {
+    title: 'Faster Mobile Experience',
+    icon: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Simplified Product Discovery',
+    icon: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Scalable Store Architecture',
+    icon: (
+      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </svg>
+    ),
+  },
+];
+
+function resolveImg(
+  media?: { url?: string | null } | null,
+  url?: string | null,
+  fallback?: string
+): string | undefined {
+  return getStrapiMediaUrl(media?.url) || url?.trim() || fallback;
+}
+
 /* -------------------------------------------------------------------------- */
 /*  Main Client Component                                                     */
 /* -------------------------------------------------------------------------- */
 
 export function ShopifyPartnerClient({
-  section: _section,
+  section: legacySection,
+  sections = [],
   footer,
   siteSetting,
   source,
 }: {
   section?: ShopifyPartnerSection;
+  sections?: PageSection[];
   footer?: FooterData | null;
   siteSetting?: SiteSetting;
   source?: 'strapi' | 'fallback';
 }) {
+  const findSec = (comp: string) =>
+    sections.find((s) => s.__component === comp) as ShopifyPartnerSection | undefined;
+
+  const heroSec = findSec('sections.shopify-hero') ?? legacySection;
+  const servicesSec = findSec('sections.shopify-services') ?? legacySection;
+  const storiesSec = findSec('sections.shopify-stories') ?? legacySection;
+  const whySec = findSec('sections.shopify-why-choose') ?? legacySection;
+  const bandSec = findSec('sections.shopify-feature-band');
+  const testimonialsSec = findSec('sections.shopify-testimonials') ?? legacySection;
+  const processSec = findSec('sections.shopify-process') ?? legacySection;
+  const formSec = findSec('sections.shopify-form') ?? legacySection;
+
+  const heroBadges = heroSec?.badges?.length
+    ? heroSec.badges.map((b) => b.title).filter(Boolean)
+    : ['Shopify Plus', 'Custom Shopify Development', 'Conversion Focused'];
+
+  const servicesList = servicesSec?.services?.length
+    ? servicesSec.services.map((item, idx) => ({
+        title: item.title,
+        description: item.description || '',
+        iconUrl: resolveImg(item.icon, item.iconUrl),
+        fallbackIcon: SERVICES[idx % SERVICES.length]?.icon,
+      }))
+    : SERVICES.map((s) => ({
+        title: s.title,
+        description: s.description,
+        iconUrl: undefined as string | undefined,
+        fallbackIcon: s.icon,
+      }));
+
+  const storiesList = storiesSec?.successStories?.length
+    ? storiesSec.successStories.map((item, idx) => ({
+        tag: item.num || SUCCESS_STORIES[idx % SUCCESS_STORIES.length]?.tag || 'Shopify',
+        title: item.title,
+        description: item.description || '',
+        image:
+          resolveImg(
+            item.image,
+            item.imageUrl,
+            SUCCESS_STORIES[idx % SUCCESS_STORIES.length]?.image
+          ) || '',
+      }))
+    : SUCCESS_STORIES;
+
+  const whyChooseList = whySec?.whyChooseItems?.length
+    ? whySec.whyChooseItems.map((item, idx) => ({
+        title: item.title,
+        description: item.description || '',
+        iconUrl: resolveImg(item.icon, item.iconUrl),
+        fallbackIcon: WHY_CHOOSE_ITEMS[idx % WHY_CHOOSE_ITEMS.length]?.icon,
+      }))
+    : WHY_CHOOSE_ITEMS.map((w) => ({
+        title: w.title,
+        description: w.description,
+        iconUrl: undefined as string | undefined,
+        fallbackIcon: w.icon,
+      }));
+
+  const whyChooseImage =
+    resolveImg(
+      whySec?.image,
+      whySec?.imageUrl,
+      'https://walstartechnologies.com/wp-content/uploads/2026/11/Modern-E-Commerce-Workspace-Still-Life-2.jpg'
+    ) || '';
+
+  const featureBandItems = bandSec?.features?.length
+    ? bandSec.features.map((item, idx) => ({
+        title: item.title,
+        iconUrl: resolveImg(item.icon, item.iconUrl),
+        fallbackIcon: DEFAULT_FEATURES[idx % DEFAULT_FEATURES.length]?.icon,
+      }))
+    : DEFAULT_FEATURES.map((f) => ({
+        title: f.title,
+        iconUrl: undefined as string | undefined,
+        fallbackIcon: f.icon,
+      }));
+
+  const testimonialsList = testimonialsSec?.testimonials?.length
+    ? testimonialsSec.testimonials.map((item, idx) => ({
+        quote: item.description || '',
+        author: item.title,
+        role: item.num || TESTIMONIALS[idx % TESTIMONIALS.length]?.role || '',
+        avatar:
+          resolveImg(
+            item.image,
+            item.imageUrl,
+            TESTIMONIALS[idx % TESTIMONIALS.length]?.avatar
+          ) || '',
+      }))
+    : TESTIMONIALS;
+
+  const processList = processSec?.processSteps?.length
+    ? processSec.processSteps.map((step, idx) => ({
+        num: step.num || String(idx + 1),
+        title: step.title,
+        description: step.description || '',
+      }))
+    : PROCESS_STEPS;
+
+  const formServiceOptions = formSec?.serviceOptions?.length
+    ? formSec.serviceOptions.map((o) => o.title).filter(Boolean)
+    : [
+        'Custom Shopify Store Development',
+        'Shopify Store Redesign',
+        'Shopify Theme Customization',
+        'Shopify Migration',
+        'Shopify Apps & Integrations',
+      ];
+
+  const formImage =
+    resolveImg(
+      formSec?.image,
+      formSec?.imageUrl,
+      'https://walstartechnologies.com/wp-content/uploads/2026/11/Isometric-E-Commerce-Laptop-Illustration.png'
+    ) || '';
+
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mouse, setMouse] = useState({ x: 0, y: 0 });
   const targetMouse = useRef({ x: 0, y: 0 });
@@ -290,7 +445,7 @@ export function ShopifyPartnerClient({
     name: '',
     email: '',
     phone: '',
-    need: 'Custom Shopify Store Development',
+    need: formServiceOptions[0] || 'Custom Shopify Store Development',
     message: '',
   });
   const [submitted, setSubmitted] = useState(false);
@@ -404,8 +559,11 @@ export function ShopifyPartnerClient({
         <div className="max-w-7xl mx-auto flex items-center justify-center">
           <Link href="/" className="inline-flex items-center">
             <img
-              src="https://strapicrm.walstartechnologies.com/uploads/walstar_Logo_7b27f905ba.png"
-              alt="Walstar Technologies"
+              src={
+                getStrapiMediaUrl(siteSetting?.siteLogo?.url) ||
+                'https://strapicrm.walstartechnologies.com/uploads/walstar_Logo_7b27f905ba.png'
+              }
+              alt={siteSetting?.siteName || 'Walstar Technologies'}
               className="h-9 w-auto object-contain"
             />
           </Link>
@@ -458,24 +616,23 @@ export function ShopifyPartnerClient({
               <div className="lg:col-span-7">
                 <Reveal delay={0}>
                   <span className="section-pill">
-                    Shopify &amp; Shopify Plus Partner
+                    {heroSec?.heroBadge || 'Shopify & Shopify Plus Partner'}
                   </span>
                 </Reveal>
 
                 <Reveal delay={80}>
                   <h1 className="section-heading mt-2 !text-[clamp(32px,3.4vw,50px)]">
-                    Build a Shopify Store That{' '}
+                    {heroSec?.heroHeadlinePrefix || 'Build a Shopify Store That '}{' '}
                     <span className="section-heading-serif">
-                      Turns Visitors Into Customers
+                      {heroSec?.heroHeadlineSerif || 'Turns Visitors Into Customers'}
                     </span>
                   </h1>
                 </Reveal>
 
                 <Reveal delay={160}>
                   <p className="mt-4 text-sm sm:text-base text-[#43536b] max-w-xl leading-relaxed">
-                    Build a custom Shopify store that reflects your brand,
-                    drives sales, and supports business growth with tailored
-                    development, extensions, migrations, and integrations.
+                    {heroSec?.heroDescription ||
+                      'Build a custom Shopify store that reflects your brand, drives sales, and supports business growth with tailored development, extensions, migrations, and integrations.'}
                   </p>
                 </Reveal>
 
@@ -486,25 +643,23 @@ export function ShopifyPartnerClient({
                       onClick={() => scrollToSection('project-form')}
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0077ed] to-[#005bb5] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0077ed]/30 hover:shadow-xl hover:shadow-[#0077ed]/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
                     >
-                      Get a Project Estimate <span aria-hidden="true">→</span>
+                      {heroSec?.heroPrimaryCtaLabel || 'Get a Project Estimate'}{' '}
+                      <span aria-hidden="true">→</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => scrollToSection('success-stories')}
                       className="inline-flex items-center justify-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-[#001930]/12 px-6 py-3.5 text-sm font-medium text-[#001930] hover:border-[#0077ed]/40 hover:text-[#0077ed] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
                     >
-                      View Our Work <span aria-hidden="true">→</span>
+                      {heroSec?.heroSecondaryCtaLabel || 'View Our Work'}{' '}
+                      <span aria-hidden="true">→</span>
                     </button>
                   </div>
                 </Reveal>
 
                 <Reveal delay={300}>
                   <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                    {[
-                      'Shopify Plus',
-                      'Custom Shopify Development',
-                      'Conversion Focused',
-                    ].map((badge) => (
+                    {heroBadges.map((badge) => (
                       <span
                         key={badge}
                         className="rounded-full border border-[#001930]/12 bg-white px-3.5 py-1 text-xs font-medium text-[#43536b]"
@@ -532,12 +687,12 @@ export function ShopifyPartnerClient({
                         <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
                         <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
                         <span className="ml-2 text-[11px] font-medium text-[#43536b]/70">
-                          store.walstar-client.com
+                          {heroSec?.previewDomain || 'store.walstar-client.com'}
                         </span>
                       </div>
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0077ed] bg-[#0077ed]/10 px-2.5 py-1 rounded-full">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#27c93f] animate-pulse" />
-                        Shopify Plus
+                        {heroSec?.previewTag || 'Shopify Plus'}
                       </span>
                     </div>
 
@@ -546,14 +701,14 @@ export function ShopifyPartnerClient({
                       <div className="flex items-start justify-between">
                         <div>
                           <div className="text-xs font-medium text-[#43536b]">
-                            Storefront Conversion Lift
+                            {heroSec?.conversionLabel || 'Storefront Conversion Lift'}
                           </div>
                           <div className="mt-1 text-3xl font-bold text-[#001930] font-[Urbanist,sans-serif]">
-                            +38.4%
+                            {heroSec?.conversionValue || '+38.4%'}
                           </div>
                         </div>
                         <span className="text-xs font-semibold text-[#4d6b18] bg-[#95BF47]/25 px-2.5 py-1 rounded-full">
-                          ↑ Verified
+                          {heroSec?.conversionBadge || '↑ Verified'}
                         </span>
                       </div>
                       <div className="mt-4 flex items-end gap-1.5 h-12">
@@ -571,18 +726,18 @@ export function ShopifyPartnerClient({
                     <div className="mt-4 grid grid-cols-2 gap-3">
                       <div className="rounded-2xl bg-white border border-[#001930]/8 p-4 shadow-sm">
                         <div className="text-[11px] font-medium text-[#43536b]">
-                          Core Web Vitals
+                          {heroSec?.vitalsLabel || 'Core Web Vitals'}
                         </div>
                         <div className="mt-1 text-xl font-bold text-[#0077ed] font-[Urbanist,sans-serif]">
-                          98 / 100
+                          {heroSec?.vitalsValue || '98 / 100'}
                         </div>
                       </div>
                       <div className="rounded-2xl bg-white border border-[#001930]/8 p-4 shadow-sm">
                         <div className="text-[11px] font-medium text-[#43536b]">
-                          Migration Uptime
+                          {heroSec?.uptimeLabel || 'Migration Uptime'}
                         </div>
                         <div className="mt-1 text-xl font-bold text-[#001930] font-[Urbanist,sans-serif]">
-                          99.9%
+                          {heroSec?.uptimeValue || '99.9%'}
                         </div>
                       </div>
                     </div>
@@ -594,12 +749,14 @@ export function ShopifyPartnerClient({
             {/* Trust Bar */}
             <Reveal delay={340}>
               <div className="mt-12 rounded-xl bg-[#f1f5fb] border border-[#001930]/8 px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-sm text-[#43536b]">
-                <span className="font-bold text-[#001930]">4.9/5</span>
+                <span className="font-bold text-[#001930]">
+                  {heroSec?.trustRating || '4.9/5'}
+                </span>
                 <span className="text-[#f59e0b]">★★★★★</span>
                 <span className="hidden sm:inline text-[#001930]/20">|</span>
                 <span>
-                  Your Trusted Shopify Development Partner for Global Commerce
-                  Brands
+                  {heroSec?.trustText ||
+                    'Your Trusted Shopify Development Partner for Global Commerce Brands'}
                 </span>
               </div>
             </Reveal>
@@ -614,21 +771,27 @@ export function ShopifyPartnerClient({
             <Reveal>
               <div className="text-center max-w-2xl mx-auto">
                 <span className="section-pill">
-                  Shopify Development Services
+                  {servicesSec?.pill || 'Shopify Development Services'}
                 </span>
                 <h2 className="section-heading">
-                  Shopify Development{' '}
-                  <span className="section-heading-serif">Services</span>
+                  {servicesSec?.headingPrefix || 'Shopify Development '}{' '}
+                  <span className="section-heading-serif">
+                    {servicesSec?.headingSerif || 'Services'}
+                  </span>
                 </h2>
               </div>
             </Reveal>
 
             <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-              {SERVICES.map((item, idx) => (
+              {servicesList.map((item, idx) => (
                 <Reveal key={item.title} delay={idx * 70}>
                   <div className="h-full rounded-xl border border-[#001930]/8 bg-[#fafcff] p-5 hover:bg-white hover:shadow-lg hover:border-[#0077ed]/25 hover:-translate-y-1 transition-all duration-300 group">
                     <div className="w-11 h-11 rounded-xl bg-[#0077ed]/10 text-[#0077ed] group-hover:bg-[#0077ed] group-hover:text-white flex items-center justify-center transition-colors duration-300">
-                      {item.icon}
+                      {item.iconUrl ? (
+                        <img src={item.iconUrl} alt="" className="w-5 h-5 object-contain" />
+                      ) : (
+                        item.fallbackIcon
+                      )}
                     </div>
                     <h3 className="mt-4 text-sm font-semibold text-[#001930] font-[Urbanist,sans-serif]">
                       {item.title}
@@ -653,16 +816,20 @@ export function ShopifyPartnerClient({
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <Reveal>
               <div className="text-center max-w-2xl mx-auto">
-                <span className="section-pill">Selected Shopify Projects</span>
+                <span className="section-pill">
+                  {storiesSec?.pill || 'Selected Shopify Projects'}
+                </span>
                 <h2 className="section-heading">
-                  Our Shopify{' '}
-                  <span className="section-heading-serif">Success Stories</span>
+                  {storiesSec?.headingPrefix || 'Our Shopify '}{' '}
+                  <span className="section-heading-serif">
+                    {storiesSec?.headingSerif || 'Success Stories'}
+                  </span>
                 </h2>
               </div>
             </Reveal>
 
             <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {SUCCESS_STORIES.map((story, idx) => (
+              {storiesList.map((story, idx) => (
                 <Reveal key={story.title} delay={idx * 90}>
                   <div className="group h-full rounded-2xl bg-white border border-[#001930]/8 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
                     <div className="relative h-48 overflow-hidden bg-[#001930]">
@@ -690,7 +857,8 @@ export function ShopifyPartnerClient({
                         onClick={() => scrollToSection('project-form')}
                         className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0077ed] hover:underline cursor-pointer w-fit"
                       >
-                        View Our Work <span aria-hidden="true">→</span>
+                        {storiesSec?.ctaLabel || 'View Our Work'}{' '}
+                        <span aria-hidden="true">→</span>
                       </button>
                     </div>
                   </div>
@@ -708,17 +876,19 @@ export function ShopifyPartnerClient({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               <div className="lg:col-span-6">
                 <Reveal>
-                  <span className="section-pill">Why Choose Us</span>
+                  <span className="section-pill">
+                    {whySec?.pill || 'Why Choose Us'}
+                  </span>
                   <h2 className="section-heading">
-                    Why Choose Walstar For{' '}
+                    {whySec?.headingPrefix || 'Why Choose Walstar For '}{' '}
                     <span className="section-heading-serif">
-                      Shopify Development?
+                      {whySec?.headingSerif || 'Shopify Development?'}
                     </span>
                   </h2>
                   <div className="mt-6 rounded-2xl overflow-hidden border border-[#001930]/10 shadow-md">
                     <img
-                      src="https://walstartechnologies.com/wp-content/uploads/2026/11/Modern-E-Commerce-Workspace-Still-Life-2.jpg"
-                      alt="Modern E-Commerce Shopify Workspace"
+                      src={whyChooseImage}
+                      alt={whySec?.headingSerif || 'Modern E-Commerce Shopify Workspace'}
                       referrerPolicy="no-referrer"
                       className="w-full h-[300px] sm:h-[360px] object-cover hover:scale-[1.02] transition-transform duration-500"
                     />
@@ -728,11 +898,15 @@ export function ShopifyPartnerClient({
 
               <div className="lg:col-span-6">
                 <div className="rounded-3xl bg-[#eef5ff] p-4 sm:p-6 space-y-3">
-                  {WHY_CHOOSE_ITEMS.map((item, idx) => (
+                  {whyChooseList.map((item, idx) => (
                     <Reveal key={item.title} delay={idx * 60}>
                       <div className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm border border-[#001930]/6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
                         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1d5bd6] text-white shadow-sm">
-                          {item.icon}
+                          {item.iconUrl ? (
+                            <img src={item.iconUrl} alt="" className="w-5 h-5 object-contain" />
+                          ) : (
+                            item.fallbackIcon
+                          )}
                         </span>
                         <div>
                           <h3 className="text-sm font-semibold text-[#001930] font-[Urbanist,sans-serif]">
@@ -758,40 +932,19 @@ export function ShopifyPartnerClient({
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
               <h2 className="text-xl sm:text-2xl font-semibold font-[Urbanist,sans-serif]">
-                Shopify Stores Built For Speed, Simplicity &amp; Scale
+                {bandSec?.heading || 'Shopify Stores Built For Speed, Simplicity & Scale'}
               </h2>
-              {[
-                {
-                  title: 'Faster Mobile Experience',
-                  icon: (
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                  ),
-                },
-                {
-                  title: 'Simplified Product Discovery',
-                  icon: (
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                    </svg>
-                  ),
-                },
-                {
-                  title: 'Scalable Store Architecture',
-                  icon: (
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                    </svg>
-                  ),
-                },
-              ].map((feat) => (
+              {featureBandItems.map((feat) => (
                 <div
                   key={feat.title}
                   className="flex items-center gap-3.5 md:border-l md:border-white/15 md:pl-5 group"
                 >
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/15 text-[#41A3FF] group-hover:bg-[#0077ed] group-hover:text-white transition-colors duration-300">
-                    {feat.icon}
+                    {feat.iconUrl ? (
+                      <img src={feat.iconUrl} alt="" className="w-5 h-5 object-contain" />
+                    ) : (
+                      feat.fallbackIcon
+                    )}
                   </span>
                   <span className="text-sm font-medium text-white/95">
                     {feat.title}
@@ -809,10 +962,14 @@ export function ShopifyPartnerClient({
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <Reveal>
               <div className="text-center max-w-2xl mx-auto">
-                <span className="section-pill">Testimonials</span>
+                <span className="section-pill">
+                  {testimonialsSec?.pill || 'Testimonials'}
+                </span>
                 <h2 className="section-heading">
-                  Designs That Look Great And{' '}
-                  <span className="section-heading-serif">Convert Better</span>
+                  {testimonialsSec?.headingPrefix || 'Designs That Look Great And '}{' '}
+                  <span className="section-heading-serif">
+                    {testimonialsSec?.headingSerif || 'Convert Better'}
+                  </span>
                 </h2>
               </div>
             </Reveal>
@@ -847,7 +1004,7 @@ export function ShopifyPartnerClient({
             }}
           >
             <div className="shopify-marquee-track gap-6 py-2">
-              {[...TESTIMONIALS, ...TESTIMONIALS].map((t, idx) => (
+              {[...testimonialsList, ...testimonialsList].map((t, idx) => (
                 <div
                   key={`${t.author}-${idx}`}
                   className="w-[340px] sm:w-[420px] shrink-0 rounded-2xl bg-white border border-[#001930]/8 p-7 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between"
@@ -886,18 +1043,20 @@ export function ShopifyPartnerClient({
           <div className="max-w-7xl mx-auto px-5 sm:px-8">
             <Reveal>
               <div className="text-center max-w-2xl mx-auto">
-                <span className="section-pill">Our Process</span>
+                <span className="section-pill">
+                  {processSec?.pill || 'Our Process'}
+                </span>
                 <h2 className="section-heading">
-                  A Simple,{' '}
+                  {processSec?.headingPrefix || 'A Simple, '}{' '}
                   <span className="section-heading-serif">
-                    Transparent Process
+                    {processSec?.headingSerif || 'Transparent Process'}
                   </span>
                 </h2>
               </div>
             </Reveal>
 
             <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {PROCESS_STEPS.map((step, idx) => (
+              {processList.map((step, idx) => (
                 <Reveal key={step.num} delay={idx * 90}>
                   <div className="flex items-start gap-3.5">
                     <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0077ed] text-white text-xs font-bold">
@@ -930,21 +1089,22 @@ export function ShopifyPartnerClient({
               <div className="rounded-3xl bg-[#2B92F3] p-7 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-xl shadow-[#2B92F3]/20">
                 <div className="lg:col-span-5 text-white">
                   <span className="section-pill !bg-white/15 !text-white !border-white/25">
-                    Get Started Today
+                    {formSec?.pill || 'Get Started Today'}
                   </span>
                   <h2 className="section-heading !text-white !text-[clamp(26px,2.4vw,38px)]">
-                    Let&apos;s Build Your{' '}
+                    {formSec?.headingPrefix || formSec?.formHeading || "Let's Build Your "}{' '}
                     <span className="section-heading-serif !text-white">
-                      Shopify Store
+                      {formSec?.headingSerif || 'Shopify Store'}
                     </span>
                   </h2>
                   <p className="mt-3 text-sm text-white/90 leading-relaxed">
-                    Tell us about your project. Our team will review your
-                    requirements and get back to you.
+                    {formSec?.description ||
+                      formSec?.formDescription ||
+                      'Tell us about your project. Our team will review your requirements and get back to you.'}
                   </p>
                   <div className="mt-6">
                     <img
-                      src="https://walstartechnologies.com/wp-content/uploads/2026/11/Isometric-E-Commerce-Laptop-Illustration.png"
+                      src={formImage}
                       alt="Isometric E-Commerce Laptop Illustration"
                       referrerPolicy="no-referrer"
                       className="w-full max-w-[320px] h-auto object-contain mx-auto lg:mx-0 drop-shadow-md"
@@ -1049,11 +1209,9 @@ export function ShopifyPartnerClient({
                             }
                             className="w-full rounded-lg border border-[#001930]/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#0077ed] bg-white"
                           >
-                            <option>Custom Shopify Store Development</option>
-                            <option>Shopify Store Redesign</option>
-                            <option>Shopify Theme Customization</option>
-                            <option>Shopify Migration</option>
-                            <option>Shopify Apps &amp; Integrations</option>
+                            {formServiceOptions.map((opt) => (
+                              <option key={opt}>{opt}</option>
+                            ))}
                           </select>
                         </div>
                       </div>
@@ -1076,11 +1234,20 @@ export function ShopifyPartnerClient({
                         />
                       </div>
 
+                      {submitError ? (
+                        <p className="text-xs text-red-600">{submitError}</p>
+                      ) : null}
+
                       <button
                         type="submit"
-                        className="w-full rounded-lg bg-[#0077ed] py-3 text-sm font-medium text-white shadow-md shadow-[#0077ed]/20 hover:bg-[#0062c4] transition-colors cursor-pointer"
+                        disabled={submitting}
+                        className="w-full rounded-lg bg-[#0077ed] py-3 text-sm font-medium text-white shadow-md shadow-[#0077ed]/20 hover:bg-[#0062c4] transition-colors cursor-pointer disabled:opacity-60"
                       >
-                        Request My Estimate →
+                        {submitting
+                          ? 'Submitting...'
+                          : formSec?.buttonLabel ||
+                            formSec?.formButtonLabel ||
+                            'Request My Estimate →'}
                       </button>
                     </form>
                   )}

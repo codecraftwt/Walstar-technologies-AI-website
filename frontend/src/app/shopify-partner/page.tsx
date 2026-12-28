@@ -19,7 +19,8 @@ export default async function ShopifyPartnerPage() {
 
   const footer = data?.footer ?? data?.page?.footer ?? null;
   const siteSetting = data?.siteSetting ?? undefined;
-  const section = data?.page?.sections?.find(
+  const sections = data?.page?.sections ?? [];
+  const section = sections.find(
     (s): s is ShopifyPartnerSection =>
       s.__component === 'sections.shopify-partner'
   );
@@ -27,6 +28,7 @@ export default async function ShopifyPartnerPage() {
   return (
     <ShopifyPartnerClient
       section={section}
+      sections={sections}
       footer={footer}
       siteSetting={siteSetting}
       source={source}

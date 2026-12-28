@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_sections_agency_heroes",
+  "info": {
+    "displayName": "Agency - Hero",
+    "icon": "star"
+  },
+  "options": {},
+  "attributes": {
+    "heroPill": { "type": "string", "default": "Agency Partners" },
+    "heroHeadlinePrefix": { "type": "string", "default": "Build capacity. Deliver intelligence." },
+    "heroHeadlineSerif": { "type": "string", "default": "Scale without limits." },
+    "heroSubtitle": { "type": "string", "default": "Modern agencies don't just need execution. They need speed, flexibility, and intelligent delivery." },
+    "heroDescription": { "type": "text" },
+    "heroPrimaryCtaLabel": { "type": "string", "default": "Start Partnership" },
+    "heroSecondaryCtaLabel": { "type": "string", "default": "Book Strategy Call" },
+    "heroSecondaryCtaHref": { "type": "string", "default": "/contact" },
+    "heroBadges": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

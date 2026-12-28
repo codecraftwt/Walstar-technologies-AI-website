@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_agency_benefits",
+  "info": {
+    "displayName": "Agency - Benefits",
+    "icon": "check"
+  },
+  "options": {},
+  "attributes": {
+    "benefitsImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "benefitsImageUrl": { "type": "string" },
+    "benefitsTickIcon": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "benefitsTickIconUrl": { "type": "string" },
+    "benefits": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
+  }
+}

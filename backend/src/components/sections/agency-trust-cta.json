@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_agency_trust_ctas",
+  "info": {
+    "displayName": "Agency - Trust & CTA",
+    "icon": "shield"
+  },
+  "options": {},
+  "attributes": {
+    "trustPill": { "type": "string", "default": "Trust & Quality" },
+    "trustHeadingPrefix": { "type": "string", "default": "Built On Trust. " },
+    "trustHeadingSerif": { "type": "string", "default": "Backed By Execution." },
+    "trustPillars": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "ctaIntroHeadingPrefix": { "type": "string", "default": "More Than A Vendor, " },
+    "ctaIntroHeadingSerif": { "type": "string", "default": "Your Execution Engine" },
+    "ctaIntroTagline": { "type": "string", "default": "We Don't Just Support Your Agency." },
+    "ctaIntroDescription": { "type": "text" },
+    "ctaHeading": { "type": "string", "default": "Ready To Scale Without Limits?" },
+    "ctaDescription": { "type": "text" },
+    "ctaPrimaryLabel": { "type": "string", "default": "Start Your Partnership" },
+    "ctaSecondaryLabel": { "type": "string", "default": "Talk To Our Team" },
+    "ctaSecondaryHref": { "type": "string", "default": "/contact" }
+  }
+}

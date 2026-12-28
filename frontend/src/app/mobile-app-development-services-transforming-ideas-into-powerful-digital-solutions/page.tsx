@@ -6,18 +6,24 @@ import {
   type ModernBlogContent,
 } from '@/components/blog/ModernBlogLayout';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
+import { buildBlogPostMetadata } from '@/lib/blog-metadata';
 import {
   getBlogPostBySlug,
   getLandingData,
   mapStrapiBlogToModernContent,
 } from '@/lib/strapi';
 
-export const metadata: Metadata = {
-  title:
-    'Mobile App Development Services: Transforming Ideas Into Powerful Digital Solutions | Walstar Technologies',
-  description:
-    'In today’s digital world, mobile applications have become a major part of everyday life. Learn how mobile app development transforms ideas into powerful digital solutions.',
-};
+const SLUG =
+  'mobile-app-development-services-transforming-ideas-into-powerful-digital-solutions';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildBlogPostMetadata(SLUG, {
+    title:
+      'Mobile App Development Services: Transforming Ideas Into Powerful Digital Solutions | Walstar Technologies',
+    description:
+      'In today’s digital world, mobile applications have become a major part of everyday life. Learn how mobile app development transforms ideas into powerful digital solutions.',
+  });
+}
 
 const BLOG_CONTENT: ModernBlogContent = {
   currentPath:

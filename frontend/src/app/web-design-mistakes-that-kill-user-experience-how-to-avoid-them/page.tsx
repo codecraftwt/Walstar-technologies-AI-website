@@ -6,18 +6,23 @@ import {
   type ModernBlogContent,
 } from '@/components/blog/ModernBlogLayout';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
+import { buildBlogPostMetadata } from '@/lib/blog-metadata';
 import {
   getBlogPostBySlug,
   getLandingData,
   mapStrapiBlogToModernContent,
 } from '@/lib/strapi';
 
-export const metadata: Metadata = {
-  title:
-    'Web Design Mistakes That Kill User Experience & How to Avoid Them | Walstar Technologies',
-  description:
-    'Discover the most common web design mistakes that frustrate visitors and hurt conversions—and learn practical fixes to create a fast, accessible, user-friendly website.',
-};
+const SLUG = 'web-design-mistakes-that-kill-user-experience-how-to-avoid-them';
+
+export async function generateMetadata(): Promise<Metadata> {
+  return buildBlogPostMetadata(SLUG, {
+    title:
+      'Web Design Mistakes That Kill User Experience & How to Avoid Them | Walstar Technologies',
+    description:
+      'Discover the most common web design mistakes that frustrate visitors and hurt conversions—and learn practical fixes to create a fast, accessible, user-friendly website.',
+  });
+}
 
 const BLOG_CONTENT: ModernBlogContent = {
   currentPath: '/web-design-mistakes-that-kill-user-experience-how-to-avoid-them',

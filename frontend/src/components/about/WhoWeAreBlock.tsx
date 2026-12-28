@@ -34,7 +34,7 @@ export function WhoWeAreBlock({ section }: { section: WhoWeAreSection }) {
               fill
               sizes="(max-width: 900px) 100vw, (max-width: 1920px) 696px, 696px"
               priority
-              className="object-cover"
+              className="object-contain"
             />
           ) : null}
         </div>

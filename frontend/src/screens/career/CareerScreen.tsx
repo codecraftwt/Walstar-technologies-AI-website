@@ -1,7 +1,7 @@
 import { AiIntroSection } from '@/components/ai';
-import { BenefitGridSection } from '@/components/common/BenefitGridSection';
 import { BenefitsSection } from '@/components/common/BenefitsSection';
 import { HeroBlock } from '@/components/common/HeroBlock';
+import { ProcessGridSection } from '@/components/common/ProcessGridSection';
 import {
   WalstarCompactHeader,
   WalstarTopbar,
@@ -90,15 +90,16 @@ export const DEFAULT_CAREER_PAYLOAD: LandingPayload = {
       {
         id: 4,
         __component: 'sections.svc-process',
+        layoutVariant: 'split_grid',
         pill: 'YOUR GROWTH JOURNEY STARTS HERE',
-        headingPrefix: 'Your Career Is Not Just A Job ',
+        headingPrefix: 'Your Career Is Not Just A Job\n',
         headingSerif: "It's A Journey",
         description: "You'll get opportunities to:",
-        benefitItems: [
-          { id: 1, stepNumber: '01', title: 'Work on real-world, high-impact projects', description: ''},
-          { id: 2, stepNumber: '02', title: 'Learn modern technologies and tools', description: ''},
-          { id: 3, stepNumber: '03', title: 'Collaborate with experienced professionals', description: ''},
-          { id: 4, stepNumber: '04', title: 'Grow into leadership roles', description: ''},
+        steps: [
+          { id: 1, stepNumber: '01', title: 'Work on real-world, high-impact projects' },
+          { id: 2, stepNumber: '02', title: 'Learn modern technologies and tools' },
+          { id: 3, stepNumber: '03', title: 'Collaborate with experienced professionals' },
+          { id: 4, stepNumber: '04', title: 'Grow into leadership roles' },
         ],
       },
       {
@@ -202,33 +203,38 @@ function renderCareerSection(
     case 'sections.why-choose':
     case 'sections.svc-benefits':
       return <BenefitsSection key={`benefits-${idx}`} section={section as any} />;
-    case 'sections.svc-process': {
-      const s = section as any;
-      const mappedSection = s.benefitItems?.length
-        ? s
-        : {
-            ...s,
-            benefitItems: (s.steps ?? []).map((st: any, i: number) => ({
-              id: st.id ?? i + 1,
-              stepNumber: st.stepNumber ?? st.number ?? String(i + 1).padStart(2, '0'),
-              title: st.title,
-              description: st.description || st.title,
-            })),
-          };
-      return <BenefitGridSection key={`benefit-grid-${idx}`} section={mappedSection} />;
-    }
+    case 'sections.svc-process':
+      return (
+        <ProcessGridSection
+          key={`process-grid-${idx}`}
+          section={{ ...(section as any), layoutVariant: (section as any).layoutVariant || 'split_grid' }}
+          defaults={{
+            pill: 'YOUR GROWTH JOURNEY STARTS HERE',
+            headingPrefix: 'Your Career Is Not Just A Job\n',
+            headingSerif: "It's A Journey",
+            steps: (DEFAULT_CAREER_PAYLOAD.page.sections?.[3] as any)?.steps,
+          }}
+        />
+      );
     case 'sections.svc-capabilities':
     case 'sections.capabilities':
       return (
         <div key={`capabilities-${idx}`} id="open-roles">
           <CapabilitiesBlock
-            section={section}
+            section={{ ...(section as any), showCardCta: true }}
             forceSection80Width
           />
         </div>
       );
     case 'sections.faq-section':
-      return <FaqSection key={`faq-section-${idx}`} section={section} />;
+      return (
+        <div
+          key={`faq-section-${idx}`}
+          className="[&>section]:!w-full [&>section]:!max-w-none [&>section]:!bg-[#F3F4F6] [&>section]:!px-0"
+        >
+          <FaqSection section={section} />
+        </div>
+      );
     case 'sections.contact-section':
       return (
         <div key={`contact-section-${idx}`} id="lets-connect">
@@ -257,7 +263,7 @@ export function CareerScreen({
   const middleSections = trailingCta ? sections.slice(0, -1) : sections;
 
   return (
-    <div className="min-h-screen bg-[#F3F4F6] text-[#001930]">
+    <div className="min-h-screen overflow-x-hidden bg-[#F3F4F6] text-[#001930]">
       <WalstarTopbar siteSetting={data.siteSetting} />
       {!hasHeroFirst ? (
         <WalstarCompactHeader

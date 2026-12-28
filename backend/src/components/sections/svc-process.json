@@ -11,6 +11,11 @@
     "headingSerif": { "type": "string", "default": "Automation Process" },
     "headingSuffix": { "type": "string" },
     "description": { "type": "text" },
+    "layoutVariant": {
+      "type": "enumeration",
+      "enum": ["default", "split_grid"],
+      "default": "default"
+    },
     "steps": {
       "type": "component",
       "repeatable": true,

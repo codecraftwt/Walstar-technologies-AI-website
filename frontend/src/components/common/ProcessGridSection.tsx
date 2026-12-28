@@ -43,6 +43,55 @@ export function ProcessGridSection({
 }) {
   const steps = section.steps?.length ? section.steps : defaults?.steps ?? [];
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Process';
+  const layoutVariant = (section as any).layoutVariant || 'default';
+
+  if (layoutVariant === 'split_grid') {
+    return (
+      <section className="w-full bg-[#F3F4F6] py-10 sm:py-16">
+        <div className="section-container-80">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <span className="section-pill">{pillText}</span>
+              <h2 className="section-heading mt-3">
+                {renderHeadingParts(
+                  section.headingPrefix || defaults?.headingPrefix,
+                  section.headingSerif || defaults?.headingSerif,
+                  section.headingSuffix || defaults?.headingSuffix
+                )}
+              </h2>
+              {section.description ? (
+                <p className="mt-3 text-[15px] text-[#4B5563]">
+                  {renderTextWithBreaks(section.description)}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+              {steps.map((step, idx) => {
+                const num =
+                  (step as any).stepNumber?.trim() ||
+                  (step as any).number?.trim() ||
+                  String(idx + 1).padStart(2, '0');
+                return (
+                  <div
+                    key={step.id ?? idx}
+                    className="rounded-[20px] bg-white p-6 shadow-sm sm:p-7"
+                  >
+                    <span className="block font-serif text-2xl italic text-[#F97316]">
+                      {num}
+                    </span>
+                    <h3 className="mt-3 text-[16px] font-semibold leading-snug text-[#001930]">
+                      {step.title}
+                    </h3>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   const prefix = section.headingPrefix?.trim()
     ? section.headingPrefix
