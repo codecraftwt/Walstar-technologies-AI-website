@@ -159,7 +159,7 @@ export function CaseStudyGrid({
   };
 
   return (
-    <section className="w-full bg-white py-10 sm:py-16">
+    <section className="w-full bg-[#F3F4F6] py-6 sm:py-10">
       <div className="section-container-80">
         <header className="mb-8 flex flex-col items-center text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2 text-[12px] font-medium uppercase tracking-[0.12em] text-[#0b1d36] shadow-[0_2px_8px_rgba(0,25,48,0.06)]">
@@ -189,7 +189,7 @@ export function CaseStudyGrid({
                 className={`rounded-full border px-6 py-2.5 font-['Poppins',sans-serif] text-[14px] font-normal uppercase leading-none tracking-normal transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0073DE] ${
                   active
                     ? 'border-[#143B5F] bg-[#143B5F] text-white'
-                    : 'border-[#0073DE] bg-white text-[#0073DE] hover:bg-[#143B5F] hover:text-white'
+                    : 'border-[#0073DE] bg-[#F3F4F6] text-[#0073DE] hover:bg-[#143B5F] hover:text-white'
                 }`}
               >
                 {tab}

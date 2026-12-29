@@ -15,6 +15,7 @@ import {
   INITIAL_TESTIMONIALS,
   INITIAL_BLOG_POSTS,
 } from './seed/walstar-data';
+import { INITIAL_EVENTS } from './seed/events';
 
 const PUBLIC_PERMISSIONS = [
   'api::site-setting.site-setting.find',
@@ -41,6 +42,8 @@ const PUBLIC_PERMISSIONS = [
   'api::page.page.resolve',
   'api::blog-post.blog-post.find',
   'api::blog-post.blog-post.findOne',
+  'api::event.event.find',
+  'api::event.event.findOne',
   'api::consultation-lead.consultation-lead.create',
 ];
 
@@ -534,6 +537,20 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
         });
         strapi.log.info(`[SEED SYNC] Migrated blog post "${item.slug}"`);
       }
+    }
+  }
+
+  const eventDoc = strapi.documents('api::event.event' as never);
+  for (const item of INITIAL_EVENTS) {
+    const existing = await eventDoc.findFirst({
+      filters: { slug: item.slug },
+    });
+    if (!existing) {
+      await eventDoc.create({
+        data: item as never,
+        status: 'published',
+      });
+      strapi.log.info(`[SEED SYNC] Created event "${item.slug}"`);
     }
   }
 

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 interface ServiceQuotePopupModalProps {
   isOpen: boolean;
@@ -47,12 +48,17 @@ const NAME_REGEX = /^[A-Za-z\s.'-]{2,80}$/;
 export function ServiceQuotePopupModal({
   isOpen,
   onClose,
-  theme = 'light',
+  theme: themeProp,
   source,
   defaultService,
-  title = 'Request a Quote',
-  buttonLabel = 'Submit',
+  title: titleProp,
+  buttonLabel: buttonLabelProp,
 }: ServiceQuotePopupModalProps) {
+  const popupSettings = usePopupSettings();
+  const sectionSettings = popupSettings?.services;
+  const theme = themeProp ?? sectionSettings?.theme ?? 'light';
+  const title = titleProp ?? sectionSettings?.title ?? 'Request a Quote';
+  const buttonLabel = buttonLabelProp ?? sectionSettings?.buttonLabel ?? 'Submit';
   const pathname = usePathname();
   const resolvedSource =
     source ||

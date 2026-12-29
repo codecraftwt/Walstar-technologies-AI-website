@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_popup_service_quote_popups",
+  "info": {
+    "displayName": "Service Quote Popup",
+    "description": "Settings for the service quote popup form"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Request a Quote"
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "Submit"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "light"
+    },
+    "addressRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "messageRequired": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

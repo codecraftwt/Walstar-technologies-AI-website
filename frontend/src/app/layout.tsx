@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getSiteSetting, getStrapiMediaUrl } from "@/lib/strapi";
+import { getPopupFormSettings, getSiteSetting, getStrapiMediaUrl } from "@/lib/strapi";
+import { PopupSettingsProvider } from "@/components/common/PopupSettingsContext";
 import "./globals.css";
 
 const DEFAULT_FAVICON =
@@ -10,6 +11,12 @@ async function getCachedFaviconUrl(): Promise<string> {
   "use cache";
   const { data: siteSetting } = await getSiteSetting();
   return getStrapiMediaUrl(siteSetting?.favicon?.url) || DEFAULT_FAVICON;
+}
+
+async function getCachedPopupFormSettings() {
+  "use cache";
+  const { data } = await getPopupFormSettings();
+  return data;
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,14 +34,20 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
+  const popupSettings = await getCachedPopupFormSettings();
+
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <PopupSettingsProvider settings={popupSettings}>
+          {children}
+        </PopupSettingsProvider>
+      </body>
     </html>
   );
 }

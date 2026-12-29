@@ -5,6 +5,7 @@ import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 interface ConsultationPopupModalProps {
   isOpen: boolean;
@@ -34,14 +35,28 @@ export function ConsultationPopupModal({
   isOpen,
   onClose,
   source = 'navbar-free-consultation',
-  theme = 'dark',
-  title = 'Book Your Free Consultation',
-  subtitle = 'Share your details and website goals. Our team will get back to you within 24 hours.',
-  buttonLabel = 'Get Free Consultation',
+  theme: themeProp,
+  title: titleProp,
+  subtitle: subtitleProp,
+  buttonLabel: buttonLabelProp,
   selectLabel = 'Website Type',
   selectOptions = WEBSITE_TYPES,
   defaultOption,
 }: ConsultationPopupModalProps) {
+  const popupSettings = usePopupSettings();
+  const isIndustrySource = source.toLowerCase().includes('industry');
+  const sectionSettings = isIndustrySource
+    ? (popupSettings?.industries ?? popupSettings?.consultation)
+    : popupSettings?.consultation;
+
+  const theme = themeProp ?? sectionSettings?.theme ?? 'dark';
+  const title = titleProp ?? sectionSettings?.title ?? 'Book Your Free Consultation';
+  const subtitle =
+    subtitleProp ??
+    sectionSettings?.subtitle ??
+    'Share your details and website goals. Our team will get back to you within 24 hours.';
+  const buttonLabel =
+    buttonLabelProp ?? sectionSettings?.buttonLabel ?? 'Get Free Consultation';
   const [rendered, setRendered] = useState(isOpen);
   const [visible, setVisible] = useState(false);
 

@@ -498,6 +498,89 @@ export async function getSiteSetting(): Promise<{
   }
 }
 
+export async function getPopupFormSettings(): Promise<{
+  data: import('@/types/strapi').PopupFormSettings | null;
+  error?: string;
+}> {
+  try {
+    const res = await fetchStrapi<
+      StrapiResponse<import('@/types/strapi').PopupFormSettings | null>
+    >('/api/popup-form-setting?populate=*', {
+      next: { revalidate: STRAPI_REVALIDATE_SECONDS },
+      signal: AbortSignal.timeout(getStrapiTimeoutMs()),
+    });
+    return { data: res.data ?? null };
+  } catch (error) {
+    return {
+      data: null,
+      error:
+        error instanceof Error ? error.message : 'Failed to load popup form settings',
+    };
+  }
+}
+
+export async function getEvents(): Promise<
+  import('@/components/events/events-data').EventDetailData[]
+> {
+  try {
+    const res = await fetchStrapi<StrapiResponse<Array<Record<string, unknown>>>>(
+      '/api/events?populate[featuredImage]=true&populate[sections][populate][items]=true&sort=sortOrder:asc,createdAt:desc',
+      {
+        next: { revalidate: STRAPI_REVALIDATE_SECONDS },
+        signal: AbortSignal.timeout(getStrapiTimeoutMs()),
+      }
+    );
+    const rows = Array.isArray(res.data) ? res.data : [];
+    return rows.map((row) => {
+      const featured = row.featuredImage as { url?: string } | null | undefined;
+      const rawSections = Array.isArray(row.sections)
+        ? (row.sections as Array<{
+            heading?: string;
+            body?: string;
+            items?: Array<{ text?: string }>;
+          }>)
+        : [];
+      return {
+        slug: String(row.slug || ''),
+        title: String(row.title || ''),
+        category:
+          row.category === 'Upcoming Events' ? 'Upcoming Events' : 'Past Events',
+        date: String(row.date || ''),
+        time: String(row.time || ''),
+        mode: String(row.mode || ''),
+        language: String(row.language || ''),
+        imageUrl:
+          getStrapiMediaUrl(featured?.url) ||
+          String(row.imageUrl || '/images/contact-hero-building.jpg'),
+        shortDescription: String(row.shortDescription || ''),
+        paragraphs: Array.isArray(row.paragraphs)
+          ? row.paragraphs.map(String)
+          : [],
+        highlights: [],
+        sections: rawSections.map((s) => ({
+          heading: String(s.heading || ''),
+          body: s.body ? String(s.body) : undefined,
+          items: Array.isArray(s.items)
+            ? s.items.map((i) => String(i.text || '')).filter(Boolean)
+            : undefined,
+        })),
+        closingNote: row.closingNote ? String(row.closingNote) : undefined,
+        ctaLabel: row.ctaLabel ? String(row.ctaLabel) : undefined,
+        ctaHref: row.ctaHref ? String(row.ctaHref) : undefined,
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getEventBySlugFromStrapi(
+  slug: string
+): Promise<import('@/components/events/events-data').EventDetailData | null> {
+  const events = await getEvents();
+  return events.find((e) => e.slug === slug) ?? null;
+}
+
 export async function getPages(): Promise<{
   data: PageItem[];
   error?: string;

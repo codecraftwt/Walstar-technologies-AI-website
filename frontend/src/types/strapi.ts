@@ -1290,3 +1290,52 @@ export interface StrapiHealthStatus {
   };
   timestamp: string;
 }
+
+export type PopupTheme = 'dark' | 'light';
+
+export interface ConsultationPopupSettings {
+  title?: string | null;
+  subtitle?: string | null;
+  buttonLabel?: string | null;
+  theme?: PopupTheme | null;
+  websiteUrlRequired?: boolean | null;
+}
+
+export interface ServiceQuotePopupSettings {
+  title?: string | null;
+  buttonLabel?: string | null;
+  theme?: PopupTheme | null;
+  addressRequired?: boolean | null;
+  messageRequired?: boolean | null;
+}
+
+export interface ProductQuotePopupSettings {
+  title?: string | null;
+  buttonLabel?: string | null;
+  theme?: PopupTheme | null;
+  messageRequired?: boolean | null;
+}
+
+export interface IndustryConsultationPopupSettings {
+  title?: string | null;
+  subtitle?: string | null;
+  buttonLabel?: string | null;
+  theme?: PopupTheme | null;
+}
+
+export interface AgencyPartnerPopupSettings {
+  badgeLabel?: string | null;
+  title?: string | null;
+  buttonLabel?: string | null;
+  theme?: PopupTheme | null;
+  websiteUrlRequired?: boolean | null;
+  messageRequired?: boolean | null;
+}
+
+export interface PopupFormSettings {
+  consultation?: ConsultationPopupSettings | null;
+  services?: ServiceQuotePopupSettings | null;
+  products?: ProductQuotePopupSettings | null;
+  industries?: IndustryConsultationPopupSettings | null;
+  agencyPartner?: AgencyPartnerPopupSettings | null;
+}

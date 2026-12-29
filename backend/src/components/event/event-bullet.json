@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_event_event_bullets",
+  "info": {
+    "displayName": "Event Bullet",
+    "description": "Bullet point item for an event section"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

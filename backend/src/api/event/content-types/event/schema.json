@@ -1,0 +1,82 @@
+{
+  "kind": "collectionType",
+  "collectionName": "events",
+  "info": {
+    "singularName": "event",
+    "pluralName": "events",
+    "displayName": "Event",
+    "description": "Events and programs for Events Grid and Event Detail Template"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["Past Events", "Upcoming Events"],
+      "default": "Past Events",
+      "required": true
+    },
+    "date": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "featuredImage": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "shortDescription": {
+      "type": "text"
+    },
+    "paragraphs": {
+      "type": "json"
+    },
+    "sections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "event.event-section"
+    },
+    "closingNote": {
+      "type": "text"
+    },
+    "ctaLabel": {
+      "type": "string",
+      "default": "Register / Contact Us"
+    },
+    "ctaHref": {
+      "type": "string",
+      "default": "/contact"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

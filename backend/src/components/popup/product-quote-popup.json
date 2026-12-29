@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_popup_product_quote_popups",
+  "info": {
+    "displayName": "Product Quote Popup",
+    "description": "Settings for the product demo/quote popup form"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Request a Product Demo"
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "Request Demo"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark"
+    },
+    "messageRequired": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

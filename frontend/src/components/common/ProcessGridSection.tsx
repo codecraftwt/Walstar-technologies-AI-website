@@ -47,7 +47,7 @@ export function ProcessGridSection({
 
   if (layoutVariant === 'split_grid') {
     return (
-      <section className="w-full bg-[#F3F4F6] py-10 sm:py-16">
+      <section className="w-full bg-[#F3F4F6] py-6 sm:py-10">
         <div className="section-container-80">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">

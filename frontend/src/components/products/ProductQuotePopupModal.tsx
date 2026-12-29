@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 interface ProductQuotePopupModalProps {
   isOpen: boolean;
@@ -45,12 +46,17 @@ const NAME_REGEX = /^[A-Za-z\s.'-]{2,80}$/;
 export function ProductQuotePopupModal({
   isOpen,
   onClose,
-  theme = 'dark',
+  theme: themeProp,
   source,
   defaultProduct,
-  title = 'Request a Product Demo',
-  buttonLabel = 'Request Demo',
+  title: titleProp,
+  buttonLabel: buttonLabelProp,
 }: ProductQuotePopupModalProps) {
+  const popupSettings = usePopupSettings();
+  const sectionSettings = popupSettings?.products;
+  const theme = themeProp ?? sectionSettings?.theme ?? 'dark';
+  const title = titleProp ?? sectionSettings?.title ?? 'Request a Product Demo';
+  const buttonLabel = buttonLabelProp ?? sectionSettings?.buttonLabel ?? 'Request Demo';
   const pathname = usePathname();
   const resolvedSource =
     source ||

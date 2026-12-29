@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_event_event_sections",
+  "info": {
+    "displayName": "Event Section",
+    "description": "Structured section for an event detail page"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "body": {
+      "type": "text"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "event.event-bullet"
+    }
+  }
+}

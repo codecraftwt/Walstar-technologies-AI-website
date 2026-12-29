@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_popup_consultation_popups",
+  "info": {
+    "displayName": "Consultation Popup",
+    "description": "Settings for the general consultation popup form"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Book Your Free Consultation"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": "Share your details and website goals. Our team will get back to you within 24 hours."
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "Get Free Consultation"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark"
+    },
+    "websiteUrlRequired": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

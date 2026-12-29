@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
+import { usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 const PARTNERSHIP_TYPES = [
   'White Label',
@@ -29,6 +30,14 @@ export function PartnershipPopupModal({
   open: boolean;
   onClose: () => void;
 }) {
+  const popupSettings = usePopupSettings();
+  const partnerSettings = popupSettings?.agencyPartner;
+  const theme = partnerSettings?.theme ?? 'light';
+  const isDark = theme === 'dark';
+  const badgeLabel = partnerSettings?.badgeLabel ?? 'Agency Partnership';
+  const title = partnerSettings?.title ?? 'Start Your Partnership';
+  const buttonLabel = partnerSettings?.buttonLabel ?? 'Submit';
+
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
   const [phone, setPhone] = useState('');
@@ -124,17 +133,27 @@ export function PartnershipPopupModal({
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-[660px] rounded-[24px] border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+        className={`relative w-full max-w-[660px] rounded-[24px] border p-6 shadow-2xl sm:p-8 ${
+          isDark
+            ? 'border-white/15 bg-[#041428] text-white'
+            : 'border-slate-200 bg-white text-[#001930]'
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="mb-5 flex items-start justify-between gap-4">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E8F3FF] px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#0A76E8]">
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+                isDark
+                  ? 'bg-white/10 text-[#60A5FA]'
+                  : 'bg-[#E8F3FF] text-[#0A76E8]'
+              }`}
+            >
               <span className="h-1.5 w-1.5 rounded-full bg-[#0A76E8]" />
-              Agency Partnership
+              {badgeLabel}
             </span>
-            <h3 className="mt-2 text-xl font-bold text-[#001930]">
-              Start Your Partnership
+            <h3 className={`mt-2 text-xl font-bold ${isDark ? 'text-white' : 'text-[#001930]'}`}>
+              {title}
             </h3>
           </div>
           <button
@@ -315,7 +334,7 @@ export function PartnershipPopupModal({
               disabled={submitting}
               className="w-full rounded-full bg-[#F97316] py-3 text-sm font-semibold text-white transition hover:bg-[#EA580C] disabled:opacity-60"
             >
-              {submitting ? 'Submitting...' : 'Submit'}
+              {submitting ? 'Submitting...' : buttonLabel}
             </button>
           </form>
         )}

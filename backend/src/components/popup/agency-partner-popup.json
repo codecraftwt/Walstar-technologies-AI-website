@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_popup_agency_partner_popups",
+  "info": {
+    "displayName": "Agency Partner Popup",
+    "description": "Settings for the agency partnership popup form"
+  },
+  "options": {},
+  "attributes": {
+    "badgeLabel": {
+      "type": "string",
+      "default": "Agency Partnership"
+    },
+    "title": {
+      "type": "string",
+      "default": "Start Your Partnership"
+    },
+    "buttonLabel": {
+      "type": "string",
+      "default": "Submit"
+    },
+    "theme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "light"
+    },
+    "websiteUrlRequired": {
+      "type": "boolean",
+      "default": false
+    },
+    "messageRequired": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
