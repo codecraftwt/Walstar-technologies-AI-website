@@ -553,9 +553,11 @@ export async function getEvents(): Promise<
           getStrapiMediaUrl(featured?.url) ||
           String(row.imageUrl || '/images/contact-hero-building.jpg'),
         shortDescription: String(row.shortDescription || ''),
-        paragraphs: Array.isArray(row.paragraphs)
-          ? row.paragraphs.map(String)
-          : [],
+        paragraphs: [row.paragraph1, row.paragraph2, row.paragraph3]
+          .filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+          .concat(
+            Array.isArray(row.paragraphs) ? row.paragraphs.map(String) : []
+          ),
         highlights: [],
         sections: rawSections.map((s) => ({
           heading: String(s.heading || ''),

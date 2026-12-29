@@ -54,8 +54,14 @@
     "shortDescription": {
       "type": "text"
     },
-    "paragraphs": {
-      "type": "json"
+    "paragraph1": {
+      "type": "text"
+    },
+    "paragraph2": {
+      "type": "text"
+    },
+    "paragraph3": {
+      "type": "text"
     },
     "sections": {
       "type": "component",
