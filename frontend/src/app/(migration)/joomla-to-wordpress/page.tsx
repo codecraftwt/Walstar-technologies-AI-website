@@ -664,6 +664,7 @@ async function JoomlaToWordpressContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
+          sections={sections}
           title={
             <>
               Moving away from

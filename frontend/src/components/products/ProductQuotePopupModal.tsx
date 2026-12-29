@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { WalstarButton } from '@/components/common/WalstarButton';
-import { usePopupSettings } from '@/components/common/PopupSettingsContext';
+import { usePopupCollections, usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 interface ProductQuotePopupModalProps {
   isOpen: boolean;
@@ -69,9 +69,32 @@ export function ProductQuotePopupModal({
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedProduct, setSelectedProduct] = useState<string>(
-    defaultProduct || resolveProductFromPath(pathname)
-  );
+  const { products: strapiProducts } = usePopupCollections();
+  const productOptions =
+    strapiProducts.length > 0
+      ? strapiProducts.map((p) => p.title)
+      : [...PRODUCT_OPTIONS];
+
+  const matchProductForPath = () => {
+    if (defaultProduct) return defaultProduct;
+    const p = (pathname || '').toLowerCase();
+    const lastSeg = p.replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+    const exact = strapiProducts.find(
+      (item) => item.slug.toLowerCase() === lastSeg || (lastSeg && item.slug.toLowerCase().includes(lastSeg))
+    );
+    if (exact) return exact.title;
+    const partial = strapiProducts.find((item) => p.includes(item.slug.toLowerCase()));
+    if (partial) return partial.title;
+    return resolveProductFromPath(pathname);
+  };
+
+  const [selectedProduct, setSelectedProduct] = useState<string>(matchProductForPath);
+
+  useEffect(() => {
+    if (!defaultProduct) {
+      setSelectedProduct(matchProductForPath());
+    }
+  }, [pathname, strapiProducts, defaultProduct]);
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
   const [productMenuOpen, setProductMenuOpen] = useState(false);
@@ -388,7 +411,7 @@ export function ProductQuotePopupModal({
                     : 'border-white/15 bg-[#0e1238] text-white'
                 }`}
               >
-                {PRODUCT_OPTIONS.map((prod) => {
+                {productOptions.map((prod) => {
                   const active = prod === selectedProduct;
                   return (
                     <button

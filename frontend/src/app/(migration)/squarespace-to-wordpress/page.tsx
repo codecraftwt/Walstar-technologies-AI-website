@@ -459,6 +459,7 @@ async function SquarespaceToWordpressContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
+          sections={sections}
           badgeText="Don’t Let a Poor Migration Affect Your Business"
           title={
             <>

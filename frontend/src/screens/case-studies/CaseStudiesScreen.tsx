@@ -1,8 +1,8 @@
 import { CaseStudyGrid } from '@/components/case-studies/CaseStudyGrid';
 import { HeroBlock } from '@/components/common/HeroBlock';
-import { LetsTalkSection } from '@/components/common/LetsTalkSection';
+import { CaseStudiesLetsTalkWithModal } from '@/components/case-studies/CaseStudiesLetsTalkWithModal';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
-import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import { CaseStudiesFooterWithModal } from '@/components/case-studies/CaseStudiesFooterWithModal';
 import { getStrapiMediaUrl } from '@/lib/strapi';
 import type {
   HeroSection,
@@ -78,7 +78,7 @@ export function CaseStudiesScreen({
 
       <CaseStudyGrid strapiImages={strapiImages} />
 
-      <LetsTalkSection
+      <CaseStudiesLetsTalkWithModal
         section={{
           ...ctaSection,
           btn1Label: 'Get free consultation',
@@ -88,7 +88,10 @@ export function CaseStudiesScreen({
         }}
       />
 
-      <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
+      <CaseStudiesFooterWithModal
+        footer={data.footer}
+        siteSetting={data.siteSetting}
+      />
     </div>
   );
 }

@@ -81,7 +81,18 @@ export function AiIntroSection({
           <div className="mt-1 flex flex-wrap items-center gap-3">
             {section.ctaLabel ? (
               ctaHref ? (
-                <WalstarButton variant="orange" href={ctaHref}>
+                <WalstarButton
+                  variant="orange"
+                  href={ctaHref}
+                  onClick={(e) => {
+                    if (ctaHref.startsWith('#')) {
+                      e.preventDefault();
+                      document
+                        .getElementById(ctaHref.slice(1))
+                        ?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                >
                   {section.ctaLabel}
                 </WalstarButton>
               ) : (

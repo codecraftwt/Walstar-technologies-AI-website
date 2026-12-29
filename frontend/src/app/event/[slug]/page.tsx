@@ -5,7 +5,12 @@ import { Suspense } from 'react';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { EventDetailTemplate } from '@/components/events/EventDetailTemplate';
 import { getEventBySlug } from '@/components/events/events-data';
-import { getEventBySlugFromStrapi, getLandingData } from '@/lib/strapi';
+import {
+  getEventBySlugFromStrapi,
+  getLandingData,
+  getResolvedPageBySlug,
+} from '@/lib/strapi';
+import type { HeroSection } from '@/types/strapi';
 
 interface EventPageProps {
   params: Promise<{ slug: string }>;
@@ -29,14 +34,19 @@ export async function generateMetadata({
 
 async function EventDetailContent({ slug }: { slug: string }) {
   await connection();
-  const [strapiEvent, { data }] = await Promise.all([
+  const [strapiEvent, { data }, pageRes] = await Promise.all([
     getEventBySlugFromStrapi(slug),
     getLandingData(),
+    getResolvedPageBySlug('event-and-programs'),
   ]);
   const event = strapiEvent ?? getEventBySlug(slug);
   if (!event) {
     notFound();
   }
+
+  const pageHero = pageRes.data?.page?.sections?.find(
+    (s) => s.__component === 'sections.hero'
+  ) as HeroSection | undefined;
 
   return (
     <EventDetailTemplate
@@ -46,6 +56,7 @@ async function EventDetailContent({ slug }: { slug: string }) {
       footer={data.footer}
       services={data.services}
       products={data.products}
+      heroBackgroundImage={pageHero?.backgroundImage}
     />
   );
 }

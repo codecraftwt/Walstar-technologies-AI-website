@@ -20,6 +20,46 @@ export interface MigrationComparisonProps {
   title?: ReactNode;
   intro?: ReactNode;
   cards?: MigrationComparisonCard[];
+  sections?: ReadonlyArray<object>;
+}
+
+export function resolveMigrationComparisonProps(
+  sections: ReadonlyArray<object>,
+  fallback: MigrationComparisonProps
+): MigrationComparisonProps {
+  const fromStrapi = (sections as Array<Record<string, unknown>>).find(
+    (s) => s.__component === 'sections.migration-comparison'
+  ) as
+    | {
+        badgeText?: string | null;
+        headingPrefix?: string | null;
+        headingSerif?: string | null;
+        intro?: string | null;
+        cards?: MigrationComparisonCard[] | null;
+      }
+    | undefined;
+
+  if (!fromStrapi) return fallback;
+
+  const hasHeading = Boolean(fromStrapi.headingPrefix || fromStrapi.headingSerif);
+  const title: ReactNode = hasHeading ? (
+    <>
+      {fromStrapi.headingPrefix || ''}
+      {fromStrapi.headingSerif ? <em>{fromStrapi.headingSerif}</em> : null}
+    </>
+  ) : (
+    fallback.title
+  );
+
+  return {
+    badgeText: fromStrapi.badgeText || fallback.badgeText,
+    title,
+    intro: fromStrapi.intro || fallback.intro,
+    cards:
+      Array.isArray(fromStrapi.cards) && fromStrapi.cards.length > 0
+        ? fromStrapi.cards
+        : fallback.cards,
+  };
 }
 
 const ICON_CLASS =
@@ -71,18 +111,23 @@ export function MigrationComparison({
   title,
   intro,
   cards = [],
+  sections,
 }: MigrationComparisonProps) {
+  const resolved = sections
+    ? resolveMigrationComparisonProps(sections, { badgeText, title, intro, cards })
+    : { badgeText, title, intro, cards };
+
   return (
     <section className="rounded-3xl bg-[#ddeeff] py-4 md:py-12 md:rounded-[40px] ">
       <div className="section-container-80 mx-auto flex flex-col items-start justify-between gap-8 xl:flex-row">
         <header className="xl:sticky xl:top-[100px] xl:max-w-[520px]">
-          <p className="section-pill">{badgeText}</p>
-          <h2 className="section-heading mt-3 [&_em]:italic [&_em]:text-[#43a3ff]">{title}</h2>
-          <p className="section-desc mt-4">{intro}</p>
+          <p className="section-pill">{resolved.badgeText}</p>
+          <h2 className="section-heading mt-3 [&_em]:italic [&_em]:text-[#43a3ff]">{resolved.title}</h2>
+          <p className="section-desc mt-4">{resolved.intro}</p>
         </header>
 
         <div className="grid w-full max-w-[882px] gap-7 xl:w-[882px]">
-          {cards.map((card, idx) => (
+          {(resolved.cards ?? []).map((card, idx) => (
             <article
               className="relative grid grid-cols-1 overflow-hidden rounded-[20px] bg-white text-[#04152d] md:grid-cols-2"
               key={card.id ?? idx}

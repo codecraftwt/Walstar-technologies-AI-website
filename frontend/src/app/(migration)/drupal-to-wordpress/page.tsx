@@ -396,6 +396,7 @@ async function DrupalToWordpressContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
+          sections={sections}
           badgeText="Don’t let a failed migration undermine it."
           title={
             <>

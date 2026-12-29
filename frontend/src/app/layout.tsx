@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { getPopupFormSettings, getSiteSetting, getStrapiMediaUrl } from "@/lib/strapi";
+import { getLandingData, getPopupFormSettings, getSiteSetting, getStrapiMediaUrl } from "@/lib/strapi";
 import { PopupSettingsProvider } from "@/components/common/PopupSettingsContext";
 import "./globals.css";
 
@@ -15,8 +15,31 @@ async function getCachedFaviconUrl(): Promise<string> {
 
 async function getCachedPopupFormSettings() {
   "use cache";
-  const { data } = await getPopupFormSettings();
-  return data;
+  const [{ data }, landing] = await Promise.all([
+    getPopupFormSettings(),
+    getLandingData(),
+  ]);
+  return {
+    settings: data,
+    services: (landing.data.services || [])
+      .map((s) => ({
+        title: (s.title || (s as { name?: string }).name || '').trim(),
+        slug: (s.slug || '').trim(),
+      }))
+      .filter((s) => s.title && s.slug),
+    products: (landing.data.products || [])
+      .map((p) => ({
+        title: ((p as { title?: string }).title || p.name || '').trim(),
+        slug: (p.slug || '').trim(),
+      }))
+      .filter((p) => p.title && p.slug),
+    industries: (landing.data.industries || [])
+      .map((i) => ({
+        title: (i.title || (i as { name?: string }).name || '').trim(),
+        slug: (i.slug || '').trim(),
+      }))
+      .filter((i) => i.title && i.slug),
+  };
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,12 +62,17 @@ export default async function RootLayout({
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const popupSettings = await getCachedPopupFormSettings();
+  const popupData = await getCachedPopupFormSettings();
 
   return (
     <html lang="en" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <PopupSettingsProvider settings={popupSettings}>
+        <PopupSettingsProvider
+          settings={popupData.settings}
+          initialServices={popupData.services}
+          initialProducts={popupData.products}
+          initialIndustries={popupData.industries}
+        >
           {children}
         </PopupSettingsProvider>
       </body>

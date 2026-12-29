@@ -468,6 +468,7 @@ async function MagentoToShopifyContent() {
         <BenefitsSection section={benefitsFromStrapi ?? PROCESS_BENEFITS_SECTION} />
 
         <MigrationComparison
+          sections={sections}
           badgeText="Don’t Let a Failed Migration Undermine It."
           title={
             <>

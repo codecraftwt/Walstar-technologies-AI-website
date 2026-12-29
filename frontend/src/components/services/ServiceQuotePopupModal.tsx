@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
 import { WalstarButton } from '@/components/common/WalstarButton';
-import { usePopupSettings } from '@/components/common/PopupSettingsContext';
+import { usePopupCollections, usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 interface ServiceQuotePopupModalProps {
   isOpen: boolean;
@@ -71,9 +71,32 @@ export function ServiceQuotePopupModal({
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedService, setSelectedService] = useState<string>(
-    defaultService || resolveServiceFromPath(pathname)
-  );
+  const { services: strapiServices } = usePopupCollections();
+  const serviceOptions =
+    strapiServices.length > 0
+      ? strapiServices.map((s) => s.title)
+      : [...SERVICE_OPTIONS];
+
+  const matchServiceForPath = () => {
+    if (defaultService) return defaultService;
+    const p = (pathname || '').toLowerCase();
+    const lastSeg = p.replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+    const exact = strapiServices.find(
+      (s) => s.slug.toLowerCase() === lastSeg || (lastSeg && s.slug.toLowerCase().includes(lastSeg))
+    );
+    if (exact) return exact.title;
+    const partial = strapiServices.find((s) => p.includes(s.slug.toLowerCase()));
+    if (partial) return partial.title;
+    return resolveServiceFromPath(pathname);
+  };
+
+  const [selectedService, setSelectedService] = useState<string>(matchServiceForPath);
+
+  useEffect(() => {
+    if (!defaultService) {
+      setSelectedService(matchServiceForPath());
+    }
+  }, [pathname, strapiServices, defaultService]);
   const [address, setAddress] = useState('');
   const [message, setMessage] = useState('');
   const [serviceMenuOpen, setServiceMenuOpen] = useState(false);
@@ -403,7 +426,7 @@ export function ServiceQuotePopupModal({
                     : 'border-white/15 bg-[#0e1238] text-white'
                 }`}
               >
-                {SERVICE_OPTIONS.map((svc) => {
+                {serviceOptions.map((svc) => {
                   const active = svc === selectedService;
                   return (
                     <button

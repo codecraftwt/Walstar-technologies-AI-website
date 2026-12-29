@@ -5,6 +5,8 @@ import { HeroBlock } from '@/components/common/HeroBlock';
 import { LetsTalkSection } from '@/components/common/LetsTalkSection';
 import { RelatedCaseStudiesSection } from '@/components/case-studies/RelatedCaseStudiesSection';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
+import { usePathname } from 'next/navigation';
+import { ConsultationPopupModal } from '@/components/contact/ConsultationPopupModal';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import type { HeroSection, LandingPayload, SvcCtaSection } from '@/types/strapi';
 
@@ -116,6 +118,8 @@ export function CaseStudyEditorialLayout({
   ctaSection,
 }: CaseStudyEditorialProps) {
   const [activeSection, setActiveSection] = useState<string>('overview');
+  const [consultOpen, setConsultOpen] = useState(false);
+  const pathname = usePathname();
 
   const hasChallenges = businessChallenges.length > 0 || technicalChallenges.length > 0;
   const hasSolution = solutionSteps.length > 0;
@@ -537,9 +541,19 @@ export function CaseStudyEditorialLayout({
           btn2Label: undefined,
           btn2Href: undefined,
         }}
+        onBtn1Click={() => setConsultOpen(true)}
       />
 
-      <WalstarFooter footer={data.footer} siteSetting={data.siteSetting} />
+      <WalstarFooter
+        footer={data.footer}
+        siteSetting={data.siteSetting}
+        onCtaClick={() => setConsultOpen(true)}
+      />
+      <ConsultationPopupModal
+        isOpen={consultOpen}
+        onClose={() => setConsultOpen(false)}
+        source={`case-study-${(pathname || '').replace(/^\/+|\/+$/g, '').split('/').pop() || 'detail'}`}
+      />
     </div>
   );
 }

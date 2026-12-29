@@ -33,10 +33,12 @@ export function LetsTalkSection({
   section,
   defaults,
   className = '',
+  onBtn1Click,
 }: {
   section: SvcCtaSection;
   defaults?: LetsTalkDefaults;
   className?: string;
+  onBtn1Click?: () => void;
 }) {
   const [popupOpen, setPopupOpen] = useState(false);
   const pathname = usePathname();
@@ -84,7 +86,16 @@ export function LetsTalkSection({
           {btn1Label || btn2Label ? (
             <div className="mt-6 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
               {btn1Label ? (
-                opensPopup ? (
+                onBtn1Click ? (
+                  <WalstarButton
+                    type="button"
+                    variant="orange"
+                    onClick={onBtn1Click}
+                    className="w-full justify-center sm:w-auto"
+                  >
+                    {btn1Label}
+                  </WalstarButton>
+                ) : opensPopup ? (
                   <WalstarButton
                     type="button"
                     variant="orange"

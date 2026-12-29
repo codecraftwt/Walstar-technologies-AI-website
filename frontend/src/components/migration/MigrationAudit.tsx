@@ -1,4 +1,6 @@
-import type { ReactNode } from 'react';
+'use client';
+
+import type { MouseEvent, ReactNode } from 'react';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { STRAPI_IMAGE_PLACEHOLDER } from '@/lib/strapi';
 
@@ -56,7 +58,19 @@ export function MigrationAudit({
               </li>
             ))}
           </ul>
-          <WalstarButton href={ctaHref} className="mt-5">
+          <WalstarButton
+            href={ctaHref}
+            className="mt-5"
+            onClick={(e: MouseEvent<HTMLAnchorElement | HTMLButtonElement>) => {
+              if (ctaHref.startsWith('#')) {
+                e.preventDefault();
+                const targetId = ctaHref.slice(1);
+                document
+                  .getElementById(targetId)
+                  ?.scrollIntoView({ behavior: 'smooth' });
+              }
+            }}
+          >
             {ctaLabel}
           </WalstarButton>
         </div>

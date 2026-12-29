@@ -22,9 +22,11 @@ import type {
 export function WalstarCtaBand({
   section,
   inline = false,
+  onActionClick,
 }: {
   section: CtaBandSection;
   inline?: boolean;
+  onActionClick?: () => void;
 }) {
   return (
     <section
@@ -46,12 +48,22 @@ export function WalstarCtaBand({
         </div>
         {section.buttonLabel ? (
           <div className="shrink-0">
-            <WalstarButton
-              variant="orange"
-              href={section.buttonHref || '#footer-consultation'}
-            >
-              {section.buttonLabel}
-            </WalstarButton>
+            {onActionClick ? (
+              <WalstarButton
+                type="button"
+                variant="orange"
+                onClick={onActionClick}
+              >
+                {section.buttonLabel}
+              </WalstarButton>
+            ) : (
+              <WalstarButton
+                variant="orange"
+                href={section.buttonHref || '#footer-consultation'}
+              >
+                {section.buttonLabel}
+              </WalstarButton>
+            )}
           </div>
         ) : null}
       </div>
@@ -153,12 +165,14 @@ export function WalstarFooter({
   siteSetting,
   trailingCta,
   aboutLogo,
+  onCtaClick,
 }: {
   footer?: FooterData | null;
   siteSetting?: SiteSetting;
   source?: 'strapi' | 'fallback';
   trailingCta?: CtaBandSection | null;
   aboutLogo?: AboutLogoProp;
+  onCtaClick?: () => void;
 }) {
   const fallbackSetting = siteSetting ?? DEFAULT_SITE_SETTING;
   const resolved = {
@@ -225,7 +239,9 @@ export function WalstarFooter({
 
   return (
     <div className="mt-6 md:mt-10" id="cta">
-      {resolvedCtaBand ? <WalstarCtaBand section={resolvedCtaBand} /> : null}
+      {resolvedCtaBand ? (
+        <WalstarCtaBand section={resolvedCtaBand} onActionClick={onCtaClick} />
+      ) : null}
 
       <div className="end" style={{ marginTop: 0 }}>
         <footer

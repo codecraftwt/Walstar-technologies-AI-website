@@ -19,6 +19,7 @@ interface EventDetailTemplateProps {
   footer?: FooterData | null;
   services?: ServiceItem[];
   products?: ProductItem[];
+  heroBackgroundImage?: HeroSection['backgroundImage'];
 }
 
 export function EventDetailTemplate({
@@ -28,6 +29,7 @@ export function EventDetailTemplate({
   footer,
   services,
   products,
+  heroBackgroundImage,
 }: EventDetailTemplateProps) {
   const titleParts = event.title.split('|');
   const headlinePrefix =
@@ -43,11 +45,7 @@ export function EventDetailTemplate({
     headlinePrefix,
     headlineSerif,
     description: event.shortDescription,
-    backgroundImage: {
-      id: 0,
-      url: event.imageUrl || '/images/contact-hero-building.jpg',
-      alternativeText: event.title,
-    },
+    backgroundImage: heroBackgroundImage ?? undefined,
   };
 
   return (

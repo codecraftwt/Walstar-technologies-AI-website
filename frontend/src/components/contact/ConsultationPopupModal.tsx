@@ -2,10 +2,11 @@
 
 import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 
+import { usePathname } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { WalstarButton } from '@/components/common/WalstarButton';
-import { usePopupSettings } from '@/components/common/PopupSettingsContext';
+import { usePopupCollections, usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 interface ConsultationPopupModalProps {
   isOpen: boolean;
@@ -64,7 +65,39 @@ export function ConsultationPopupModal({
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [websiteUrl, setWebsiteUrl] = useState('');
-  const [websiteType, setWebsiteType] = useState<string>(defaultOption || selectOptions[0]);
+  const pathname = usePathname();
+  const { industries: strapiIndustries } = usePopupCollections();
+  const resolvedSelectOptions =
+    isIndustrySource && strapiIndustries.length > 0
+      ? strapiIndustries.map((ind) => ind.title)
+      : selectOptions;
+
+  const matchIndustryForPath = () => {
+    if (defaultOption) return defaultOption;
+    if (isIndustrySource && strapiIndustries.length > 0) {
+      const p = (pathname || '').toLowerCase();
+      const lastSeg = p.replace(/^\/+|\/+$/g, '').split('/').pop() || '';
+      const exact = strapiIndustries.find(
+        (ind) =>
+          ind.slug.toLowerCase() === lastSeg ||
+          (lastSeg && ind.slug.toLowerCase().includes(lastSeg))
+      );
+      if (exact) return exact.title;
+      const partial = strapiIndustries.find((ind) =>
+        p.includes(ind.slug.toLowerCase())
+      );
+      if (partial) return partial.title;
+    }
+    return resolvedSelectOptions[0];
+  };
+
+  const [websiteType, setWebsiteType] = useState<string>(matchIndustryForPath);
+
+  useEffect(() => {
+    if (isIndustrySource && !defaultOption) {
+      setWebsiteType(matchIndustryForPath());
+    }
+  }, [pathname, strapiIndustries, isIndustrySource, defaultOption]);
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -345,7 +378,7 @@ export function ConsultationPopupModal({
                 onChange={(e) => setWebsiteType(e.target.value)}
                 className={`${inputBase} ${defaultBorder} ${isLight ? 'bg-slate-50' : 'bg-[#0e1238]'}`}
               >
-                {selectOptions.map((type) => (
+                {resolvedSelectOptions.map((type) => (
                   <option
                     key={type}
                     value={type}
