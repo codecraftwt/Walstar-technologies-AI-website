@@ -179,15 +179,14 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "pill": "Built for Growth",
         "headingPrefix": "Built for Teams That Need to ",
         "headingSerif": "Move Fast and Spend Wisely",
-        "paragraph1": "Startups and small businesses face the same pressure from different directions: limited budget, small teams, tight deadlines and no room for expensive mistakes. The wrong technology choice, an overbuilt first version or a website that doesn’t bring in customers can cost months of runway.",
-        "paragraph2": "Walstar works the way growing businesses need a technology partner to work. We help you decide what to build first, build it in focused phases, and add the marketing and automation that turn it into customers and saved time. Because we build and run our own SaaS products, we understand how early-stage products are launched, tested and improved."
+        "description": "Startups and small businesses face the same pressure from different directions: limited budget, small teams, tight deadlines and no room for expensive mistakes. The wrong technology choice, an overbuilt first version or a website that doesn’t bring in customers can cost months of runway.\n\nWalstar works the way growing businesses need a technology partner to work. We help you decide what to build first, build it in focused phases, and add the marketing and automation that turn it into customers and saved time. Because we build and run our own SaaS products, we understand how early-stage products are launched, tested and improved."
       },
       {
         "__component": "sections.svc-challenges",
         "pill": "Challenges & Solutions",
         "headingPrefix": "Common Challenges, ",
         "headingSerif": "Practical Solutions",
-        "challenges": [
+        "challengeItems": [
           {
             "title": "“We have an idea but don’t know where to start.”",
             "description": "Discovery workshops, scope definition and a phased roadmap"
@@ -227,7 +226,7 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "pill": "Capabilities",
         "headingPrefix": "Everything You Need ",
         "headingSerif": "From Idea to Growth",
-        "capabilities": [
+        "capabilityItems": [
           {
             "title": "MVP and Product Development",
             "description": "Validate your idea quickly with a focused first version, then grow it into a full product based on real user feedback."
@@ -309,7 +308,7 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         "headingPrefix": "Technology for Growing ",
         "headingSerif": "Small and Mid-Sized Businesses",
         "description": "For established SMEs, the goal is often to work faster and compete with larger players, not to start from zero.",
-        "benefits": [
+        "benefitItems": [
           {
             "title": "Replace spreadsheets with simple systems",
             "description": "Replace spreadsheets with a simple ERP, CRM or inventory system."

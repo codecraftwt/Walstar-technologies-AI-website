@@ -1046,12 +1046,7 @@ export function ShopifyPartnerClient({
                       {t.quote}
                     </p>
                   </div>
-                  <div className="mt-6 pt-4 border-t border-[#001930]/6 flex items-center gap-3.5">
-                    <img
-                      src={t.avatar}
-                      alt={t.author}
-                      className="h-11 w-11 rounded-full object-cover border border-[#0077ed]/20 shadow-sm shrink-0"
-                    />
+                  <div className="mt-6 pt-4 border-t border-[#001930]/6">
                     <div>
                       <div className="text-sm md:text-base font-semibold text-[#001930] font-[Urbanist,sans-serif]">
                         {t.author}
