@@ -158,22 +158,212 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
     "pageType": "service",
     "order": 37,
     "seo": {
-      "metaTitle": "Startups & SMEs Website Development | Walstar Technologies",
-      "metaDescription": "Agile, scalable websites and web applications built to help startups and growing businesses launch faster, validate ideas, and convert early adopters."
+      "metaTitle": "Software, AI and Digital Growth for Startups and Growing Businesses | Walstar Technologies",
+      "metaDescription": "Walstar helps startups and SMEs turn ideas into working products, automate daily operations and bring in more leads, with flexible engagement, clear communication and technology that scales as you grow."
     },
     "sections": [
       {
         "__component": "sections.hero",
         "variant": "compact",
         "chip": "Startups & SMEs",
-        "headlinePrefix": "Launch faster and scale with ",
-        "headlineSerif": "conversion-ready",
-        "headlineSuffix": " digital products",
-        "description": "We help startups and growing SMEs validate ideas, launch high-converting websites and MVPs, and turn early traffic into paying customers.",
-        "primaryCtaLabel": "Start Your Project",
+        "headlinePrefix": "Software, AI and Digital Growth for ",
+        "headlineSerif": "Startups and Growing Businesses",
+        "description": "Walstar helps startups and SMEs turn ideas into working products, automate daily operations and bring in more leads, with flexible engagement, clear communication and technology that scales as you grow.",
+        "primaryCtaLabel": "Get Free Consultation",
         "primaryCtaHref": "/contact",
-        "secondaryCtaLabel": "Explore Packages",
-        "secondaryCtaHref": "#packages"
+        "secondaryCtaLabel": "Explore Capabilities",
+        "secondaryCtaHref": "#capabilities"
+      },
+      {
+        "__component": "sections.svc-intro",
+        "pill": "Built for Growth",
+        "headingPrefix": "Built for Teams That Need to ",
+        "headingSerif": "Move Fast and Spend Wisely",
+        "paragraph1": "Startups and small businesses face the same pressure from different directions: limited budget, small teams, tight deadlines and no room for expensive mistakes. The wrong technology choice, an overbuilt first version or a website that doesn’t bring in customers can cost months of runway.",
+        "paragraph2": "Walstar works the way growing businesses need a technology partner to work. We help you decide what to build first, build it in focused phases, and add the marketing and automation that turn it into customers and saved time. Because we build and run our own SaaS products, we understand how early-stage products are launched, tested and improved."
+      },
+      {
+        "__component": "sections.svc-challenges",
+        "pill": "Challenges & Solutions",
+        "headingPrefix": "Common Challenges, ",
+        "headingSerif": "Practical Solutions",
+        "challenges": [
+          {
+            "title": "“We have an idea but don’t know where to start.”",
+            "description": "Discovery workshops, scope definition and a phased roadmap"
+          },
+          {
+            "title": "“Our budget is limited.”",
+            "description": "MVP-first builds, so you launch with core features and expand with real feedback"
+          },
+          {
+            "title": "“We don’t have a technical team.”",
+            "description": "Dedicated developers, designers and QA who work as part of your team"
+          },
+          {
+            "title": "“Our website doesn’t bring in leads.”",
+            "description": "Conversion-focused design, SEO, AI-search visibility and lead capture"
+          },
+          {
+            "title": "“We’re buried in manual work.”",
+            "description": "Workflow automation, CRM and AI assistants"
+          },
+          {
+            "title": "“Our tools don’t talk to each other.”",
+            "description": "Integrations between your CRM, accounting, payments and apps"
+          },
+          {
+            "title": "“We worry about security and compliance.”",
+            "description": "ISO 27001-certified practices and secure-by-design builds"
+          },
+          {
+            "title": "“We need to scale.”",
+            "description": "Cloud-ready architecture that grows with your users"
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-capabilities",
+        "pill": "Capabilities",
+        "headingPrefix": "Everything You Need ",
+        "headingSerif": "From Idea to Growth",
+        "capabilities": [
+          {
+            "title": "MVP and Product Development",
+            "description": "Validate your idea quickly with a focused first version, then grow it into a full product based on real user feedback."
+          },
+          {
+            "title": "SaaS and Web Platforms",
+            "description": "Multi-tenant platforms, subscription billing, dashboards and admin panels built on modern, scalable technology."
+          },
+          {
+            "title": "Mobile App Development",
+            "description": "iOS, Android and cross-platform apps with smooth experiences and secure backends."
+          },
+          {
+            "title": "Websites and eCommerce",
+            "description": "Fast, search-friendly websites and online stores designed to build trust and convert visitors into customers."
+          },
+          {
+            "title": "Custom Business Software",
+            "description": "CRM, ERP, inventory and workflow tools built around how your small team actually works."
+          },
+          {
+            "title": "AI and Automation",
+            "description": "Chatbots, AI assistants and workflow automation that handle repetitive tasks and answer customers around the clock."
+          },
+          {
+            "title": "UI/UX and Product Design",
+            "description": "Research-led interfaces and clickable prototypes you can test with users or show to investors before development starts."
+          },
+          {
+            "title": "Cloud and DevOps",
+            "description": "Secure, cost-conscious cloud setups that stay reliable as your traffic grows."
+          },
+          {
+            "title": "Digital Growth, SEO and Lead Generation",
+            "description": "SEO, AI-search visibility, paid campaigns and conversion work that bring you your first customers and your next hundred."
+          },
+          {
+            "title": "Dedicated Teams and White-Label Development",
+            "description": "Add experienced developers, designers and testers without the cost and delay of hiring."
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-process",
+        "pill": "Growth Stages",
+        "headingPrefix": "Support at Every ",
+        "headingSerif": "Stage of Growth",
+        "steps": [
+          {
+            "stepNumber": "01",
+            "title": "Idea — Clarity and validation",
+            "description": "Discovery, scoping, wireframes and a clickable prototype"
+          },
+          {
+            "stepNumber": "02",
+            "title": "MVP — A first version that works",
+            "description": "Focused build with core features and fast iterations"
+          },
+          {
+            "stepNumber": "03",
+            "title": "Launch — A product people can find",
+            "description": "Secure deployment, website, SEO and launch campaigns"
+          },
+          {
+            "stepNumber": "04",
+            "title": "Early growth — Customers and feedback",
+            "description": "Lead generation, analytics, AI chatbots and feature updates"
+          },
+          {
+            "stepNumber": "05",
+            "title": "Scale — Reliability and speed",
+            "description": "Cloud architecture, DevOps, security and a dedicated team"
+          }
+        ]
+      },
+      {
+        "__component": "sections.svc-benefits",
+        "pill": "Why Walstar",
+        "headingPrefix": "Technology for Growing ",
+        "headingSerif": "Small and Mid-Sized Businesses",
+        "description": "For established SMEs, the goal is often to work faster and compete with larger players, not to start from zero.",
+        "benefits": [
+          {
+            "title": "Replace spreadsheets with simple systems",
+            "description": "Replace spreadsheets with a simple ERP, CRM or inventory system."
+          },
+          {
+            "title": "Automate daily operations",
+            "description": "Automate quotes, invoices, approvals and follow-ups."
+          },
+          {
+            "title": "Get found online",
+            "description": "Get found online with a modern website, SEO and local search."
+          },
+          {
+            "title": "Sell online with connected eCommerce",
+            "description": "Sell online with an eCommerce store connected to your stock and payments."
+          },
+          {
+            "title": "Serve customers faster",
+            "description": "Serve customers faster with an AI chatbot and WhatsApp automation."
+          },
+          {
+            "title": "Live dashboards & insights",
+            "description": "See your numbers in live dashboards instead of manual reports."
+          },
+          {
+            "title": "Budget-conscious phased builds",
+            "description": "We think about your budget: phased builds that put money into what matters first. Software, AI and growth under one roof with senior attention, ISO 27001-certified security, and global experience across India, the USA, the UK and Australia.",
+            "isDark": true
+          }
+        ]
+      },
+      {
+        "__component": "sections.faq-section",
+        "pill": "FAQ",
+        "headingPrefix": "Frequently Asked ",
+        "headingSerif": "Questions",
+        "items": [
+          {
+            "question": "How much does it cost to build an MVP?",
+            "answer": "Cost depends on features, platforms and complexity. A focused MVP costs far less than a full product, which is why we recommend building core features first. After a free consultation we provide a clear estimate, fixed-price or milestone-based."
+          },
+          {
+            "question": "I only have an idea. Can you help me define what to build?",
+            "answer": "Yes. We run discovery sessions to clarify your users, features and priorities, and we create wireframes and a prototype before development begins."
+          },
+          {
+            "question": "Can I hire a dedicated developer or team instead of a fixed project?",
+            "answer": "Yes. You can add dedicated developers, designers and QA engineers on a monthly basis and scale the team up or down."
+          },
+          {
+            "question": "Can you take over or improve a product that another team started?",
+            "answer": "Yes. We review the existing code, fix problems and continue development, or recommend a rebuild when that is the better choice."
+          }
+        ]
       },
       {
         "__component": "sections.svc-cta",

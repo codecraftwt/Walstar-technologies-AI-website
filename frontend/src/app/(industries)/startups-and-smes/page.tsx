@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import { IndustryPageLoader } from '@/components/industries/IndustryPageLoader';
 
 export const metadata: Metadata = {
-  title: 'Walstar Technologies | Startups & SMEs Website Development',
+  title:
+    'Software, AI and Digital Growth for Startups and Growing Businesses | Walstar Technologies',
   description:
-    'Agile, scalable websites and web applications built to help startups and growing businesses launch faster, validate ideas, and convert early adopters.',
+    'Walstar helps startups and SMEs turn ideas into working products, automate daily operations and bring in more leads, with flexible engagement, clear communication and technology that scales as you grow.',
 };
 
 export default function StartupsAndSmesPage() {
