@@ -57,3 +57,27 @@ export const INITIAL_EVENTS = [
     ctaHref: '/contact',
   },
 ];
+
+export const INITIAL_EVENT_PAGE = {
+  title: 'Events & Programs',
+  slug: 'event-and-programs',
+  isHomepage: false,
+  pageType: 'about' as const,
+  order: 20,
+  sections: [
+    {
+      __component: 'sections.hero',
+      variant: 'compact',
+      chip: 'Events & Programs',
+      headlinePrefix: 'Events & ',
+      headlineSerif: 'Programs',
+      description:
+        'Explore our upcoming webinars, workshops, and community initiatives across English, Marathi, and Hindi.',
+    },
+  ],
+  seo: {
+    metaTitle: 'Events & Programs | Walstar Technologies',
+    metaDescription:
+      'Explore past and upcoming webinars, workshops, and community programs from Walstar Technologies.',
+  },
+};

@@ -628,7 +628,7 @@ export function ConsultationForm({
           {title}
           <small className="fnews-subtitle footer-newsletter-subtitle">{subtitle}</small>
         </div>
-        <div className="nf footer-newsletter-input-group">
+        <div className="nf footer-newsletter-input-group !w-full !py-1 !pl-4 !pr-1.5">
           <input
             type="email"
             value={email}

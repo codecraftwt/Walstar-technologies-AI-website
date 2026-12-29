@@ -1,7 +1,7 @@
 import { HeroBlock } from '@/components/common/HeroBlock';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
-import { WalstarButton } from '@/components/common/WalstarButton';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import { EventRegisterButton } from './EventRegisterButton';
 import type {
   FooterData,
   HeroSection,
@@ -199,13 +199,10 @@ export function EventDetailTemplate({
                   </dl>
 
                   <div className="mt-6">
-                    <WalstarButton
-                      href={event.ctaHref || '/contact'}
-                      variant="blue"
-                      className="w-full justify-center"
-                    >
-                      {event.ctaLabel || 'Register / Contact Us'}
-                    </WalstarButton>
+                    <EventRegisterButton
+                      eventTitle={event.title}
+                      label={event.ctaLabel || 'Register / Contact Us'}
+                    />
                   </div>
                 </div>
               </div>

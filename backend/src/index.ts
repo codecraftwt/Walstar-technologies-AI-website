@@ -15,10 +15,11 @@ import {
   INITIAL_TESTIMONIALS,
   INITIAL_BLOG_POSTS,
 } from './seed/walstar-data';
-import { INITIAL_EVENTS } from './seed/events';
+import { INITIAL_EVENT_PAGE, INITIAL_EVENTS } from './seed/events';
 
 const PUBLIC_PERMISSIONS = [
   'api::site-setting.site-setting.find',
+  'api::popup-form-setting.popup-form-setting.find',
   'api::navbar.navbar.find',
   'api::navbar.navbar.findOne',
   'api::navbar.navbar.active',
@@ -552,6 +553,18 @@ async function seedCollections(strapi: Core.Strapi): Promise<void> {
       });
       strapi.log.info(`[SEED SYNC] Created event "${item.slug}"`);
     }
+  }
+
+  const pageDoc = strapi.documents('api::page.page' as never);
+  const existingEventPage = await pageDoc.findFirst({
+    filters: { slug: INITIAL_EVENT_PAGE.slug },
+  });
+  if (!existingEventPage) {
+    await pageDoc.create({
+      data: INITIAL_EVENT_PAGE as never,
+      status: 'published',
+    });
+    strapi.log.info(`[SEED SYNC] Created page "${INITIAL_EVENT_PAGE.slug}"`);
   }
 
   await seedPages(strapi);

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { connection } from 'next/server';
 import { Suspense } from 'react';
 import { ApproachGridSection } from '@/components/common/ApproachGridSection';
 import { BenefitsSection } from '@/components/common/BenefitsSection';
@@ -364,6 +365,7 @@ const FAQ_SECTION: Parameters<typeof FaqSection>[0]['section'] = {
 };
 
 async function HubspotToWordpressContent() {
+  await connection();
   const [{ data }, pageRes] = await Promise.all([
     getLandingData(),
     getResolvedPageBySlug('hubspot-to-wordpress'),

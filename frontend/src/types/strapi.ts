@@ -1332,10 +1332,18 @@ export interface AgencyPartnerPopupSettings {
   messageRequired?: boolean | null;
 }
 
+export interface EventRegistrationPopupSettings {
+  buttonLabel?: string | null;
+  theme?: PopupTheme | null;
+  occupationRequired?: boolean | null;
+  locationRequired?: boolean | null;
+}
+
 export interface PopupFormSettings {
   consultation?: ConsultationPopupSettings | null;
   services?: ServiceQuotePopupSettings | null;
   products?: ProductQuotePopupSettings | null;
   industries?: IndustryConsultationPopupSettings | null;
   agencyPartner?: AgencyPartnerPopupSettings | null;
+  eventRegistration?: EventRegistrationPopupSettings | null;
 }

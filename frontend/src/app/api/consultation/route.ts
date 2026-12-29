@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { subscribeToMailchimp } from '@/lib/mailchimp';
 import { getStrapiBaseUrl } from '@/lib/strapi';
 
 interface ConsultationRequestBody {
@@ -152,6 +153,18 @@ export async function POST(request: Request) {
     }
 
     const result = await res.json();
+
+    const sourceValue = optionalString(body.source);
+    if (
+      sourceValue === 'footer-consultation' ||
+      sourceValue === 'footer-newsletter'
+    ) {
+      const mc = await subscribeToMailchimp(email, 'footer-newsletter');
+      if (!mc.ok && !mc.skipped) {
+        console.error('[Mailchimp] Subscribe failed:', mc.error);
+      }
+    }
+
     return NextResponse.json({ ok: true, data: result.data }, { status: 201 });
   } catch {
     return NextResponse.json(

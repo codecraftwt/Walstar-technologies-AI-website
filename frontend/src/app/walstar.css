@@ -3406,8 +3406,8 @@ html.walstar-scroll-locked {
   border-radius: clamp(24px, 2.031vw, 39px);
   padding: clamp(6px, 0.521vw, 10px) clamp(6px, 0.469vw, 9px) clamp(6px, 0.521vw, 10px) clamp(14px, 1.406vw, 27px);
   width: min(587px, 100%);
-  max-width: 587px;
-  min-height: clamp(48px, 3.49vw, 67px);
+  /* max-width: 587px; */
+  min-height: clamp(48px, 3.49vw, 60px);
   gap: clamp(12px, 2.5vw, 48px);
   box-sizing: border-box;
   opacity: 1;

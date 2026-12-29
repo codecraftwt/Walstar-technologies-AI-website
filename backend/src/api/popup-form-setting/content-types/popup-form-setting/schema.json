@@ -36,6 +36,11 @@
       "type": "component",
       "repeatable": false,
       "component": "popup.agency-partner-popup"
+    },
+    "eventRegistration": {
+      "type": "component",
+      "repeatable": false,
+      "component": "popup.event-registration-popup"
     }
   }
 }
