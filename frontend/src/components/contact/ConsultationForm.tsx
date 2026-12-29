@@ -380,7 +380,7 @@ export function ConsultationForm({
               <label className="contact-field contact-field--pill">
                 <span className="sr-only">Phone</span>
                 <input
-                  type="tel"
+                  type="text"
                   value={phone}
                   onChange={(event) => {
                     setPhone(event.target.value.replace(/[^\d+\s-]/g, '').slice(0, 20));
@@ -396,7 +396,6 @@ export function ConsultationForm({
                   aria-label="Phone"
                   aria-invalid={Boolean(fieldErrors.phone)}
                   required
-                  className="min-w-0 flex-1 !border-0 !bg-transparent !px-0 !shadow-none !outline-none"
                 />
               </label>
               {fieldErrors.phone ? (

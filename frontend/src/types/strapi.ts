@@ -138,6 +138,7 @@ export interface CaseStudyItem {
   title: string;
   slug: string;
   category: string;
+  filterCategory?: string | null;
   metaOneLabel?: string | null;
   metaOneValue?: string | null;
   metaTwoLabel?: string | null;
