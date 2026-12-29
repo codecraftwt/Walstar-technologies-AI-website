@@ -62,6 +62,8 @@ export default {
       ? 'Product Enquiry'
       : src.startsWith('industry-')
       ? 'Industry Enquiry'
+      : src.startsWith('event-')
+      ? 'Events Registration'
       : 'Consultation Inquiry';
 
     const text = [

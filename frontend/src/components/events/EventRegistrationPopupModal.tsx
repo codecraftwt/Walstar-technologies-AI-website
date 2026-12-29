@@ -18,6 +18,8 @@ interface EventRegistrationPopupModalProps {
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 const NAME_REGEX = /^[A-Za-z\s.'-]{2,80}$/;
+const PHONE_REGEX = /^\+?[\d\s().-]{10,20}$/;
+const TEXT_REGEX = /^[A-Za-z0-9\s.,'()-]{2,100}$/;
 
 export function EventRegistrationPopupModal({
   isOpen,
@@ -88,15 +90,20 @@ export function EventRegistrationPopupModal({
     if (!EMAIL_REGEX.test(email.trim())) {
       errors.email = 'Please enter a valid email address.';
     }
-    const digits = phone.replace(/\D/g, '');
-    if (digits.length < 10 || digits.length > 15) {
-      errors.phone = 'Please enter a valid phone number (10-15 digits).';
+    const trimmedPhone = phone.trim();
+    const digits = trimmedPhone.replace(/\D/g, '');
+    if (!PHONE_REGEX.test(trimmedPhone) || digits.length < 10 || digits.length > 15) {
+      errors.phone = 'Please enter a valid phone number (10-15 digits, numbers only).';
     }
     if (occupationRequired && !occupation.trim()) {
       errors.occupation = 'Please enter your occupation.';
+    } else if (occupation.trim() && !TEXT_REGEX.test(occupation.trim())) {
+      errors.occupation = 'Please enter a valid occupation (2-100 characters).';
     }
     if (locationRequired && !location.trim()) {
       errors.location = 'Please enter your location.';
+    } else if (location.trim() && !TEXT_REGEX.test(location.trim())) {
+      errors.location = 'Please enter a valid location (2-100 characters).';
     }
     return errors;
   }
@@ -222,7 +229,7 @@ export function EventRegistrationPopupModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} noValidate className="space-y-4">
           <div>
             <label className={labelClass}>Name</label>
             <input
@@ -233,7 +240,7 @@ export function EventRegistrationPopupModal({
                 setName(e.target.value);
                 setFieldErrors((prev) => ({ ...prev, name: '' }));
               }}
-              className={inputClass}
+              className={`${inputClass} ${fieldErrors.name ? '!border-red-400/80' : ''}`}
             />
             {fieldErrors.name && (
               <p className="mt-1 text-xs text-red-500">{fieldErrors.name}</p>
@@ -251,7 +258,7 @@ export function EventRegistrationPopupModal({
                   setEmail(e.target.value);
                   setFieldErrors((prev) => ({ ...prev, email: '' }));
                 }}
-                className={inputClass}
+                className={`${inputClass} ${fieldErrors.name ? '!border-red-400/80' : ''}`}
               />
               {fieldErrors.email && (
                 <p className="mt-1 text-xs text-red-500">{fieldErrors.email}</p>
@@ -262,13 +269,15 @@ export function EventRegistrationPopupModal({
               <label className={labelClass}>Phone Number</label>
               <input
                 type="tel"
+                inputMode="tel"
                 placeholder="Enter your phone number"
                 value={phone}
                 onChange={(e) => {
-                  setPhone(e.target.value);
+                  const sanitized = e.target.value.replace(/[^\d+\s()-]/g, '');
+                  setPhone(sanitized);
                   setFieldErrors((prev) => ({ ...prev, phone: '' }));
                 }}
-                className={inputClass}
+                className={`${inputClass} ${fieldErrors.name ? '!border-red-400/80' : ''}`}
               />
               {fieldErrors.phone && (
                 <p className="mt-1 text-xs text-red-500">{fieldErrors.phone}</p>
@@ -287,7 +296,7 @@ export function EventRegistrationPopupModal({
                   setOccupation(e.target.value);
                   setFieldErrors((prev) => ({ ...prev, occupation: '' }));
                 }}
-                className={inputClass}
+                className={`${inputClass} ${fieldErrors.name ? '!border-red-400/80' : ''}`}
               />
               {fieldErrors.occupation && (
                 <p className="mt-1 text-xs text-red-500">
@@ -306,7 +315,7 @@ export function EventRegistrationPopupModal({
                   setLocation(e.target.value);
                   setFieldErrors((prev) => ({ ...prev, location: '' }));
                 }}
-                className={inputClass}
+                className={`${inputClass} ${fieldErrors.name ? '!border-red-400/80' : ''}`}
               />
               {fieldErrors.location && (
                 <p className="mt-1 text-xs text-red-500">

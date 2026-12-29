@@ -119,7 +119,7 @@ export function EventsGrid({
                   <img
                     src={item.imageUrl || '/images/contact-hero-building.jpg'}
                     alt={item.title}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
 
