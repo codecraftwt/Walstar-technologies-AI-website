@@ -1499,7 +1499,6 @@ export function Navbar({
         isOpen={consultationModalOpen}
         onClose={() => setConsultationModalOpen(false)}
         source="navbar-free-consultation"
-        theme={data.consultationPopupTheme === 'light' ? 'light' : 'dark'}
       />
     </div>
   );

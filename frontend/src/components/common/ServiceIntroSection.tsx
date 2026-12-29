@@ -117,13 +117,11 @@ export function ServiceIntroSection({
         <ProductQuotePopupModal
           isOpen={quoteOpen}
           onClose={() => setQuoteOpen(false)}
-          theme="dark"
         />
       ) : (
         <ServiceQuotePopupModal
           isOpen={quoteOpen}
           onClose={() => setQuoteOpen(false)}
-          theme="light"
         />
       )}
     </section>

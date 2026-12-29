@@ -107,13 +107,11 @@ export function LetsTalkSection({
         <ProductQuotePopupModal
           isOpen={popupOpen}
           onClose={() => setPopupOpen(false)}
-          theme="dark"
         />
       ) : isServicePage ? (
         <ServiceQuotePopupModal
           isOpen={popupOpen}
           onClose={() => setPopupOpen(false)}
-          theme="light"
         />
       ) : null}
     </section>

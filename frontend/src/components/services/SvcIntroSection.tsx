@@ -91,13 +91,11 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
           <ProductQuotePopupModal
             isOpen={quoteOpen}
             onClose={() => setQuoteOpen(false)}
-            theme="dark"
           />
         ) : (
           <ServiceQuotePopupModal
             isOpen={quoteOpen}
             onClose={() => setQuoteOpen(false)}
-            theme="light"
           />
         )}
       </section>
@@ -156,13 +154,11 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
         <ProductQuotePopupModal
           isOpen={quoteOpen}
           onClose={() => setQuoteOpen(false)}
-          theme="dark"
         />
       ) : (
         <ServiceQuotePopupModal
           isOpen={quoteOpen}
           onClose={() => setQuoteOpen(false)}
-          theme="light"
         />
       )}
     </section>

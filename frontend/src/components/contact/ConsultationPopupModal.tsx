@@ -49,7 +49,7 @@ export function ConsultationPopupModal({
     ? (popupSettings?.industries ?? popupSettings?.consultation)
     : popupSettings?.consultation;
 
-  const theme = themeProp ?? sectionSettings?.theme ?? 'dark';
+  const theme = themeProp ?? sectionSettings?.theme ?? 'light';
   const title = titleProp ?? sectionSettings?.title ?? 'Book Your Free Consultation';
   const subtitle =
     subtitleProp ??

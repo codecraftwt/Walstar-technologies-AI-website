@@ -54,7 +54,7 @@ export function ProductQuotePopupModal({
 }: ProductQuotePopupModalProps) {
   const popupSettings = usePopupSettings();
   const sectionSettings = popupSettings?.products;
-  const theme = themeProp ?? sectionSettings?.theme ?? 'dark';
+  const theme = themeProp ?? sectionSettings?.theme ?? 'light';
   const title = titleProp ?? sectionSettings?.title ?? 'Request a Product Demo';
   const buttonLabel = buttonLabelProp ?? sectionSettings?.buttonLabel ?? 'Request Demo';
   const pathname = usePathname();

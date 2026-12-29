@@ -1580,7 +1580,6 @@ export function IndustryEditorialLayout({
       <ConsultationPopupModal
         isOpen={industryPopupOpen}
         onClose={() => setIndustryPopupOpen(false)}
-        theme="dark"
         selectLabel="Industry Type"
         selectOptions={[
           'Healthcare & Medical',
