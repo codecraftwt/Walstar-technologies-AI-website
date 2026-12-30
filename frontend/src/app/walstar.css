@@ -1129,16 +1129,16 @@ html.walstar-scroll-locked {
   width: clamp(240px, 17vw, 330px);
   min-height: clamp(50px, 3.4375vw, 66px);
   padding: clamp(12px, 0.9375vw, 18px) clamp(24px, 2vw, 38px);
-  background: #41A3FF;
+  background: #E96D01;
   border-color: transparent;
-  color: #00101F;
+  color: #ffffff;
 }
 
 .hero .cta .btn-bl .walstar-btn-arrow,
 .hero .cta .hero-btn-primary .walstar-btn-arrow,
 .hero .cta .btn:first-child .walstar-btn-arrow {
-  color: #00101F;
-  stroke: #00101F;
+  color: #ffffff;
+  stroke: #ffffff;
 }
 
 .hero .cta .btn-bl:hover,
@@ -1147,10 +1147,10 @@ html.walstar-scroll-locked {
 .hero .cta .hero-btn-primary:focus-visible,
 .hero .cta .btn:first-child:hover,
 .hero .cta .btn:first-child:focus-visible {
-  background: #2b97ff;
-  color: #00101F;
+  background: #d16100;
+  color: #ffffff;
   box-shadow:
-    0 6px 20px rgba(65, 163, 255, 0.35),
+    0 6px 20px rgba(233, 109, 1, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transform: translateY(-2px);
 }

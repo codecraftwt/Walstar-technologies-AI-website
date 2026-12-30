@@ -90,7 +90,7 @@ export function ProductsShowcaseBlock({
                     </p>
                     <WalstarButton
                       variant="compact-blue"
-                      className="mt-auto pt-3 !text-[#001930]"
+                      className="mt-auto pt-3 !bg-[#E96D01] !text-white hover:!bg-[#d16100]"
                       arrowWidth={23.37}
                       arrowHeight={17}
                       arrowViewBox="1.5 2.5 13 11"
@@ -146,7 +146,7 @@ export function ProductsShowcaseBlock({
                     </p>
                     <WalstarButton
                       variant="compact-blue"
-                      className="mt-1 !text-[#001930]"
+                      className="mt-1 !bg-[#E96D01] !text-white hover:!bg-[#d16100]"
                       arrowWidth={23.37}
                       arrowHeight={17}
                       arrowViewBox="1.5 2.5 13 11"

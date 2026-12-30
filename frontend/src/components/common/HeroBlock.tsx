@@ -167,8 +167,8 @@ export function HeroBlock({
             ) : null}
             {section.secondaryCtaLabel ? (
               <WalstarButton
-                variant="ghost"
-                className="hero-btn-secondary !w-full !max-w-none justify-center sm:!w-auto sm:min-w-[230px]"
+                variant="orange"
+                className="!bg-[#E96D01] !text-white hover:!bg-[#d16100] !w-full !max-w-none justify-center sm:!w-auto sm:min-w-[230px]"
                 href={section.secondaryCtaHref || '#case'}
               >
                 {section.secondaryCtaLabel}
