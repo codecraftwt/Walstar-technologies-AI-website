@@ -6,14 +6,18 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { EventsGrid } from '@/components/events/EventsGrid';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import { buildStrapiMetadata } from '@/lib/seo';
 import { getEvents, getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
-  title: 'Events & Programs | Walstar Technologies',
-  description:
-    'Explore past and upcoming webinars, workshops, and community programs from Walstar Technologies.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('event-and-programs');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
+    title: 'Events & Programs | Walstar Technologies',
+    description:
+      'Explore past and upcoming webinars, workshops, and community programs from Walstar Technologies.',
+  });
+}
 
 const HERO_SECTION: HeroSection = {
   id: 0,

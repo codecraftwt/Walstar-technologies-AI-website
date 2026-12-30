@@ -6,14 +6,18 @@ import { HeroBlock } from '@/components/common/HeroBlock';
 import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { WalstarFooter } from '@/components/layout/WalstarFooter';
+import { buildStrapiMetadata } from '@/lib/seo';
 import { getBlogPosts, getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
-  title: 'Blogs | Walstar Technologies',
-  description:
-    'Insights, guides, and engineering perspectives on web design, mobile app development, and digital transformation.',
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('blogs');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
+    title: 'Blogs | Walstar Technologies',
+    description:
+      'Insights, guides, and engineering perspectives on web design, mobile app development, and digital transformation.',
+  });
+}
 
 const HERO_SECTION: HeroSection = {
   id: 0,

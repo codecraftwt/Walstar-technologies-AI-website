@@ -45,10 +45,24 @@ async function getCachedPopupFormSettings() {
 export async function generateMetadata(): Promise<Metadata> {
   const faviconUrl = await getCachedFaviconUrl();
 
+  const title = "Walstar Technologies | AI, Automation & Software";
+  const description =
+    "We combine AI, intelligent automation, and modern software engineering to help brands innovate faster and scale with confidence.";
+
   return {
-    title: "Walstar Technologies | AI, Automation & Software",
-    description:
-      "We combine artificial intelligence, intelligent automation, and modern software engineering to help brands work smarter, innovate faster, and scale with confidence.",
+    title,
+    description,
+    openGraph: {
+      siteName: "Walstar Technologies",
+      type: "website",
+      title,
+      description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
     icons: {
       icon: faviconUrl,
       shortcut: faviconUrl,
