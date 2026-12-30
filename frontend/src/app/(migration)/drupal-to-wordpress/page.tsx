@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { BenefitGridSection } from '@/components/common/BenefitGridSection';
@@ -29,11 +30,14 @@ import type {
   WhatWeMigrateSection,
 } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('drupal-to-wordpress');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Drupal to WordPress Migration | Walstar Technologies',
   description:
     'Get a Secure, SEO-Safe, and Zero-Downtime Drupal to WordPress Migration Handled by Experienced WordPress Experts.',
-};
+});
+}
 
 const MIGRATION_FEATURES: MigrationFeatureItem[] = [
   {

@@ -246,7 +246,7 @@ export function TeamShowcaseBlock({ section }: { section: TeamShowcaseSection })
                 />
               </b>
               {section.executiveQuote ? (
-                <em className="mt-4 block font-serif text-xl font-normal not-italic leading-snug text-white md:text-2xl">
+                <em className="mt-4 block font-[Poppins,sans-serif] text-xl font-normal not-italic leading-snug text-white md:text-2xl">
                   {renderMultilineText(formatExecutiveQuote(section.executiveQuote))}
                 </em>
               ) : null}

@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -6,11 +7,14 @@ import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import { AgencyPartnersScreen } from '@/screens/agency-partners/AgencyPartnersScreen';
 import type { AgencyPartnersSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('agency-partners');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Agency Partners | Walstar Technologies',
   description:
     'Walstar Technologies becomes your AI-powered white-label execution layer helping you deliver faster, smarter, and at scale without hiring.',
-};
+});
+}
 
 async function AgencyPartnersContent() {
   await connection();

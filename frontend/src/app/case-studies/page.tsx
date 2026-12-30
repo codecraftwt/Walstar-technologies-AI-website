@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -5,11 +6,14 @@ import { PageLoadingSkeleton } from '@/components/common/PageLoadingSkeleton';
 import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import { CaseStudiesScreen } from '@/screens/case-studies/CaseStudiesScreen';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('case-studies');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Case Studies | Walstar Technologies',
   description:
     'Explore real-world projects and client success stories from Walstar Technologies.',
-};
+});
+}
 
 async function CaseStudiesOverviewContent() {
   await connection();

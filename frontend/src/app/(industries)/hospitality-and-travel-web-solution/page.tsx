@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -6,11 +7,14 @@ import { HospitalityTravelScreen } from '@/screens/industries/HospitalityTravelS
 import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('hospitality-and-travel-web-solution');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Walstar Technologies | Hospitality & Travel Web Solutions',
   description:
     'Attract more travelers, showcase your destinations, and grow your travel business with modern, fast, and conversion-focused travel websites.',
-};
+});
+}
 
 async function HospitalityTravelContent() {
   await connection();

@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -13,11 +14,14 @@ import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('all-industries');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'All Industries | Walstar Technologies',
   description:
     'Explore industry-specific web development, eCommerce, and digital solutions crafted by Walstar Technologies.',
-};
+});
+}
 
 const HERO_SECTION: HeroSection = {
   id: 0,

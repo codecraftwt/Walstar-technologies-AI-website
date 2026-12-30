@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -6,11 +7,14 @@ import { DoctorsAndHospitalsScreen } from '@/screens/industries/DoctorsAndHospit
 import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('doctors-and-hospitals-websites');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Walstar Technologies | Healthcare Websites for Doctors & Hospitals',
   description:
     'We design and build secure, fast websites for doctors, clinics and hospitals, with online booking, SEO and WhatsApp built in.',
-};
+});
+}
 
 async function DoctorsAndHospitalsContent() {
   await connection();

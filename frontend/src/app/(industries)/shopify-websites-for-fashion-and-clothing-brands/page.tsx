@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -6,10 +7,13 @@ import { FashionClothingScreen } from '@/screens/industries/FashionClothingScree
 import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('shopify-websites-for-fashion-and-clothing-brands');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Walstar Technologies | Fashion & Clothing Shopify Website Development',
   description: 'Shopify stores for fashion and apparel brands, designed to showcase collections, simplify shopping and grow online sales.',
-};
+});
+}
 
 async function FashionClothingContent() {
   await connection();

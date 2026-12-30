@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -9,11 +10,14 @@ import { WalstarFooter } from '@/components/layout/WalstarFooter';
 import { getLandingData, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('all-migrations');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Platform Migrations | Walstar Technologies',
   description:
     'Zero-downtime, SEO-safe website and eCommerce platform migrations to WordPress and Shopify.',
-};
+});
+}
 
 const MIGRATION_GRID_ITEMS: IndustryGridItem[] = [
   {

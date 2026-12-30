@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ApproachGridSection } from '@/components/common/ApproachGridSection';
@@ -31,11 +32,14 @@ import type {
   WhatWeMigrateSection,
 } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('magento-to-shopify');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Magento to Shopify Migration | Walstar Technologies',
   description:
     'Get a Secure, SEO-Safe, and Zero-Downtime Magento-to-Shopify Migration Handled by Experienced Shopify Experts.',
-};
+});
+}
 
 const MIGRATION_FEATURES: MigrationFeatureItem[] = [
   {

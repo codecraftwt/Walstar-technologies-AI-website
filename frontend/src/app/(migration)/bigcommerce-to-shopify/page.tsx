@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { ApproachGridSection } from '@/components/common/ApproachGridSection';
@@ -32,11 +33,14 @@ import type {
   WhatWeMigrateSection,
 } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('bigcommerce-to-shopify');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'BigCommerce to Shopify Migration | Walstar Technologies',
   description:
     'Get a Secure, SEO-Safe, and Zero-Downtime BigCommerce to Shopify Migration Handled by Experienced eCommerce Experts.',
-};
+});
+}
 
 const MIGRATION_FEATURES: MigrationFeatureItem[] = [
   {

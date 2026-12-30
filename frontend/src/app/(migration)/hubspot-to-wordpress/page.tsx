@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -32,11 +33,14 @@ import type {
   WhatWeMigrateSection,
 } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('hubspot-to-wordpress');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'HubSpot to WordPress Migration | Walstar Technologies',
   description:
     'Get a Secure, SEO-Safe, and Zero-Downtime HubSpot-to-WordPress Migration Handled by Experienced WordPress Experts.',
-};
+});
+}
 
 const MIGRATION_FEATURES: MigrationFeatureItem[] = [
   {

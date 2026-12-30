@@ -1,3 +1,4 @@
+import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
 import { connection } from 'next/server';
 import { Suspense } from 'react';
@@ -6,11 +7,14 @@ import { EcommerceRetailScreen } from '@/screens/industries/EcommerceRetailScree
 import { getLandingData, getResolvedPageBySlug } from '@/lib/strapi';
 import type { HeroSection } from '@/types/strapi';
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const pageRes = await getResolvedPageBySlug('ecommerce-retail');
+  return buildStrapiMetadata(pageRes.data?.page?.seo, {
   title: 'Walstar Technologies | eCommerce & Retail Website Development',
   description:
     'Custom-built eCommerce solutions for retail brands and online stores focused on delivering seamless shopping experiences and increasing conversions.',
-};
+});
+}
 
 async function EcommerceRetailContent() {
   await connection();
