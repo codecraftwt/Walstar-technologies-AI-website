@@ -109,7 +109,15 @@ export function EventsGrid({
             No events found in this category.
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div
+            className={`grid grid-cols-1 gap-6 ${
+              visible.length === 1
+                ? 'mx-auto max-w-md'
+                : visible.length === 2
+                  ? 'mx-auto max-w-4xl sm:grid-cols-2'
+                  : 'sm:grid-cols-2 lg:grid-cols-3'
+            }`}
+          >
             {visible.map((item) => (
               <article
                 key={item.slug}

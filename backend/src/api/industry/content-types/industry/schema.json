@@ -99,6 +99,13 @@
         "sections.industry-portfolio",
         "sections.industry-packages"
       ]
+    },
+    "megaMenuImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

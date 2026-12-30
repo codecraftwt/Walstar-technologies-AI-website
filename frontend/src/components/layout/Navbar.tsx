@@ -152,7 +152,7 @@ function servicesToSubNavItems(services: ServiceItem[]): (SubNavItem & WithFeatu
     badge: null,
     openInNewTab: false,
     icon: svc.iconImage ?? null,
-    featuredImage: svc.image ?? null,
+    featuredImage: (svc as { megaMenuImage?: MediaLike }).megaMenuImage ?? svc.image ?? null,
   }));
 }
 
@@ -166,7 +166,7 @@ function productsToSubNavItems(products?: ProductItem[]): (SubNavItem & WithFeat
     badge: null,
     openInNewTab: false,
     icon: prod.iconImage ?? prod.image ?? null,
-    featuredImage: prod.image ?? null,
+    featuredImage: (prod as { megaMenuImage?: MediaLike }).megaMenuImage ?? prod.image ?? null,
   }));
 }
 
@@ -599,7 +599,7 @@ function MegaPanel({
               href={card.href}
               tabIndex={-1}
               onClick={onNavigate}
-              className="group/card relative hidden min-h-[300px] overflow-hidden rounded-2xl border border-white/10 bg-[#050720] no-underline outline-none lg:block"
+              className="group/card relative hidden aspect-square w-full self-center overflow-hidden rounded-2xl border border-white/10 bg-[#050720] no-underline outline-none lg:block"
             >
               {card.image ? (
                 <Image
@@ -607,7 +607,7 @@ function MegaPanel({
                   src={card.image}
                   alt={card.imageAlt}
                   fill
-                  sizes="300px"
+                  sizes="(max-width: 1280px) 360px, 420px"
                   className="object-cover transition-transform duration-500 group-hover/card:scale-105"
                 />
               ) : (
@@ -616,7 +616,7 @@ function MegaPanel({
                   src={DEFAULT_MEGA_MENU_IMAGE}
                   alt={card.imageAlt || label}
                   fill
-                  sizes="300px"
+                  sizes="(max-width: 1280px) 360px, 420px"
                   className="object-cover transition-transform duration-500 group-hover/card:scale-105"
                 />
               )}
@@ -696,7 +696,9 @@ function industriesToSubNavItems(): (SubNavItem & WithFeatured)[] {
     description: ind.description,
     route: ind.href,
     openInNewTab: false,
-    featuredImage: ind.imageUrl ? { url: ind.imageUrl, alternativeText: ind.name } : null,
+    featuredImage:
+      (ind as { megaMenuImage?: MediaLike }).megaMenuImage ??
+      (ind.imageUrl ? { url: ind.imageUrl, alternativeText: ind.name } : null),
   }));
 }
 

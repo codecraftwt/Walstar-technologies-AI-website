@@ -1094,6 +1094,45 @@ export default {
         isResizable: true,
       },
     });
+
+    // Restrict SEO Manager role to only updating `seo` (and Media Library alt/caption)
+    strapi.documents.use(async (context, next) => {
+      if (context.action === 'update') {
+        const reqCtx = strapi.requestContext.get();
+        const user = reqCtx?.state?.user as
+          | { roles?: Array<{ name?: string; code?: string }> }
+          | undefined;
+        const roles = user?.roles ?? [];
+        const isSuperAdmin = roles.some(
+          (r) => r.code === 'strapi-super-admin' || r.name?.toLowerCase() === 'super admin'
+        );
+        const isSeoManager =
+          !isSuperAdmin &&
+          roles.some(
+            (r) =>
+              r.code === 'seo-manager' ||
+              r.name?.toLowerCase().trim() === 'seo manager'
+          );
+
+        if (isSeoManager && context.params && typeof context.params === 'object') {
+          const params = context.params as { data?: Record<string, unknown> };
+          if (params.data && typeof params.data === 'object') {
+            const allowedKeys =
+              context.uid === 'plugin::upload.file'
+                ? new Set(['alternativeText', 'caption', 'name'])
+                : new Set(['seo']);
+            const filtered: Record<string, unknown> = {};
+            for (const key of Object.keys(params.data)) {
+              if (allowedKeys.has(key)) {
+                filtered[key] = params.data[key];
+              }
+            }
+            params.data = filtered;
+          }
+        }
+      }
+      return next();
+    });
   },
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {

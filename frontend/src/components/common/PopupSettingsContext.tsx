@@ -88,7 +88,7 @@ export function PopupSettingsProvider({
       .catch(() => {});
 
     fetch(
-      `${STRAPI_URL}/api/products?fields[0]=title&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`,
+      `${STRAPI_URL}/api/products?fields[0]=name&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`,
       { cache: 'no-store' }
     )
       .then((res) => (res.ok ? res.json() : null))

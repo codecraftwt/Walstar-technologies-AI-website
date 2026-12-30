@@ -344,6 +344,7 @@ export function mergeIndustryContentFromStrapi(
   const find = (name: string) => sections.find((s) => s.__component === name);
 
   const highlights = find('sections.industry-highlights');
+  const intro = find('sections.svc-intro');
   const capabilities = find('sections.svc-capabilities');
   const challenges = find('sections.svc-challenges');
   const portfolio = find('sections.industry-portfolio');
@@ -415,7 +416,7 @@ export function mergeIndustryContentFromStrapi(
             base.portfolio.items[idx]?.image ||
             '/images/placeholder.png',
         }))
-      : base.portfolio.items;
+      : [];
 
   const rawSteps = process?.steps;
   const workflowSteps =
@@ -480,7 +481,17 @@ export function mergeIndustryContentFromStrapi(
         spec2Title: str(highlights.showcaseSpec2Title) ?? base.showcase?.spec2Title,
         spec2Desc: str(highlights.showcaseSpec2Desc) ?? base.showcase?.spec2Desc,
       }
-    : base.showcase;
+    : intro
+      ? {
+          ...base.showcase,
+          pill: str(intro.pill) ?? base.showcase?.pill,
+          headingPrefix: str(intro.headingPrefix) ?? base.showcase?.headingPrefix,
+          headingAccent: str(intro.headingSerif) ?? base.showcase?.headingAccent,
+          headingSuffix: str(intro.headingSuffix) ?? base.showcase?.headingSuffix,
+          description: str(intro.description) ?? base.showcase?.description,
+          imageUrl: mediaUrl(intro.image) || base.showcase?.imageUrl,
+        }
+      : base.showcase;
 
   const collage = capabilities
     ? {
@@ -1375,7 +1386,15 @@ export function IndustryEditorialLayout({
               intro={content.packages.intro}
             />
 
-            <div className="mt-16 grid grid-cols-1 items-stretch gap-7 lg:grid-cols-3">
+            <div
+              className={`mt-16 grid grid-cols-1 items-stretch gap-7 ${
+                content.packages.items.length === 1
+                  ? 'mx-auto max-w-md'
+                  : content.packages.items.length === 2
+                    ? 'mx-auto max-w-4xl md:grid-cols-2'
+                    : 'lg:grid-cols-3'
+              }`}
+            >
               {content.packages.items.map((p) => (
                 <article
                   key={p.name}

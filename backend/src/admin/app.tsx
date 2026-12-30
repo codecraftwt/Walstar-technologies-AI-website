@@ -104,4 +104,70 @@ export default {
       },
     });
   },
+  bootstrap() {
+    if (typeof window === 'undefined') return;
+
+    const applySeoManagerView = async () => {
+      try {
+        const token =
+          window.sessionStorage.getItem('jwtToken') ||
+          window.localStorage.getItem('jwtToken');
+        if (!token) return;
+        const cleanToken = token.replace(/^"|"$/g, '');
+        const res = await fetch('/admin/users/me', {
+          headers: { Authorization: `Bearer ${cleanToken}` },
+        });
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          data?: { roles?: Array<{ name?: string; code?: string }> };
+        };
+        const roles = json?.data?.roles ?? [];
+        const isSuperAdmin = roles.some(
+          (r) => r.code === 'strapi-super-admin' || r.name?.toLowerCase() === 'super admin'
+        );
+        const isSeoManager =
+          !isSuperAdmin &&
+          roles.some(
+            (r) =>
+              r.code === 'seo-manager' ||
+              r.name?.toLowerCase().trim() === 'seo manager'
+          );
+        if (!isSeoManager) return;
+
+        // Hide all Content Manager form fields except the `seo` component section
+        const hideNonSeoFields = () => {
+          if (!window.location.pathname.includes('/content-manager/')) return;
+          const form = document.querySelector('main form');
+          if (!form) return;
+          const seoInput = form.querySelector('[name^="seo."]');
+          if (!seoInput) return;
+
+          // Walk up from `seoInput` to find its direct child container inside the form grid
+          let seoBlock: HTMLElement | null = seoInput as HTMLElement;
+          while (seoBlock && seoBlock.parentElement && !seoBlock.parentElement.matches('form')) {
+            if (seoBlock.parentElement.children.length > 3) {
+              break;
+            }
+            seoBlock = seoBlock.parentElement;
+          }
+          if (!seoBlock || !seoBlock.parentElement) return;
+
+          Array.from(seoBlock.parentElement.children).forEach((child) => {
+            const el = child as HTMLElement;
+            if (el !== seoBlock && !el.contains(seoBlock)) {
+              el.style.display = 'none';
+            }
+          });
+        };
+
+        const observer = new MutationObserver(() => hideNonSeoFields());
+        observer.observe(document.body, { childList: true, subtree: true });
+        hideNonSeoFields();
+      } catch {
+        // Ignore if user is not logged in yet
+      }
+    };
+
+    void applySeoManagerView();
+  },
 };

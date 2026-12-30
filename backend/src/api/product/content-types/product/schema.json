@@ -42,6 +42,13 @@
         "images"
       ]
     },
+    "megaMenuImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
     "iconImage": {
       "type": "media",
       "multiple": false,
