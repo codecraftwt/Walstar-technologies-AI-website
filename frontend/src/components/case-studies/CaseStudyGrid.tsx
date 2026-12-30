@@ -102,7 +102,7 @@ export function CaseStudyGrid({
         ? caseStudies.map((cs) => ({
             slug: cs.slug,
             title: cs.title,
-            category: cs.filterCategory || cs.category || '',
+            category: cs.filterCategory || '',
             // Reference design uses " : " as the separator between industry parts.
             industry: cs.metaOneValue?.replace(/\s*·\s*/g, ' : ') || undefined,
             imageUrl: getStrapiMediaUrl(cs.coverImage?.url) || undefined,

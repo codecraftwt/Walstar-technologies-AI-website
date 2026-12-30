@@ -21,10 +21,6 @@
       "targetField": "title",
       "required": true
     },
-    "category": {
-      "type": "string",
-      "required": true
-    },
     "filterCategory": {
       "type": "enumeration",
       "enum": [

@@ -64,6 +64,7 @@ export interface SiteSetting {
   id?: number;
   documentId?: string;
   siteName: string;
+  caseStudyFilterCategories?: Array<{ text?: string | null }> | null;
   siteLogo?: StrapiMedia | null;
   favicon?: StrapiMedia | null;
   logoAccentText: string;

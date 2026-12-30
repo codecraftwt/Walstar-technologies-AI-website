@@ -143,6 +143,11 @@
     "copyrightText": {
       "type": "string",
       "default": "Copyright © 2026 All Rights Reserved. Terms of Use and Privacy Policy"
+    },
+    "caseStudyFilterCategories": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-item"
     }
   }
 }

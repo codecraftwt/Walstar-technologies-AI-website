@@ -76,7 +76,15 @@ export function CaseStudiesScreen({
         pageType="case-studies"
       />
 
-      <CaseStudyGrid strapiImages={strapiImages} />
+      <CaseStudyGrid
+        caseStudies={data.caseStudies}
+        strapiImages={strapiImages}
+        filters={
+          data.siteSetting?.caseStudyFilterCategories
+            ?.map((c) => c?.text?.trim() || '')
+            .filter(Boolean) || undefined
+        }
+      />
 
       <CaseStudiesLetsTalkWithModal
         section={{
