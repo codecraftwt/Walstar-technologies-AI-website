@@ -1,7 +1,27 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { connection } from 'next/server';
+import type { Metadata } from 'next';
 import { Suspense } from 'react';
+import { buildStrapiMetadata } from '@/lib/seo';
+import { getResolvedPageBySlug } from '@/lib/strapi';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const pageRes = await getResolvedPageBySlug(slug);
+  const page = pageRes.data?.page;
+  return buildStrapiMetadata(page?.seo, {
+    title: page?.title
+      ? `${page.title} | Walstar Technologies`
+      : 'Products | Walstar Technologies',
+    description:
+      'Explore SaaS and enterprise software products built by Walstar Technologies.',
+  });
+}
 import { DetailShell } from '@/components/common/DetailShell';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { getLandingData, getProductBySlug, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
