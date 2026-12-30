@@ -3,7 +3,6 @@ import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { buildStrapiMetadata } from '@/lib/seo';
-import { getResolvedPageBySlug } from '@/lib/strapi';
 
 export async function generateMetadata({
   params,

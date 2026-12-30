@@ -4,7 +4,6 @@ import { connection } from 'next/server';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import { buildStrapiMetadata } from '@/lib/seo';
-import { getResolvedPageBySlug } from '@/lib/strapi';
 
 export async function generateMetadata({
   params,
