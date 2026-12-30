@@ -120,7 +120,7 @@ export function HeroBlock({
                 ? '/images/contact-hero-building.jpg'
                 : STRAPI_IMAGE_PLACEHOLDER)
             }
-            alt=""
+            alt={section.backgroundImage?.alternativeText || ''}
             className="hero-bg-photo"
           />
           <div className="hero-bg-scrim hero-bg-scrim--contact" />

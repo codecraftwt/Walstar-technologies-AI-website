@@ -106,6 +106,7 @@ export function CaseStudyGrid({
             // Reference design uses " : " as the separator between industry parts.
             industry: cs.metaOneValue?.replace(/\s*·\s*/g, ' : ') || undefined,
             imageUrl: getStrapiMediaUrl(cs.coverImage?.url) || undefined,
+            imageAlt: cs.coverImage?.alternativeText || undefined,
           }))
         : DEFAULT_CASE_STUDY_GRID_ITEMS,
     [caseStudies],
@@ -217,7 +218,7 @@ export function CaseStudyGrid({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={strapiImages?.[item.slug] || item.imageUrl || '/images/placeholder.png'}
-                      alt={item.title}
+                      alt={('imageAlt' in item && typeof item.imageAlt === 'string' ? item.imageAlt : undefined) || item.title}
                       loading="lazy"
                       className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105 motion-reduce:transform-none"
                     />

@@ -105,7 +105,7 @@ function TestimonialCard({
         {avatarUrl ? (
           <Image
             src={avatarUrl}
-            alt={item.authorName}
+            alt={item.avatar?.alternativeText || item.authorName}
             fill
             sizes="98px"
             className="object-cover"
