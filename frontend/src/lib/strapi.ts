@@ -46,12 +46,19 @@ export function getStrapiMediaUrl(url?: unknown): string | null {
   let resolvedUrl: string | null = null;
   if (typeof url === 'string') {
     resolvedUrl = url.trim();
-  } else if (
-    typeof url === 'object' &&
-    'url' in url &&
-    typeof (url as { url?: unknown }).url === 'string'
-  ) {
-    resolvedUrl = (url as { url: string }).url.trim();
+  } else if (typeof url === 'object') {
+    const media = url as {
+      url?: unknown;
+      data?: unknown;
+      attributes?: unknown;
+    };
+    if (typeof media.url === 'string') {
+      resolvedUrl = media.url.trim();
+    } else if (media.data) {
+      return getStrapiMediaUrl(media.data);
+    } else if (media.attributes) {
+      return getStrapiMediaUrl(media.attributes);
+    }
   }
   if (!resolvedUrl) return null;
   if (

@@ -152,7 +152,7 @@ function servicesToSubNavItems(services: ServiceItem[]): (SubNavItem & WithFeatu
     badge: null,
     openInNewTab: false,
     icon: svc.iconImage ?? null,
-    featuredImage: (svc as { megaMenuImage?: MediaLike }).megaMenuImage ?? svc.image ?? null,
+    featuredImage: svc.megaMenuImage ?? svc.image ?? null,
   }));
 }
 
@@ -166,7 +166,7 @@ function productsToSubNavItems(products?: ProductItem[]): (SubNavItem & WithFeat
     badge: null,
     openInNewTab: false,
     icon: prod.iconImage ?? prod.image ?? null,
-    featuredImage: (prod as { megaMenuImage?: MediaLike }).megaMenuImage ?? prod.image ?? null,
+    featuredImage: prod.megaMenuImage ?? prod.image ?? null,
   }));
 }
 
@@ -360,7 +360,7 @@ function collectionToSubItems(items?: MegaMenuCollectionItem[]): SubNavItem[] {
     openInNewTab: false,
     icon: item.icon ?? null,
     featuredImage:
-      (item as { megaMenuImage?: MediaLike }).megaMenuImage ??
+      item.megaMenuImage ??
       item.featuredImage ??
       null,
   }));
@@ -449,7 +449,7 @@ function MegaPanel({
 
   const hoveredSub = hovered !== null ? activeItems[hovered] : activeItems[0] ?? null;
   const hoveredImage = hoveredSub
-    ? getStrapiMediaUrl((hoveredSub as WithFeatured).featuredImage?.url)
+    ? getStrapiMediaUrl((hoveredSub as WithFeatured).featuredImage)
     : null;
 
   const card = {
@@ -700,7 +700,7 @@ function industriesToSubNavItems(): (SubNavItem & WithFeatured)[] {
     route: ind.href,
     openInNewTab: false,
     featuredImage:
-      (ind as { megaMenuImage?: MediaLike }).megaMenuImage ??
+      (ind as unknown as { megaMenuImage?: MediaLike }).megaMenuImage ??
       (ind.imageUrl ? { url: ind.imageUrl, alternativeText: ind.name } : null),
   }));
 }
@@ -739,7 +739,7 @@ export function Navbar({
       setFetchedServices(services);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/services?sort=order:asc&populate=*`, { cache: 'no-store' })
+    fetch(`${base}/api/services?sort=order:asc&populate[0]=image&populate[1]=iconImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -754,7 +754,7 @@ export function Navbar({
       setFetchedProducts(products);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/products?sort=order:asc&populate=*`, { cache: 'no-store' })
+    fetch(`${base}/api/products?sort=order:asc&populate[0]=image&populate[1]=iconImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -769,7 +769,7 @@ export function Navbar({
       setFetchedIndustries(industries);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/industries?sort=order:asc&populate=*`, { cache: 'no-store' })
+    fetch(`${base}/api/industries?sort=order:asc&populate[0]=icon&populate[1]=featuredImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -784,7 +784,7 @@ export function Navbar({
       setFetchedMigrations(migrations);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/migrations?sort=order:asc&populate=*`, { cache: 'no-store' })
+    fetch(`${base}/api/migrations?sort=order:asc&populate[0]=icon&populate[1]=featuredImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -1045,10 +1045,10 @@ export function Navbar({
               item.label?.trim().toLowerCase() === 'what we do';
             const displayLabel = isServicesItem ? 'What We Do' : item.label;
             const isProductsItem = item.label?.trim().toLowerCase() === 'products';
-            const subItems = isServicesItem && services?.length
-              ? servicesToSubNavItems(services)
+            const subItems = isServicesItem && (fetchedServices?.length || services?.length)
+              ? servicesToSubNavItems(fetchedServices || services || [])
               : isProductsItem
-                ? productsToSubNavItems(products)
+                ? productsToSubNavItems(fetchedProducts || products)
                 : item.subItems ?? [];
             const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
             const active =
@@ -1246,10 +1246,10 @@ export function Navbar({
               item.label?.trim().toLowerCase() === 'services' ||
               item.label?.trim().toLowerCase() === 'what we do';
                   const isProductsItem = item.label?.trim().toLowerCase() === 'products';
-                  const subItems = isServicesItem && services?.length
-                    ? servicesToSubNavItems(services)
+                  const subItems = isServicesItem && (fetchedServices?.length || services?.length)
+                    ? servicesToSubNavItems(fetchedServices || services || [])
                     : isProductsItem
-                      ? productsToSubNavItems(products)
+                      ? productsToSubNavItems(fetchedProducts || products)
                       : item.subItems ?? [];
                   if (subItems.length <= MEGA_THRESHOLD) return null;
                   const itemKey = `${item.label}-${item.id ?? idx}`;
@@ -1260,7 +1260,7 @@ export function Navbar({
                   // Optional Strapi fields for the featured card (all have fallbacks)
                   const f = item as typeof item & NavItemFeatured;
                   const featured: MegaFeatured = {
-                    image: getStrapiMediaUrl(f.featuredImage?.url) || null,
+                    image: getStrapiMediaUrl(f.featuredImage) || null,
                     imageAlt: f.featuredImage?.alternativeText || item.label,
                     title: f.featuredTitle?.trim() || item.label,
                     description:
@@ -1392,10 +1392,10 @@ export function Navbar({
               item.label?.trim().toLowerCase() === 'services' ||
               item.label?.trim().toLowerCase() === 'what we do';
                         const isProductsItem = item.label?.trim().toLowerCase() === 'products';
-                        const subItems = isServicesItem && services?.length
-                          ? servicesToSubNavItems(services)
+                        const subItems = isServicesItem && (fetchedServices?.length || services?.length)
+                          ? servicesToSubNavItems(fetchedServices || services || [])
                           : isProductsItem
-                            ? productsToSubNavItems(products)
+                            ? productsToSubNavItems(fetchedProducts || products)
                             : item.subItems ?? [];
                         const hasDropdown = Boolean(item.hasDropdown || subItems.length > 0);
                         const active =

@@ -114,6 +114,7 @@ export interface ServiceItem {
   themeVariant: 'a' | 'b' | 'c' | 'd';
   bgColor?: 'lavender' | 'sky' | 'peach' | 'mint' | 'cream' | 'grey' | null;
   image?: StrapiMedia | null;
+  megaMenuImage?: StrapiMedia | null;
   order: number;
 }
 
@@ -127,6 +128,7 @@ export interface ProductItem {
   isFeatured: boolean;
   accentGradient?: string | null;
   image?: StrapiMedia | null;
+  megaMenuImage?: StrapiMedia | null;
   iconImage?: StrapiMedia | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
@@ -1268,6 +1270,7 @@ export interface MegaMenuCollectionItem {
   order?: number;
   icon?: StrapiMedia | null;
   featuredImage?: StrapiMedia | null;
+  megaMenuImage?: StrapiMedia | null;
 }
 
 export interface LandingPayload {
