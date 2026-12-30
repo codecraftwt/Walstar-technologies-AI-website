@@ -33,6 +33,15 @@
         "Mobile App Development"
       ]
     },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "featuredLayout": {
+      "type": "enumeration",
+      "enum": ["wide", "compact"],
+      "default": "wide"
+    },
     "metaOneLabel": {
       "type": "string",
       "default": "CLIENT"

@@ -140,6 +140,8 @@ export interface CaseStudyItem {
   slug: string;
   category: string;
   filterCategory?: string | null;
+  featured?: boolean | null;
+  featuredLayout?: 'wide' | 'compact' | null;
   metaOneLabel?: string | null;
   metaOneValue?: string | null;
   metaTwoLabel?: string | null;
@@ -357,6 +359,7 @@ export interface AgencyCardItem {
   title: string;
   description?: string | null;
   featured?: boolean | null;
+  featuredLayout?: 'wide' | 'compact' | null;
   iconName?: string | null;
   icon?: StrapiMedia | null;
   iconUrl?: string | null;

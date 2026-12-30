@@ -36,6 +36,13 @@ export function CaseStudiesBlock({
   const sortedCaseStudies = [...rawCaseStudies].sort(
     (a, b) => (a.order ?? 0) - (b.order ?? 0)
   );
+  const explicitFeatured = sortedCaseStudies
+    .filter((cs) => cs.featured === true)
+    .sort((a, b) => {
+      const aRank = a.featuredLayout === 'compact' ? 1 : 0;
+      const bRank = b.featuredLayout === 'compact' ? 1 : 0;
+      return aRank - bRank;
+    });
   const featuredPair = sortedCaseStudies.filter(
     (cs) =>
       cs.slug?.includes('jockey') ||
@@ -43,7 +50,16 @@ export function CaseStudiesBlock({
       cs.slug?.includes('rapid-recovery') ||
       cs.category?.toLowerCase() === 'healthcare'
   );
-  const caseStudies = (featuredPair.length >= 2 ? featuredPair : sortedCaseStudies).slice(0, 2);
+  const caseStudies = (
+    explicitFeatured.length > 0
+      ? [
+          ...explicitFeatured,
+          ...sortedCaseStudies.filter((cs) => !explicitFeatured.includes(cs)),
+        ]
+      : featuredPair.length >= 2
+      ? featuredPair
+      : sortedCaseStudies
+  ).slice(0, 2);
 
   return (
     <div className="relative z-10 my-5">
