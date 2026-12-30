@@ -22,16 +22,7 @@
       "required": true
     },
     "filterCategory": {
-      "type": "enumeration",
-      "enum": [
-        "Shopify",
-        "WordPress",
-        "Webflow",
-        "Framer",
-        "UX/UI",
-        "SEO & Marketing",
-        "Mobile App Development"
-      ]
+      "type": "string"
     },
     "featured": {
       "type": "boolean",

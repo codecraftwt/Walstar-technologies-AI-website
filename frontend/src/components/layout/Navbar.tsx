@@ -359,7 +359,10 @@ function collectionToSubItems(items?: MegaMenuCollectionItem[]): SubNavItem[] {
     route: item.route || `/${item.slug}`,
     openInNewTab: false,
     icon: item.icon ?? null,
-    featuredImage: item.featuredImage ?? null,
+    featuredImage:
+      (item as { megaMenuImage?: MediaLike }).megaMenuImage ??
+      item.featuredImage ??
+      null,
   }));
 }
 
