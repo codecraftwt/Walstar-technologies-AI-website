@@ -729,16 +729,47 @@ export function Navbar({
 }) {
   const [pathname, setPathname] = useState(initialPath);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [fetchedServices, setFetchedServices] = useState<ServiceItem[] | undefined>(services);
+  const [fetchedProducts, setFetchedProducts] = useState<ProductItem[] | undefined>(products);
   const [fetchedIndustries, setFetchedIndustries] = useState<MegaMenuCollectionItem[] | undefined>(industries);
   const [fetchedMigrations, setFetchedMigrations] = useState<MegaMenuCollectionItem[] | undefined>(migrations);
 
   useEffect(() => {
-    if (industries && industries.length > 0) {
-      setFetchedIndustries(industries);
-      return;
+    if (services && services.length > 0) {
+      setFetchedServices(services);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/industries?sort=order:asc&populate=*`)
+    fetch(`${base}/api/services?sort=order:asc&populate=*`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (Array.isArray(json?.data) && json.data.length > 0) {
+          setFetchedServices(json.data);
+        }
+      })
+      .catch(() => {});
+  }, [services]);
+
+  useEffect(() => {
+    if (products && products.length > 0) {
+      setFetchedProducts(products);
+    }
+    const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
+    fetch(`${base}/api/products?sort=order:asc&populate=*`, { cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        if (Array.isArray(json?.data) && json.data.length > 0) {
+          setFetchedProducts(json.data);
+        }
+      })
+      .catch(() => {});
+  }, [products]);
+
+  useEffect(() => {
+    if (industries && industries.length > 0) {
+      setFetchedIndustries(industries);
+    }
+    const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
+    fetch(`${base}/api/industries?sort=order:asc&populate=*`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -751,10 +782,9 @@ export function Navbar({
   useEffect(() => {
     if (migrations && migrations.length > 0) {
       setFetchedMigrations(migrations);
-      return;
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/migrations?sort=order:asc&populate=*`)
+    fetch(`${base}/api/migrations?sort=order:asc&populate=*`, { cache: 'no-store' })
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -1249,7 +1279,7 @@ export function Navbar({
                       triggerId={triggerId}
                       label={item.label}
                       subItems={subItems}
-                      products={products}
+                      products={fetchedProducts}
                       industries={fetchedIndustries}
                       migrations={fetchedMigrations}
                       pathname={pathname}
