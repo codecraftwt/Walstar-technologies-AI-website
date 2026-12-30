@@ -809,7 +809,7 @@ export function IndustryEditorialLayout({
               </ul>
             </div>
 
-            <div className="relative">
+            <div className="relative lg:sticky lg:top-24">
               <div
                 aria-hidden="true"
                 className="absolute -inset-6 rounded-[36px] bg-gradient-to-tr from-[var(--color-brand-blue)]/14 via-white/40 to-[var(--color-orange)]/10 blur-2xl"
@@ -924,7 +924,7 @@ export function IndustryEditorialLayout({
           <div
             className={cx(
               WRAP,
-              'grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20'
+              'grid grid-cols-1 items-start gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-20'
             )}
           >
             <div>
@@ -979,7 +979,7 @@ export function IndustryEditorialLayout({
               </div>
             </div>
 
-            <div className="relative">
+            <div className="relative lg:sticky lg:top-24">
               <div className="grid grid-cols-12 items-start gap-4">
                 <figure className="col-span-7 m-0 overflow-hidden rounded-[24px] border border-[var(--color-navy)]/10 bg-white p-2 shadow-[0_32px_60px_-34px_rgba(0,26,51,0.3)]">
                   <div className="overflow-hidden rounded-[18px]">
@@ -1032,14 +1032,26 @@ export function IndustryEditorialLayout({
         </section>
 
         {/* ============================ CHALLENGES & SOLUTIONS ============================ */}
-        <section className="relative overflow-hidden bg-[var(--color-navy)] py-12 md:py-16 text-white">
+        <section className="relative overflow-x-clip bg-[var(--color-navy)] py-12 md:py-16 text-white">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 h-[420px] w-[960px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(46,143,234,0.22),transparent)] blur-3xl"
           />
 
-          <div className={cx(WRAP, 'relative')}>
-            <div className="flex flex-wrap items-end justify-between gap-8">
+          <div
+            className={cx(
+              WRAP,
+              'relative',
+              content.challenges.items.length > 3 &&
+                'grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.85fr_1.15fr]'
+            )}
+          >
+            <div
+              className={cx(
+                'flex flex-wrap items-end justify-between gap-8',
+                content.challenges.items.length > 3 && 'lg:sticky lg:top-24'
+              )}
+            >
               <SectionHeading
                 dark
                 pill={content.challenges.pill}
@@ -1051,12 +1063,21 @@ export function IndustryEditorialLayout({
                 }
                 intro={content.challenges.intro}
               />
-              <span className="hidden font-[family-name:var(--font-heading)] text-xs font-medium uppercase tracking-[0.18em] text-white/45 lg:inline">
-                Diagnostic → Resolution
-              </span>
+              {content.challenges.items.length <= 3 && (
+                <span className="hidden font-[family-name:var(--font-heading)] text-xs font-medium uppercase tracking-[0.18em] text-white/45 lg:inline">
+                  Diagnostic → Resolution
+                </span>
+              )}
             </div>
 
-            <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            <div
+              className={cx(
+                'grid grid-cols-1 gap-6',
+                content.challenges.items.length > 3
+                  ? 'sm:grid-cols-2'
+                  : 'mt-14 lg:grid-cols-3'
+              )}
+            >
               {content.challenges.items.map((item) => (
                 <article
                   key={item.num}
@@ -1107,9 +1128,18 @@ export function IndustryEditorialLayout({
           id="work"
           ref={portfolioSectionRef}
           aria-label="Portfolio"
-          className="relative bg-[#f3f4f6] py-16 sm:py-20 md:h-[260vh] md:py-0"
+          className={cx(
+            'relative bg-[#f3f4f6] py-16 sm:py-20',
+            content.portfolio.items.length > 2 && 'md:h-[260vh] md:py-0'
+          )}
         >
-          <div className="pt-4 sm:pt-6 md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-start md:overflow-hidden md:pt-4 lg:pt-6">
+          <div
+            className={cx(
+              'pt-4 sm:pt-6',
+              content.portfolio.items.length > 2 &&
+                'md:sticky md:top-0 md:flex md:h-screen md:flex-col md:justify-start md:overflow-hidden md:pt-4 lg:pt-6'
+            )}
+          >
             <div className={cx(WRAP, 'mb-4 flex flex-wrap items-end justify-between gap-6 md:mb-5')}>
               <SectionHeading
                 pill={content.portfolio.pill}
@@ -1133,9 +1163,17 @@ export function IndustryEditorialLayout({
             </div>
 
             <div
-              ref={trackRef}
-              className="flex snap-x snap-mandatory gap-7 overflow-x-auto px-[5%] pb-4 md:overflow-visible md:pb-0 md:pl-[max(10%,calc((100vw-96rem)/2))] md:will-change-transform"
-              style={{ transform: `translateX(${portfolioTranslate}px)` }}
+              ref={content.portfolio.items.length > 2 ? trackRef : undefined}
+              className={
+                content.portfolio.items.length > 2
+                  ? 'flex snap-x snap-mandatory gap-7 overflow-x-auto px-[5%] pb-4 md:overflow-visible md:pb-0 md:pl-[max(10%,calc((100vw-96rem)/2))] md:will-change-transform'
+                  : cx(WRAP, 'mt-6 grid grid-cols-1 gap-8 md:grid-cols-2')
+              }
+              style={
+                content.portfolio.items.length > 2
+                  ? { transform: `translateX(${portfolioTranslate}px)` }
+                  : undefined
+              }
             >
               {content.portfolio.items.map((item) => {
                 const cardInner = (
@@ -1204,19 +1242,21 @@ export function IndustryEditorialLayout({
               })}
             </div>
 
-            <div className={cx(WRAP, 'mt-10 hidden md:block')}>
-              <div className="flex items-center gap-4">
-                <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">
-                  Scroll to explore
-                </span>
-                <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[var(--color-navy)]/10">
-                  <div
-                    className="h-full rounded-full bg-gradient-to-r from-[var(--color-brand-blue)] to-[var(--color-navy)] transition-[width] duration-75"
-                    style={{ width: `${Math.max(8, portfolioProgress)}%` }}
-                  />
+            {content.portfolio.items.length > 2 && (
+              <div className={cx(WRAP, 'mt-10 hidden md:block')}>
+                <div className="flex items-center gap-4">
+                  <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)]">
+                    Scroll to explore
+                  </span>
+                  <div className="h-[2px] flex-1 overflow-hidden rounded-full bg-[var(--color-navy)]/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[var(--color-brand-blue)] to-[var(--color-navy)] transition-[width] duration-75"
+                      style={{ width: `${Math.max(8, portfolioProgress)}%` }}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
@@ -1235,12 +1275,21 @@ export function IndustryEditorialLayout({
               intro={content.workflow.intro}
             />
 
-            <ol className="mt-16 grid grid-cols-1 overflow-hidden rounded-[28px] border border-[var(--color-navy)]/10 bg-white shadow-[0_28px_64px_-42px_rgba(0,26,51,0.22)] md:grid-cols-4 md:divide-x md:divide-[var(--color-navy)]/10 max-md:divide-y max-md:divide-[var(--color-navy)]/10">
+            <ol
+              className={cx(
+                'mt-16 grid grid-cols-1 overflow-hidden rounded-[28px] border border-[var(--color-navy)]/10 bg-white shadow-[0_28px_64px_-42px_rgba(0,26,51,0.22)] md:divide-x md:divide-[var(--color-navy)]/10 max-md:divide-y max-md:divide-[var(--color-navy)]/10',
+                content.workflow.steps.length === 5
+                  ? 'md:grid-cols-5'
+                  : content.workflow.steps.length > 5
+                  ? 'md:grid-cols-3'
+                  : 'md:grid-cols-4'
+              )}
+            >
               {content.workflow.steps.map((w, i) => {
                 const isActive = activeStep === i;
                 return (
                   <li
-                    key={w.step}
+                    key={`${w.step}-${i}`}
                     onMouseEnter={() => setActiveStep(i)}
                     onFocus={() => setActiveStep(i)}
                     className={cx(
@@ -1330,21 +1379,11 @@ export function IndustryEditorialLayout({
               {content.packages.items.map((p) => (
                 <article
                   key={p.name}
-                  className={cx(
-                    'relative flex flex-col justify-between rounded-[28px] p-9 transition duration-300',
-                    p.popular
-                      ? 'border border-[var(--color-navy)] bg-[var(--color-navy)] text-white shadow-[0_38px_80px_-34px_rgba(0,26,51,0.55)] lg:-translate-y-2'
-                      : 'border border-[var(--color-navy)]/12 bg-[var(--color-page-bg)] text-[var(--color-ink)] hover:border-[var(--color-navy)]/30 hover:bg-white'
-                  )}
+                  className="group relative flex flex-col justify-between rounded-[28px] border border-[var(--color-navy)]/12 bg-[var(--color-page-bg)] p-9 text-[var(--color-ink)] transition duration-300 hover:border-[var(--color-navy)] hover:bg-[var(--color-navy)] hover:text-white hover:shadow-[0_38px_80px_-34px_rgba(0,26,51,0.55)] lg:hover:-translate-y-2"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={cx(
-                          'text-[0.68rem] font-semibold uppercase tracking-[0.16em]',
-                          p.popular ? 'text-[#7cc0ff]' : 'text-[var(--color-muted)]'
-                        )}
-                      >
+                      <span className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-muted)] transition-colors duration-300 group-hover:text-[#7cc0ff]">
                         {p.tier}
                       </span>
                       {p.popular && (
@@ -1354,49 +1393,25 @@ export function IndustryEditorialLayout({
                       )}
                     </div>
 
-                    <h3
-                      className={cx(
-                        'mt-4 font-[family-name:var(--font-heading)] text-[1.45rem] font-semibold tracking-[-0.02em]',
-                        p.popular ? 'text-white' : 'text-[var(--color-navy)]'
-                      )}
+                    <h3 className="mt-4 font-[family-name:var(--font-heading)] text-[1.45rem] font-semibold tracking-[-0.02em] text-[var(--color-navy)] transition-colors duration-300 group-hover:text-white"
                     >
                       {p.name}
                     </h3>
 
                     <div className="mt-5 flex items-baseline gap-2.5">
-                      <span
-                        className={cx(
-                          'font-[family-name:var(--font-heading)] text-[clamp(2.4rem,4vw,3.1rem)] font-semibold leading-none tracking-[-0.04em] tabular-nums',
-                          p.popular ? 'text-white' : 'text-[var(--color-navy)]'
-                        )}
-                      >
+                      <span className="font-[family-name:var(--font-heading)] text-[clamp(2.4rem,4vw,3.1rem)] font-semibold leading-none tracking-[-0.04em] text-[var(--color-navy)] tabular-nums transition-colors duration-300 group-hover:text-white">
                         {p.price}
                       </span>
-                      <span
-                        className={cx(
-                          'text-xs font-medium uppercase tracking-[0.12em]',
-                          p.popular ? 'text-white/55' : 'text-[var(--color-muted)]'
-                        )}
-                      >
+                      <span className="text-xs font-medium uppercase tracking-[0.12em] text-[var(--color-muted)] transition-colors duration-300 group-hover:text-white/55">
                         {p.unit}
                       </span>
                     </div>
 
-                    <p
-                      className={cx(
-                        'mt-3 text-[0.9rem]',
-                        p.popular ? 'text-[var(--color-text-on-dark)]' : 'text-[var(--color-body-text)]'
-                      )}
-                    >
+                    <p className="mt-3 text-[0.9rem] text-[var(--color-body-text)] transition-colors duration-300 group-hover:text-[var(--color-text-on-dark)]">
                       {p.sub}
                     </p>
 
-                    <div
-                      className={cx(
-                        'my-7 h-px w-full',
-                        p.popular ? 'bg-white/15' : 'bg-[var(--color-navy)]/10'
-                      )}
-                    />
+                    <div className="my-7 h-px w-full bg-[var(--color-navy)]/10 transition-colors duration-300 group-hover:bg-white/15" />
 
                     <ul className="space-y-3">
                       {p.features.map((f) => (

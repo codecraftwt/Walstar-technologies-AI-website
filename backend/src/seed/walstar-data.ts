@@ -341,6 +341,29 @@ export const INITIAL_PAGES: Array<Record<string, any>> = [
         ]
       },
       {
+        "__component": "sections.industry-packages",
+        "pill": "Engagement",
+        "headingPrefix": "Flexible ",
+        "headingSerif": "Custom Plans",
+        "packages": [
+          {
+            "name": "Custom",
+            "price": "Custom Quote",
+            "badge": "Tailored to Your Stage",
+            "description": "Phased MVP, SaaS, AI automation, or dedicated team engagement built around your budget and roadmap.",
+            "ctaLabel": "Get Free Consultation",
+            "ctaHref": "/contact",
+            "isHighlighted": true,
+            "features": [
+              { "text": "Discovery workshops & phased roadmap" },
+              { "text": "MVP-first or full product build" },
+              { "text": "Dedicated developers, designers & QA" },
+              { "text": "SEO, AI automation & post-launch support" }
+            ]
+          }
+        ]
+      },
+      {
         "__component": "sections.faq-section",
         "pill": "FAQ",
         "headingPrefix": "Frequently Asked ",
