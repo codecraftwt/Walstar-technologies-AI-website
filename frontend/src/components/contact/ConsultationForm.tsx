@@ -211,8 +211,8 @@ export function ConsultationForm({
 
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) {
-      setStatus('error');
-      setFeedback('Please fix the highlighted fields below.');
+      setStatus('idle');
+      setFeedback('');
       return;
     }
 
@@ -297,9 +297,6 @@ export function ConsultationForm({
         <form noValidate onSubmit={handleSubmit} className="contact-form-grid contact-form-grid--figma">
           <div className="contact-form-row">
             <div className="flex flex-col">
-              <span className="contact-select-label">
-                Full Name *
-              </span>
               <label className="contact-field contact-field--pill">
                 <input
                   type="text"
@@ -312,7 +309,7 @@ export function ConsultationForm({
                     const error = validateField('name', name, variant);
                     setSingleFieldError('name', error);
                   }}
-                  placeholder="FULL NAME"
+                  placeholder="FULL NAME *"
                   aria-label="Full Name"
                   aria-invalid={Boolean(fieldErrors.name)}
                   required
@@ -325,9 +322,6 @@ export function ConsultationForm({
               ) : null}
             </div>
             <div className="flex flex-col">
-              <span className="contact-select-label">
-                Email *
-              </span>
               <label className="contact-field contact-field--pill">
                 <input
                   type="email"
@@ -340,7 +334,7 @@ export function ConsultationForm({
                     const error = validateField('email', email, variant);
                     setSingleFieldError('email', error);
                   }}
-                  placeholder="EMAIL"
+                  placeholder="EMAIL *"
                   aria-label="Email"
                   aria-invalid={Boolean(fieldErrors.email)}
                   required
@@ -355,9 +349,6 @@ export function ConsultationForm({
           </div>
           <div className="contact-form-row">
             <div className="flex flex-col">
-              <span className="contact-select-label">
-                Company *
-              </span>
               <label className="contact-field contact-field--pill">
                 <input
                   type="text"
@@ -370,7 +361,7 @@ export function ConsultationForm({
                     const error = validateField('company', company, variant);
                     setSingleFieldError('company', error);
                   }}
-                  placeholder="COMPANY"
+                  placeholder="COMPANY *"
                   aria-label="Company"
                   aria-invalid={Boolean(fieldErrors.company)}
                   required
@@ -383,9 +374,6 @@ export function ConsultationForm({
               ) : null}
             </div>
             <div className="flex flex-col">
-              <span className="contact-select-label">
-                Phone Number *
-              </span>
               <label className="contact-field contact-field--pill">
                 <input
                   type="text"
@@ -400,7 +388,7 @@ export function ConsultationForm({
                   }}
                   inputMode="numeric"
                   maxLength={20}
-                  placeholder="PHONE"
+                  placeholder="PHONE *"
                   aria-label="Phone"
                   aria-invalid={Boolean(fieldErrors.phone)}
                   required
@@ -418,7 +406,7 @@ export function ConsultationForm({
               label="Project Budget*"
               value={budget}
               options={budgetOptions}
-              placeholder="Select Your Range"
+              placeholder="Select Budget Range *"
               required
               onChange={(val) => {
                 setBudget(val);
@@ -635,13 +623,14 @@ export function ConsultationForm({
           {title}
           <small className="fnews-subtitle footer-newsletter-subtitle">{subtitle}</small>
         </div>
-        <div className="nf footer-newsletter-input-group !w-full !py-1 !pl-4 !pr-1.5">
+        <div className="nf footer-newsletter-input-group !w-full sm:!min-w-[380px] !py-1 !pl-4 !pr-1.5">
           <input
             type="email"
             value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            onChange={(event) => setEmail(event.target.value.replace(/\s+/g, ''))}
             placeholder="Enter your email address"
             aria-label="Email address"
+            className="!w-full !min-w-0 !flex-1 !pr-2 !text-[12px]"
             required
           />
           <WalstarButton

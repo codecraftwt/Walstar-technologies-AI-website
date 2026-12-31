@@ -1,6 +1,10 @@
+'use client';
+
 import { Fragment } from 'react';
 import Image from 'next/image';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ConsultationForm } from '@/components/contact/ConsultationForm';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import {
@@ -174,6 +178,7 @@ export function WalstarFooter({
   aboutLogo?: AboutLogoProp;
   onCtaClick?: () => void;
 }) {
+  const pathname = usePathname();
   const fallbackSetting = siteSetting ?? DEFAULT_SITE_SETTING;
   const resolved = {
     logoImage: footer?.logoImage ?? null,
@@ -387,6 +392,11 @@ export function WalstarFooter({
                             rel={
                               link.openInNewTab ? 'noopener noreferrer' : undefined
                             }
+                            onClick={() => {
+                              if (!link.openInNewTab && pathname === href.split('#')[0] && !href.includes('#')) {
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                              }
+                            }}
                           >
                             {link.label}
                           </Link>
@@ -417,19 +427,19 @@ export function WalstarFooter({
               </span>
               <div className="flex flex-col gap-1 text-[13px]">
                 <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-semibold text-white">HR:</span>
-                  <a href="tel:+917775032331" className="hover:text-white">
-                    +91 7775032331
-                  </a>
-                </div>
-                <div className="flex items-center gap-1.5 whitespace-nowrap">
                   <span className="font-semibold text-white">Sales:</span>
                   <a href="tel:+919665784568" className="hover:text-white">
-                    +91 9665784568
+                    +91 96657 84568
                   </a>
                   <span className="text-white/40">|</span>
                   <a href="tel:+16176101904" className="hover:text-white">
                     +1 617 610 1904
+                  </a>
+                </div>
+                <div className="flex items-center gap-1.5 whitespace-nowrap">
+                  <span className="font-semibold text-white">HR:</span>
+                  <a href="tel:+917775032331" className="hover:text-white">
+                    +91 77750 32331
                   </a>
                 </div>
               </div>
@@ -443,11 +453,11 @@ export function WalstarFooter({
                 </svg>
               </span>
               <div className="flex flex-col gap-1 text-[13px]">
-                <a href="mailto:career@walstartechnologies.com" className="whitespace-nowrap hover:text-white">
-                  career@walstartechnologies.com
-                </a>
                 <a href="mailto:sales@walstartechnologies.com" className="whitespace-nowrap hover:text-white">
                   sales@walstartechnologies.com
+                </a>
+                <a href="mailto:career@walstartechnologies.com" className="whitespace-nowrap hover:text-white">
+                  career@walstartechnologies.com
                 </a>
               </div>
             </div>

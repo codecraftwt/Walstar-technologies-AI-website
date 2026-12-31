@@ -122,6 +122,15 @@ export function PartnershipPopupModal({
         setErrorMsg(json.error || 'Failed to submit. Please try again.');
         return;
       }
+      setName('');
+      setCompany('');
+      setPhone('');
+      setEmail('');
+      setWebsiteUrl('');
+      setCountry('');
+      setMessage('');
+      setFieldErrors({});
+      setErrorMsg(null);
       setSubmitted(true);
     } catch {
       setErrorMsg('Network error. Please try again.');

@@ -34,6 +34,9 @@ export default {
     const lead = event.result;
     if (!lead || typeof lead.email !== 'string') return;
 
+    const src = String(lead.source || '');
+    if (src === 'footer-consultation' || src === 'footer-newsletter') return;
+
     const host = process.env.SMTP_HOST?.trim();
     const user = process.env.SMTP_USER?.trim();
     const pass = process.env.SMTP_PASS?.trim();
@@ -73,7 +76,6 @@ export default {
       ...(cleanMessage ? [['Project Details', cleanMessage] as [string, string]] : []),
     ];
 
-    const src = String(lead.source || '');
     const inquiryTitle = src.startsWith('migration-')
       ? 'Migration Enquiry'
       : src.startsWith('service-')

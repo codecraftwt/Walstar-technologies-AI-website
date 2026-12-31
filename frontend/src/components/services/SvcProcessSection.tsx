@@ -1,9 +1,14 @@
+'use client';
+
 import {
   cleanPill,
   renderHeadingParts,
   renderMultilineText,
   renderTextWithBreaks,
 } from '@/components/common/SectionPrimitives';
+
+import { useState } from 'react';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { resolveProcessVariant } from '@/components/services/serviceVariants';
 import type { SvcProcessSection, SvcProcessStepItem } from '@/types/strapi';
@@ -27,6 +32,7 @@ function ProcessGridCard({ step }: { step: SvcProcessStepItem }) {
  * - 5-step horizontal timeline stepper (Digital Marketing & AI Solutions)
  */
 export function SvcProcessBlock({ section }: { section: SvcProcessSection }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const steps = section.steps ?? [];
   const variant = resolveProcessVariant(section);
 
@@ -70,11 +76,17 @@ export function SvcProcessBlock({ section }: { section: SvcProcessSection }) {
                 </p>
                 <WalstarButton
                   variant="orange"
-                  href={section.ctaCard?.ctaHref || '#contact'}
+                  onClick={() => setQuoteOpen(true)}
                   className="button button--primary"
                 >
                   {section.ctaCard?.ctaLabel || 'Have an App Idea? ↗'}
                 </WalstarButton>
+                <ServiceQuotePopupModal
+                  isOpen={quoteOpen}
+                  onClose={() => setQuoteOpen(false)}
+                  defaultService="Mobile App Development"
+                  source="service-mobile-app-development"
+                />
               </li>
             ) : null}
           </ol>

@@ -171,7 +171,7 @@ export function MigrationEnquiryForm({
       <form
         id="migration-enquiry"
         noValidate
-        className="flex w-full max-w-[460px] flex-none flex-col gap-5 self-start rounded-[16px] bg-white p-4 text-[#04152d] md:p-10 xl:w-[40%] xl:max-w-none"
+        className="scroll-mt-28 flex w-full max-w-[460px] flex-none flex-col gap-5 self-start rounded-[16px] bg-white p-4 text-[#04152d] md:p-10 xl:w-[40%] xl:max-w-none"
         onSubmit={handleSubmit}
       >
         <h2 className="text-md leading-[26px] font-medium text-black md:text-2xl">{title}</h2>

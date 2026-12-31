@@ -68,9 +68,11 @@ function EmailIcon() {
 export function ContactSectionView({
   section,
   siteSetting,
+  serviceOptionsOverride,
 }: {
   section: ContactSectionBlock;
   siteSetting: SiteSetting;
+  serviceOptionsOverride?: string[];
 }) {
   const rawPill = section.tag || 'Contact Walstar';
   const pillText = cleanPill(rawPill);
@@ -90,7 +92,15 @@ export function ContactSectionView({
       )
     )
   );
-  const emails = uniqueEmails.length > 0 ? uniqueEmails : ['career@walstartechnologies.com', 'sales@walstartechnologies.com'];
+  const emails = (
+    uniqueEmails.length > 0
+      ? [...uniqueEmails].sort((a, b) => {
+          const aSales = a.toLowerCase().includes('sales') ? 0 : 1;
+          const bSales = b.toLowerCase().includes('sales') ? 0 : 1;
+          return aSales - bSales;
+        })
+      : ['sales@walstartechnologies.com', 'career@walstartechnologies.com']
+  );
   const callIconUrl = getStrapiMediaUrl(section.callIcon?.url);
   const emailIconUrl = getStrapiMediaUrl(section.emailIcon?.url);
 
@@ -110,7 +120,9 @@ export function ContactSectionView({
   ).map((label) => label.replace(/(\$[\d,]+)\s+(\$[\d,]+)/g, '$1 - $2'));
 
   const serviceOptions =
-    section.serviceOptions?.map((item) => item.label).filter(Boolean) ??
+    (serviceOptionsOverride && serviceOptionsOverride.length > 0
+      ? serviceOptionsOverride
+      : section.serviceOptions?.map((item) => item.label).filter(Boolean)) ??
     DEFAULT_INTEREST_OPTIONS;
 
   return (
@@ -155,21 +167,12 @@ export function ContactSectionView({
                       {hasStandardWalstarPhones ? (
                         <div className="flex flex-col gap-2 font-[Poppins,sans-serif] text-[15px] font-normal leading-snug text-[#666666]">
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className="font-semibold text-[#001930]">HR:</span>
-                            <a
-                              href="tel:+917775032331"
-                              className="transition-colors hover:text-[#2F8BFF]"
-                            >
-                              +91 7775032331
-                            </a>
-                          </div>
-                          <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-semibold text-[#001930]">Sales:</span>
                             <a
                               href="tel:+919665784568"
                               className="transition-colors hover:text-[#2F8BFF]"
                             >
-                              +91 9665784568
+                              +91 96657 84568
                             </a>
                             <span className="text-[#cbd5e1]">|</span>
                             <a
@@ -177,6 +180,15 @@ export function ContactSectionView({
                               className="transition-colors hover:text-[#2F8BFF]"
                             >
                               +1 617 610 1904
+                            </a>
+                          </div>
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-semibold text-[#001930]">HR:</span>
+                            <a
+                              href="tel:+917775032331"
+                              className="transition-colors hover:text-[#2F8BFF]"
+                            >
+                              +91 77750 32331
                             </a>
                           </div>
                         </div>

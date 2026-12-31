@@ -89,7 +89,7 @@ export function ContactInterestBlock({
 
   return (
     <section className="w-full py-6 md:py-16" id="contact-interest">
-      <div className="section-container-80 grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
+      <div className="section-container-80 grid grid-cols-1 items-center gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-12">
         <div
           className="relative mx-auto aspect-square w-full max-w-[450px] overflow-hidden rounded-2xl bg-[#f1f3f6] lg:mx-0"
           role={imageUrl ? undefined : 'img'}
@@ -125,19 +125,17 @@ export function ContactInterestBlock({
           ) : null}
 
           {optionRows.length > 0 ? (
-            <div className="mt-2 flex w-full flex-col gap-2.5" role="group" aria-label="Areas of interest">
-              {optionRows.map((row, rowIdx) => (
-                <div key={rowIdx} className="flex flex-wrap gap-2.5">
-                  {row.map((label) => {
+            <div className="mt-2 flex w-full flex-wrap gap-2.5" role="group" aria-label="Areas of interest">
+              {optionRows.flat().map((label) => {
                     const isActive = selected.includes(label);
                     return (
                       <button
                         key={label}
                         type="button"
-                        className={`rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 md:text-sm ${
+                        className={`rounded-full border px-3 py-1.5 text-sm font-medium transition-all duration-200 ${
                           isActive
                             ? 'border-[#364e9c] bg-[#41A3FF]/80 text-white shadow-sm'
-                            : 'border-[#41A3FF] bg-[#f8f9fb] text-[#666666] hover:border-[#41A3FF]/50 '
+                            : 'border-[#41A3FF] bg-[#f8f9fb] text-[#666666] hover:border-[#41A3FF]/4p0 '
                         }`}
                         aria-pressed={isActive}
                         onClick={() => toggleOption(label)}
@@ -146,8 +144,6 @@ export function ContactInterestBlock({
                       </button>
                     );
                   })}
-                </div>
-              ))}
             </div>
           ) : null}
         </div>

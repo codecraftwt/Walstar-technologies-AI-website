@@ -31,14 +31,22 @@ function renderContactSection(
           pageType={data.page.pageType}
         />
       );
-    case 'sections.contact-section':
+    case 'sections.contact-section': {
+      const interestSec = (data.page.sections ?? []).find(
+        (s) => s.__component === 'sections.contact-interest'
+      ) as { options?: Array<{ label?: string | null }> } | undefined;
+      const interestOptions = interestSec?.options
+        ?.map((o) => o.label?.trim() || '')
+        .filter(Boolean);
       return (
         <ContactSectionView
           key={`contact-section-${idx}`}
           section={section}
           siteSetting={data.siteSetting}
+          serviceOptionsOverride={interestOptions}
         />
       );
+    }
     case 'sections.contact-interest':
       return <ContactInterestBlock key={`contact-interest-${idx}`} section={section} />;
     case 'sections.global-offices':
