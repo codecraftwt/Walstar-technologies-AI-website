@@ -102,14 +102,27 @@ export function ServiceIntroSection({
               {renderMultilineText(description)}
             </p>
           ) : null}
-          {section.ctaLabel ? (
-            <WalstarButton
-              type="button"
-              variant="orange"
-              onClick={() => setQuoteOpen(true)}
-            >
-              {section.ctaLabel}
-            </WalstarButton>
+          {section.ctaLabel || section.secondaryCtaLabel ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {section.ctaLabel ? (
+                <WalstarButton
+                  type="button"
+                  variant="orange"
+                  onClick={() => setQuoteOpen(true)}
+                >
+                  {section.ctaLabel}
+                </WalstarButton>
+              ) : null}
+              {section.secondaryCtaLabel ? (
+                <WalstarButton
+                  variant="blue"
+                  href={section.secondaryCtaHref || '#contact'}
+                  className="!border !border-[#F97316] !bg-transparent !text-[#F97316] hover:!bg-transparent"
+                >
+                  {section.secondaryCtaLabel}
+                </WalstarButton>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </div>

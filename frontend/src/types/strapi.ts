@@ -807,6 +807,8 @@ export interface SvcIntroSection {
   description?: string | null;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  secondaryCtaLabel?: string | null;
+  secondaryCtaHref?: string | null;
   metaItems?: SvcBenefitItem[] | null;
   clientOverviewPill?: string | null;
   clientOverviewHeadingPrefix?: string | null;

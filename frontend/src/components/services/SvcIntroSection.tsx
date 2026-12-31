@@ -83,14 +83,28 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
                 ? renderTextWithBreaks(section.description)
                 : config.defaultDescription}
             </p>
-            <WalstarButton
-              type="button"
-              variant="orange"
-              onClick={() => setQuoteOpen(true)}
-              className="button button--primary"
-            >
-              {section.ctaLabel || config.defaultCtaLabel}
-            </WalstarButton>
+            {isProductPage ? (
+              <ProductActionButtons
+                productName={matchedProduct?.title || 'Product'}
+                exploreMoreLabel={
+                  (section as { secondaryCtaLabel?: string | null }).secondaryCtaLabel ||
+                  (matchedProduct as { exploreMoreLabel?: string | null } | undefined)?.exploreMoreLabel
+                }
+                exploreMoreUrl={
+                  (section as { secondaryCtaHref?: string | null }).secondaryCtaHref ||
+                  (matchedProduct as { exploreMoreUrl?: string | null } | undefined)?.exploreMoreUrl
+                }
+              />
+            ) : (
+              <WalstarButton
+                type="button"
+                variant="orange"
+                onClick={() => setQuoteOpen(true)}
+                className="button button--primary"
+              >
+                {section.ctaLabel || config.defaultCtaLabel}
+              </WalstarButton>
+            )}
           </div>
         </div>
         {isProductPage ? (
@@ -148,8 +162,14 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
           {isProductPage ? (
             <ProductActionButtons
               productName={matchedProduct?.title || 'Product'}
-              exploreMoreLabel={(matchedProduct as { exploreMoreLabel?: string | null } | undefined)?.exploreMoreLabel}
-              exploreMoreUrl={(matchedProduct as { exploreMoreUrl?: string | null } | undefined)?.exploreMoreUrl}
+              exploreMoreLabel={
+                (section as { secondaryCtaLabel?: string | null }).secondaryCtaLabel ||
+                (matchedProduct as { exploreMoreLabel?: string | null } | undefined)?.exploreMoreLabel
+              }
+              exploreMoreUrl={
+                (section as { secondaryCtaHref?: string | null }).secondaryCtaHref ||
+                (matchedProduct as { exploreMoreUrl?: string | null } | undefined)?.exploreMoreUrl
+              }
             />
           ) : section.ctaLabel || isCustom ? (
             <WalstarButton

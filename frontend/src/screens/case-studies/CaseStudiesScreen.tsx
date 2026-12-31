@@ -1,6 +1,6 @@
 import { CaseStudyGrid } from '@/components/case-studies/CaseStudyGrid';
 import { HeroBlock } from '@/components/common/HeroBlock';
-import { CaseStudiesLetsTalkWithModal } from '@/components/case-studies/CaseStudiesLetsTalkWithModal';
+import { LetsTalkSection } from '@/components/common/LetsTalkSection';
 import { WalstarTopbar } from '@/components/common/WalstarBranding';
 import { CaseStudiesFooterWithModal } from '@/components/case-studies/CaseStudiesFooterWithModal';
 import { getStrapiMediaUrl } from '@/lib/strapi';
@@ -86,7 +86,7 @@ export function CaseStudiesScreen({
         }
       />
 
-      <CaseStudiesLetsTalkWithModal
+      <LetsTalkSection
         section={{
           ...ctaSection,
           btn1Label: 'Get free consultation',
