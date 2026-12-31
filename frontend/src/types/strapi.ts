@@ -1175,6 +1175,7 @@ export interface NavbarData {
   name: string;
   slug: string;
   isDefault?: boolean;
+  megaMenuIconTheme?: 'dark' | 'light' | null;
   logoImage?: StrapiMedia | null;
   logoHref?: string | null;
   items: NavItem[];
@@ -1210,6 +1211,7 @@ export interface FooterData {
   name: string;
   slug: string;
   isDefault?: boolean;
+  megaMenuIconTheme?: 'dark' | 'light' | null;
   logoImage?: StrapiMedia | null;
   logoAccentText?: string | null;
   aboutText?: string | null;

@@ -180,7 +180,7 @@ function SubItemIcon({
   darkBg?: boolean;
 }) {
   const iconUrl = getStrapiMediaUrl(sub.icon?.url);
-  const colorClass = 'text-[#0A76E8]';
+  const colorClass = darkBg ? 'text-white' : 'text-[#0A76E8]';
   const borderClass = active
     ? 'border-[#F4691F]'
     : darkBg
@@ -203,7 +203,7 @@ function SubItemIcon({
           alt={sub.label}
           width={28}
           height={28}
-          className="h-full w-full object-contain"
+          className={cx('h-full w-full object-contain', darkBg && 'brightness-0 invert')}
         />
       </span>
     );

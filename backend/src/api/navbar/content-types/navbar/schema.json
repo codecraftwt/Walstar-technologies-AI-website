@@ -26,6 +26,11 @@
       "type": "boolean",
       "default": true
     },
+    "megaMenuIconTheme": {
+      "type": "enumeration",
+      "enum": ["dark", "light"],
+      "default": "dark"
+    },
     "logoImage": {
       "type": "media",
       "multiple": false,
