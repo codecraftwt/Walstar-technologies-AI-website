@@ -61,7 +61,7 @@ export function CareerApplicationSection({
     const trimmedPhone = phone.trim();
 
     if (!/^[A-Za-z\s.'-]{2,80}$/.test(trimmedName)) {
-      errors.name = 'Please enter a valid full name (letters only, min 2 characters).';
+      errors.name = 'Please enter a valid name (letters only, min 2 characters).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
       errors.email = 'Please enter a valid email address.';
@@ -194,7 +194,7 @@ export function CareerApplicationSection({
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-5">
+                  <form noValidate onSubmit={handleSubmit} className="space-y-5">
                     {errorMsg ? (
                       <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-xs text-red-700">
                         {errorMsg}

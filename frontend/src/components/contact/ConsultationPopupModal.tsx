@@ -111,6 +111,8 @@ export function ConsultationPopupModal({
     }
 
     setVisible(false);
+    setStatus('idle');
+    setFieldErrors({});
     const timer = setTimeout(() => setRendered(false), 300);
     return () => clearTimeout(timer);
   }, [isOpen]);
@@ -291,7 +293,7 @@ export function ConsultationPopupModal({
           {/* Name */}
           <div>
             <label htmlFor="popup-name" className={labelClass}>
-              Name
+              Name <span className="text-red-500">*</span>
             </label>
             <input
               id="popup-name"
@@ -313,7 +315,7 @@ export function ConsultationPopupModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="popup-email" className={labelClass}>
-                Email
+                Email <span className="text-red-500">*</span>
               </label>
               <input
                 id="popup-email"
@@ -333,7 +335,7 @@ export function ConsultationPopupModal({
 
             <div>
               <label htmlFor="popup-phone" className={labelClass}>
-                Phone Number
+                Phone Number <span className="text-red-500">*</span>
               </label>
               <input
                 id="popup-phone"
@@ -362,7 +364,7 @@ export function ConsultationPopupModal({
                 id="popup-website-url"
                 type="url"
                 value={websiteUrl}
-                onChange={(e) => setWebsiteUrl(e.target.value)}
+                onChange={(e) => setWebsiteUrl(e.target.value.replace(/\s+/g, ''))}
                 placeholder="Enter your Website URL"
                 className={`${inputBase} ${defaultBorder}`}
               />
@@ -370,7 +372,7 @@ export function ConsultationPopupModal({
 
             <div>
               <label htmlFor="popup-website-type" className={labelClass}>
-                {selectLabel}
+                {selectLabel} <span className="text-red-500">*</span>
               </label>
               <select
                 id="popup-website-type"

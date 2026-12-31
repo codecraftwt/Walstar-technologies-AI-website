@@ -49,6 +49,7 @@ export function PartnershipPopupModal({
   const [message, setMessage] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
 
   if (!open && !submitted) return null;
@@ -71,31 +72,42 @@ export function PartnershipPopupModal({
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     setErrorMsg(null);
+    const errors: Record<string, string> = {};
 
     if (!/^[A-Za-z\s.'-]{2,80}$/.test(name.trim())) {
-      setErrorMsg('Please enter a valid name (letters only, min 2 characters).');
-      return;
+      errors.name = 'Please enter a valid name (letters only, min 2 characters).';
     }
-    if (!company.trim()) {
-      setErrorMsg('Please enter your company name.');
-      return;
+    if (!/[A-Za-z]/.test(company.trim()) || company.trim().length < 2) {
+      errors.company = 'Please enter a valid company name (at least 2 characters, must include letters).';
     }
     if (!/^\+?\d[\d\s-]{8,15}$/.test(phone.trim())) {
-      setErrorMsg('Please enter a valid phone number (10-15 digits).');
-      return;
+      errors.phone = 'Please enter a valid phone number (10-15 digits).';
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setErrorMsg('Please enter a valid email address.');
+      errors.email = 'Please enter a valid email address.';
+    }
+    const trimmedUrl = websiteUrl.trim();
+    let isUrlValid = false;
+    if (trimmedUrl && !/\s/.test(trimmedUrl)) {
+      try {
+        const parsed = new URL(/^https?:\/\//i.test(trimmedUrl) ? trimmedUrl : `https://${trimmedUrl}`);
+        isUrlValid = parsed.hostname.includes('.');
+      } catch {
+        isUrlValid = false;
+      }
+    }
+    if (!isUrlValid) {
+      errors.websiteUrl = 'Please enter a valid website URL (e.g., https://example.com).';
+    }
+    if (!/^[A-Za-z\s.'-]{2,60}$/.test(country.trim())) {
+      errors.country = 'Please enter a valid country name (letters only, min 2 characters).';
+    }
+
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
       return;
     }
-    if (!websiteUrl.trim()) {
-      setErrorMsg('Please enter your website URL.');
-      return;
-    }
-    if (!country.trim()) {
-      setErrorMsg('Please enter your country.');
-      return;
-    }
+    setFieldErrors({});
 
     setSubmitting(true);
     try {
@@ -189,7 +201,7 @@ export function PartnershipPopupModal({
             </button>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-3.5 pt-2">
+          <form noValidate onSubmit={handleSubmit} className="space-y-3.5 pt-2">
             {errorMsg ? (
               <div className="rounded border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
                 {errorMsg}
@@ -206,9 +218,15 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your name"
                   value={name}
-                  onChange={(e) => setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''))}
+                  onChange={(e) => {
+                    setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
+                    if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
+                  }}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
+                {fieldErrors.name ? (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.name}</p>
+                ) : null}
               </div>
 
               <div>
@@ -220,9 +238,15 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your company name"
                   value={company}
-                  onChange={(e) => setCompany(e.target.value.replace(/^\s+/, ''))}
+                  onChange={(e) => {
+                    setCompany(e.target.value.replace(/[^A-Za-z0-9\s.&,'-]/g, '').replace(/^\s+/, ''));
+                    if (fieldErrors.company) setFieldErrors((p) => ({ ...p, company: '' }));
+                  }}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
+                {fieldErrors.company ? (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.company}</p>
+                ) : null}
               </div>
 
               <div>
@@ -234,9 +258,15 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your phone number"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value.replace(/[^\d+\s-]/g, '').replace(/^\s+/, '').slice(0, 20))}
+                  onChange={(e) => {
+                    setPhone(e.target.value.replace(/[^\d+\s-]/g, '').replace(/^\s+/, '').slice(0, 20));
+                    if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                  }}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
+                {fieldErrors.phone ? (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.phone}</p>
+                ) : null}
               </div>
 
               <div>
@@ -248,9 +278,15 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value.replace(/\s+/g, ''))}
+                  onChange={(e) => {
+                    setEmail(e.target.value.replace(/\s+/g, ''));
+                    if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+                  }}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
+                {fieldErrors.email ? (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.email}</p>
+                ) : null}
               </div>
 
               <div>
@@ -262,9 +298,15 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your website URL"
                   value={websiteUrl}
-                  onChange={(e) => setWebsiteUrl(e.target.value)}
+                  onChange={(e) => {
+                    setWebsiteUrl(e.target.value.replace(/\s+/g, ''));
+                    if (fieldErrors.websiteUrl) setFieldErrors((p) => ({ ...p, websiteUrl: '' }));
+                  }}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
+                {fieldErrors.websiteUrl ? (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.websiteUrl}</p>
+                ) : null}
               </div>
 
               <div>
@@ -276,9 +318,15 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your country"
                   value={country}
-                  onChange={(e) => setCountry(e.target.value)}
+                  onChange={(e) => {
+                    setCountry(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
+                    if (fieldErrors.country) setFieldErrors((p) => ({ ...p, country: '' }));
+                  }}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
+                {fieldErrors.country ? (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.country}</p>
+                ) : null}
               </div>
 
               <div>

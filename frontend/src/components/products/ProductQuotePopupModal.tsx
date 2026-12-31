@@ -112,6 +112,8 @@ export function ProductQuotePopupModal({
     }
 
     setVisible(false);
+    setStatus('idle');
+    setFieldErrors({});
     const timer = setTimeout(() => setRendered(false), 300);
     return () => clearTimeout(timer);
   }, [isOpen]);
@@ -281,7 +283,7 @@ export function ProductQuotePopupModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="prod-first-name" className={labelClass}>
-                First Name
+                First Name <span className="text-red-500">*</span>
               </label>
               <input
                 id="prod-first-name"
@@ -301,7 +303,7 @@ export function ProductQuotePopupModal({
 
             <div>
               <label htmlFor="prod-last-name" className={labelClass}>
-                Last Name
+                Last Name <span className="text-red-500">*</span>
               </label>
               <input
                 id="prod-last-name"
@@ -323,7 +325,7 @@ export function ProductQuotePopupModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="prod-email" className={labelClass}>
-                Business Email
+                Business Email <span className="text-red-500">*</span>
               </label>
               <input
                 id="prod-email"
@@ -343,7 +345,7 @@ export function ProductQuotePopupModal({
 
             <div>
               <label htmlFor="prod-phone" className={labelClass}>
-                Phone Number
+                Phone Number <span className="text-red-500">*</span>
               </label>
               <input
                 id="prod-phone"
@@ -364,7 +366,7 @@ export function ProductQuotePopupModal({
 
           <div>
             <label id="prod-select-label" className={labelClass}>
-              Select Product
+              Select Product <span className="text-red-500">*</span>
             </label>
             <div ref={productMenuRef} className="relative">
               <button
@@ -460,7 +462,7 @@ export function ProductQuotePopupModal({
               id="prod-company"
               type="text"
               value={company}
-              onChange={(e) => setCompany(e.target.value.replace(/^\s+/, ''))}
+              onChange={(e) => setCompany(e.target.value.replace(/[^A-Za-z0-9\s.&,'-]/g, '').replace(/^\s+/, ''))}
               placeholder="Enter your company name"
               className={`${inputBase} ${defaultBorder}`}
             />

@@ -183,7 +183,7 @@ export function MigrationEnquiryForm({
         <h2 className="text-md leading-[26px] font-medium text-black md:text-2xl">{title}</h2>
         <div>
           <label htmlFor="dm-name" className="mb-1 block text-[14px] leading-[20px] font-medium">
-            Name
+            Name <span className="text-red-500">*</span>
           </label>
           <input
             id="dm-name"
@@ -207,7 +207,7 @@ export function MigrationEnquiryForm({
         </div>
         <div>
           <label htmlFor="dm-email" className="mb-1 block text-[14px] leading-[20px] font-medium">
-            Email
+            Email <span className="text-red-500">*</span>
           </label>
           <input
             id="dm-email"
@@ -231,7 +231,7 @@ export function MigrationEnquiryForm({
         </div>
         <div>
           <label htmlFor="dm-phone" className="mb-1 block text-[14px] leading-[20px] font-medium">
-            Phone number
+            Phone number <span className="text-red-500">*</span>
           </label>
           <input
             id="dm-phone"
@@ -256,7 +256,7 @@ export function MigrationEnquiryForm({
         </div>
         <div>
           <label htmlFor="dm-url" className="mb-1 block text-[14px] leading-[20px] font-medium">
-            Website URL
+            Website URL <span className="text-red-500">*</span>
           </label>
           <input
             id="dm-url"

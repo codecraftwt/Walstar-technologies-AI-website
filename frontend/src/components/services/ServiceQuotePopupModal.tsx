@@ -114,6 +114,8 @@ export function ServiceQuotePopupModal({
     }
 
     setVisible(false);
+    setStatus('idle');
+    setFieldErrors({});
     const timer = setTimeout(() => setRendered(false), 300);
     return () => clearTimeout(timer);
   }, [isOpen]);
@@ -296,7 +298,7 @@ export function ServiceQuotePopupModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="quote-first-name" className={labelClass}>
-                First Name
+                First Name <span className="text-red-500">*</span>
               </label>
               <input
                 id="quote-first-name"
@@ -316,7 +318,7 @@ export function ServiceQuotePopupModal({
 
             <div>
               <label htmlFor="quote-last-name" className={labelClass}>
-                Last Name
+                Last Name <span className="text-red-500">*</span>
               </label>
               <input
                 id="quote-last-name"
@@ -338,7 +340,7 @@ export function ServiceQuotePopupModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label htmlFor="quote-email" className={labelClass}>
-                Business Email
+                Business Email <span className="text-red-500">*</span>
               </label>
               <input
                 id="quote-email"
@@ -358,7 +360,7 @@ export function ServiceQuotePopupModal({
 
             <div>
               <label htmlFor="quote-phone" className={labelClass}>
-                Phone Number
+                Phone Number <span className="text-red-500">*</span>
               </label>
               <input
                 id="quote-phone"
@@ -379,7 +381,7 @@ export function ServiceQuotePopupModal({
 
           <div>
             <label id="quote-service-label" className={labelClass}>
-              Select Service
+              Select Service <span className="text-red-500">*</span>
             </label>
             <div ref={serviceMenuRef} className="relative">
               <button

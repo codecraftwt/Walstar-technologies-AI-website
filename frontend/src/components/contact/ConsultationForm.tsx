@@ -312,7 +312,7 @@ export function ConsultationForm({
                     const error = validateField('name', name, variant);
                     setSingleFieldError('name', error);
                   }}
-                  placeholder="FULL NAME *"
+                  placeholder="FULL NAME"
                   aria-label="Full Name"
                   aria-invalid={Boolean(fieldErrors.name)}
                   required
@@ -340,7 +340,7 @@ export function ConsultationForm({
                     const error = validateField('email', email, variant);
                     setSingleFieldError('email', error);
                   }}
-                  placeholder="EMAIL *"
+                  placeholder="EMAIL"
                   aria-label="Email"
                   aria-invalid={Boolean(fieldErrors.email)}
                   required
@@ -363,14 +363,14 @@ export function ConsultationForm({
                   type="text"
                   value={company}
                   onChange={(event) => {
-                    setCompany(event.target.value.replace(/^\s+/, ''));
+                    setCompany(event.target.value.replace(/[^A-Za-z0-9\s.&,'-]/g, '').replace(/^\s+/, ''));
                     if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: '' }));
                   }}
                   onBlur={() => {
                     const error = validateField('company', company, variant);
                     setSingleFieldError('company', error);
                   }}
-                  placeholder="COMPANY *"
+                  placeholder="COMPANY"
                   aria-label="Company"
                   aria-invalid={Boolean(fieldErrors.company)}
                   required
@@ -400,7 +400,7 @@ export function ConsultationForm({
                   }}
                   inputMode="numeric"
                   maxLength={20}
-                  placeholder="PHONE *"
+                  placeholder="PHONE"
                   aria-label="Phone"
                   aria-invalid={Boolean(fieldErrors.phone)}
                   required
@@ -544,7 +544,7 @@ export function ConsultationForm({
                   type="text"
                   value={company}
                   onChange={(event) => {
-                    setCompany(event.target.value.replace(/^\s+/, ''));
+                    setCompany(event.target.value.replace(/[^A-Za-z0-9\s.&,'-]/g, '').replace(/^\s+/, ''));
                     if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: '' }));
                   }}
                   onBlur={() => {
