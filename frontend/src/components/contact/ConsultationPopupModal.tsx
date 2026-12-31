@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { isValidUrl, sanitizeUrl } from '@/lib/form-validation';
 import { usePopupCollections, usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 interface ConsultationPopupModalProps {
@@ -101,6 +102,7 @@ export function ConsultationPopupModal({
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [showThankYou, setShowThankYou] = useState(false);
   const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
@@ -141,6 +143,9 @@ export function ConsultationPopupModal({
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 7 || digits.length > 15) {
       errors.phone = 'Please enter a valid phone number (7–15 digits).';
+    }
+    if (websiteUrl.trim() && !isValidUrl(websiteUrl)) {
+      errors.websiteUrl = 'Please enter a valid website URL (e.g., https://example.com).';
     }
     return errors;
   }
@@ -212,7 +217,16 @@ export function ConsultationPopupModal({
     );
   }
 
-  if (!rendered || typeof document === 'undefined') return null;
+  if (!rendered || typeof document === 'undefined') {
+    return (
+      <ThankYouPopupModal
+        open={showThankYou}
+        onClose={() => setShowThankYou(false)}
+        title="Thank You!"
+        message="Your consultation request has been received. Our team will reach out to you shortly."
+      />
+    );
+  }
 
   const isLight = theme === 'light';
   const inputBase = isLight
@@ -225,7 +239,7 @@ export function ConsultationPopupModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[1200] flex items-center justify-center p-4 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[1200] flex items-start justify-center overflow-y-auto overscroll-contain p-3 sm:items-center sm:p-4 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
       role="dialog"
@@ -364,7 +378,7 @@ export function ConsultationPopupModal({
                 id="popup-website-url"
                 type="url"
                 value={websiteUrl}
-                onChange={(e) => setWebsiteUrl(e.target.value.replace(/\s+/g, ''))}
+                onChange={(e) => setWebsiteUrl(sanitizeUrl(e.target.value))}
                 placeholder="Enter your Website URL"
                 className={`${inputBase} ${defaultBorder}`}
               />

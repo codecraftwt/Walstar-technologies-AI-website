@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { usePathname } from 'next/navigation';
 import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { isValidUrl } from '@/lib/form-validation';
 
 export interface MigrationEnquiryData {
   name: string;
@@ -46,14 +47,7 @@ function validateField(field: FieldName, value: string): string | undefined {
     }
     case 'website': {
       if (!trimmed) return 'Please enter your website URL.';
-      if (/\s/.test(trimmed)) return 'Please enter a valid website URL.';
-      try {
-        const normalized = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
-        const parsed = new URL(normalized);
-        if (!parsed.hostname.includes('.')) {
-          return 'Please enter a valid website URL (e.g., https://example.com).';
-        }
-      } catch {
+      if (!isValidUrl(trimmed)) {
         return 'Please enter a valid website URL (e.g., https://example.com).';
       }
       return undefined;

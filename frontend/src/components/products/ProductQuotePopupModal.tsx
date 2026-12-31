@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
+import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { usePopupCollections, usePopupSettings } from '@/components/common/PopupSettingsContext';
 
@@ -102,6 +103,7 @@ export function ProductQuotePopupModal({
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [showThankYou, setShowThankYou] = useState(false);
   const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
@@ -157,6 +159,9 @@ export function ProductQuotePopupModal({
     if (digits.length < 7 || digits.length > 15) {
       errors.phone = 'Please enter a valid phone number (7–15 digits).';
     }
+    if (company.trim() && (!/[A-Za-z]/.test(company.trim()) || company.trim().length < 2)) {
+      errors.company = 'Please enter a valid company name (at least 2 characters, must include letters).';
+    }
     return errors;
   }
 
@@ -200,21 +205,32 @@ export function ProductQuotePopupModal({
         return;
       }
 
-      setStatus('success');
-      setFeedback('Thanks! Your product demo request has been submitted.');
+      setStatus('idle');
+      setFeedback('');
       setFirstName('');
       setLastName('');
       setEmail('');
       setPhone('');
       setCompany('');
       setMessage('');
+      onClose();
+      setShowThankYou(true);
     } catch {
       setStatus('error');
       setFeedback('Network error submitting request. Please try again.');
     }
   }
 
-  if (!rendered || typeof document === 'undefined') return null;
+  if (!rendered || typeof document === 'undefined') {
+    return (
+      <ThankYouPopupModal
+        open={showThankYou}
+        onClose={() => setShowThankYou(false)}
+        title="Thank You!"
+        message="Your product quote request has been submitted. Our team will reach back to you shortly."
+      />
+    );
+  }
 
   const isLight = theme === 'light';
   const inputBase = isLight
@@ -227,7 +243,7 @@ export function ProductQuotePopupModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto overscroll-contain p-3 sm:items-center sm:p-4 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
       role="dialog"
@@ -462,10 +478,16 @@ export function ProductQuotePopupModal({
               id="prod-company"
               type="text"
               value={company}
-              onChange={(e) => setCompany(e.target.value.replace(/[^A-Za-z0-9\s.&,'-]/g, '').replace(/^\s+/, ''))}
+              onChange={(e) => {
+                setCompany(e.target.value.replace(/[^A-Za-z0-9\s.&,'-]/g, '').replace(/^\s+/, ''));
+                if (fieldErrors.company) setFieldErrors((p) => ({ ...p, company: '' }));
+              }}
               placeholder="Enter your company name"
-              className={`${inputBase} ${defaultBorder}`}
+              className={`${inputBase} ${fieldErrors.company ? 'border-red-400/80' : defaultBorder}`}
             />
+            {fieldErrors.company ? (
+              <p className="mt-1 text-xs text-red-400">{fieldErrors.company}</p>
+            ) : null}
           </div>
 
           <div>

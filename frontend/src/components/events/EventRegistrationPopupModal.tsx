@@ -180,10 +180,9 @@ export function EventRegistrationPopupModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm transition-opacity duration-300 ${
+      className={`fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto overscroll-contain bg-black/60 p-3 backdrop-blur-sm transition-opacity duration-300 sm:items-center sm:p-4 ${
         visible ? 'opacity-100' : 'opacity-0'
       }`}
-      onClick={onClose}
     >
       <div
         className={`relative w-full max-w-[640px] rounded-[20px] border p-6 shadow-2xl transition-transform duration-300 sm:p-8 ${

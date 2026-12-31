@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { usePathname } from 'next/navigation';
+import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { usePopupCollections, usePopupSettings } from '@/components/common/PopupSettingsContext';
 
@@ -104,6 +105,7 @@ export function ServiceQuotePopupModal({
 
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const [showThankYou, setShowThankYou] = useState(false);
   const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
@@ -208,21 +210,32 @@ export function ServiceQuotePopupModal({
         return;
       }
 
-      setStatus('success');
-      setFeedback('Thanks! Your quote request has been submitted.');
+      setStatus('idle');
+      setFeedback('');
       setFirstName('');
       setLastName('');
       setEmail('');
       setPhone('');
       setAddress('');
       setMessage('');
+      onClose();
+      setShowThankYou(true);
     } catch {
       setStatus('error');
       setFeedback('Network error submitting request. Please try again.');
     }
   }
 
-  if (!rendered || typeof document === 'undefined') return null;
+  if (!rendered || typeof document === 'undefined') {
+    return (
+      <ThankYouPopupModal
+        open={showThankYou}
+        onClose={() => setShowThankYou(false)}
+        title="Thank You!"
+        message="Your quote request has been submitted. Our team will reach back to you shortly."
+      />
+    );
+  }
 
   const isLight = theme === 'light';
   const inputBase = isLight
@@ -235,7 +248,7 @@ export function ServiceQuotePopupModal({
 
   return createPortal(
     <div
-      className={`fixed inset-0 z-[9999] flex items-center justify-center p-4 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto overscroll-contain p-3 sm:items-center sm:p-4 transition-opacity duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         visible ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
       role="dialog"

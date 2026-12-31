@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
+import { isValidUrl } from '@/lib/form-validation';
 import { usePopupSettings } from '@/components/common/PopupSettingsContext';
 
 const PARTNERSHIP_TYPES = [
@@ -86,17 +87,7 @@ export function PartnershipPopupModal({
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       errors.email = 'Please enter a valid email address.';
     }
-    const trimmedUrl = websiteUrl.trim();
-    let isUrlValid = false;
-    if (trimmedUrl && !/\s/.test(trimmedUrl)) {
-      try {
-        const parsed = new URL(/^https?:\/\//i.test(trimmedUrl) ? trimmedUrl : `https://${trimmedUrl}`);
-        isUrlValid = parsed.hostname.includes('.');
-      } catch {
-        isUrlValid = false;
-      }
-    }
-    if (!isUrlValid) {
+    if (!isValidUrl(websiteUrl)) {
       errors.websiteUrl = 'Please enter a valid website URL (e.g., https://example.com).';
     }
     if (!/^[A-Za-z\s.'-]{2,60}$/.test(country.trim())) {
@@ -141,8 +132,7 @@ export function PartnershipPopupModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
-      onClick={onClose}
+      className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto overscroll-contain bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-4"
     >
       <div
         className={`relative w-full max-w-[660px] rounded-[24px] border p-6 shadow-2xl sm:p-8 ${
