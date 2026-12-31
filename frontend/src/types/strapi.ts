@@ -133,6 +133,8 @@ export interface ProductItem {
   iconImage?: StrapiMedia | null;
   ctaLabel?: string | null;
   ctaUrl?: string | null;
+  exploreMoreLabel?: string | null;
+  exploreMoreUrl?: string | null;
   order: number;
   template?: string | null;
 }

@@ -9,6 +9,8 @@ import {
   renderMultilineText,
   renderTextWithBreaks,
 } from '@/components/common/SectionPrimitives';
+import { usePopupCollections } from '@/components/common/PopupSettingsContext';
+import { ProductActionButtons } from '@/components/products/ProductActionButtons';
 import { WalstarButton } from '@/components/common/WalstarButton';
 import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import { ProductQuotePopupModal } from '@/components/products/ProductQuotePopupModal';
@@ -27,6 +29,10 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
   const [quoteOpen, setQuoteOpen] = useState(false);
   const pathname = usePathname();
   const isProductPage = /^\/products?(\/|$)/i.test(pathname || '');
+  const { products } = usePopupCollections();
+  const matchedProduct = isProductPage
+    ? products.find((p) => pathname?.endsWith(`/${p.slug}`))
+    : undefined;
   const variant = resolveIntroVariant(section);
   const config = INTRO_VARIANT_CONFIGS[variant];
 
@@ -139,7 +145,13 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
           ) : isCustom ? (
             <p>{config.defaultDescription}</p>
           ) : null}
-          {section.ctaLabel || isCustom ? (
+          {isProductPage ? (
+            <ProductActionButtons
+              productName={matchedProduct?.title || 'Product'}
+              exploreMoreLabel={(matchedProduct as { exploreMoreLabel?: string | null } | undefined)?.exploreMoreLabel}
+              exploreMoreUrl={(matchedProduct as { exploreMoreUrl?: string | null } | undefined)?.exploreMoreUrl}
+            />
+          ) : section.ctaLabel || isCustom ? (
             <WalstarButton
               type="button"
               variant="orange"

@@ -22,7 +22,7 @@ export async function generateMetadata({
   });
 }
 import { DetailShell } from '@/components/common/DetailShell';
-import { WalstarButton } from '@/components/common/WalstarButton';
+import { ProductActionButtons } from '@/components/products/ProductActionButtons';
 import { getLandingData, getProductBySlug, getResolvedPageBySlug, getStrapiMediaUrl } from '@/lib/strapi';
 import { ChatWalstargroupScreen } from '@/screens/products/ChatWalstargroupScreen';
 import { MultispecialtyHospitalScreen } from '@/screens/products/MultispecialtyHospitalScreen';
@@ -77,11 +77,11 @@ async function ProductContent({
           <p className="text-sm font-medium text-[#5d6280]">{product.tagline}</p>
         ) : null}
         <p className="leading-relaxed text-[#5d6280]">{product.description}</p>
-        <div className="pt-4">
-          <WalstarButton variant="orange" href="/#footer-consultation">
-            Request a Demo
-          </WalstarButton>
-        </div>
+        <ProductActionButtons
+          productName={product.name}
+          exploreMoreLabel={product.exploreMoreLabel}
+          exploreMoreUrl={product.exploreMoreUrl}
+        />
       </div>
     </article>
   );

@@ -427,7 +427,7 @@ export function WalstarFooter({
               </span>
               <div className="flex flex-col gap-1 text-[13px]">
                 <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-semibold text-white">Sales:</span>
+                  <span className="inline-block w-11 text-right font-semibold text-white">Sales :</span>
                   <a href="tel:+919665784568" className="hover:text-white">
                     +91 96657 84568
                   </a>
@@ -437,7 +437,7 @@ export function WalstarFooter({
                   </a>
                 </div>
                 <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="font-semibold text-white">HR:</span>
+                  <span className="inline-block w-11 text-right font-semibold text-white">HR :</span>
                   <a href="tel:+917775032331" className="hover:text-white">
                     +91 77750 32331
                   </a>
@@ -465,7 +465,9 @@ export function WalstarFooter({
         </div>
 
         <div className="copy">
-          <span className="copy-text">{resolved.copyrightText}</span>
+          <span className="copy-text">
+            {(resolved.copyrightText || '').replace(/\b20\d{2}\b/, String(new Date().getFullYear()))}
+          </span>
           <div className="copy-right">
             <span className="flex items-center gap-2" aria-label="Social links">
               {resolved.socialLinks.map((social) => {

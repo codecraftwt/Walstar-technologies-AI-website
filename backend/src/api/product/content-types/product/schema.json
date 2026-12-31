@@ -64,6 +64,12 @@
     "ctaUrl": {
       "type": "string"
     },
+    "exploreMoreLabel": {
+      "type": "string"
+    },
+    "exploreMoreUrl": {
+      "type": "string"
+    },
     "order": {
       "type": "integer",
       "default": 0

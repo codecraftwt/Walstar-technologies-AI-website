@@ -238,7 +238,7 @@ export function CaseStudyEditorialLayout({
           {/* Right Main Content */}
           <div className="space-y-10 md:col-span-8 lg:col-span-9">
             {/* Overview */}
-            <div id="overview">
+            <div id="overview" className="scroll-mt-28">
               <span className="section-pill">CLIENT OVERVIEW</span>
               <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {overviewHeading}
@@ -282,7 +282,7 @@ export function CaseStudyEditorialLayout({
 
             {/* Challenges */}
             {businessChallenges.length > 0 || technicalChallenges.length > 0 ? (
-              <div id="challenges" className="border-t border-[#cbd5e1] pt-10">
+              <div id="challenges" className="scroll-mt-28 border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">CHALLENGES</span>
               <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {challengesHeading}
@@ -321,7 +321,7 @@ export function CaseStudyEditorialLayout({
 
             {/* Solution */}
             {solutionSteps.length > 0 ? (
-              <div id="solution" className="border-t border-[#cbd5e1] pt-10">
+              <div id="solution" className="scroll-mt-28 border-t border-[#cbd5e1] pt-10">
               <span className="section-pill">SOLUTION &amp; TECHNOLOGIES</span>
               <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                 {solutionHeading}
@@ -352,7 +352,7 @@ export function CaseStudyEditorialLayout({
 
             {/* Results (when provided) */}
             {results.length > 0 ? (
-              <div id="results" className="border-t border-[#cbd5e1] pt-10">
+              <div id="results" className="scroll-mt-28 border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">RESULTS</span>
                 <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                   Measurable Impact &amp; Performance
@@ -385,7 +385,7 @@ export function CaseStudyEditorialLayout({
 
             {/* Project Outcomes (when provided) */}
             {businessOutcomes.length > 0 || technicalOutcomes.length > 0 ? (
-              <div id="outcomes" className="border-t border-[#cbd5e1] pt-10">
+              <div id="outcomes" className="scroll-mt-28 border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">PROJECT OUTCOMES</span>
                 <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
                   {outcomesHeading}
@@ -424,7 +424,7 @@ export function CaseStudyEditorialLayout({
 
             {/* Key Website Highlights (when provided) */}
             {highlightsSection && highlightsSection.items.length > 0 ? (
-              <div id="highlights" className="border-t border-[#cbd5e1] pt-10">
+              <div id="highlights" className="scroll-mt-28 border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">
                   {highlightsSection.pill || 'KEY WEBSITE HIGHLIGHTS'}
                 </span>
@@ -452,7 +452,7 @@ export function CaseStudyEditorialLayout({
 
             {/* Key Capabilities */}
             {capabilitiesList.length > 0 || capabilitiesSummary.trim().length > 0 ? (
-              <div id="capabilities" className="border-t border-[#cbd5e1] pt-10">
+              <div id="capabilities" className="scroll-mt-28 border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">KEY CAPABILITIES</span>
                 {capabilitiesHeading ? (
                   <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
@@ -487,7 +487,7 @@ export function CaseStudyEditorialLayout({
             ) : null}
             {/* About the Platform (inside scrollable column) */}
             {platformSection ? (
-              <div id="platform" className="border-t border-[#cbd5e1] pt-10">
+              <div id="platform" className="scroll-mt-28 border-t border-[#cbd5e1] pt-10">
                 <span className="section-pill">{platformSection.pill || 'ABOUT THE PLATFORM'}</span>
                 {platformSection.heading ? (
                   <h2 className="mt-3 font-['Urbanist',sans-serif] text-2xl font-semibold text-[#0b1d36] sm:text-3xl">
