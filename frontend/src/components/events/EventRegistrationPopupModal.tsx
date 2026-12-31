@@ -237,7 +237,7 @@ export function EventRegistrationPopupModal({
               placeholder="Enter your name"
               value={name}
               onChange={(e) => {
-                setName(e.target.value);
+                setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
                 setFieldErrors((prev) => ({ ...prev, name: '' }));
               }}
               className={`${inputClass} ${fieldErrors.name ? '!border-red-400/80' : ''}`}
@@ -255,7 +255,7 @@ export function EventRegistrationPopupModal({
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => {
-                  setEmail(e.target.value);
+                  setEmail(e.target.value.replace(/\s+/g, ''));
                   setFieldErrors((prev) => ({ ...prev, email: '' }));
                 }}
                 className={`${inputClass} ${fieldErrors.name ? '!border-red-400/80' : ''}`}

@@ -298,7 +298,7 @@ export function ConsultationPopupModal({
               type="text"
               value={name}
               onChange={(e) => {
-                setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, ''));
+                setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
                 if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
               }}
               placeholder="Enter your name"
@@ -320,7 +320,7 @@ export function ConsultationPopupModal({
                 type="email"
                 value={email}
                 onChange={(e) => {
-                  setEmail(e.target.value);
+                  setEmail(e.target.value.replace(/\s+/g, ''));
                   if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
                 }}
                 placeholder="Enter your email"
@@ -340,7 +340,7 @@ export function ConsultationPopupModal({
                 type="tel"
                 value={phone}
                 onChange={(e) => {
-                  setPhone(e.target.value.replace(/[^\d+\s-]/g, '').slice(0, 20));
+                  setPhone(e.target.value.replace(/[^\d+\s-]/g, '').replace(/^\s+/, '').slice(0, 20));
                   if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
                 }}
                 placeholder="Enter your phone number"

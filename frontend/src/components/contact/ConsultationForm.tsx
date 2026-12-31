@@ -297,13 +297,15 @@ export function ConsultationForm({
         <form noValidate onSubmit={handleSubmit} className="contact-form-grid contact-form-grid--figma">
           <div className="contact-form-row">
             <div className="flex flex-col">
+              <span className="contact-select-label">
+                Full Name *
+              </span>
               <label className="contact-field contact-field--pill">
-                <span className="sr-only">Full Name</span>
                 <input
                   type="text"
                   value={name}
                   onChange={(event) => {
-                    setName(event.target.value.replace(/[^A-Za-z\s.'-]/g, ''));
+                    setName(event.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
                     if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
                   }}
                   onBlur={() => {
@@ -323,13 +325,15 @@ export function ConsultationForm({
               ) : null}
             </div>
             <div className="flex flex-col">
+              <span className="contact-select-label">
+                Email *
+              </span>
               <label className="contact-field contact-field--pill">
-                <span className="sr-only">Email</span>
                 <input
                   type="email"
                   value={email}
                   onChange={(event) => {
-                    setEmail(event.target.value);
+                    setEmail(event.target.value.replace(/\s+/g, ''));
                     if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: '' }));
                   }}
                   onBlur={() => {
@@ -351,13 +355,15 @@ export function ConsultationForm({
           </div>
           <div className="contact-form-row">
             <div className="flex flex-col">
+              <span className="contact-select-label">
+                Company *
+              </span>
               <label className="contact-field contact-field--pill">
-                <span className="sr-only">Company</span>
                 <input
                   type="text"
                   value={company}
                   onChange={(event) => {
-                    setCompany(event.target.value);
+                    setCompany(event.target.value.replace(/^\s+/, ''));
                     if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: '' }));
                   }}
                   onBlur={() => {
@@ -377,13 +383,15 @@ export function ConsultationForm({
               ) : null}
             </div>
             <div className="flex flex-col">
+              <span className="contact-select-label">
+                Phone Number *
+              </span>
               <label className="contact-field contact-field--pill">
-                <span className="sr-only">Phone</span>
                 <input
                   type="text"
                   value={phone}
                   onChange={(event) => {
-                    setPhone(event.target.value.replace(/[^\d+\s-]/g, '').slice(0, 20));
+                    setPhone(event.target.value.replace(/[^\d+\s-]/g, '').replace(/^\s+/, '').slice(0, 20));
                     if (fieldErrors.phone) setFieldErrors((prev) => ({ ...prev, phone: '' }));
                   }}
                   onBlur={() => {
@@ -513,7 +521,7 @@ export function ConsultationForm({
                   type="text"
                   value={name}
                   onChange={(event) => {
-                    setName(event.target.value.replace(/[^A-Za-z\s.'-]/g, ''));
+                    setName(event.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
                     if (fieldErrors.name) setFieldErrors((prev) => ({ ...prev, name: '' }));
                   }}
                   onBlur={() => {
@@ -536,7 +544,7 @@ export function ConsultationForm({
                   type="text"
                   value={company}
                   onChange={(event) => {
-                    setCompany(event.target.value);
+                    setCompany(event.target.value.replace(/^\s+/, ''));
                     if (fieldErrors.company) setFieldErrors((prev) => ({ ...prev, company: '' }));
                   }}
                   onBlur={() => {
@@ -559,7 +567,7 @@ export function ConsultationForm({
               type="email"
               value={email}
               onChange={(event) => {
-                setEmail(event.target.value);
+                setEmail(event.target.value.replace(/\s+/g, ''));
                 if (fieldErrors.email) setFieldErrors((prev) => ({ ...prev, email: '' }));
               }}
               onBlur={() => {

@@ -88,6 +88,9 @@
       "type": "integer",
       "default": 0
     },
+    "template": {
+      "type": "string"
+    },
     "sections": {
       "type": "dynamiczone",
       "components": [

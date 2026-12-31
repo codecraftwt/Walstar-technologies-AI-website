@@ -172,9 +172,6 @@ function InteractiveSolutionsMarquee({
     startPosRef.current = posRef.current;
     movedRef.current = false;
     setIsGrabbing(true);
-    try {
-      e.currentTarget.setPointerCapture(e.pointerId);
-    } catch {}
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
@@ -188,6 +185,11 @@ function InteractiveSolutionsMarquee({
 
     const dx = (e.clientX - startXRef.current) * 1.4;
     if (Math.abs(dx) > 4) {
+      if (!movedRef.current) {
+        try {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        } catch {}
+      }
       movedRef.current = true;
     }
     const track = trackRef.current;

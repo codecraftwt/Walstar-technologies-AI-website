@@ -1,4 +1,24 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
+
+let cachedTransporter: Transporter | null = null;
+let cachedTransportKey = '';
+
+function getTransporter(host: string, port: number, secure: boolean, user: string, pass: string): Transporter {
+  const key = `${host}:${port}:${secure}:${user}`;
+  if (!cachedTransporter || cachedTransportKey !== key) {
+    cachedTransporter = nodemailer.createTransport({
+      host,
+      port,
+      secure,
+      pool: true,
+      maxConnections: 3,
+      maxMessages: 100,
+      auth: { user, pass },
+    });
+    cachedTransportKey = key;
+  }
+  return cachedTransporter;
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -97,32 +117,26 @@ export default {
 </body>
 </html>`;
 
-    try {
-      const transporter = nodemailer.createTransport({
-        host,
-        port,
-        secure,
-        auth: { user, pass },
-      });
+    const transporter = getTransporter(host, port, secure, user, pass);
+    const senderName = `Walstar Technologies <${from}>`;
+    const leadName = String(lead.name || lead.email);
+    const service = String(lead.serviceInterest || 'General Consultation');
 
-      const senderName = `Walstar Technologies <${from}>`;
-      const leadName = String(lead.name || lead.email);
-      const service = String(lead.serviceInterest || 'General Consultation');
-
-      await transporter.sendMail({
+    void transporter
+      .sendMail({
         from: senderName,
         to,
         replyTo: lead.email,
         subject: `${inquiryTitle}: ${leadName} (${service})`,
         text,
         html,
+      })
+      .catch((error: unknown) => {
+        strapi.log.error(
+          `[consultation-lead] Failed to send email notification: ${
+            error instanceof Error ? error.message : String(error)
+          }`
+        );
       });
-    } catch (error) {
-      strapi.log.error(
-        `[consultation-lead] Failed to send email notification: ${
-          error instanceof Error ? error.message : String(error)
-        }`
-      );
-    }
   },
 };

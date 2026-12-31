@@ -328,10 +328,15 @@ export function CaseStudyRenderer({
         }))}
         sidebarTitle="KEY DELIVERABLES"
         sidebarItems={distinctSidebarItems}
-        overviewHeading={`${activeIntroSource.headingPrefix || ''}${activeIntroSource.headingSerif || ''}${activeIntroSource.headingSuffix || ''}`.replace(
-          /\n/g,
-          ' '
-        )}
+        overviewHeading={[
+          activeIntroSource.headingPrefix,
+          activeIntroSource.headingSerif,
+          activeIntroSource.headingSuffix,
+        ]
+          .map((part) => part?.trim())
+          .filter(Boolean)
+          .join(' ')
+          .replace(/\n/g, ' ')}
         overviewImage={{
           url:
             getStrapiMediaUrl(activeIntroSource.image?.url) ||

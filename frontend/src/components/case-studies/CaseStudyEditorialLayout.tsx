@@ -77,15 +77,6 @@ function renderChallengePoint(text: string) {
       </span>
     );
   }
-  const colonMatch = text.match(/^([^:]{2,60}):\s+(.+)$/);
-  if (colonMatch) {
-    return (
-      <span>
-        <strong className="font-semibold text-[#0b1d36]">{colonMatch[1]}: </strong>
-        <span>{colonMatch[2]}</span>
-      </span>
-    );
-  }
   return <span>{text}</span>;
 }
 

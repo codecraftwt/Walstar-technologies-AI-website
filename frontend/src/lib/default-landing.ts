@@ -502,7 +502,7 @@ export const DEFAULT_PRODUCTS: ProductItem[] = [
   {
     documentId: 'seed-prod-7',
     name: 'Chat Walstargroup',
-    slug: 'chat-walstargroup',
+    slug: 'chat-walstarrelio',
     tagline: 'WhatsApp Automation Tool',
     description:
       'WhatsApp marketing platform with chatbots, drip campaigns, and CRM integration. Automate engagement.',

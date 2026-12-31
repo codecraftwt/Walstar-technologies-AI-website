@@ -95,6 +95,7 @@ const PRODUCT_SCREENS = {
   'multispecialty-hospital': MultispecialtyHospitalScreen,
   'swift-reach': SwiftReachScreen,
   'chat-walstargroup': ChatWalstargroupScreen,
+  'chat-walstarrelio': ChatWalstargroupScreen,
   'team-trackify': TeamTrackifyScreen,
 } as const;
 
@@ -106,7 +107,9 @@ async function ProductRouteContent({
   await connection();
   const { slug } = await params;
   const decodedSlug = decodeURIComponent(slug);
-  const Screen = PRODUCT_SCREENS[decodedSlug as keyof typeof PRODUCT_SCREENS];
+  const product = await getProductBySlug(decodedSlug);
+  const templateKey = product?.template?.trim() || decodedSlug;
+  const Screen = PRODUCT_SCREENS[templateKey as keyof typeof PRODUCT_SCREENS];
   if (Screen) {
     const [landingData, pageRes] = await Promise.all([
       getLandingData(),

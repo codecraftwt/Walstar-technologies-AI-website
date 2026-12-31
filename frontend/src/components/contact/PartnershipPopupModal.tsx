@@ -206,7 +206,7 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your name"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => setName(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''))}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
               </div>
@@ -220,7 +220,7 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your company name"
                   value={company}
-                  onChange={(e) => setCompany(e.target.value)}
+                  onChange={(e) => setCompany(e.target.value.replace(/^\s+/, ''))}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
               </div>
@@ -234,7 +234,7 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your phone number"
                   value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
+                  onChange={(e) => setPhone(e.target.value.replace(/[^\d+\s-]/g, '').replace(/^\s+/, '').slice(0, 20))}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
               </div>
@@ -248,7 +248,7 @@ export function PartnershipPopupModal({
                   required
                   placeholder="Enter your email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => setEmail(e.target.value.replace(/\s+/g, ''))}
                   className="w-full rounded border border-[#D1D5DB] bg-white px-3 py-2 text-xs text-[#111827] outline-none focus:border-[#0A5688]"
                 />
               </div>

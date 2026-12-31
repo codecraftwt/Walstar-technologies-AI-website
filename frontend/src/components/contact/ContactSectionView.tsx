@@ -99,14 +99,15 @@ export function ContactSectionView({
     normalizedPhones.some((p) => p.includes('7775032331')) ||
     normalizedPhones.some((p) => p.includes('9665784568'));
 
-  const budgetOptions =
+  const budgetOptions = (
     section.budgetOptions?.map((item) => item.label).filter(Boolean) ?? [
       'Under $5,000',
       '$5,000 – $15,000',
       '$15,000 – $50,000',
       '$50,000+',
       'Not sure yet',
-    ];
+    ]
+  ).map((label) => label.replace(/(\$[\d,]+)\s+(\$[\d,]+)/g, '$1 - $2'));
 
   const serviceOptions =
     section.serviceOptions?.map((item) => item.label).filter(Boolean) ??

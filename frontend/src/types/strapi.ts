@@ -116,6 +116,7 @@ export interface ServiceItem {
   image?: StrapiMedia | null;
   megaMenuImage?: StrapiMedia | null;
   order: number;
+  template?: string | null;
 }
 
 export interface ProductItem {
@@ -133,6 +134,7 @@ export interface ProductItem {
   ctaLabel?: string | null;
   ctaUrl?: string | null;
   order: number;
+  template?: string | null;
 }
 
 export interface CaseStudyItem {

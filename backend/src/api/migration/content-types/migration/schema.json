@@ -21,6 +21,9 @@
       "targetField": "title",
       "required": true
     },
+    "template": {
+      "type": "string"
+    },
     "description": {
       "type": "text"
     },

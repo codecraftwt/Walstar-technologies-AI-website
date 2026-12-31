@@ -303,7 +303,7 @@ export function ServiceQuotePopupModal({
                 type="text"
                 value={firstName}
                 onChange={(e) => {
-                  setFirstName(e.target.value.replace(/[^A-Za-z\s.'-]/g, ''));
+                  setFirstName(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
                   if (fieldErrors.firstName) setFieldErrors((p) => ({ ...p, firstName: '' }));
                 }}
                 placeholder="Enter your first name"
@@ -323,7 +323,7 @@ export function ServiceQuotePopupModal({
                 type="text"
                 value={lastName}
                 onChange={(e) => {
-                  setLastName(e.target.value.replace(/[^A-Za-z\s.'-]/g, ''));
+                  setLastName(e.target.value.replace(/[^A-Za-z\s.'-]/g, '').replace(/^\s+/, ''));
                   if (fieldErrors.lastName) setFieldErrors((p) => ({ ...p, lastName: '' }));
                 }}
                 placeholder="Enter your last name"
@@ -345,7 +345,7 @@ export function ServiceQuotePopupModal({
                 type="email"
                 value={email}
                 onChange={(e) => {
-                  setEmail(e.target.value);
+                  setEmail(e.target.value.replace(/\s+/g, ''));
                   if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
                 }}
                 placeholder="Enter your email"
@@ -365,7 +365,7 @@ export function ServiceQuotePopupModal({
                 type="tel"
                 value={phone}
                 onChange={(e) => {
-                  setPhone(e.target.value.replace(/[^\d+\s-]/g, '').slice(0, 20));
+                  setPhone(e.target.value.replace(/[^\d+\s-]/g, '').replace(/^\s+/, '').slice(0, 20));
                   if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
                 }}
                 placeholder="Enter your phone number"
