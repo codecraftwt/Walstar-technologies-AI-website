@@ -145,16 +145,14 @@ export function CaseStudyGrid({
   const currentPage = Math.min(page, totalPages);
   const visible = filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
-  // Bring the grid back into view when the page changes (skip the initial mount).
+  // Bring the grid back into view only when the user changes page.
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
+    if (isFirstRender.current) return;
     gridTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [currentPage]);
 
   const selectTab = (tab: string) => {
+    isFirstRender.current = false;
     setActiveTab(tab);
     setPage(1);
   };
