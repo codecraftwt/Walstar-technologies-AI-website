@@ -50,10 +50,20 @@ export default {
 
     const rawMessage = String(lead.message || '').trim();
     const interestMatch = rawMessage.match(/(?:^|\n+)Interests:\s*(.+)$/i);
-    const cleanMessage = interestMatch
+    const withoutInterests = interestMatch
       ? rawMessage.slice(0, interestMatch.index).trim()
       : rawMessage;
     const selectedInterests = interestMatch?.[1]?.trim();
+
+    const addressMatch = withoutInterests.match(/(?:^|\n+)Address:\s*([^\n]+)/i);
+    const extractedAddress = addressMatch?.[1]?.trim();
+    const messageMatch = withoutInterests.match(/(?:^|\n+)Message:\s*([\s\S]+)$/i);
+    const extractedMessage = messageMatch?.[1]?.trim();
+
+    const cleanMessage =
+      extractedAddress || extractedMessage
+        ? extractedMessage || ''
+        : withoutInterests;
 
     const submittedAt = new Date().toLocaleString('en-IN', {
       dateStyle: 'medium',
@@ -71,9 +81,10 @@ export default {
       ...(lead.serviceInterest ? [['Service Interest', String(lead.serviceInterest)] as [string, string]] : []),
       ...(lead.projectBudget ? [['Project Budget', String(lead.projectBudget)] as [string, string]] : []),
       ...(selectedInterests ? [['Selected Interests', selectedInterests] as [string, string]] : []),
+      ...(extractedAddress ? [['Address', extractedAddress] as [string, string]] : []),
       ['Source', String(lead.source || '-')],
       ['Submitted At', `${submittedAt} IST`],
-      ...(cleanMessage ? [['Project Details', cleanMessage] as [string, string]] : []),
+      ...(cleanMessage ? [[extractedAddress ? 'Message' : 'Project Details', cleanMessage] as [string, string]] : []),
     ];
 
     const inquiryTitle = src.startsWith('migration-')

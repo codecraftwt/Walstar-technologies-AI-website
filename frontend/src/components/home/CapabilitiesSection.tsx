@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { OverlappingCtaBanner } from '@/components/common/OverlappingCtaBanner';
 import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import { getStrapiMediaUrl } from '@/lib/strapi';
@@ -147,7 +148,10 @@ export function WwdIcon11() {
 }
 
 /* ─── Flexible Icon Rendering Helper ────────────────────────────────── */
-export function renderCardIcon(card: WwdCardItem): React.ReactNode {
+export function renderCardIcon(card: WwdCardItem, isProductPage = false): React.ReactNode {
+  const sizeClass = isProductPage
+    ? 'h-7 w-7 object-contain sm:h-8 sm:w-8'
+    : 'h-4 w-4 object-contain sm:h-5 sm:w-5';
   // 1. If a custom icon image was uploaded in Strapi CMS (/uploads/ or http)
   // Ensure legacy white vectors (Vector_...png from old dark theme) are filtered out
   const isLegacyWhiteVector =
@@ -163,9 +167,9 @@ export function renderCardIcon(card: WwdCardItem): React.ReactNode {
       <Image
         src={card.iconImage}
         alt=""
-        width={18}
-        height={18}
-        className="h-4 w-4 object-contain sm:h-5 sm:w-5"
+        width={isProductPage ? 32 : 18}
+        height={isProductPage ? 32 : 18}
+        className={sizeClass}
         unoptimized
         aria-hidden="true"
         style={{ objectFit: 'contain', display: 'block', margin: 'auto' }}
@@ -187,9 +191,9 @@ export function renderCardIcon(card: WwdCardItem): React.ReactNode {
       <Image
         src={card.iconImage}
         alt=""
-        width={18}
-        height={18}
-        className="h-4 w-4 object-contain sm:h-5 sm:w-5"
+        width={isProductPage ? 32 : 18}
+        height={isProductPage ? 32 : 18}
+        className={sizeClass}
         unoptimized
         aria-hidden="true"
         style={{ objectFit: 'contain', display: 'block', margin: 'auto' }}
@@ -531,6 +535,8 @@ export function CapabilitiesBlock({
   forceSection80Width?: boolean;
 }) {
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const pathname = usePathname();
+  const isProductPage = /^\/products?(\/|$)/i.test(pathname || '');
   const isSvcCapabilities = section.__component === 'sections.svc-capabilities';
   const showCardCta = isSvcCapabilities
     ? section.showCardCta === true
@@ -739,7 +745,7 @@ export function CapabilitiesBlock({
                       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[#0B1D36] shadow-sm sm:h-10 sm:w-10 [&_img]:!h-4 [&_img]:!w-4 sm:[&_img]:!h-5 sm:[&_img]:!w-5 [&_svg]:h-4 [&_svg]:w-4 sm:[&_svg]:h-5 sm:[&_svg]:w-5"
                       aria-hidden="true"
                     >
-                      {renderCardIcon(card)}
+                      {renderCardIcon(card, isProductPage)}
                     </span>
                   </div>
                   <h3 className="mt-4 w-full font-[Poppins,system-ui,sans-serif] text-[18px] font-medium leading-[24px] tracking-[-0.21px] text-[#000000] sm:min-h-[52px] sm:text-[21px] sm:leading-[26px]">

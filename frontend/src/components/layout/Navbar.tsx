@@ -180,7 +180,7 @@ function SubItemIcon({
   darkBg?: boolean;
 }) {
   const iconUrl = getStrapiMediaUrl(sub.icon?.url);
-  const colorClass = darkBg ? 'text-white' : 'text-[#0A76E8]';
+  const colorClass = darkBg ? 'text-white' : 'text-[#001930]';
   const borderClass = active
     ? 'border-[#F4691F]'
     : darkBg
@@ -203,7 +203,12 @@ function SubItemIcon({
           alt={sub.label}
           width={28}
           height={28}
-          className={cx('h-full w-full object-contain', darkBg && 'brightness-0 invert')}
+          className={cx(
+            'h-full w-full object-contain',
+            darkBg
+              ? 'brightness-0 invert'
+              : '[filter:brightness(0)_saturate(100%)_invert(8%)_sepia(45%)_saturate(2500%)_hue-rotate(192deg)_brightness(92%)_contrast(105%)]'
+          )}
         />
       </span>
     );
@@ -383,6 +388,7 @@ function MegaPanel({
   onBlurOut,
   onKeyDown,
   onNavigate,
+  darkIconBg = true,
 }: {
   id: string;
   triggerId: string;
@@ -400,6 +406,7 @@ function MegaPanel({
   onBlurOut: (e: React.FocusEvent<HTMLDivElement>) => void;
   onKeyDown: (e: React.KeyboardEvent<HTMLDivElement>, triggerId: string) => void;
   onNavigate: () => void;
+  darkIconBg?: boolean;
 }) {
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -566,7 +573,7 @@ function MegaPanel({
                       <SubItemIcon
                         sub={sub}
                         active={subActive}
-                        darkBg={activeTab === 'products' || label.trim().toLowerCase() === 'products'}
+                        darkBg={darkIconBg}
                       />
 
                       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -1169,7 +1176,7 @@ export function Navbar({
                             className={COMPACT_ITEM}
                             onClick={() => setOpenDropdownKey(null)}
                           >
-                            <SubItemIcon sub={sub} active={subActive} darkBg={isProductsItem} />
+                            <SubItemIcon sub={sub} active={subActive} darkBg={data?.megaMenuIconTheme !== 'light'} />
 
                             <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
                               <span className="flex items-center gap-2">
@@ -1299,6 +1306,7 @@ export function Navbar({
                       }}
                       onKeyDown={handleMenuKeyDown}
                       onNavigate={() => setOpenDropdownKey(null)}
+                      darkIconBg={data?.megaMenuIconTheme !== 'light'}
                     />
                   );
                 })}
@@ -1473,7 +1481,7 @@ export function Navbar({
                                       )}
                                       onClick={() => setMobileOpen(false)}
                                     >
-                                      <SubItemIcon sub={sub} active={subActive} darkBg={isProductsItem} />
+                                      <SubItemIcon sub={sub} active={subActive} darkBg={data?.megaMenuIconTheme !== 'light'} />
 
                                       <div className="flex min-w-0 flex-1 flex-col">
                                         <div className="flex items-center gap-2">
