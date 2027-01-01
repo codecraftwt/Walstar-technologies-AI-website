@@ -63,9 +63,7 @@ export function PopupSettingsProvider({
   useEffect(() => {
     let active = true;
 
-    fetch(`${STRAPI_URL}/api/popup-form-setting?populate=*`, {
-      cache: 'no-store',
-    })
+    fetch(`${STRAPI_URL}/api/popup-form-setting?populate=*`)
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (active && json?.data) {
@@ -75,9 +73,7 @@ export function PopupSettingsProvider({
       .catch(() => {});
 
     fetch(
-      `${STRAPI_URL}/api/services?fields[0]=title&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`,
-      { cache: 'no-store' }
-    )
+      `${STRAPI_URL}/api/services?fields[0]=title&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`    )
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (active) {
@@ -88,9 +84,7 @@ export function PopupSettingsProvider({
       .catch(() => {});
 
     fetch(
-      `${STRAPI_URL}/api/products?fields[0]=name&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`,
-      { cache: 'no-store' }
-    )
+      `${STRAPI_URL}/api/products?fields[0]=name&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`    )
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (active) {
@@ -101,9 +95,7 @@ export function PopupSettingsProvider({
       .catch(() => {});
 
     fetch(
-      `${STRAPI_URL}/api/industries?fields[0]=title&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`,
-      { cache: 'no-store' }
-    )
+      `${STRAPI_URL}/api/industries?fields[0]=title&fields[1]=slug&sort=createdAt:asc&pagination[pageSize]=100`    )
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
         if (active) {

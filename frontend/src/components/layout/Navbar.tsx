@@ -746,7 +746,7 @@ export function Navbar({
       setFetchedServices(services);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/services?sort=order:asc&populate[0]=image&populate[1]=iconImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
+    fetch(`${base}/api/services?sort=order:asc&populate[0]=image&populate[1]=iconImage&populate[2]=megaMenuImage`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -761,7 +761,7 @@ export function Navbar({
       setFetchedProducts(products);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/products?sort=order:asc&populate[0]=image&populate[1]=iconImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
+    fetch(`${base}/api/products?sort=order:asc&populate[0]=image&populate[1]=iconImage&populate[2]=megaMenuImage`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -776,7 +776,7 @@ export function Navbar({
       setFetchedIndustries(industries);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/industries?sort=order:asc&populate[0]=icon&populate[1]=featuredImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
+    fetch(`${base}/api/industries?sort=order:asc&populate[0]=icon&populate[1]=featuredImage&populate[2]=megaMenuImage`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {
@@ -791,7 +791,7 @@ export function Navbar({
       setFetchedMigrations(migrations);
     }
     const base = (process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
-    fetch(`${base}/api/migrations?sort=order:asc&populate[0]=icon&populate[1]=featuredImage&populate[2]=megaMenuImage`, { cache: 'no-store' })
+    fetch(`${base}/api/migrations?sort=order:asc&populate[0]=icon&populate[1]=featuredImage&populate[2]=megaMenuImage`)
       .then((r) => (r.ok ? r.json() : null))
       .then((json) => {
         if (Array.isArray(json?.data) && json.data.length > 0) {

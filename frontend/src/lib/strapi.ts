@@ -295,8 +295,7 @@ export async function getActiveNavbar(slug?: string): Promise<NavbarData> {
     const res = await fetchStrapi<StrapiResponse<NavbarData | null>>(
       `/api/navbars/active${query}`,
       {
-        next: { revalidate: 0 },
-        cache: 'no-store',
+        next: { revalidate: 60 },
       }
     );
     if (res.data && Array.isArray(res.data.items)) {
@@ -317,8 +316,7 @@ export async function getActiveFooterResult(slug?: string): Promise<{
     const res = await fetchStrapi<StrapiResponse<FooterData | null>>(
       `/api/footers/active${query}`,
       {
-        next: { revalidate: 0 },
-        cache: 'no-store',
+        next: { revalidate: 60 },
       }
     );
     if (res.data) {
@@ -389,8 +387,7 @@ export async function getResolvedPageBySlug(slug: string): Promise<{
       const res = await fetchStrapi<StrapiResponse<Partial<LandingPayload>>>(
         `/api/pages/resolve/${encodeURIComponent(candidate)}`,
         {
-          next: { revalidate: 0 },
-          cache: 'no-store',
+          next: { revalidate: 60 },
         }
       );
 
