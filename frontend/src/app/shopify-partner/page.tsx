@@ -1,5 +1,6 @@
 import { buildStrapiMetadata } from '@/lib/seo';
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { ShopifyPartnerClient } from '@/components/shopify-partner/ShopifyPartnerClient';
 import { getResolvedPageBySlug } from '@/lib/strapi';
 import type { ShopifyPartnerSection } from '@/types/strapi';
@@ -30,12 +31,21 @@ export default async function ShopifyPartnerPage() {
   );
 
   return (
-    <ShopifyPartnerClient
+    <>
+      <Script
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-P39JPDXM"
+        strategy="afterInteractive"
+      />
+      <Script id="gtm-p39jpdxm-init" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+      </Script>
+      <ShopifyPartnerClient
       section={section}
       sections={sections}
       footer={footer}
       siteSetting={siteSetting}
       source={source}
     />
+    </>
   );
 }
