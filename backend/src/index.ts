@@ -1120,8 +1120,8 @@ async function ensureShopifyPartnerSection(strapi: Core.Strapi) {
       : [],
     faqs: Array.isArray((seedSection as any).faqs)
       ? (seedSection as any).faqs.map((item: any) => ({
-          ...item,
-          title: item.title ?? item.question ?? '',
+          question: item.question ?? item.title ?? '',
+          answer: item.answer ?? item.description ?? '',
         }))
       : [],
   };
