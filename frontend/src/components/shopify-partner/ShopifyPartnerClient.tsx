@@ -936,10 +936,12 @@ export function ShopifyPartnerClient({
           </div>
 
           <div className="mt-10 overflow-hidden rounded-2xl border border-[#DDE2F1] divide-y divide-[#DDE2F1] bg-white">
-            {faqs.map((faq, idx) => {
+            {faqs.map((faq: { q?: string; a?: string; question?: string; answer?: string }, idx: number) => {
               const isOpen = openFaq === idx;
+              const qText = faq.question || faq.q || '';
+              const aText = faq.answer || faq.a || '';
               return (
-                <div key={faq.q}>
+                <div key={qText || idx}>
                   <button
                     type="button"
                     onClick={() => setOpenFaq(isOpen ? -1 : idx)}
@@ -947,7 +949,7 @@ export function ShopifyPartnerClient({
                       isOpen ? 'bg-[#F4F8FD] text-[#161C26]' : 'bg-white text-[#161C26]'
                     }`}
                   >
-                    <span>{faq.q}</span>
+                    <span>{qText}</span>
                     <svg
                       className={`ml-4 h-4 w-4 shrink-0 text-[#046BD2] transition-transform ${
                         isOpen ? 'rotate-180' : ''
@@ -967,7 +969,7 @@ export function ShopifyPartnerClient({
                   >
                     <div className="overflow-hidden">
                       <div className="border-t border-[#DDE2F1] px-6 py-4 text-sm leading-relaxed text-[#414753]">
-                        {faq.a}
+                        {aText}
                       </div>
                     </div>
                   </div>

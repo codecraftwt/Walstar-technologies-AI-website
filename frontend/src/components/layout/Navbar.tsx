@@ -914,8 +914,7 @@ export function Navbar({
   useEffect(() => {
     let rafId = 0;
     const onScroll = () => {
-      const next = window.scrollY > 24;
-      setScrolled((prev) => (prev !== next ? next : prev));
+      setScrolled((prev) => (prev ? window.scrollY > 12 : window.scrollY > 40));
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(() => {
         if (navRef.current) {
@@ -997,7 +996,7 @@ export function Navbar({
       className={cx(
         `w-full transition-all duration-300 ${EASE}`,
         scrolled
-          ? 'fixed inset-x-0 top-0 z-[9999] border-b border-white/15 bg-[#080a26]/75 shadow-[0_4px_16px_-4px_rgba(2,3,20,0.25)] backdrop-blur-3xl backdrop-saturate-[2]'
+          ? 'fixed inset-x-0 top-0 z-[9999] bg-[#080a26]/75 shadow-[0_4px_16px_-4px_rgba(2,3,20,0.25)] backdrop-blur-3xl backdrop-saturate-[2]'
           : 'relative z-[980]'
       )}
     >
@@ -1548,10 +1547,8 @@ export function Navbar({
 
   return (
     <>
-      {scrolled ? <div className="h-[60px] w-full" aria-hidden="true" /> : null}
-      {scrolled && mounted && typeof document !== 'undefined'
-        ? createPortal(navBarContent, document.body)
-        : navBarContent}
+      {scrolled ? <div className="h-[68px] w-full" aria-hidden="true" /> : null}
+      {navBarContent}
     </>
   );
 }

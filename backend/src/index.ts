@@ -14,7 +14,6 @@ import {
   INITIAL_SITE_SETTING,
   INITIAL_TESTIMONIALS,
   INITIAL_BLOG_POSTS,
-  SHOPIFY_PARTNER_SEED,
 } from './seed/walstar-data';
 import { INITIAL_EVENT_PAGE, INITIAL_EVENTS } from './seed/events';
 
@@ -1085,91 +1084,6 @@ async function safeSeedCreate(
   }
 }
 
-async function ensureShopifyPartnerSection(strapi: Core.Strapi) {
-  const seedPage = INITIAL_PAGES.find((p) => p.slug === 'shopify-partner');
-  const seedSection =
-    (Array.isArray(seedPage?.sections)
-      ? seedPage.sections.find((s: any) => s?.__component === 'sections.shopify-partner')
-      : undefined) ?? SHOPIFY_PARTNER_SEED;
-  if (!seedSection) return;
-
-  const page = await strapi.documents('api::page.page').findFirst({
-    filters: { slug: 'shopify-partner' },
-    populate: { sections: true } as any,
-  });
-  if (!page) return;
-
-  const existingSections = Array.isArray((page as any).sections) ? (page as any).sections : [];
-  const shopifySectionIndex = existingSections.findIndex(
-    (s: any) => s?.__component === 'sections.shopify-partner'
-  );
-
-  const normalizedSection = {
-    ...seedSection,
-    clientLogos: Array.isArray((seedSection as any).clientLogos)
-      ? (seedSection as any).clientLogos.map((item: any) => ({
-          ...item,
-          title: item.title ?? item.name ?? '',
-        }))
-      : [],
-    statsBar: Array.isArray((seedSection as any).statsBar)
-      ? (seedSection as any).statsBar.map((item: any) => ({
-          ...item,
-          title: item.title ?? item.label ?? '',
-        }))
-      : [],
-    faqs: Array.isArray((seedSection as any).faqs)
-      ? (seedSection as any).faqs.map((item: any) => ({
-          question: item.question ?? item.title ?? '',
-          answer: item.answer ?? item.description ?? '',
-        }))
-      : [],
-  };
-
-  if (shopifySectionIndex >= 0) {
-    const existingShopifySection = existingSections[shopifySectionIndex] as Record<string, any>;
-    const backfilledSection = { ...normalizedSection, ...existingShopifySection } as Record<string, any>;
-    const backfilledFields: string[] = [];
-
-    for (const [key, seedValue] of Object.entries(normalizedSection)) {
-      const currentValue = existingShopifySection[key];
-      const isEmpty =
-        currentValue == null ||
-        currentValue === '' ||
-        (Array.isArray(currentValue) && currentValue.length === 0);
-      const seedHasValue =
-        seedValue != null && seedValue !== '' &&
-        (!Array.isArray(seedValue) || seedValue.length > 0);
-
-      if (isEmpty && seedHasValue) {
-        backfilledSection[key] = seedValue;
-        backfilledFields.push(key);
-      }
-    }
-
-    if (backfilledFields.length === 0) return;
-
-    const sections = [...existingSections];
-    sections[shopifySectionIndex] = backfilledSection;
-    await strapi.documents('api::page.page').update({
-      documentId: page.documentId,
-      data: { sections } as any,
-      status: 'published',
-    });
-    strapi.log.info(
-      `[SEED SYNC] Backfilled empty Shopify partner fields: ${backfilledFields.join(', ')}.`
-    );
-    return;
-  }
-
-  await strapi.documents('api::page.page').update({
-    documentId: page.documentId,
-    data: { sections: [...existingSections, normalizedSection] } as any,
-    status: 'published',
-  });
-  strapi.log.info('[SEED SYNC] Added missing sections.shopify-partner to "shopify-partner" page.');
-}
-
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
     strapi.customFields.register({
@@ -1242,7 +1156,6 @@ export default {
       await ensureServiceMedia(strapi);
       await ensureContactMedia(strapi);
       await updateCaseStudyCtaButtons(strapi);
-      await ensureShopifyPartnerSection(strapi);
       if (process.env.FORCE_SEED_SYNC === 'true') {
         strapi.log.info('[SEED SYNC] Bootstrap seed completed.');
       }
