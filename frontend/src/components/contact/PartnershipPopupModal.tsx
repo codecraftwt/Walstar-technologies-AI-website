@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { createPortal } from 'react-dom';
 import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 import { isValidUrl } from '@/lib/form-validation';
@@ -52,6 +52,21 @@ export function PartnershipPopupModal({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (open) return;
+    setName('');
+    setCompany('');
+    setPhone('');
+    setEmail('');
+    setWebsiteUrl('');
+    setCountry('');
+    setPartnershipType(PARTNERSHIP_TYPES[0]);
+    setServiceInterest(SERVICES_INTERESTED[0]);
+    setMessage('');
+    setErrorMsg(null);
+    setFieldErrors({});
+  }, [open]);
 
   if (!open && !submitted) return null;
   if (typeof document === 'undefined') return null;

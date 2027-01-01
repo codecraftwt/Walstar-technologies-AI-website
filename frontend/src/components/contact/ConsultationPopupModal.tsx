@@ -115,6 +115,13 @@ export function ConsultationPopupModal({
     setVisible(false);
     setStatus('idle');
     setFieldErrors({});
+    setFeedback('');
+    setShowThankYou(false);
+    setName('');
+    setEmail('');
+    setPhone('');
+    setWebsiteUrl('');
+    setWebsiteType(matchIndustryForPath());
     const timer = setTimeout(() => setRendered(false), 300);
     return () => clearTimeout(timer);
   }, [isOpen]);
@@ -375,10 +382,16 @@ export function ConsultationPopupModal({
                 id="popup-website-url"
                 type="url"
                 value={websiteUrl}
-                onChange={(e) => setWebsiteUrl(sanitizeUrl(e.target.value))}
+                onChange={(e) => {
+                  setWebsiteUrl(sanitizeUrl(e.target.value));
+                  if (fieldErrors.websiteUrl) setFieldErrors((p) => ({ ...p, websiteUrl: '' }));
+                }}
                 placeholder="Enter your Website URL"
-                className={`${inputBase} ${defaultBorder}`}
+                className={`${inputBase} ${fieldErrors.websiteUrl ? 'border-red-400/80' : defaultBorder}`}
               />
+              {fieldErrors.websiteUrl ? (
+                <p className="mt-1 text-xs text-red-500">{fieldErrors.websiteUrl}</p>
+              ) : null}
             </div>
 
             <div>

@@ -116,6 +116,16 @@ export function ProductQuotePopupModal({
     setVisible(false);
     setStatus('idle');
     setFieldErrors({});
+    setFeedback('');
+    setShowThankYou(false);
+    setFirstName('');
+    setLastName('');
+    setEmail('');
+    setPhone('');
+    setCompany('');
+    setMessage('');
+    setProductMenuOpen(false);
+    setSelectedProduct(matchProductForPath());
     const timer = setTimeout(() => setRendered(false), 300);
     return () => clearTimeout(timer);
   }, [isOpen]);

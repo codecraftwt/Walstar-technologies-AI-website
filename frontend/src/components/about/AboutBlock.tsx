@@ -84,28 +84,28 @@ export function AboutBlock({ section }: { section: AboutSection }) {
       <div className="section-container-80 grid grid-cols-1 items-center gap-10 lg:grid-cols-[9fr_11fr] lg:gap-14">
         {/* Left - Image Composition */}
         <div
-          className="relative flex min-h-[350px] items-start md:min-h-[435px]"
+          className="relative mx-auto flex min-h-[340px] w-full max-w-[460px] items-start md:min-h-[435px] lg:mx-0"
           aria-hidden={!primaryImgUrl && !secondaryImgUrl}
         >
           {/* Building Image */}
-          <div className="relative h-[300px] w-[260px] overflow-hidden rounded-xl md:h-[380px] md:w-[335px]">
+          <div className="relative h-[290px] w-[72%] overflow-hidden rounded-xl md:h-[380px]">
             <Image
               src={primaryImgUrl}
               alt={section.primaryImage?.alternativeText || 'Company office building'}
               fill
-              className="object-contain"
-              sizes="(max-width: 768px) 260px, 335px"
+              className="object-cover"
+              sizes="(max-width: 768px) 72vw, 335px"
             />
           </div>
 
           {/* Team Image */}
-          <div className="absolute bottom-0 right-0 z-10 h-[180px] w-[180px] overflow-hidden rounded-xl border-[5px] border-[#F3F4F6] md:h-[225px] md:w-[225px]">
+          <div className="absolute bottom-0 right-0 z-10 h-[175px] w-[48%] overflow-hidden rounded-xl border-[5px] border-[#F3F4F6] md:h-[225px]">
             <Image
               src={secondaryImgUrl}
               alt={section.secondaryImage?.alternativeText || 'Team working in office'}
               fill
-              className="object-contain"
-              sizes="(max-width: 768px) 180px, 225px"
+              className="object-cover"
+              sizes="(max-width: 768px) 48vw, 225px"
             />
           </div>
         </div>

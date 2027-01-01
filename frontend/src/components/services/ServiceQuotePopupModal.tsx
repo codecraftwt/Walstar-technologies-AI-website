@@ -118,6 +118,16 @@ export function ServiceQuotePopupModal({
     setVisible(false);
     setStatus('idle');
     setFieldErrors({});
+    setFeedback('');
+    setShowThankYou(false);
+    setFirstName('');
+    setLastName('');
+    setEmail('');
+    setPhone('');
+    setAddress('');
+    setMessage('');
+    setServiceMenuOpen(false);
+    setSelectedService(matchServiceForPath());
     const timer = setTimeout(() => setRendered(false), 300);
     return () => clearTimeout(timer);
   }, [isOpen]);

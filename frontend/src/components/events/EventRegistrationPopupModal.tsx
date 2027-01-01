@@ -65,6 +65,14 @@ export function EventRegistrationPopupModal({
     }
 
     setVisible(false);
+    setStatus('idle');
+    setFieldErrors({});
+    setFeedback('');
+    setName('');
+    setEmail('');
+    setPhone('');
+    setOccupation('');
+    setLocation('');
     const timer = setTimeout(() => setRendered(false), 300);
     return () => clearTimeout(timer);
   }, [isOpen]);

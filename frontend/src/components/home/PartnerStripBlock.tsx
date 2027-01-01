@@ -141,14 +141,18 @@ export function PartnerStripBlock({ section }: { section: PartnerStripSection })
     didDragRef.current = false;
     dragStartXRef.current = e.clientX;
     dragStartOffsetRef.current = offsetRef.current;
-    e.currentTarget.setPointerCapture(e.pointerId);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!isDraggingRef.current) return;
     const dx = e.clientX - dragStartXRef.current;
     if (Math.abs(dx) > DRAG_THRESHOLD_PX) {
-      didDragRef.current = true;
+      if (!didDragRef.current) {
+        didDragRef.current = true;
+        if (!e.currentTarget.hasPointerCapture(e.pointerId)) {
+          e.currentTarget.setPointerCapture(e.pointerId);
+        }
+      }
     }
     const half = halfWidthRef.current;
     offsetRef.current = wrapOffset(dragStartOffsetRef.current + dx, half);
