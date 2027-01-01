@@ -638,7 +638,7 @@ export function ShopifyPartnerClient({
                 </div>
 
                 <div className="relative z-10 mt-6 grid grid-cols-2 gap-4 border-t border-[#2D4676] pt-5">
-                  {cs.metrics.map((m, mIdx) => (
+                  {cs.metrics.map((m: { label?: string | null; value?: string | null }, mIdx: number) => (
                     <div key={m.label}>
                       <div
                         className={`font-[family-name:var(--font-space-grotesk)] text-[40px] font-bold leading-[60px] ${
@@ -882,7 +882,23 @@ export function ShopifyPartnerClient({
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {testimonials.map((testimonial, idx) => (
+            {(s.testimonials && s.testimonials.length > 0
+              ? s.testimonials
+              : [
+                  {
+                    title: 'Elena R.',
+                    subtitle: 'COO',
+                    description:
+                      '“Working with Walstar Technologies was a great experience. The team created an engaging storefront with clean design, smooth navigation, and a strong focus on the overall customer experience.”',
+                  },
+                  {
+                    title: 'David T.',
+                    subtitle: 'Founder',
+                    description:
+                      '“Walstar Technologies demonstrated strong technical knowledge and a clear understanding of our e-commerce needs. Their development approach and attention to website performance were impressive.”',
+                  },
+                ]
+            ).map((testimonial: { title?: string | null; subtitle?: string | null; description?: string | null }, idx: number) => (
               <div key={testimonial.title || idx} className="flex flex-col justify-between rounded-2xl bg-white p-6 text-[#161C26]">
                 <p className="text-sm leading-relaxed text-[#414753]">{testimonial.description}</p>
                 <div className="mt-5 border-t border-[#E5E7EB] pt-4">
