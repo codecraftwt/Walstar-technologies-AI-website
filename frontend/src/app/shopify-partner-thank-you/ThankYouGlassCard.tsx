@@ -392,11 +392,12 @@ export function ThankYouGlassCard() {
           Thank You for Reaching Out!
         </h1>
         <p className="mx-auto mb-2 max-w-[48ch] text-[#c9c7dd]">
-          Your request has been received. Our team is excited to connect with you.
+          {siteData.thankYouSubtitle ||
+            'Your request has been received. Our team is excited to connect with you.'}
         </p>
         <p className="mx-auto mb-2 max-w-[48ch] text-[#c9c7dd]">
-          We&apos;ll review your information and get in touch shortly to explore how we can
-          transform your business digitally.
+          {siteData.thankYouDescription ||
+            "We'll review your information and get in touch shortly to explore how we can transform your business digitally."}
         </p>
         <button
           type="button"
