@@ -23,7 +23,8 @@ const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const NAME_PATTERN = /^[A-Za-z\s.'-]{2,80}$/;
 
 function isValidPhone(value: string): boolean {
-  return /^\d{10}$/.test(value.trim());
+  const digits = value.replace(/\D/g, '');
+  return digits.length >= 10 && digits.length <= 15;
 }
 
 export async function POST(request: Request) {

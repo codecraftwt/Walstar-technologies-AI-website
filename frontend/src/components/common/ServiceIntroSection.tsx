@@ -104,24 +104,43 @@ export function ServiceIntroSection({
           ) : null}
           {section.ctaLabel || section.secondaryCtaLabel ? (
             <div className="flex flex-wrap items-center gap-3">
-              {section.ctaLabel ? (
-                <WalstarButton
-                  type="button"
-                  variant="orange"
-                  onClick={() => setQuoteOpen(true)}
-                >
-                  {section.ctaLabel}
-                </WalstarButton>
-              ) : null}
-              {section.secondaryCtaLabel ? (
-                <WalstarButton
-                  variant="blue"
-                  href={section.secondaryCtaHref || '#contact'}
-                  className="!border !border-[#F97316] !bg-transparent !text-[#F97316] hover:!bg-transparent"
-                >
-                  {section.secondaryCtaLabel}
-                </WalstarButton>
-              ) : null}
+              {section.ctaLabel ? (() => {
+                const primaryHref = section.ctaHref?.trim() || '';
+                const isExternal = /^https?:\/\//i.test(primaryHref);
+                return isExternal ? (
+                  <WalstarButton
+                    variant="orange"
+                    href={primaryHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {section.ctaLabel}
+                  </WalstarButton>
+                ) : (
+                  <WalstarButton
+                    type="button"
+                    variant="orange"
+                    onClick={() => setQuoteOpen(true)}
+                  >
+                    {section.ctaLabel}
+                  </WalstarButton>
+                );
+              })() : null}
+              {section.secondaryCtaLabel ? (() => {
+                const secondaryHref = section.secondaryCtaHref || '#contact';
+                const isExternal = /^https?:\/\//i.test(secondaryHref);
+                return (
+                  <WalstarButton
+                    variant="blue"
+                    href={secondaryHref}
+                    target={isExternal ? '_blank' : undefined}
+                    rel={isExternal ? 'noopener noreferrer' : undefined}
+                    className="!border !border-[#F97316] !bg-transparent !text-[#F97316] hover:!bg-transparent"
+                  >
+                    {section.secondaryCtaLabel}
+                  </WalstarButton>
+                );
+              })() : null}
             </div>
           ) : null}
         </div>

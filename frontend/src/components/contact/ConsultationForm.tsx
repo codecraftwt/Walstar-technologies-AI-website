@@ -54,7 +54,7 @@ function getPhoneRule(countryCode: string) {
 
 function isValidPhone(value: string): boolean {
   const digits = value.replace(/\D/g, '');
-  return digits.length >= 7 && digits.length <= 15;
+  return digits.length >= 10 && digits.length <= 15;
 }
 
 function validateField(
@@ -90,7 +90,7 @@ function validateField(
     case 'phone':
       if (variant === 'contact') {
         if (!trimmed || !isValidPhone(trimmed)) {
-          return 'Please enter a valid phone number (7–20 digits).';
+          return 'Please enter a valid phone number (10–15 digits).';
         }
       }
       break;
@@ -167,6 +167,15 @@ export function ConsultationForm({
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (status !== 'success') return;
+    const timer = window.setTimeout(() => {
+      setStatus('idle');
+      setFeedback('');
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, [status]);
 
   const setSingleFieldError = (field: string, error: string | undefined) => {
     setFieldErrors((prev) => {
