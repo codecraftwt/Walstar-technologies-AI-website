@@ -146,7 +146,7 @@ export function ConsultationPopupModal({
     }
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 7 || digits.length > 15) {
-      errors.phone = 'Please enter a valid phone number (7–15 digits).';
+      errors.phone = 'Please enter a valid phone number (10–15 digits).';
     }
     if (websiteUrl.trim() && !isValidUrl(websiteUrl)) {
       errors.websiteUrl = 'Please enter a valid website URL (e.g., https://example.com).';

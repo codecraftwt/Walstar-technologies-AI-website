@@ -25,7 +25,7 @@ export function isValidPhone(value: string): boolean {
     return false;
   }
   const digits = trimmed.replace(/\D/g, '');
-  return digits.length >= 7 && digits.length <= 15;
+  return digits.length >= 10 && digits.length <= 15;
 }
 
 export function sanitizeCompany(value: string): string {

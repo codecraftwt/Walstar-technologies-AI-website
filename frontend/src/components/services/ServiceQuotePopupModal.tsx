@@ -169,7 +169,7 @@ export function ServiceQuotePopupModal({
     }
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 7 || digits.length > 15) {
-      errors.phone = 'Please enter a valid phone number (7–15 digits).';
+      errors.phone = 'Please enter a valid phone number (10–15 digits).';
     }
     return errors;
   }

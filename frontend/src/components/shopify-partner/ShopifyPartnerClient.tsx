@@ -370,7 +370,7 @@ export function ShopifyPartnerClient({
       errors.email = 'Please enter a valid email address.';
     }
     if (!isValidPhone(phone)) {
-      errors.phone = 'Please enter a valid phone number (7-15 digits).';
+      errors.phone = 'Please enter a valid phone number (10–15 digits).';
     }
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);

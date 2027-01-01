@@ -167,7 +167,7 @@ export function ProductQuotePopupModal({
     }
     const digits = phone.replace(/\D/g, '');
     if (digits.length < 7 || digits.length > 15) {
-      errors.phone = 'Please enter a valid phone number (7–15 digits).';
+      errors.phone = 'Please enter a valid phone number (10–15 digits).';
     }
     if (company.trim() && (!/[A-Za-z]/.test(company.trim()) || company.trim().length < 2)) {
       errors.company = 'Please enter a valid company name (at least 2 characters, must include letters).';
