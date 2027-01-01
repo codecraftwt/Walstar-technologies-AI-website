@@ -13,8 +13,10 @@
     "description": { "type": "text" },
     "ctaLabel": { "type": "string", "default": "Get a Free Consultation ↗" },
     "ctaHref": { "type": "string", "default": "#contact-form" },
+    "ctaTarget": { "type": "enumeration", "enum": ["_blank", "_self"], "default": "_blank" },
     "secondaryCtaLabel": { "type": "string" },
     "secondaryCtaHref": { "type": "string" },
+    "secondaryCtaTarget": { "type": "enumeration", "enum": ["_blank", "_self"], "default": "_blank" },
     "metaItems": {
       "type": "component",
       "repeatable": true,

@@ -170,6 +170,11 @@ export function SvcIntroBlock({ section }: { section: SvcIntroSection }) {
                 (section as { secondaryCtaHref?: string | null }).secondaryCtaHref ||
                 (matchedProduct as { exploreMoreUrl?: string | null } | undefined)?.exploreMoreUrl
               }
+              exploreMoreTarget={
+                (section as { secondaryCtaTarget?: string | null }).secondaryCtaTarget ||
+                (section as { ctaTarget?: string | null }).ctaTarget ||
+                '_blank'
+              }
             />
           ) : section.ctaLabel || isCustom ? (
             <WalstarButton

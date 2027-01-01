@@ -45,9 +45,12 @@ export function AiIntroSection({
   const serif = section.headingSerif?.trim()
     ? section.headingSerif
     : 'Manual Work';
+  const hasCustomHeading = Boolean(section.headingPrefix?.trim() || section.headingSerif?.trim());
   const suffix = section.headingSuffix?.trim()
     ? section.headingSuffix
-    : 'and bring in more Leads';
+    : hasCustomHeading
+      ? ''
+      : 'and bring in more Leads';
 
   return (
     <section className="w-full bg-[#F3F4F6] py-6 md:py-12">

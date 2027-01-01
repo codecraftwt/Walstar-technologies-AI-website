@@ -1,9 +1,13 @@
+'use client';
+
+import { useState } from 'react';
 import {
   cleanPill,
   renderHeadingParts,
   renderTextWithBreaks,
 } from '@/components/common/SectionPrimitives';
 import { WalstarButton } from '@/components/common/WalstarButton';
+import { ServiceQuotePopupModal } from '@/components/services/ServiceQuotePopupModal';
 import type { SvcProcessSection } from '@/types/strapi';
 
 export interface ProcessGridDefaults {
@@ -18,7 +22,8 @@ export interface ProcessGridCtaCard {
   title: string;
   description?: string;
   ctaLabel: string;
-  ctaHref: string;
+  ctaHref?: string;
+  openQuotePopup?: boolean;
 }
 
 const STEP_ALIGN_CLASS: Record<'left' | 'center' | 'right', string> = {
@@ -41,6 +46,7 @@ export function ProcessGridSection({
   columns?: 3 | 4;
   ctaCard?: ProcessGridCtaCard;
 }) {
+  const [quoteOpen, setQuoteOpen] = useState(false);
   const steps = section.steps?.length ? section.steps : defaults?.steps ?? [];
   const pillText = cleanPill(section.pill) || defaults?.pill || 'Process';
   const layoutVariant = (section as any).layoutVariant || 'default';
@@ -157,13 +163,31 @@ export function ProcessGridSection({
                       </p>
                     ) : null}
                   </div>
-                  <WalstarButton
-                    variant="orange"
-                    href={ctaCard.ctaHref}
-                    className="mt-5 !min-w-0 !px-5 !py-3 !text-[13px]"
-                  >
-                    {ctaCard.ctaLabel}
-                  </WalstarButton>
+                  {ctaCard.openQuotePopup ? (
+                    <WalstarButton
+                      variant="orange"
+                      onClick={() => setQuoteOpen(true)}
+                      className="mt-5 !min-w-0 !px-5 !py-3 !text-[13px]"
+                    >
+                      {ctaCard.ctaLabel}
+                    </WalstarButton>
+                  ) : (
+                    <WalstarButton
+                      variant="orange"
+                      href={ctaCard.ctaHref}
+                      className="mt-5 !min-w-0 !px-5 !py-3 !text-[13px]"
+                    >
+                      {ctaCard.ctaLabel}
+                    </WalstarButton>
+                  )}
+                  {ctaCard.openQuotePopup ? (
+                    <ServiceQuotePopupModal
+                      isOpen={quoteOpen}
+                      onClose={() => setQuoteOpen(false)}
+                      defaultService="Mobile App Development"
+                      source="service-mobile-app-development"
+                    />
+                  ) : null}
                 </article>
               ) : null}
             </div>

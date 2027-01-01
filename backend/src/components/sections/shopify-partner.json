@@ -10,7 +10,24 @@
     "heroHeadlinePrefix": { "type": "string", "default": "Build & Scale High-Converting " },
     "heroHeadlineSerif": { "type": "string", "default": "Shopify Stores" },
     "heroDescription": { "type": "text" },
-    "heroPrimaryCtaLabel": { "type": "string", "default": "Get Free Shopify Audit" },
+    "headerLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "headerLogoUrl": { "type": "string" },
+    "footerLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "footerLogoUrl": { "type": "string" },
+    "heroBackgroundImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "heroPrimaryCtaLabel": { "type": "string", "default": "Get a Project Estimate →" },
     "heroSecondaryCtaLabel": { "type": "string", "default": "Explore Services" },
     "services": {
       "type": "component",
@@ -37,8 +54,54 @@
       "repeatable": true,
       "component": "elements.agency-card-item"
     },
-    "formHeading": { "type": "string", "default": "Start Your Shopify Project" },
+    "formHeading": { "type": "string", "default": "Tell us about your requirements" },
     "formDescription": { "type": "text" },
-    "formButtonLabel": { "type": "string", "default": "Request Free Consultation" }
+    "formButtonLabel": { "type": "string", "default": "Get a Project Estimate →" },
+    "marqueeText": {
+      "type": "string",
+      "default": "GLOBAL ECOMMERCE DELIVERY • 5/5 CLIENT RATING • CUSTOM SHOPIFY DEVELOPMENT • 1–2 BUSINESS DAY ONBOARDING"
+    },
+    "marqueeSpeedSeconds": {
+      "type": "integer",
+      "default": 40,
+      "min": 4,
+      "max": 120
+    },
+    "clientLogosHeading": { "type": "string", "default": "Trusted Shopify development partner for global eCommerce brands and digital agencies" },
+    "clientLogos": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "caseStudies": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "stallReasons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "statsBar": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "deliverables": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "differentiators": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    },
+    "faqs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "elements.agency-card-item"
+    }
   }
 }

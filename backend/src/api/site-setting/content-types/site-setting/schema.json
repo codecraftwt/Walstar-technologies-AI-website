@@ -84,6 +84,56 @@
       "type": "email",
       "default": "info@walstartechnologies.com"
     },
+    "thankYouTitle": {
+      "type": "string",
+      "default": "Thank You for Reaching Out!"
+    },
+    "thankYouSubtitle": {
+      "type": "text",
+      "default": "Your request has been received. Our team is excited to connect with you."
+    },
+    "thankYouDescription": {
+      "type": "text",
+      "default": "We'll review your information and get in touch shortly to explore how we can transform your business digitally."
+    },
+    "notFoundTitle": {
+      "type": "string",
+      "default": "Nothing back here"
+    },
+    "notFoundDescription": {
+      "type": "text",
+      "default": "This page doesn't exist. The link may be old, or the address may have a typo."
+    },
+    "notFoundPrimaryCtaLabel": {
+      "type": "string",
+      "default": "Go to the home page"
+    },
+    "notFoundPrimaryCtaHref": {
+      "type": "string",
+      "default": "/"
+    },
+    "notFoundSecondaryCtaLabel": {
+      "type": "string",
+      "default": "Replace the glass"
+    },
+    "thankYouLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "thankYouLogoUrl": {
+      "type": "string",
+      "default": "https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png"
+    },
+    "notFoundLogo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "notFoundLogoUrl": {
+      "type": "string",
+      "default": "https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png"
+    },
     "footerAbout": {
       "type": "text"
     },

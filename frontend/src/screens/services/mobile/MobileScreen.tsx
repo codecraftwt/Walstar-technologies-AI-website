@@ -96,7 +96,7 @@ function renderMobileSection(
             description:
               "Let's discuss your requirements and plan the right build.",
             ctaLabel: 'Have an App Idea?',
-            ctaHref: '#contact',
+            openQuotePopup: true,
           }}
         />
       );

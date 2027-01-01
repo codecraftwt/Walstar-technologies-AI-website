@@ -8,12 +8,15 @@ export function ProductActionButtons({
   productName,
   exploreMoreLabel,
   exploreMoreUrl,
+  exploreMoreTarget = '_blank',
 }: {
   productName: string;
   exploreMoreLabel?: string | null;
   exploreMoreUrl?: string | null;
+  exploreMoreTarget?: string | null;
 }) {
   const [quoteOpen, setQuoteOpen] = useState(false);
+  const resolvedTarget = exploreMoreTarget === '_self' ? '_self' : '_blank';
 
   return (
     <div className="flex flex-wrap items-center gap-3 pt-4">
@@ -21,8 +24,8 @@ export function ProductActionButtons({
         <WalstarButton
           variant="orange"
           href={exploreMoreUrl}
-          target={exploreMoreUrl.startsWith('http') ? '_blank' : undefined}
-          rel={exploreMoreUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+          target={resolvedTarget}
+          rel={resolvedTarget === '_blank' ? 'noopener noreferrer' : undefined}
         >
           {exploreMoreLabel || 'Explore More'}
         </WalstarButton>

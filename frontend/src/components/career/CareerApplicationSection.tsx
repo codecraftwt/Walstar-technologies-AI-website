@@ -139,17 +139,23 @@ export function CareerApplicationSection({
                 )}
               </h2>
               <p className="mt-3 text-[14px] leading-relaxed text-[#4B5563]">
-                Send your resume to{' '}
-                <a
-                  href="mailto:sales@walstartechnologies.com"
-                  className="font-medium text-[#2563EB] hover:underline"
-                >
-                  sales@walstartechnologies.com
-                </a>{' '}
-                or apply directly through our website.
-                <br />
-                Even if there&apos;s no open role, we&apos;re always excited to
-                connect with talented individuals.
+                {(section as any).description?.trim() ? (
+                  (section as any).description
+                ) : (
+                  <>
+                    Send your resume to{' '}
+                    <a
+                      href={`mailto:${(section as any).email?.trim() || 'career@walstartechnologies.com'}`}
+                      className="font-medium text-[#2563EB] hover:underline"
+                    >
+                      {(section as any).email?.trim() || 'career@walstartechnologies.com'}
+                    </a>{' '}
+                    or apply directly through our website.
+                    <br />
+                    Even if there&apos;s no open role, we&apos;re always excited to
+                    connect with talented individuals.
+                  </>
+                )}
               </p>
 
               <div className="mt-6 overflow-hidden rounded-[20px] bg-white shadow-sm">

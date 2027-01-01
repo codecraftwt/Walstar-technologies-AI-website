@@ -1,64 +1,42 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState, type FormEvent } from 'react';
 import Link from 'next/link';
-import { WalstarFooter } from '@/components/layout';
-import { getStrapiMediaUrl } from '@/lib/strapi';
-import type {
-  FooterData,
-  PageSection,
-  ShopifyPartnerSection,
-  SiteSetting,
-} from '@/types/strapi';
+import { useRouter } from 'next/navigation';
+import { Instrument_Sans, Space_Grotesk, Space_Mono } from 'next/font/google';
+import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
 
-/* -------------------------------------------------------------------------- */
-/*  Scroll-Reveal Utility                                                     */
-/* -------------------------------------------------------------------------- */
-
-function useInView(threshold = 0.12) {
+function Reveal({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [inView, setInView] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setInView(true);
+          setVisible(true);
           observer.unobserve(el);
         }
       },
-      { threshold }
+      { threshold: 0.1 }
     );
-
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold]);
-
-  return { ref, inView };
-}
-
-function Reveal({
-  children,
-  delay = 0,
-  className = '',
-}: {
-  children: React.ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  const { ref, inView } = useInView(0.1);
+  }, []);
 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        inView
-          ? 'opacity-100 translate-y-0 scale-100'
-          : 'opacity-0 translate-y-7 scale-[0.98]'
+      className={`transition-all duration-700 ease-out ${
+        visible ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
       } ${className}`}
     >
       {children}
@@ -66,253 +44,280 @@ function Reveal({
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Page Data (Matching Reference)                                            */
-/* -------------------------------------------------------------------------- */
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
+});
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-space-mono',
+});
+
+const instrumentSans = Instrument_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-instrument-sans',
+});
+import {
+  isValidEmail,
+  isValidName,
+  isValidPhone,
+  sanitizeName,
+  sanitizePhone,
+} from '@/lib/form-validation';
+import type {
+  FooterData,
+  PageSection,
+  ShopifyPartnerSection,
+  SiteSetting,
+} from '@/types/strapi';
+
+const MARQUEE_ITEMS = [
+  'GLOBAL ECOMMERCE DELIVERY',
+  '5/5 CLIENT RATING',
+  'CUSTOM SHOPIFY DEVELOPMENT',
+  '1–2 BUSINESS DAY ONBOARDING',
+];
+
+const CLIENT_LOGOS = [
+  { name: 'Jockey (150th Anniversary)', href: 'https://www.jockey.com.au' },
+  { name: 'dew of the gods', href: 'https://dew.co' },
+  { name: 'hired.', href: 'https://hiredsydney.com.au' },
+  { name: 'Joy Bra', href: 'https://joybra.com' },
+  { name: 'vb (Vlach Beauty)', href: 'https://vlachbeauty.com.au' },
+  { name: 'SF JUPITER (Steadfast Golf)', href: 'https://steadfastgolf.com' },
+];
+
+const CASE_STUDIES = [
+  {
+    badges: ['APPAREL', 'AU'],
+    service: 'Store Modernization',
+    title: 'Jockey Australia | Comfortable Men’s & Women’s wear Store',
+    description:
+      'Optimised the shopping journey across devices with responsive layouts, easy-to-use product filters, size selection, and a smooth browsing experience.',
+    metrics: [
+      { value: '24/7', label: 'Online Store Availability' },
+      { value: '100%', label: 'Mobile Optimisation' },
+    ],
+    hoverImage: 'https://dev.walstartechnologies.com/wp-content/uploads/2026/12/Jokey.jpg',
+    href: '/case-studies/jockey-australia-e-commerce-website-revamp-mothers-day-campaign',
+  },
+  {
+    badges: ['SPORTS & GOLF', 'USA'],
+    service: 'E-commerce',
+    title: 'Steadfast Golf | Best Custom Jupiter Golf Shafts',
+    description:
+      'Showcased premium carbon-fiber golf shafts and performance-driven products with an engaging shopping experience.',
+    metrics: [
+      { value: '+127%', label: 'Organic traffic' },
+      { value: '100%', label: 'Data & SEO parity' },
+    ],
+    hoverImage: 'https://dev.walstartechnologies.com/wp-content/uploads/2026/12/SF-Jupiter.jpg',
+    href: '/case-studies/steadfast-golf',
+  },
+  {
+    badges: ['BEAUTY & SKINCARE', 'CANADA'],
+    service: 'Customization',
+    title: 'Dew of the Gods® | Mindful, vegan skincare Product Store',
+    description:
+      'Showcased vegan skincare collections through vibrant product displays, intuitive navigation, and a seamless online shopping experience.',
+    metrics: [
+      { value: '55.6K', label: 'Traffic Analytics' },
+      { value: '85%', label: 'Conversion Rate' },
+    ],
+    hoverImage: 'https://dev.walstartechnologies.com/wp-content/uploads/2026/12/dew-of-gods.jpg',
+    href: '/case-studies',
+  },
+];
+
+const STALL_REASONS = [
+  {
+    num: '01',
+    title: 'Scope agreed before work starts',
+    description:
+      'Every engagement begins with a written scope and milestone plan. Changes are reviewed before they touch timeline or budget.',
+  },
+  {
+    num: '02',
+    title: 'No generic templates',
+    description:
+      'Custom store experiences engineered around your brand identity, product discovery flow, and conversion goals.',
+  },
+  {
+    num: '03',
+    title: 'Fast onboarding in 1–2 days',
+    description:
+      'Kick off within 1 to 2 business days once scope and store access are confirmed, with weekly sprint visibility.',
+  },
+];
+
+const STATS_BAR = [
+  { value: '5/5', label: 'Client Rating', sub: 'Verified global reviews' },
+  { value: '100%', label: 'Custom Builds', sub: 'Custom Builds' },
+  { value: '1–2 Days', label: 'Fast Kickoff', sub: 'After scope sign-off' },
+  { value: '4 Hrs', label: 'Typical Reply', sub: 'Dedicated PM & tech lead' },
+];
 
 const SERVICES = [
   {
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-      </svg>
-    ),
-    title: 'Custom Shopify Store Development',
-    description:
-      'Custom designed Shopify stores built around your brand, products, and business requirements.',
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-      </svg>
-    ),
-    title: 'Shopify Store Redesign',
-    description:
-      'Upgrade your existing store with modern UI/UX, improved navigation, and faster load times.',
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-      </svg>
-    ),
-    title: 'Shopify Theme Customization',
-    description:
-      'Tailor-made Liquid themes, custom sections, and responsive layouts for every device.',
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
-      </svg>
-    ),
-    title: 'Shopify Migration',
-    description:
-      'Migrate from WooCommerce, Magento, BigCommerce, or Wix with zero data or SEO loss.',
-  },
-  {
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
-      </svg>
-    ),
-    title: 'Shopify Apps & Integrations',
-    description:
-      'Custom payment gateways, shipping, inventory, ERP, and third-party app integrations.',
-  },
-];
-
-const SUCCESS_STORIES = [
-  {
-    tag: 'Fashion & Apparel',
-    title: 'Ashley Hills',
-    description:
-      'Modern D2C fashion storefront built for high-converting mobile shopping.',
-    image:
-      'https://walstartechnologies.com/wp-content/uploads/2026/06/Ashley-hills.jpg',
-    href: '#project-form',
-  },
-  {
-    tag: 'Home & Lifestyle',
-    title: 'Devon Wick',
-    description:
-      'Custom bundle builder and subscription-ready Shopify experience.',
-    image:
-      'https://walstartechnologies.com/wp-content/uploads/2026/06/Devon-wick.jpg',
-    href: '#project-form',
-  },
-  {
-    tag: 'Cosmetics & Beauty',
-    title: 'NAMA',
-    description:
-      'Clean beauty eCommerce store with localized multi-currency checkout.',
-    image:
-      'https://walstartechnologies.com/wp-content/uploads/2026/06/NAMA-Shopify.jpg',
-    href: '#project-form',
-  },
-];
-
-const WHY_CHOOSE_ITEMS = [
-  {
+    eyebrow: 'DEDICATED SQUAD',
     title: 'Experienced Development Team',
-    description: 'Dedicated developers, designers and project managers.',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-      </svg>
-    ),
+    description:
+      'Dedicated Shopify developers, UI/UX designers, and project managers embedded directly into your delivery roadmap.',
   },
   {
+    eyebrow: 'STOREFRONT',
     title: 'Custom Store Experiences',
-    description: 'No generic designs. Development aligned with your brand.',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
-      </svg>
-    ),
+    description:
+      'No generic templates. Bespoke Shopify Liquid themes and conversion-focused storefronts aligned with your brand.',
   },
   {
+    eyebrow: 'PERFORMANCE',
     title: 'Mobile-First Development',
-    description: 'Responsive storefronts optimized for mobile shoppers.',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
-      </svg>
-    ),
+    description:
+      'Responsive storefronts built for fast mobile browsing, simplified product discovery, and friction-free checkout.',
   },
   {
+    eyebrow: 'INTEGRATIONS',
     title: 'Business Integrations',
-    description: 'Connect Shopify with your existing business systems.',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-      </svg>
-    ),
+    description:
+      'Connect Shopify seamlessly with your ERP, CRM, payment gateways, inventory, and fulfillment systems via APIs.',
   },
   {
-    title: 'Reliable Development',
-    description: 'Testing, deployment and technical support.',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-      </svg>
-    ),
+    eyebrow: 'QUALITY & MIGRATION',
+    title: 'Reliable Development & QA',
+    description:
+      'Structured cross-device testing, clean store migrations, and controlled go-live validation with zero data loss.',
   },
   {
-    title: 'Ongoing Support',
-    description: 'Assistance beyond the initial store launch.',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
-      </svg>
-    ),
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    quote:
-      '"We partnered with Walstar Technologies for our Shopify store redesign. Their team delivered a fast, modern storefront that immediately improved our conversion rate and mobile checkout experience."',
-    author: 'Saurabh Singh',
-    role: 'Founder, UrbanCraft Apparel',
-    avatar:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80',
-  },
-  {
-    quote:
-      '"From custom metafields to ERP integration, Walstar handled our entire Shopify migration seamlessly. Zero downtime and great post-launch support."',
-    author: 'Girish Gangod',
-    role: 'Head of eCommerce, PureVeda',
-    avatar:
-      'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80',
-  },
-  {
-    quote:
-      '"Their Shopify Plus architecture cut our page load time in half and made international multi-currency selling effortless across the US and UK."',
-    author: 'Ananya Deshmukh',
-    role: 'Director of Digital, Lumina Skin',
-    avatar:
-      'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80',
-  },
-  {
-    quote:
-      '"Clean code, proactive communication, and a design that actually converts. Walstar feels like an extension of our internal product team."',
-    author: 'Marcus Vance',
-    role: 'COO, PeakGear Outdoors',
-    avatar:
-      'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=160&q=80',
+    eyebrow: 'RETAINER',
+    title: 'Ongoing Support & Growth',
+    description:
+      'Continuous optimization, feature rollouts, and technical support beyond your initial Shopify store launch.',
   },
 ];
 
 const PROCESS_STEPS = [
   {
-    num: '1',
-    title: 'Discover',
-    description: 'Understand your goals & requirements',
+    timing: 'Start',
+    step: '1',
+    title: 'Brief & Discovery Call',
+    description: 'Consult directly with a senior Shopify solution lead under NDA.',
   },
   {
-    num: '2',
-    title: 'Design',
-    description: 'Create a custom conversion-ready UI',
+    timing: 'Within 24 hrs',
+    step: '2',
+    title: 'Itemised Proposal',
+    description: 'Clear architecture plan, timeline, and transparent cost breakdown.',
   },
   {
-    num: '3',
-    title: 'Develop',
-    description: 'Build, integrate & test your store',
+    timing: 'Your Decision',
+    step: '3',
+    title: 'You Sign Off',
+    description: 'Approve scope, sprint cadence, and developer profiles before kickoff.',
   },
   {
-    num: '4',
-    title: 'Launch & Support',
-    description: 'Go live smoothly with ongoing support',
+    timing: '1–2 Days',
+    step: '4',
+    title: 'Onboarding & Setup',
+    description: 'Store access, staging repos, and Slack/Jira channels configured.',
+  },
+  {
+    timing: 'On Schedule',
+    step: '5',
+    title: 'First Delivery',
+    description: 'Working staging build delivered for your team’s weekly review.',
   },
 ];
 
-const DEFAULT_FEATURES = [
+const DELIVERABLES = [
   {
-    title: 'Faster Mobile Experience',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-      </svg>
-    ),
+    title: 'Written scope & change control',
+    description:
+      'Deliverables, milestones, and pricing agreed in writing—no surprise add-ons mid-sprint.',
   },
   {
-    title: 'Simplified Product Discovery',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-    ),
+    title: 'Weekly delivery visibility',
+    description:
+      'Staging demos, sprint reports, and proactive risk flags every week so you see real progress.',
   },
   {
-    title: 'Scalable Store Architecture',
-    icon: (
-      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-        <path strokeLinecap="round" strokeLinejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-      </svg>
-    ),
+    title: 'Senior Shopify specialists',
+    description:
+      'Engineers vetted for Liquid, Shopify Plus, Checkout UI Extensions, and storefront performance.',
+  },
+  {
+    title: 'Clear IP & ownership terms',
+    description:
+      'Your code, theme assets, and store data remain 100% yours from day one.',
+  },
+  {
+    title: 'Strict NDA & white-label ready',
+    description:
+      'NDAs signed before discovery. Agency partner engagements ship invisibly under your brand.',
+  },
+  {
+    title: 'Start focused, scale on demand',
+    description:
+      'Begin with a store audit or single developer and scale to a full squad as your catalog grows.',
   },
 ];
 
-function resolveImg(
-  media?: { url?: string | null } | null,
-  url?: string | null,
-  fallback?: string
-): string | undefined {
-  return getStrapiMediaUrl(media?.url) || url?.trim() || fallback;
-}
+const DIFFERENTIATORS = [
+  {
+    eyebrow: '01 · ACCOUNTABILITY',
+    title: 'Not just coders: accountable delivery',
+    description:
+      'Dedicated project management, written milestones, and QA sign-off ensure nothing ships half-tested.',
+  },
+  {
+    eyebrow: '02 · SPEED & ARCHITECTURE',
+    title: 'Built for speed, simplicity & scale',
+    description:
+      'Faster mobile experiences, simplified product discovery, and scalable store architecture ready for peak traffic.',
+  },
+  {
+    eyebrow: '03 · TRACK RECORD',
+    title: '5/5 verified client rating',
+    description:
+      'Proven results across Clutch, Google, and GoodFirms from global D2C and B2B Shopify brands.',
+  },
+  {
+    eyebrow: '04 · LONG-TERM PARTNER',
+    title: 'Beyond launch day',
+    description:
+      'Ongoing CRO, seasonal campaign readiness, and app maintenance so your store keeps compounding revenue.',
+  },
+];
 
-/* -------------------------------------------------------------------------- */
-/*  Main Client Component                                                     */
-/* -------------------------------------------------------------------------- */
+const FAQS = [
+  {
+    q: 'How quickly can Walstar start on our Shopify store?',
+    a: 'We typically reply within four business hours and deliver an itemised proposal within 24 hours of your discovery call. Onboarding takes 2 to 3 business days after scope sign-off.',
+  },
+  {
+    q: 'Do you build custom themes or only customize templates?',
+    a: 'We build 100% custom, mobile-first Shopify themes in Liquid and headless React/Hydrogen tailored to your brand—no generic cookie-cutter layouts.',
+  },
+  {
+    q: 'Can you migrate our existing store and connect our ERP?',
+    a: 'Yes. We handle end-to-end migrations from WooCommerce, Magento, and custom platforms, preserving SEO URLs, customer data, and integrating ERPs, CRMs, and 3PLs.',
+  },
+  {
+    q: 'What happens after the store launches?',
+    a: 'We offer ongoing technical support, conversion rate optimization, speed tuning, and new feature sprints so your store continues to scale smoothly.',
+  },
+];
 
 export function ShopifyPartnerClient({
   section: legacySection,
   sections = [],
-  footer,
-  siteSetting,
-  source,
+  footer: _footer,
+  siteSetting: _siteSetting,
+  source: _source,
 }: {
   section?: ShopifyPartnerSection;
   sections?: PageSection[];
@@ -320,972 +325,956 @@ export function ShopifyPartnerClient({
   siteSetting?: SiteSetting;
   source?: 'strapi' | 'fallback';
 }) {
-  const findSec = (comp: string) =>
-    sections.find((s) => s.__component === comp) as ShopifyPartnerSection | undefined;
+  const s = ((legacySection ??
+    sections.find((sec) => sec.__component === 'sections.shopify-partner') ??
+    {}) as unknown) as Record<string, any>;
 
-  const heroSec = findSec('sections.shopify-hero') ?? legacySection;
-  const servicesSec = findSec('sections.shopify-services') ?? legacySection;
-  const storiesSec = findSec('sections.shopify-stories') ?? legacySection;
-  const whySec = findSec('sections.shopify-why-choose') ?? legacySection;
-  const bandSec = findSec('sections.shopify-feature-band');
-  const testimonialsSec = findSec('sections.shopify-testimonials') ?? legacySection;
-  const processSec = findSec('sections.shopify-process') ?? legacySection;
-  const formSec = findSec('sections.shopify-form') ?? legacySection;
+  const marqueeItems: string[] = Array.isArray(s.marqueeItems) && s.marqueeItems.length > 0 ? s.marqueeItems : MARQUEE_ITEMS;
+  const clientLogos: Array<{ name: string; href: string; image?: { url?: string } }> =
+    Array.isArray(s.clientLogos) && s.clientLogos.length > 0 ? s.clientLogos : CLIENT_LOGOS;
+  const caseStudies = Array.isArray(s.caseStudies) && s.caseStudies.length > 0 ? s.caseStudies : CASE_STUDIES;
+  const stallReasons = Array.isArray(s.stallReasons) && s.stallReasons.length > 0 ? s.stallReasons : STALL_REASONS;
+  const statsBar = Array.isArray(s.statsBar) && s.statsBar.length > 0 ? s.statsBar : STATS_BAR;
+  const services = Array.isArray(s.services) && s.services.length > 0 ? s.services : SERVICES;
+  const processSteps = Array.isArray(s.processSteps) && s.processSteps.length > 0 ? s.processSteps : PROCESS_STEPS;
+  const deliverables = Array.isArray(s.deliverables) && s.deliverables.length > 0 ? s.deliverables : DELIVERABLES;
+  const differentiators = Array.isArray(s.differentiators) && s.differentiators.length > 0 ? s.differentiators : DIFFERENTIATORS;
+  const faqs = Array.isArray(s.faqs) && s.faqs.length > 0 ? s.faqs : FAQS;
 
-  const heroBadges = heroSec?.badges?.length
-    ? heroSec.badges.map((b) => b.title).filter(Boolean)
-    : ['Shopify Plus', 'Custom Shopify Development', 'Conversion Focused'];
+  const router = useRouter();
+  const [openFaq, setOpenFaq] = useState<number>(0);
+  const [quoteModalOpen, setQuoteModalOpen] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [project, setProject] = useState('');
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [showThankYou, setShowThankYou] = useState(false);
 
-  const servicesList = servicesSec?.services?.length
-    ? servicesSec.services.map((item, idx) => ({
-        title: item.title,
-        description: item.description || '',
-        iconUrl: resolveImg(item.icon, item.iconUrl),
-        fallbackIcon: SERVICES[idx % SERVICES.length]?.icon,
-      }))
-    : SERVICES.map((s) => ({
-        title: s.title,
-        description: s.description,
-        iconUrl: undefined as string | undefined,
-        fallbackIcon: s.icon,
-      }));
-
-  const storiesList = storiesSec?.successStories?.length
-    ? storiesSec.successStories.map((item, idx) => ({
-        tag: item.num || SUCCESS_STORIES[idx % SUCCESS_STORIES.length]?.tag || 'Shopify',
-        title: item.title,
-        description: item.description || '',
-        image:
-          resolveImg(
-            item.image,
-            item.imageUrl,
-            SUCCESS_STORIES[idx % SUCCESS_STORIES.length]?.image
-          ) || '',
-      }))
-    : SUCCESS_STORIES;
-
-  const whyChooseList = whySec?.whyChooseItems?.length
-    ? whySec.whyChooseItems.map((item, idx) => ({
-        title: item.title,
-        description: item.description || '',
-        iconUrl: resolveImg(item.icon, item.iconUrl),
-        fallbackIcon: WHY_CHOOSE_ITEMS[idx % WHY_CHOOSE_ITEMS.length]?.icon,
-      }))
-    : WHY_CHOOSE_ITEMS.map((w) => ({
-        title: w.title,
-        description: w.description,
-        iconUrl: undefined as string | undefined,
-        fallbackIcon: w.icon,
-      }));
-
-  const whyChooseImage =
-    resolveImg(
-      whySec?.image,
-      whySec?.imageUrl,
-      'https://walstartechnologies.com/wp-content/uploads/2026/11/Modern-E-Commerce-Workspace-Still-Life-2.jpg'
-    ) || '';
-
-  const featureBandItems = bandSec?.features?.length
-    ? bandSec.features.map((item, idx) => ({
-        title: item.title,
-        iconUrl: resolveImg(item.icon, item.iconUrl),
-        fallbackIcon: DEFAULT_FEATURES[idx % DEFAULT_FEATURES.length]?.icon,
-      }))
-    : DEFAULT_FEATURES.map((f) => ({
-        title: f.title,
-        iconUrl: undefined as string | undefined,
-        fallbackIcon: f.icon,
-      }));
-
-  const testimonialsList = testimonialsSec?.testimonials?.length
-    ? testimonialsSec.testimonials.map((item, idx) => ({
-        quote: item.description || '',
-        author: item.title,
-        role: item.num || TESTIMONIALS[idx % TESTIMONIALS.length]?.role || '',
-        avatar:
-          resolveImg(
-            item.image,
-            item.imageUrl,
-            TESTIMONIALS[idx % TESTIMONIALS.length]?.avatar
-          ) || '',
-      }))
-    : TESTIMONIALS;
-
-  const processList = processSec?.processSteps?.length
-    ? processSec.processSteps.map((step, idx) => ({
-        num: step.num || String(idx + 1),
-        title: step.title,
-        description: step.description || '',
-      }))
-    : PROCESS_STEPS;
-
-  const formServiceOptions = formSec?.serviceOptions?.length
-    ? formSec.serviceOptions.map((o) => o.title).filter(Boolean)
-    : [
-        'Custom Shopify Store Development',
-        'Shopify Store Redesign',
-        'Shopify Theme Customization',
-        'Shopify Migration',
-        'Shopify Apps & Integrations',
-      ];
-
-  const formImage =
-    resolveImg(
-      formSec?.image,
-      formSec?.imageUrl,
-      'https://walstartechnologies.com/wp-content/uploads/2026/11/Isometric-E-Commerce-Laptop-Illustration.png'
-    ) || '';
-
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const targetMouse = useRef({ x: 0, y: 0 });
-  const currentMouse = useRef({ x: 0, y: 0 });
-
-  const [formState, setFormState] = useState({
-    name: '',
-    email: '',
-    phone: '',
-    need: formServiceOptions[0] || 'Custom Shopify Store Development',
-    message: '',
-  });
-  const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    let rafId = 0;
-    const handleScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const docHeight =
-          document.documentElement.scrollHeight - window.innerHeight;
-        const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
-        setScrollProgress(Math.min(100, Math.max(0, progress)));
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  useEffect(() => {
-    let rafId = 0;
-    const handleMouseMove = (e: MouseEvent) => {
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = (e.clientY / window.innerHeight) * 2 - 1;
-      targetMouse.current = { x: nx, y: ny };
-    };
-
-    const tick = () => {
-      currentMouse.current.x +=
-        (targetMouse.current.x - currentMouse.current.x) * 0.06;
-      currentMouse.current.y +=
-        (targetMouse.current.y - currentMouse.current.y) * 0.06;
-      setMouse({ x: currentMouse.current.x, y: currentMouse.current.y });
-      rafId = requestAnimationFrame(tick);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    rafId = requestAnimationFrame(tick);
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+  const openQuoteModal = () => {
+    setFieldErrors({});
+    setSubmitError('');
+    setQuoteModalOpen(true);
   };
 
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function handleSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!formState.name.trim() || !formState.email.trim() || submitting) return;
+    setSubmitError('');
+    const errors: Record<string, string> = {};
+    if (!isValidName(name)) {
+      errors.name = 'Please enter your name (letters only, min 2 characters).';
+    }
+    if (!isValidEmail(email)) {
+      errors.email = 'Please enter a valid email address.';
+    }
+    if (!isValidPhone(phone)) {
+      errors.phone = 'Please enter a valid phone number (7-15 digits).';
+    }
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+
+    setFieldErrors({});
     setSubmitting(true);
-    setSubmitError(null);
     try {
       const res = await fetch('/api/consultation', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: formState.name.trim(),
-          email: formState.email.trim(),
-          phone: formState.phone?.trim() || undefined,
-          message: [
-            formState.need ? `Need: ${formState.need}` : '',
-            formState.message?.trim() || '',
-          ]
-            .filter(Boolean)
-            .join('\n'),
-          sourcePage: '/shopify-partner',
+          source: 'shopify-partner',
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          websiteType: 'Shopify Development',
+          message: project.trim(),
         }),
       });
       if (!res.ok) {
-        const errData = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(errData.error || 'Failed to submit. Please try again.');
+        const json = (await res.json().catch(() => ({}))) as { error?: string };
+        throw new Error(json.error || 'Unable to submit your request.');
       }
-      setSubmitted(true);
+      setName('');
+      setEmail('');
+      setPhone('');
+      setProject('');
+      setQuoteModalOpen(false);
+      setShowThankYou(true);
     } catch (err) {
       setSubmitError(
-        err instanceof Error ? err.message : 'Failed to submit. Please try again.'
+        err instanceof Error ? err.message : 'Unable to submit your request.'
       );
     } finally {
       setSubmitting(false);
     }
-  };
+  }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#001930] selection:bg-[#0077ed]/15 selection:text-[#0077ed]">
-      {/* Scroll Progress Bar */}
-      <div
-        aria-hidden="true"
-        className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none"
-      >
-        <div
-          className="h-full bg-gradient-to-r from-[#0077ed] via-[#41A3FF] to-[#95BF47] transition-[width] duration-75 ease-out"
-          style={{ width: `${scrollProgress}%` }}
-        />
-      </div>
-
-      {/* Centered Logo-Only Header */}
-      <header className="w-full py-4 px-5 bg-[#001930]/95 backdrop-blur-md border-b border-white/10 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto flex items-center justify-center">
-          <Link href="/" className="inline-flex items-center">
+    <div
+      className={`${spaceGrotesk.variable} ${spaceMono.variable} ${instrumentSans.variable} min-h-screen bg-white text-[#161C26] font-[family-name:var(--font-instrument-sans)] [&_h1]:font-[family-name:var(--font-space-grotesk)] [&_h2]:font-[family-name:var(--font-space-grotesk)] [&_h3]:font-[family-name:var(--font-space-grotesk)]`}
+    >
+      {/* 0. Sticky Top Header */}
+      <header className="sticky top-0 z-40 border-b border-[#2D4676] bg-[#032352]/95 backdrop-blur">
+        <div className="mx-auto flex h-[71px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex items-center">
             <img
               src={
-                getStrapiMediaUrl(siteSetting?.siteLogo?.url) ||
-                'https://strapicrm.walstartechnologies.com/uploads/walstar_Logo_7b27f905ba.png'
+                s.headerLogo?.url ||
+                s.headerLogoUrl ||
+                'https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png'
               }
-              alt={siteSetting?.siteName || 'Walstar Technologies'}
-              className="h-9 w-auto object-contain"
+              alt="Walstar Technologies Pvt. Ltd."
+              className="h-10 w-auto object-contain sm:h-11"
             />
           </Link>
+
+          <div className="flex items-center gap-4">
+            <span className="hidden items-center gap-1.5 text-xs font-medium text-[#D8E2FF] md:inline-flex">
+              <span className="text-[#E87817]">★</span>
+              5/5 Client Rating | Shopify Partner
+            </span>
+            <button
+              type="button"
+              onClick={openQuoteModal}
+              className="rounded-lg bg-[#046BD2] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#045CB4]"
+            >
+              Get Estimate
+            </button>
+          </div>
         </div>
       </header>
 
-      <main className="flex-1">
-        {/* ------------------------------------------------------------------ */}
-        {/*  HERO SECTION (With Sober 3D Mouse-Moving Background)              */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="relative overflow-hidden pt-10 pb-12 md:pt-14 md:pb-14 bg-gradient-to-b from-[#f4f8ff] via-[#f9fbff] to-white">
-          {/* Sober 3D Mouse-Tracking Background */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 overflow-hidden"
-            style={{ perspective: '1100px' }}
-          >
-            <div
-              className="absolute -inset-12 opacity-[0.35] transition-transform duration-150 ease-out"
-              style={{
-                backgroundImage:
-                  'radial-gradient(rgba(0, 119, 237, 0.22) 1px, transparent 1px)',
-                backgroundSize: '28px 28px',
-                transform: `rotateX(${mouse.y * -4}deg) rotateY(${mouse.x * 4}deg) translate3d(${mouse.x * -14}px, ${mouse.y * -14}px, 0)`,
-              }}
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background: `radial-gradient(600px circle at ${50 + mouse.x * 25}% ${40 + mouse.y * 25}%, rgba(0, 119, 237, 0.08), transparent 70%)`,
-              }}
-            />
-            <div
-              className="absolute -top-24 -right-24 w-[400px] h-[400px] rounded-full bg-[#41A3FF]/15 blur-3xl"
-              style={{
-                transform: `translate3d(${mouse.x * 26}px, ${mouse.y * 20}px, 0)`,
-              }}
-            />
-            <div
-              className="absolute top-32 -left-28 w-[340px] h-[340px] rounded-full bg-[#95BF47]/15 blur-3xl"
-              style={{
-                transform: `translate3d(${mouse.x * -22}px, ${mouse.y * -18}px, 0)`,
-              }}
-            />
-          </div>
+      {/* 1. Hero Section */}
+      <section
+        className="relative overflow-hidden bg-[#032352] bg-cover bg-top bg-no-repeat py-16 text-white sm:py-12 md:py-14"
+        style={{
+          backgroundImage: `linear-gradient(90deg, #032352 56%, rgba(3, 35, 82, 0) 100%), url("${
+            s.heroBackgroundImage?.url ||
+            'https://dev.walstartechnologies.com/wp-content/uploads/2026/12/Senior-Shopify-engineer-building-high-converting-storefronts.jpg'
+          }")`,
+        }}
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-[540px]">
+            <a
+              href="https://www.shopify.com/partners"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[#465E90] bg-[#0A2D63]/80 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#D8E2FF] transition hover:border-[#046BD2]"
+            >
+              <span className="inline-block h-2 w-2 rounded-full bg-[#95BF47]" />
+              SHOPIFY DEVELOPMENT PARTNER
+            </a>
 
-          <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-              {/* Left Copy */}
-              <div className="lg:col-span-7">
-                <Reveal delay={0}>
-                  <span className="section-pill">
-                    {heroSec?.heroBadge || 'Shopify & Shopify Plus Partner'}
+            <h1
+              className={`${spaceGrotesk.className} mt-6 tracking-tight text-white`}
+              style={{ fontSize: '46px', fontWeight: 700, lineHeight: '49px', color: '#fff' }}
+            >
+              Build a Shopify Store That{' '}
+              <span className="text-[#E87817]">Turns Visitors into Customers</span>
+            </h1>
+
+            <p className="mt-5 max-w-2xl font-[family-name:var(--font-instrument-sans)] text-[18px] font-normal leading-[28px] text-[#dfdfdf]">
+              Build a custom Shopify store that reflects your brand, drives sales, and
+              supports business growth with seamless development, redesigns, migrations,
+              and integrations.
+            </p>
+
+            <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {[
+                'Dedicated Shopify Engineers',
+                'Custom Store Experiences',
+                'Mobile-First Architecture',
+                'Global Client Experience',
+              ].map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-2.5 font-[family-name:var(--font-instrument-sans)] text-[15px] font-normal leading-[15px] text-white"
+                >
+                  <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E87817]/20 text-xs font-bold text-[#E87817]">
+                    ✓
                   </span>
-                </Reveal>
-
-                <Reveal delay={80}>
-                  <h1 className="section-heading mt-2 !text-[clamp(32px,3.4vw,50px)]">
-                    {heroSec?.heroHeadlinePrefix || 'Build a Shopify Store That '}{' '}
-                    <span className="section-heading-serif">
-                      {heroSec?.heroHeadlineSerif || 'Turns Visitors Into Customers'}
-                    </span>
-                  </h1>
-                </Reveal>
-
-                <Reveal delay={160}>
-                  <p className="mt-4 text-sm sm:text-base text-[#43536b] max-w-xl leading-relaxed">
-                    {heroSec?.heroDescription ||
-                      'Build a custom Shopify store that reflects your brand, drives sales, and supports business growth with tailored development, extensions, migrations, and integrations.'}
-                  </p>
-                </Reveal>
-
-                <Reveal delay={240}>
-                  <div className="mt-7 flex flex-wrap items-center gap-4">
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection('project-form')}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0077ed] to-[#005bb5] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#0077ed]/30 hover:shadow-xl hover:shadow-[#0077ed]/40 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
-                    >
-                      {heroSec?.heroPrimaryCtaLabel || 'Get a Project Estimate'}{' '}
-                      <span aria-hidden="true">→</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection('success-stories')}
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-white/80 backdrop-blur-sm border border-[#001930]/12 px-6 py-3.5 text-sm font-medium text-[#001930] hover:border-[#0077ed]/40 hover:text-[#0077ed] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
-                    >
-                      {heroSec?.heroSecondaryCtaLabel || 'View Our Work'}{' '}
-                      <span aria-hidden="true">→</span>
-                    </button>
-                  </div>
-                </Reveal>
-
-                <Reveal delay={300}>
-                  <div className="mt-6 flex flex-wrap items-center gap-2.5">
-                    {heroBadges.map((badge) => (
-                      <span
-                        key={badge}
-                        className="rounded-full border border-[#001930]/12 bg-white px-3.5 py-1 text-xs font-medium text-[#43536b]"
-                      >
-                        {badge}
-                      </span>
-                    ))}
-                  </div>
-                </Reveal>
-              </div>
-
-              {/* Right Premium 3D Storefront Showcase */}
-              <div className="lg:col-span-5" style={{ perspective: '1000px' }}>
-                <Reveal delay={180}>
-                  <div
-                    className="relative rounded-3xl bg-white/85 backdrop-blur-xl border border-white/80 p-6 sm:p-7 shadow-[0_24px_60px_-15px_rgba(0,25,48,0.14)] transition-transform duration-150 ease-out"
-                    style={{
-                      transform: `rotateX(${mouse.y * -3.5}deg) rotateY(${mouse.x * 3.5}deg)`,
-                    }}
-                  >
-                    {/* Browser / Storefront Top Bar */}
-                    <div className="flex items-center justify-between border-b border-[#001930]/8 pb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f56]" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#ffbd2e]" />
-                        <span className="h-2.5 w-2.5 rounded-full bg-[#27c93f]" />
-                        <span className="ml-2 text-[11px] font-medium text-[#43536b]/70">
-                          {heroSec?.previewDomain || 'store.walstar-client.com'}
-                        </span>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0077ed] bg-[#0077ed]/10 px-2.5 py-1 rounded-full">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#27c93f] animate-pulse" />
-                        {heroSec?.previewTag || 'Shopify Plus'}
-                      </span>
-                    </div>
-
-                    {/* Main Metric + Mini Growth Bars */}
-                    <div className="mt-5 rounded-2xl bg-gradient-to-br from-[#f4f8ff] to-[#eaf2ff] border border-[#0077ed]/10 p-5">
-                      <div className="flex items-start justify-between">
-                        <div>
-                          <div className="text-xs font-medium text-[#43536b]">
-                            {heroSec?.conversionLabel || 'Storefront Conversion Lift'}
-                          </div>
-                          <div className="mt-1 text-3xl font-bold text-[#001930] font-[Urbanist,sans-serif]">
-                            {heroSec?.conversionValue || '+38.4%'}
-                          </div>
-                        </div>
-                        <span className="text-xs font-semibold text-[#4d6b18] bg-[#95BF47]/25 px-2.5 py-1 rounded-full">
-                          {heroSec?.conversionBadge || '↑ Verified'}
-                        </span>
-                      </div>
-                      <div className="mt-4 flex items-end gap-1.5 h-12">
-                        {[38, 52, 46, 68, 62, 84, 96].map((h, i) => (
-                          <div
-                            key={i}
-                            className="flex-1 rounded-t-md bg-gradient-to-t from-[#0077ed] to-[#41A3FF]"
-                            style={{ height: `${h}%`, opacity: 0.55 + i * 0.06 }}
-                          />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Bottom KPI Pills */}
-                    <div className="mt-4 grid grid-cols-2 gap-3">
-                      <div className="rounded-2xl bg-white border border-[#001930]/8 p-4 shadow-sm">
-                        <div className="text-[11px] font-medium text-[#43536b]">
-                          {heroSec?.vitalsLabel || 'Core Web Vitals'}
-                        </div>
-                        <div className="mt-1 text-xl font-bold text-[#0077ed] font-[Urbanist,sans-serif]">
-                          {heroSec?.vitalsValue || '98 / 100'}
-                        </div>
-                      </div>
-                      <div className="rounded-2xl bg-white border border-[#001930]/8 p-4 shadow-sm">
-                        <div className="text-[11px] font-medium text-[#43536b]">
-                          {heroSec?.uptimeLabel || 'Migration Uptime'}
-                        </div>
-                        <div className="mt-1 text-xl font-bold text-[#001930] font-[Urbanist,sans-serif]">
-                          {heroSec?.uptimeValue || '99.9%'}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </Reveal>
-              </div>
-            </div>
-
-            {/* Trust Bar */}
-            <Reveal delay={340}>
-              <div className="mt-12 rounded-xl bg-[#f1f5fb] border border-[#001930]/8 px-6 py-4 flex flex-col sm:flex-row items-center justify-center gap-3 text-center text-sm text-[#43536b]">
-                <span className="font-bold text-[#001930]">
-                  {heroSec?.trustRating || '4.9/5'}
-                </span>
-                <span className="text-[#f59e0b]">★★★★★</span>
-                <span className="hidden sm:inline text-[#001930]/20">|</span>
-                <span>
-                  {heroSec?.trustText ||
-                    'Your Trusted Shopify Development Partner for Global Commerce Brands'}
-                </span>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------------ */}
-        {/*  SHOPIFY DEVELOPMENT SERVICES (5-Card Grid)                        */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="py-10 md:py-12 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <Reveal>
-              <div className="text-center max-w-2xl mx-auto">
-                <span className="section-pill">
-                  {servicesSec?.pill || 'Shopify Development Services'}
-                </span>
-                <h2 className="section-heading">
-                  {servicesSec?.headingPrefix || 'Shopify Development '}{' '}
-                  <span className="section-heading-serif">
-                    {servicesSec?.headingSerif || 'Services'}
-                  </span>
-                </h2>
-              </div>
-            </Reveal>
-
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-              {servicesList.map((item, idx) => (
-                <Reveal key={item.title} delay={idx * 70}>
-                  <div className="h-full rounded-xl border border-[#001930]/8 bg-[#fafcff] p-5 hover:bg-white hover:shadow-lg hover:border-[#0077ed]/25 hover:-translate-y-1 transition-all duration-300 group">
-                    <div className="w-11 h-11 rounded-xl bg-[#0077ed]/10 text-[#0077ed] group-hover:bg-[#0077ed] group-hover:text-white flex items-center justify-center transition-colors duration-300">
-                      {item.iconUrl ? (
-                        <img src={item.iconUrl} alt="" className="w-8 h-8 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
-                      ) : (
-                        item.fallbackIcon
-                      )}
-                    </div>
-                    <h3 className="mt-4 text-md md:text-lg font-semibold text-[#001930] font-[Urbanist,sans-serif]">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm md:text-base  text-[#43536b] leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
-                </Reveal>
+                  {item}
+                </div>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* ------------------------------------------------------------------ */}
-        {/*  OUR SHOPIFY SUCCESS STORIES (3-Card Grid)                         */}
-        {/* ------------------------------------------------------------------ */}
-        <section
-          id="success-stories"
-          className="py-10 md:py-12 bg-[#f8faff] scroll-mt-16"
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={openQuoteModal}
+                className="rounded-none bg-[#046BD2] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-[15px] font-bold leading-[20px] text-white transition hover:bg-[#005DB8]"
+              >
+                Get a Project Estimate →
+              </button>
+              <a
+                href="#Stories"
+                className="rounded-none border border-[#465E90] bg-[#0A2D63CC] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-[15px] font-bold leading-[20px] text-white transition hover:border-white/60 hover:bg-[#005DB8]"
+              >
+                View Our Work →
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/15 pt-6 text-xs font-medium text-[#D8E2FF] sm:text-sm">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-[#E87817]">★</span> Shopify Partner
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-[#E87817]">★</span> 5/5 ★ on Clutch
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-[#E87817]">★</span> 5/5 ★ Google Reviews
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Value-Proposition Marquee Strip */}
+      <div className="overflow-hidden bg-[#046BD2] py-3 text-white">
+        <style>{`
+          @keyframes shopify-marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+          }
+        `}</style>
+        <div
+          className="flex w-max items-center whitespace-nowrap font-[family-name:var(--font-space-mono)] text-[12px] font-bold uppercase leading-[16px] tracking-[0.8px] text-white"
+          style={{
+            animation: `shopify-marquee ${
+              typeof s.marqueeSpeedSeconds === 'number' && s.marqueeSpeedSeconds >= 4
+                ? s.marqueeSpeedSeconds
+                : 40
+            }s linear infinite`,
+          }}
         >
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <Reveal>
-              <div className="text-center max-w-2xl mx-auto">
-                <span className="section-pill">
-                  {storiesSec?.pill || 'Selected Shopify Projects'}
-                </span>
-                <h2 className="section-heading">
-                  {storiesSec?.headingPrefix || 'Our Shopify '}{' '}
-                  <span className="section-heading-serif">
-                    {storiesSec?.headingSerif || 'Success Stories'}
+          {[0, 1].map((copyIdx) => (
+            <div
+              key={copyIdx}
+              className="flex shrink-0 items-center gap-8 pr-8"
+              aria-hidden={copyIdx === 1 ? true : undefined}
+            >
+              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+                <React.Fragment key={`${copyIdx}-${item}-${idx}`}>
+                  <span>{item}</span>
+                  <span className="text-[#6EC1E4]" aria-hidden="true">
+                    •
                   </span>
-                </h2>
-              </div>
-            </Reveal>
-
-            <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-              {storiesList.map((story, idx) => (
-                <Reveal key={story.title} delay={idx * 90}>
-                  <div className="group h-full rounded-2xl bg-white border border-[#001930]/8 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                    <div className="relative h-48 overflow-hidden bg-[#001930]">
-                      <img
-                        src={story.image}
-                        alt={story.title}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                      <span className="absolute bottom-3 left-3 rounded-full bg-[#001930]/80 backdrop-blur-sm px-3 py-1 text-xs font-medium text-white">
-                        {story.tag}
-                      </span>
-                    </div>
-                    <div className="p-6 flex-1 flex flex-col justify-between">
-                      <div>
-                        <h3 className="text-lg font-semibold text-[#001930] font-[Urbanist,sans-serif]">
-                          {story.title}
-                        </h3>
-                        <p className="mt-2 text-sm text-[#43536b] leading-relaxed">
-                          {story.description}
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => scrollToSection('project-form')}
-                        className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-[#0077ed] hover:underline cursor-pointer w-fit"
-                      >
-                        {storiesSec?.ctaLabel || 'View Our Work'}{' '}
-                        <span aria-hidden="true">→</span>
-                      </button>
-                    </div>
-                  </div>
-                </Reveal>
+                </React.Fragment>
               ))}
             </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. Partner / Client Logo Bar */}
+      <section className="border-b border-[#E5E7EB] bg-white py-8 md:py-10">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <p className="text-center font-[family-name:var(--font-space-mono)] text-[18px] font-extrabold leading-[18px] text-[#414753]">
+            {s.clientLogosHeading || 'Trusted Shopify development partner for global eCommerce brands and digital agencies'}
+          </p>
+          <div className="mt-8 grid grid-cols-2 items-center gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {clientLogos.map((logo) => (
+              <a
+                key={logo.name}
+                href={logo.href || '#'}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex h-16 items-center justify-center rounded-xl border border-[#DDE2F1] bg-[#F4F8FD] px-3 text-center text-xs font-semibold text-[#161C26] transition hover:border-[#046BD2]"
+              >
+                <img
+                  src={logo.image?.url || '/images/placeholder.png'}
+                  alt={logo.name}
+                  className="max-h-10 w-auto object-contain"
+                />
+              </a>
+            ))}
           </div>
-        </section>
+        </Reveal>
+      </section>
 
-        {/* ------------------------------------------------------------------ */}
-        {/*  WHY CHOOSE WALSTAR FOR SHOPIFY DEVELOPMENT                        */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="py-10 md:py-12 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-              <div className="lg:col-span-6">
-                <Reveal>
-                  <span className="section-pill">
-                    {whySec?.pill || 'Why Choose Us'}
-                  </span>
-                  <h2 className="section-heading">
-                    {whySec?.headingPrefix || 'Why Choose Walstar For '}{' '}
-                    <span className="section-heading-serif">
-                      {whySec?.headingSerif || 'Shopify Development?'}
+      {/* 4. Portfolio / Case Studies (#Stories) */}
+      <section id="Stories" className="scroll-mt-10 bg-[#F4F8FD] py-12 md:py-14">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
+              RESULTS
+            </span>
+            <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
+              Real Engagements.
+              <br />
+              <span className="text-[#046BD2]">Verifiable outcomes.</span>
+            </h2>
+            <p className="mt-3 text-[15px] leading-[24px] text-[#414753]">
+              Every store build, replatform, and conversion sprint is measured against revenue
+              velocity, speed, and reliability.
+            </p>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {CASE_STUDIES.map((cs) => (
+              <Link
+                key={cs.title}
+                href={cs.href}
+                className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-[#2D4676] bg-[#032352] p-6 text-white transition hover:-translate-y-1 hover:border-[#046BD2]"
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-cover bg-top bg-no-repeat opacity-0 transition-opacity duration-300 group-hover:opacity-15"
+                  style={{ backgroundImage: `url("${cs.hoverImage}")` }}
+                />
+                <div className="relative z-10">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="font-[family-name:var(--font-space-mono)] text-xs font-bold uppercase tracking-[0.8px] text-[#E87817]">
+                      {cs.badges.join(' • ')}
                     </span>
-                  </h2>
-                  <div className="mt-6 rounded-2xl overflow-hidden border border-[#001930]/10 shadow-md">
-                    <img
-                      src={whyChooseImage}
-                      alt={whySec?.headingSerif || 'Modern E-Commerce Shopify Workspace'}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-[300px] sm:h-[360px] object-cover hover:scale-[1.02] transition-transform duration-500"
-                    />
+                    <span className="shrink-0 rounded-md bg-[#0A2D63] px-2.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-bold text-[#D8E2FF]">
+                      {cs.service}
+                    </span>
                   </div>
-                </Reveal>
-              </div>
+                  <h3 className="mt-5 text-[20px] font-bold leading-[30px] text-white">
+                    {cs.title}
+                  </h3>
+                  <p className="mt-3 text-[13px] leading-[24px] text-[#D8E2FF]">
+                    {cs.description}
+                  </p>
+                </div>
 
-              <div className="lg:col-span-6">
-                <div className="rounded-3xl bg-[#eef5ff] p-4 sm:p-6 space-y-3">
-                  {whyChooseList.map((item, idx) => (
-                    <Reveal key={item.title} delay={idx * 60}>
-                      <div className="flex items-center gap-4 rounded-2xl bg-white p-4 shadow-sm border border-[#001930]/6 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1d5bd6] text-white shadow-sm">
-                          {item.iconUrl ? (
-                            <img src={item.iconUrl} alt="" className="w-7 h-7 object-contain transition-all duration-300 group-hover:brightness-0 group-hover:invert" />
-                          ) : (
-                            item.fallbackIcon
-                          )}
-                        </span>
-                        <div>
-                          <h3 className="text-sm md:text-base font-semibold text-[#001930] font-[Urbanist,sans-serif]">
-                            {item.title}
-                          </h3>
-                          <p className="mt-0.5 text-sm md:text-[14px] text-[#43536b]">
-                            {item.description}
-                          </p>
-                        </div>
+                <div className="relative z-10 mt-6 grid grid-cols-2 gap-4 border-t border-[#2D4676] pt-5">
+                  {cs.metrics.map((m, mIdx) => (
+                    <div key={m.label}>
+                      <div
+                        className={`font-[family-name:var(--font-space-grotesk)] text-[40px] font-bold leading-[60px] ${
+                          mIdx === 1 ? 'text-[#E87817]' : 'text-white'
+                        }`}
+                      >
+                        {m.value}
                       </div>
-                    </Reveal>
+                      <div className="mt-0.5 text-[13px] text-[#D8E2FF]">{m.label}</div>
+                    </div>
                   ))}
                 </div>
-              </div>
-            </div>
+              </Link>
+            ))}
           </div>
-        </section>
+        </Reveal>
+      </section>
 
-        {/* ------------------------------------------------------------------ */}
-        {/*  DARK NAVY FEATURE BAND                                            */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="py-12 bg-[#001930] text-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
-              <h2 className="text-xl sm:text-2xl font-semibold font-[Urbanist,sans-serif]">
-                {bandSec?.heading || 'Shopify Stores Built For Speed, Simplicity & Scale'}
-              </h2>
-              {featureBandItems.map((feat) => (
-                <div
-                  key={feat.title}
-                  className="flex items-center gap-3.5 md:border-l md:border-white/15 md:pl-5 group"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 border border-white/15 text-[#41A3FF] group-hover:bg-[#0077ed] group-hover:text-white transition-colors duration-300">
-                    {feat.iconUrl ? (
-                      <img src={feat.iconUrl} alt="" className="w-5 h-5 object-contain" />
-                    ) : (
-                      feat.fallbackIcon
-                    )}
-                  </span>
-                  <span className="text-sm md:text-[14px] font-medium text-white/95">
-                    {feat.title}
-                  </span>
+      {/* 5. Problem / Value Proposition & Stats ("Why Builds Stall") */}
+      <section className="bg-white py-12 md:py-14">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#502400]">
+              Why Builds Stall
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#161C26] sm:text-4xl">
+              Many Shopify Developers Look Great on Paper but{' '}
+              <span className="text-[#046BD2]">Struggle with Real-World Projects.</span>
+            </h2>
+            <p className="mt-3 text-base text-[#414753]">
+              Walstar Technologies assigns an experienced, vetted Shopify squad—developers,
+              designers, and project managers—into your workflow with clear scope and
+              accountability.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+            {STALL_REASONS.map((item) => (
+              <div
+                key={item.num}
+                className="rounded-2xl border border-[#DDE2F1] bg-[#F4F8FD] p-6"
+              >
+                <div className="text-3xl font-bold text-[#046BD2]">{item.num}</div>
+                <h3 className="mt-4 text-lg font-bold text-[#161C26]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#414753]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {STATS_BAR.map((stat) => (
+              <div
+                key={stat.label}
+                className="rounded-xl border border-[#DDE2F1] bg-[#ECF0FF] p-6 text-left"
+              >
+                <div className="font-[family-name:var(--font-space-grotesk)] text-[40px] font-bold leading-[40px] text-[#046BD2]">
+                  {stat.value}
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------------ */}
-        {/*  TESTIMONIALS (Continuous Train / Marquee Slider)                  */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="py-10 md:py-12 bg-[#f8faff] overflow-hidden">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <Reveal>
-              <div className="text-center max-w-2xl mx-auto">
-                <span className="section-pill">
-                  {testimonialsSec?.pill || 'Testimonials'}
-                </span>
-                <h2 className="section-heading">
-                  {testimonialsSec?.headingPrefix || 'Designs That Look Great And '}{' '}
-                  <span className="section-heading-serif">
-                    {testimonialsSec?.headingSerif || 'Convert Better'}
-                  </span>
-                </h2>
+                <div className="mt-2 text-[17px] font-bold leading-[30px] text-[#001A42]">
+                  {stat.label}
+                </div>
+                <div className="text-[13px] leading-[24px] text-[#414753]">{stat.sub}</div>
               </div>
-            </Reveal>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 6. Services / Capabilities */}
+      <section className="bg-[#F4F8FD] py-12 md:py-14">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold tracking-[0.5px] text-[#502400]">
+              Shopify Development Services
+            </span>
+            <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
+              Shopify Development across
+              <br />
+              <span className="text-[#046BD2]">Every Business Need</span>
+            </h2>
+            <p className="mt-3 text-[15px] leading-[24px] text-[#414753]">
+              End-to-end Shopify engineering: custom design, Liquid development, integrations,
+              QA, and ongoing support under one accountable team.
+            </p>
           </div>
 
-          <style>{`
-            .shopify-marquee-track {
-              display: flex;
-              width: max-content;
-            }
-          `}</style>
-
-          <div
-            ref={(el) => {
-              if (!el || el.dataset.rafInit === 'true') return;
-              el.dataset.rafInit = 'true';
-              let rafId = 0;
-              const tick = () => {
-                if (el.dataset.dragging !== 'true' && el.dataset.hovered !== 'true') {
-                  el.scrollLeft += 0.8;
-                  const half = el.scrollWidth / 2;
-                  if (half > 0 && el.scrollLeft >= half) {
-                    el.scrollLeft -= half;
-                  }
-                }
-                rafId = requestAnimationFrame(tick);
-              };
-              rafId = requestAnimationFrame(tick);
-              void rafId;
-            }}
-            className="mt-10 relative w-full cursor-grab overflow-x-auto select-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-            onMouseEnter={(e) => {
-              e.currentTarget.dataset.hovered = 'true';
-            }}
-            onMouseDown={(e) => {
-              const el = e.currentTarget;
-              el.dataset.dragging = 'true';
-              el.dataset.startX = String(e.pageX - el.offsetLeft);
-              el.dataset.scrollLeft = String(el.scrollLeft);
-            }}
-            onMouseMove={(e) => {
-              const el = e.currentTarget;
-              if (el.dataset.dragging !== 'true') return;
-              e.preventDefault();
-              const x = e.pageX - el.offsetLeft;
-              const walk = (x - Number(el.dataset.startX || 0)) * 1.2;
-              el.scrollLeft = Number(el.dataset.scrollLeft || 0) - walk;
-            }}
-            onMouseUp={(e) => {
-              e.currentTarget.dataset.dragging = 'false';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.dataset.dragging = 'false';
-              e.currentTarget.dataset.hovered = 'false';
-            }}
-            style={{
-              maskImage:
-                'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-              WebkitMaskImage:
-                'linear-gradient(to right, transparent, black 8%, black 92%, transparent)',
-            }}
-          >
-            <div className="shopify-marquee-track gap-6 py-2">
-              {[...testimonialsList, ...testimonialsList, ...testimonialsList, ...testimonialsList].map((t, idx) => (
-                <div
-                  key={`${t.author}-${idx}`}
-                  className="w-[340px] sm:w-[420px] shrink-0 rounded-2xl bg-white border border-[#001930]/8 p-7 shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between"
-                >
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((svc) => (
+              <div
+                key={svc.title}
+                className="rounded-2xl border border-[#DDE2F1] bg-white p-6 shadow-sm"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#EBF8FE] text-[#046BD2]">
+                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                  </span>
                   <div>
-                    <div className="text-[#f59e0b] text-sm tracking-wide">
-                      ★★★★★
-                    </div>
-                    <p className="mt-4 text-sm text-[#43536b] leading-relaxed">
-                      {t.quote}
-                    </p>
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-[#001930]/6">
-                    <div>
-                      <div className="text-sm md:text-base font-semibold text-[#001930] font-[Urbanist,sans-serif]">
-                        {t.author}
-                      </div>
-                      <div className="text-xs text-[#43536b]">{t.role}</div>
-                    </div>
+                    <h3 className="font-[family-name:var(--font-space-mono)] text-xs font-bold uppercase tracking-[0.8px] text-[#046BD2]">
+                      {svc.eyebrow}
+                    </h3>
+                    <div className="mt-1 text-lg font-bold text-[#161C26]">{svc.title}</div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ------------------------------------------------------------------ */}
-        {/*  OUR PROCESS (4-Step Timeline)                                     */}
-        {/* ------------------------------------------------------------------ */}
-        <section className="py-10 md:py-12 bg-white">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <Reveal>
-              <div className="text-center max-w-2xl mx-auto">
-                <span className="section-pill">
-                  {processSec?.pill || 'Our Process'}
-                </span>
-                <h2 className="section-heading">
-                  {processSec?.headingPrefix || 'A Simple, '}{' '}
-                  <span className="section-heading-serif">
-                    {processSec?.headingSerif || 'Transparent Process'}
-                  </span>
-                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-[#414753]">
+                  {svc.description}
+                </p>
               </div>
-            </Reveal>
+            ))}
+          </div>
+        </Reveal>
+      </section>
 
-            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {processList.map((step, idx) => (
-                <Reveal key={step.num} delay={idx * 90}>
-                  <div className="flex items-start gap-3.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0077ed] text-white text-xs font-bold">
-                      {step.num}
-                    </span>
-                    <div>
-                      <h3 className="text-base font-semibold text-[#001930] font-[Urbanist,sans-serif]">
-                        {step.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-[#43536b]">
-                        {step.description}
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              ))}
+      {/* 7. 5-Step Process ("Why Walstar Technologies") */}
+      <section className="bg-white py-12 md:py-14">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
+              WHY WALSTAR TECHNOLOGIES
+            </span>
+            <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
+              What makes partnering with us
+              <br />
+              <span className="text-[#046BD2]">structurally different</span>
+            </h2>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {PROCESS_STEPS.map((step) => (
+              <div
+                key={step.step}
+                className="rounded-2xl border border-[#DDE2F1] bg-[#F4F8FD] p-5"
+              >
+                <div className="font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-wider text-[#414753]">
+                  {step.timing}
+                </div>
+                <div className="mt-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#E87817] text-sm font-bold text-white">
+                  {step.step}
+                </div>
+                <h3 className="mt-4 text-base font-bold text-[#161C26]">{step.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#414753]">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 8. Deliverables / Guarantees ("What You Get") */}
+      <section className="bg-[#F4F8FD] py-12 md:py-14">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
+              WHAT YOU GET
+            </span>
+            <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
+              What Shopify partnering looks like when{' '}
+              <span className="text-[#046BD2]">outcomes are the deliverable</span>
+            </h2>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {DELIVERABLES.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-[#DDE2F1] bg-white p-6"
+              >
+                <h3 className="text-lg font-bold text-[#161C26]">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#414753]">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 9. Differentiators */}
+      <section className="bg-white py-12 md:py-14">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
+              WHY WALSTAR TECHNOLOGIES
+            </span>
+            <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
+              What makes partnering with us
+              <br />
+              <span className="text-[#046BD2]">structurally different</span>
+            </h2>
+          </div>
+
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {DIFFERENTIATORS.map((diff) => (
+              <div
+                key={diff.eyebrow}
+                className="rounded-2xl border border-[#DDE2F1] bg-[#F4F8FD] p-6"
+              >
+                <div className="text-xs font-bold uppercase tracking-wider text-[#046BD2]">
+                  {diff.eyebrow}
+                </div>
+                <h3 className="mt-2 text-lg font-bold text-[#161C26]">{diff.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#414753]">
+                  {diff.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 10. Testimonials ("Client Perspectives") */}
+      <section className="bg-[#032352] py-12 md:py-14 text-white">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
+              CLIENT PERSPECTIVES
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-[38px] sm:leading-[49px]">
+              What brands say about working with Walstar
+            </h2>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#2D4676] bg-[#0A2D63] p-8 lg:grid-cols-[1.6fr_1fr]">
+            <div>
+              <div className="text-3xl font-bold leading-none text-[#E87817]">”</div>
+              <p className="mt-3 text-base leading-relaxed text-[#D8E2FF] sm:text-lg">
+                “Walstar Technologies rebuilt our Shopify storefront from the ground up. Their
+                developers integrated seamlessly with our internal team, cut mobile load times in
+                half, and lifted our conversion rate within weeks of launch.”
+              </p>
+            </div>
+            <div className="rounded-xl border border-[#2D4676] bg-[#032352] p-6">
+              <div className="text-sm font-semibold text-white">Jockey Australia</div>
+              <div className="my-4 h-px bg-[#2D4676]" />
+              <div className="flex items-baseline gap-2.5">
+                <strong className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold text-[#E87817]">
+                  100%
+                </strong>
+                <span className="text-xs text-[#D8E2FF]">Mobile Optimisation</span>
+              </div>
             </div>
           </div>
-        </section>
 
-        {/* ------------------------------------------------------------------ */}
-        {/*  LET'S BUILD YOUR SHOPIFY STORE (Lead Form)                        */}
-        {/* ------------------------------------------------------------------ */}
-        <section
-          id="project-form"
-          className="py-10 md:py-12 bg-white scroll-mt-16"
-        >
-          <div className="max-w-7xl mx-auto px-5 sm:px-8">
-            <Reveal>
-              <div className="rounded-3xl bg-[#2B92F3] p-7 sm:p-10 md:p-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center shadow-xl shadow-[#2B92F3]/20">
-                <div className="lg:col-span-5 text-white">
-                  <span className="section-pill !bg-white/15 !text-white !border-white/25">
-                    {formSec?.pill || 'Get Started Today'}
-                  </span>
-                  <h2 className="section-heading !text-white !text-[clamp(26px,2.4vw,38px)]">
-                    {formSec?.headingPrefix || formSec?.formHeading || "Let's Build Your "}{' '}
-                    <span className="section-heading-serif !text-white">
-                      {formSec?.headingSerif || 'Shopify Store'}
-                    </span>
-                  </h2>
-                  <p className="mt-3 text-sm text-white/90 leading-relaxed">
-                    {formSec?.description ||
-                      formSec?.formDescription ||
-                      'Tell us about your project. Our team will review your requirements and get back to you.'}
-                  </p>
-                  <div className="mt-6">
-                    <img
-                      src={formImage}
-                      alt="Isometric E-Commerce Laptop Illustration"
-                      referrerPolicy="no-referrer"
-                      className="w-full max-w-[320px] h-auto object-contain mx-auto lg:mx-0 drop-shadow-md"
-                    />
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <div className="flex flex-col justify-between rounded-2xl bg-white p-6 text-[#161C26]">
+              <p className="text-sm leading-relaxed text-[#414753]">
+                “Working with Walstar Technologies was a great experience. The team created an
+                engaging storefront with clean design, smooth navigation, and a strong focus on
+                the overall customer experience.”
+              </p>
+              <div className="mt-5 border-t border-[#E5E7EB] pt-4">
+                <div className="font-bold text-[#161C26]">Elena R.</div>
+                <div className="text-xs text-[#414753]">COO</div>
+              </div>
+            </div>
+            <div className="flex flex-col justify-between rounded-2xl bg-white p-6 text-[#161C26]">
+              <p className="text-sm leading-relaxed text-[#414753]">
+                “Walstar Technologies demonstrated strong technical knowledge and a clear
+                understanding of our e-commerce needs. Their development approach and attention
+                to website performance were impressive.”
+              </p>
+              <div className="mt-5 border-t border-[#E5E7EB] pt-4">
+                <div className="font-bold text-[#161C26]">David T.</div>
+                <div className="text-xs text-[#414753]">Founder</div>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 flex justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#2D4676] bg-[#0A2D63]/60 px-4 py-2 text-xs font-medium text-[#D8E2FF]">
+              <span className="text-[#E87817]">★</span>
+              5/5 Verified across Clutch, Google &amp; GoodFirms
+            </span>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 11. FAQs ("Common Questions") */}
+      <section className="bg-white py-12 md:py-14">
+        <Reveal className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center">
+            <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
+              COMMON QUESTIONS
+            </span>
+            <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#161C26] sm:text-[38px] sm:leading-[49px]">
+              Questions buyers ask{' '}
+              <span className="text-[#046BD2]">
+                before
+                <br />
+                starting a Shopify project
+              </span>
+            </h2>
+          </div>
+
+          <div className="mt-10 overflow-hidden rounded-2xl border border-[#DDE2F1] divide-y divide-[#DDE2F1] bg-white">
+            {FAQS.map((faq, idx) => {
+              const isOpen = openFaq === idx;
+              return (
+                <div key={faq.q}>
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                    className={`flex w-full items-center justify-between px-6 py-4 text-left text-sm font-bold transition sm:text-base ${
+                      isOpen ? 'bg-[#F4F8FD] text-[#161C26]' : 'bg-white text-[#161C26]'
+                    }`}
+                  >
+                    <span>{faq.q}</span>
+                    <svg
+                      className={`ml-4 h-4 w-4 shrink-0 text-[#046BD2] transition-transform ${
+                        isOpen ? 'rotate-180' : ''
+                      }`}
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      strokeWidth={2}
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </button>
+                  <div
+                    className={`grid transition-all duration-300 ease-in-out ${
+                      isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="border-t border-[#DDE2F1] px-6 py-4 text-sm leading-relaxed text-[#414753]">
+                        {faq.a}
+                      </div>
+                    </div>
                   </div>
                 </div>
+              );
+            })}
+          </div>
+        </Reveal>
+      </section>
 
-                <div className="lg:col-span-7">
-                  {submitted ? (
-                    <div className="rounded-2xl bg-white p-8 text-center border border-[#0077ed]/20 shadow-sm">
-                      <div className="mx-auto h-12 w-12 rounded-full bg-[#95BF47]/20 text-[#4d6b18] flex items-center justify-center text-xl font-bold">
-                        ✓
-                      </div>
-                      <h3 className="mt-4 text-xl font-semibold text-[#001930] font-[Urbanist,sans-serif]">
-                        Estimate Request Received
-                      </h3>
-                      <p className="mt-2 text-sm text-[#43536b]">
-                        Thank you, {formState.name}. Our Shopify team will reach
-                        out to {formState.email} shortly.
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setSubmitted(false)}
-                        className="mt-5 text-xs font-semibold text-[#0077ed] hover:underline cursor-pointer"
-                      >
-                        Submit another request
-                      </button>
-                    </div>
-                  ) : (
-                    <form
-                      onSubmit={handleSubmit}
-                      className="rounded-2xl bg-white p-6 sm:p-8 shadow-sm border border-[#001930]/8 space-y-4"
-                    >
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-medium text-[#001930] mb-1.5">
-                            Your Name *
-                          </label>
-                          <input
-                            type="text"
-                            required
-                            placeholder="Enter your full name"
-                            value={formState.name}
-                            onChange={(e) =>
-                              setFormState({
-                                ...formState,
-                                name: e.target.value,
-                              })
-                            }
-                            className="w-full rounded-lg border border-[#001930]/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#0077ed]"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-medium text-[#001930] mb-1.5">
-                            Work Email *
-                          </label>
-                          <input
-                            type="email"
-                            required
-                            placeholder="you@company.com"
-                            value={formState.email}
-                            onChange={(e) =>
-                              setFormState({
-                                ...formState,
-                                email: e.target.value,
-                              })
-                            }
-                            className="w-full rounded-lg border border-[#001930]/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#0077ed]"
-                          />
-                        </div>
-                      </div>
+      {/* 12. Bottom CTA & Lead Form ("Ready to Grow") */}
+      <section id="shopify-estimate-form" className="bg-[#032352] py-12 md:py-14 text-white">
+        <Reveal className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
+          <div>
+            <div className="text-xs font-bold uppercase tracking-wider text-[#E87817]">
+              READY TO GROW
+            </div>
+            <h2 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">
+              Build Your Shopify Store.{' '}
+              <span className="text-[#E87817]">Outcomes agreed before we start.</span>
+            </h2>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block text-xs font-medium text-[#001930] mb-1.5">
-                            Phone No
-                          </label>
-                          <input
-                            type="tel"
-                            placeholder="Enter your phone number"
-                            value={formState.phone}
-                            onChange={(e) =>
-                              setFormState({
-                                ...formState,
-                                phone: e.target.value,
-                              })
-                            }
-                            className="w-full rounded-lg border border-[#001930]/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#0077ed]"
-                          />
-                        </div>
-                        <div>
-                          <label className="block text-xs font-medium text-[#001930] mb-1.5">
-                            What do you need? *
-                          </label>
-                          <select
-                            value={formState.need}
-                            onChange={(e) =>
-                              setFormState({
-                                ...formState,
-                                need: e.target.value,
-                              })
-                            }
-                            className="w-full rounded-lg border border-[#001930]/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#0077ed] bg-white"
-                          >
-                            {formServiceOptions.map((opt) => (
-                              <option key={opt}>{opt}</option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
+            <ul className="mt-8 space-y-3.5 text-sm text-[#D8E2FF] sm:text-base">
+              {[
+                'Dedicated developers, designers & project managers',
+                'Typical response within 4 business hours',
+                '100% IP ownership & strict NDA from day one',
+                'No obligation: speak with a technical lead, not a script',
+              ].map((bullet) => (
+                <li key={bullet} className="flex items-start gap-3">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E87817]/20 text-xs font-bold text-[#E87817]">
+                    ✓
+                  </span>
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                      <div>
-                        <label className="block text-xs font-medium text-[#001930] mb-1.5">
-                          Message
-                        </label>
-                        <textarea
-                          rows={3}
-                          placeholder="Tell us about your project..."
-                          value={formState.message}
-                          onChange={(e) =>
-                            setFormState({
-                              ...formState,
-                              message: e.target.value,
-                            })
-                          }
-                          className="w-full rounded-lg border border-[#001930]/15 px-3.5 py-2.5 text-sm outline-none focus:border-[#0077ed]"
-                        />
-                      </div>
+          <div className="rounded-2xl bg-white p-6 text-[#161C26] shadow-xl sm:p-8">
+            <h2 className="text-2xl font-bold text-[#161C26]">
+              Tell us about your requirements
+            </h2>
+            <p className="mt-1 text-sm text-[#414753]">
+              Get a tailored Shopify project estimate and timeline.
+            </p>
 
-                      {submitError ? (
-                        <p className="text-xs text-red-600">{submitError}</p>
-                      ) : null}
+            <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+              <div>
+                <label className="block text-xs font-semibold text-[#161C26]">
+                  Your Name <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => {
+                    setName(sanitizeName(e.target.value));
+                    if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
+                  }}
+                  placeholder="John Smith"
+                  className={`mt-1 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
+                    fieldErrors.name ? 'border-red-400' : 'border-[#DDE2F1]'
+                  }`}
+                />
+                {fieldErrors.name && (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.name}</p>
+                )}
+              </div>
 
-                      <button
-                        type="submit"
-                        disabled={submitting}
-                        className="w-full rounded-lg bg-[#0077ed] py-3 text-sm font-medium text-white shadow-md shadow-[#0077ed]/20 hover:bg-[#0062c4] transition-colors cursor-pointer disabled:opacity-60"
-                      >
-                        {submitting
-                          ? 'Submitting...'
-                          : formSec?.buttonLabel ||
-                            formSec?.formButtonLabel ||
-                            'Request My Estimate →'}
-                      </button>
-                    </form>
+              <div>
+                <label className="block text-xs font-semibold text-[#161C26]">
+                  Email <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value.replace(/\s+/g, ''));
+                    if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+                  }}
+                  placeholder="john@example.com"
+                  className={`mt-1 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
+                    fieldErrors.email ? 'border-red-400' : 'border-[#DDE2F1]'
+                  }`}
+                />
+                {fieldErrors.email && (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.email}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#161C26]">
+                  Phone Number <span className="text-red-500">*</span>
+                </label>
+                <input
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => {
+                    setPhone(sanitizePhone(e.target.value));
+                    if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                  }}
+                  placeholder="+1 234 567 8900"
+                  className={`mt-1 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
+                    fieldErrors.phone ? 'border-red-400' : 'border-[#DDE2F1]'
+                  }`}
+                />
+                {fieldErrors.phone && (
+                  <p className="mt-1 text-xs text-red-500">{fieldErrors.phone}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#161C26]">
+                  Describe Your Shopify Project
+                </label>
+                <textarea
+                  rows={3}
+                  value={project}
+                  onChange={(e) => setProject(e.target.value)}
+                  placeholder="New Shopify store, website redesign, store migration, custom theme development, or ongoing developer support.."
+                  className="mt-1 w-full rounded-lg border border-[#DDE2F1] px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2]"
+                />
+              </div>
+
+              {submitError && (
+                <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">
+                  {submitError}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                disabled={submitting}
+                className="w-full rounded-lg bg-[#046BD2] py-3 text-sm font-semibold text-white transition hover:bg-[#045CB4] disabled:opacity-60"
+              >
+                {submitting ? 'Submitting...' : 'Get a Project Estimate →'}
+              </button>
+            </form>
+          </div>
+        </Reveal>
+      </section>
+
+      {/* 13. Footer */}
+      <footer className="border-t border-[#2D4676] bg-[#0A2D63] py-6 text-xs text-[#D8E2FF]">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3">
+            <img
+              src={
+                s.footerLogo?.url ||
+                s.footerLogoUrl ||
+                'https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png'
+              }
+              alt="Walstar Technologies Pvt. Ltd."
+              className="h-8 w-auto object-contain"
+            />
+            <span>— Global Shopify Development Partner</span>
+          </div>
+          <div>
+            Copyright © {new Date().getFullYear()} Walstar Technologies. All rights reserved.
+          </div>
+        </div>
+      </footer>
+
+      {quoteModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/80 p-4 sm:items-center">
+          <div className="relative w-full max-w-[640px] overflow-hidden rounded-2xl bg-white text-[#161C26] shadow-2xl">
+            <div className="relative flex items-center justify-center bg-[#52AFE6]/10 px-6 py-5">
+              <h3 className="font-[family-name:var(--font-space-grotesk)] text-[22px] font-bold text-[#1E1E1E]">
+                Request a Quote
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuoteModalOpen(false);
+                  setName('');
+                  setEmail('');
+                  setPhone('');
+                  setProject('');
+                  setFieldErrors({});
+                  setSubmitError('');
+                }}
+                aria-label="Close modal"
+                className="absolute right-4 top-4 rounded-md p-1.5 text-[#414753] transition hover:bg-black/5"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="p-6 sm:p-8">
+              <div className="font-[family-name:var(--font-space-mono)] text-xs font-bold uppercase tracking-[0.8px] text-[#046BD2]">
+                START HERE
+              </div>
+              <h4 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-[#161C26]">
+                Tell us about your requirements
+              </h4>
+              <p className="mt-1 text-sm text-[#414753]">
+                Get a tailored Shopify project estimate and timeline.
+              </p>
+
+              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
+                <div>
+                  <label className="block text-xs font-semibold text-[#161C26]">
+                    Your Name <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => {
+                      setName(sanitizeName(e.target.value));
+                      if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
+                    }}
+                    placeholder="John Smith"
+                    className={`mt-1 w-full rounded-none border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
+                      fieldErrors.name ? 'border-red-400' : 'border-[#C1C6D5]'
+                    }`}
+                  />
+                  {fieldErrors.name && (
+                    <p className="mt-1 text-xs text-red-500">{fieldErrors.name}</p>
                   )}
                 </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </main>
 
-      <WalstarFooter
-        footer={footer}
-        siteSetting={siteSetting}
-        source={source}
+                <div>
+                  <label className="block text-xs font-semibold text-[#161C26]">
+                    Email <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value.replace(/\s+/g, ''));
+                      if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
+                    }}
+                    placeholder="john@example.com"
+                    className={`mt-1 w-full rounded-none border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
+                      fieldErrors.email ? 'border-red-400' : 'border-[#C1C6D5]'
+                    }`}
+                  />
+                  {fieldErrors.email && (
+                    <p className="mt-1 text-xs text-red-500">{fieldErrors.email}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#161C26]">
+                    Phone Number <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(sanitizePhone(e.target.value));
+                      if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
+                    }}
+                    placeholder="+1 234 567 8900"
+                    className={`mt-1 w-full rounded-none border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
+                      fieldErrors.phone ? 'border-red-400' : 'border-[#C1C6D5]'
+                    }`}
+                  />
+                  {fieldErrors.phone && (
+                    <p className="mt-1 text-xs text-red-500">{fieldErrors.phone}</p>
+                  )}
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#161C26]">
+                    Describe Your Shopify Project
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={project}
+                    onChange={(e) => setProject(e.target.value)}
+                    placeholder="New Shopify store, website redesign, store migration, custom theme development, or ongoing developer support.."
+                    className="mt-1 w-full rounded-none border border-[#C1C6D5] px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2]"
+                  />
+                </div>
+
+                {submitError && (
+                  <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">
+                    {submitError}
+                  </p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="w-full rounded-none bg-[#046BD2] py-3.5 font-[family-name:var(--font-space-grotesk)] text-[15px] font-medium text-white transition hover:bg-[#045CB4] disabled:opacity-60"
+                >
+                  {submitting ? 'Submitting...' : 'Get a Project Estimate →'}
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <ThankYouPopupModal
+        open={showThankYou}
+        onClose={() => setShowThankYou(false)}
+        title="Thank You!"
+        message="Your Shopify project estimate request has been received. Our team will get back to you within 4 business hours."
       />
     </div>
   );
