@@ -404,7 +404,7 @@ export function ShopifyPartnerClient({
       setPhone('');
       setProject('');
       setQuoteModalOpen(false);
-      setShowThankYou(true);
+      router.push('/shopify-partner-thank-you');
     } catch (err) {
       setSubmitError(
         err instanceof Error ? err.message : s.formSubmitError || 'Unable to submit your request.'
