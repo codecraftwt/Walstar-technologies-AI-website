@@ -14,6 +14,7 @@ import {
   INITIAL_SITE_SETTING,
   INITIAL_TESTIMONIALS,
   INITIAL_BLOG_POSTS,
+  SHOPIFY_PARTNER_SEED,
 } from './seed/walstar-data';
 import { INITIAL_EVENT_PAGE, INITIAL_EVENTS } from './seed/events';
 
@@ -1086,9 +1087,10 @@ async function safeSeedCreate(
 
 async function ensureShopifyPartnerSection(strapi: Core.Strapi) {
   const seedPage = INITIAL_PAGES.find((p) => p.slug === 'shopify-partner');
-  const seedSection = Array.isArray(seedPage?.sections)
-    ? seedPage.sections.find((s: any) => s?.__component === 'sections.shopify-partner')
-    : undefined;
+  const seedSection =
+    (Array.isArray(seedPage?.sections)
+      ? seedPage.sections.find((s: any) => s?.__component === 'sections.shopify-partner')
+      : undefined) ?? SHOPIFY_PARTNER_SEED;
   if (!seedSection) return;
 
   const page = await strapi.documents('api::page.page').findFirst({
