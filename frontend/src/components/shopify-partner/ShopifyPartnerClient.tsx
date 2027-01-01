@@ -424,7 +424,7 @@ export function ShopifyPartnerClient({
           <Link href="/" className="flex items-center">
             <img
               src={
-                s.headerLogo?.url ||
+                getStrapiMediaUrl(s.headerLogo?.url) ||
                 s.headerLogoUrl ||
                 'https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png'
               }
@@ -1127,7 +1127,7 @@ export function ShopifyPartnerClient({
           <div className="flex items-center gap-3">
             <img
               src={
-                s.footerLogo?.url ||
+                getStrapiMediaUrl(s.footerLogo?.url) ||
                 s.footerLogoUrl ||
                 'https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png'
               }
