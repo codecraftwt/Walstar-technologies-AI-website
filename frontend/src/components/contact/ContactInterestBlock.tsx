@@ -79,6 +79,12 @@ export function ContactInterestBlock({
 
   useEffect(() => {
     setSelected(readStoredInterests());
+    const handleInterestChange = (event: Event) => {
+      const detail = (event as CustomEvent<string[]>).detail;
+      setSelected(Array.isArray(detail) ? detail : readStoredInterests());
+    };
+    window.addEventListener(INTEREST_EVENT, handleInterestChange);
+    return () => window.removeEventListener(INTEREST_EVENT, handleInterestChange);
   }, []);
 
   function toggleOption(label: string) {

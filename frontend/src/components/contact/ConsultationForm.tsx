@@ -442,6 +442,13 @@ export function ConsultationForm({
               onChange={(val) => {
                 setService(val);
                 if (fieldErrors.service) setFieldErrors((prev) => ({ ...prev, service: '' }));
+                const nextInterests = val ? [val] : [];
+                try {
+                  window.sessionStorage.setItem(INTEREST_STORAGE_KEY, JSON.stringify(nextInterests));
+                } catch {
+                  // Ignore storage failures
+                }
+                window.dispatchEvent(new CustomEvent(INTEREST_EVENT, { detail: nextInterests }));
               }}
               onBlur={() => {
                 const error = validateField('service', service, variant);

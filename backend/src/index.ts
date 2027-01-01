@@ -1084,6 +1084,35 @@ async function safeSeedCreate(
   }
 }
 
+async function ensureShopifyPartnerSection(strapi: Core.Strapi) {
+  const seedPage = INITIAL_PAGES.find((p) => p.slug === 'shopify-partner');
+  const seedSection = Array.isArray(seedPage?.sections)
+    ? seedPage.sections.find((s: any) => s?.__component === 'sections.shopify-partner')
+    : undefined;
+  if (!seedSection) return;
+
+  const page = await strapi.documents('api::page.page').findFirst({
+    filters: { slug: 'shopify-partner' },
+    populate: { sections: true } as any,
+  });
+  if (!page) return;
+
+  const existingSections = Array.isArray((page as any).sections) ? (page as any).sections : [];
+  const hasShopifySection = existingSections.some(
+    (s: any) => s?.__component === 'sections.shopify-partner'
+  );
+  if (hasShopifySection) return;
+
+  await strapi.documents('api::page.page').update({
+    documentId: page.documentId,
+    data: {
+      sections: [...existingSections, seedSection],
+    } as any,
+    status: 'published',
+  });
+  strapi.log.info('[SEED SYNC] Added missing sections.shopify-partner to "shopify-partner" page.');
+}
+
 export default {
   register({ strapi }: { strapi: Core.Strapi }) {
     strapi.customFields.register({
@@ -1156,6 +1185,7 @@ export default {
       await ensureServiceMedia(strapi);
       await ensureContactMedia(strapi);
       await updateCaseStudyCtaButtons(strapi);
+      await ensureShopifyPartnerSection(strapi);
       if (process.env.FORCE_SEED_SYNC === 'true') {
         strapi.log.info('[SEED SYNC] Bootstrap seed completed.');
       }

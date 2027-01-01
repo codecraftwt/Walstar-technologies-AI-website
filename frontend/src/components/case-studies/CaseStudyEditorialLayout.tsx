@@ -218,7 +218,7 @@ export function CaseStudyEditorialLayout({
               </ul>
             </div>
 
-            {sidebarItems.length > 0 ? (
+            {false && sidebarItems.length > 0 ? (
               <div className="rounded-2xl border border-[#cbd5e1] bg-white p-5 shadow-[0_4px_16px_rgba(0,25,48,0.03)]">
                 <p className="text-[15px] font-bold uppercase tracking-[0.16em] text-[#5d6478]">
                   {sidebarTitle}

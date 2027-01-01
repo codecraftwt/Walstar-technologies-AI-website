@@ -1135,6 +1135,7 @@ export function IndustryEditorialLayout({
         </section>
 
         {/* ======================= PORTFOLIO (Curated Scroll Exhibition) ======================= */}
+        {content.portfolio.items.length > 0 && (
         <section
           id="work"
           ref={portfolioSectionRef}
@@ -1270,6 +1271,7 @@ export function IndustryEditorialLayout({
             )}
           </div>
         </section>
+        )}
 
         {/* ============================ WORKFLOW ============================ */}
         <section className="border-t border-[var(--color-navy)]/10 bg-[var(--color-page-bg)] py-12 md:py-16">
