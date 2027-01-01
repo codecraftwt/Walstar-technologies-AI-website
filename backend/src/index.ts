@@ -1105,10 +1105,32 @@ async function ensureShopifyPartnerSection(strapi: Core.Strapi) {
   );
   if (hasShopifySection) return;
 
+  const normalizedSection = {
+    ...seedSection,
+    clientLogos: Array.isArray((seedSection as any).clientLogos)
+      ? (seedSection as any).clientLogos.map((item: any) => ({
+          ...item,
+          title: item.title ?? item.name ?? '',
+        }))
+      : [],
+    statsBar: Array.isArray((seedSection as any).statsBar)
+      ? (seedSection as any).statsBar.map((item: any) => ({
+          ...item,
+          title: item.title ?? item.label ?? '',
+        }))
+      : [],
+    faqs: Array.isArray((seedSection as any).faqs)
+      ? (seedSection as any).faqs.map((item: any) => ({
+          ...item,
+          title: item.title ?? item.question ?? '',
+        }))
+      : [],
+  };
+
   await strapi.documents('api::page.page').update({
     documentId: page.documentId,
     data: {
-      sections: [...existingSections, seedSection],
+      sections: [...existingSections, normalizedSection],
     } as any,
     status: 'published',
   });
