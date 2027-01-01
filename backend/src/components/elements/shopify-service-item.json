@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_elements_shopify_service_items",
+  "info": { "displayName": "Shopify Service Item", "icon": "apps" },
+  "attributes": {
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "icon": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

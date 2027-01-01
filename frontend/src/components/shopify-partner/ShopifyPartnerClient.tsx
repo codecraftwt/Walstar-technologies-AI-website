@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Instrument_Sans, Space_Grotesk, Space_Mono } from 'next/font/google';
 import { ThankYouPopupModal } from '@/components/common/ThankYouPopupModal';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 
 function Reveal({
   children,
@@ -581,7 +582,7 @@ export function ShopifyPartnerClient({
                 className="flex h-16 items-center justify-center rounded-xl border border-[#DDE2F1] bg-[#F4F8FD] px-3 text-center text-xs font-semibold text-[#161C26] transition hover:border-[#046BD2]"
               >
                 <img
-                  src={logo.image?.url || '/images/placeholder.png'}
+                  src={getStrapiMediaUrl(logo.image?.url) || '/images/placeholder.png'}
                   alt={logo.name}
                   className="max-h-10 w-auto object-contain"
                 />

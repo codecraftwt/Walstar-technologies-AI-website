@@ -1,0 +1,7 @@
+{
+  "collectionName": "components_elements_shopify_marquee_items",
+  "info": { "displayName": "Shopify Marquee Item", "icon": "bulletList" },
+  "attributes": {
+    "title": { "type": "string", "required": true }
+  }
+}

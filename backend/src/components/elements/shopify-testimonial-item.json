@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_elements_shopify_testimonial_items",
+  "info": { "displayName": "Shopify Testimonial Item", "icon": "message" },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "subtitle": { "type": "string" },
+    "description": { "type": "text", "required": true }
+  }
+}

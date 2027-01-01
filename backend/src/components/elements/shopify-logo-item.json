@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_elements_shopify_logo_items",
+  "info": { "displayName": "Shopify Client Logo", "icon": "picture" },
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "href": { "type": "string" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] }
+  }
+}

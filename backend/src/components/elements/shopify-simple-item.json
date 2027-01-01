@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_elements_shopify_simple_items",
+  "info": { "displayName": "Shopify Deliverable Item", "icon": "check" },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}

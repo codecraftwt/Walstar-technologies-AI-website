@@ -1,0 +1,8 @@
+{
+  "collectionName": "components_elements_shopify_faq_items",
+  "info": { "displayName": "Shopify FAQ Item", "icon": "question" },
+  "attributes": {
+    "question": { "type": "string", "required": true },
+    "answer": { "type": "text", "required": true }
+  }
+}

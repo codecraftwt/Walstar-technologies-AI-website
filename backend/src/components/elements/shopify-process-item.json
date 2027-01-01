@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_elements_shopify_process_items",
+  "info": { "displayName": "Shopify Process Step", "icon": "bulletList" },
+  "attributes": {
+    "timing": { "type": "string" },
+    "step": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}

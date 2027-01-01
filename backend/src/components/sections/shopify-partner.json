@@ -39,7 +39,7 @@
     "services": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-service-item"
     },
     "whyChooseItems": {
       "type": "component",
@@ -49,7 +49,7 @@
     "processSteps": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-process-item"
     },
     "successStories": {
       "type": "component",
@@ -59,7 +59,7 @@
     "testimonials": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-testimonial-item"
     },
     "formHeading": { "type": "string", "default": "Tell us about your requirements" },
     "formDescription": { "type": "text" },
@@ -87,7 +87,7 @@
     "marqueeItems": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-marquee-item"
     },
     "marqueeSpeedSeconds": {
       "type": "integer",
@@ -99,7 +99,7 @@
     "clientLogos": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-logo-item"
     },
     "caseStudies": {
       "type": "component",
@@ -119,17 +119,17 @@
     "deliverables": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-simple-item"
     },
     "differentiators": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-diff-item"
     },
     "faqs": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-faq-item"
     },
     "caseStudiesPill": { "type": "string", "default": "RESULTS" },
     "caseStudiesHeadingPrefix": { "type": "string", "default": "Real Engagements." },
@@ -172,7 +172,7 @@
     "ctaBullets": {
       "type": "component",
       "repeatable": true,
-      "component": "elements.agency-card-item"
+      "component": "elements.shopify-marquee-item"
     }
   }
 }

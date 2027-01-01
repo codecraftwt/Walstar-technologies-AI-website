@@ -1,0 +1,10 @@
+{
+  "collectionName": "components_elements_shopify_diff_items",
+  "info": { "displayName": "Shopify Differentiator Item", "icon": "star" },
+  "attributes": {
+    "num": { "type": "string" },
+    "eyebrow": { "type": "string" },
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" }
+  }
+}
