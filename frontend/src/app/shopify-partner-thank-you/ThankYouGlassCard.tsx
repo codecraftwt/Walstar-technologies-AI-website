@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Sora } from 'next/font/google';
+import { getStrapiMediaUrl } from '@/lib/strapi';
 
 const sora = Sora({
   subsets: ['latin'],
@@ -15,6 +16,26 @@ export function ThankYouGlassCard() {
   const cardRef = useRef<HTMLElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const triggerConfettiRef = useRef<(() => void) | null>(null);
+  const [siteData, setSiteData] = useState<{
+    thankYouSubtitle?: string;
+    thankYouDescription?: string;
+    thankYouLogo?: { url?: string | null } | null;
+  }>({});
+
+  useEffect(() => {
+    const strapiBase =
+      process.env.NEXT_PUBLIC_STRAPI_URL || 'https://strapicrm.walstartechnologies.com';
+    fetch(`${strapiBase}/api/site-setting?populate=thankYouLogo`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.data) {
+          setSiteData(json.data);
+        }
+      })
+      .catch(() => {
+        // Keep default fallback copy
+      });
+  }, []);
 
   useEffect(() => {
     const net = netRef.current;
@@ -304,7 +325,10 @@ export function ThankYouGlassCard() {
         <div className="mx-auto flex h-[71px] max-w-7xl items-center justify-center px-4 sm:px-6 lg:px-8">
           <a href="/" className="flex items-center">
             <img
-              src="https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png"
+              src={
+                getStrapiMediaUrl(siteData.thankYouLogo?.url) ||
+                'https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png'
+              }
               alt="Walstar Technologies Pvt. Ltd."
               className="h-10 w-auto object-contain sm:h-11"
             />

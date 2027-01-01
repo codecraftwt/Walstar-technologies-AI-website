@@ -36,6 +36,28 @@ interface Shard {
 }
 
 export default function NotFound() {
+  const [notFoundData, setNotFoundData] = useState<{
+    notFoundTitle?: string;
+    notFoundDescription?: string;
+    notFoundPrimaryCtaLabel?: string;
+    notFoundPrimaryCtaHref?: string;
+    notFoundSecondaryCtaLabel?: string;
+  }>({});
+
+  useEffect(() => {
+    const strapiBase =
+      process.env.NEXT_PUBLIC_STRAPI_URL || 'https://strapicrm.walstartechnologies.com';
+    fetch(`${strapiBase}/api/site-setting`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.data) {
+          setNotFoundData(json.data);
+        }
+      })
+      .catch(() => {
+        // Keep default fallback copy
+      });
+  }, []);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const behindRef = useRef<HTMLElement | null>(null);
   const againRef = useRef<HTMLButtonElement | null>(null);
@@ -430,24 +452,25 @@ export default function NotFound() {
         className="grid h-full place-content-center justify-items-center gap-4 px-6 text-center"
       >
         <h1 className="m-0 font-[family-name:var(--font-big-shoulders)] text-[clamp(2.5rem,9vw,5rem)] font-black leading-none text-[#161332]">
-          Nothing back here
+          {notFoundData.notFoundTitle || 'Nothing back here'}
         </h1>
         <p className="m-0 max-w-[36ch] text-[#414753]">
-          This page doesn’t exist. The link may be old, or the address may have a typo.
+          {notFoundData.notFoundDescription ||
+            'This page doesn’t exist. The link may be old, or the address may have a typo.'}
         </p>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
-            href="/"
+            href={notFoundData.notFoundPrimaryCtaHref || '/'}
             className="cursor-pointer rounded bg-[#046BD2] px-[22px] py-3 text-base font-semibold text-white no-underline transition hover:bg-[#045CB4]"
           >
-            Go to the home page
+            {notFoundData.notFoundPrimaryCtaLabel || 'Go to the home page'}
           </Link>
           <button
             ref={againRef}
             type="button"
             className="cursor-pointer rounded border border-[#E87817] bg-transparent px-[22px] py-3 text-base font-semibold text-[#E87817] transition hover:bg-[#E87817]/10"
           >
-            Replace the glass
+            {notFoundData.notFoundSecondaryCtaLabel || 'Replace the glass'}
           </button>
         </div>
       </main>
