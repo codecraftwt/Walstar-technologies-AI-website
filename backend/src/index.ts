@@ -1100,10 +1100,9 @@ async function ensureShopifyPartnerSection(strapi: Core.Strapi) {
   if (!page) return;
 
   const existingSections = Array.isArray((page as any).sections) ? (page as any).sections : [];
-  const hasShopifySection = existingSections.some(
+  const shopifySectionIndex = existingSections.findIndex(
     (s: any) => s?.__component === 'sections.shopify-partner'
   );
-  if (hasShopifySection) return;
 
   const normalizedSection = {
     ...seedSection,
@@ -1127,11 +1126,45 @@ async function ensureShopifyPartnerSection(strapi: Core.Strapi) {
       : [],
   };
 
+  if (shopifySectionIndex >= 0) {
+    const existingShopifySection = existingSections[shopifySectionIndex] as Record<string, any>;
+    const backfilledSection = { ...normalizedSection, ...existingShopifySection } as Record<string, any>;
+    const backfilledFields: string[] = [];
+
+    for (const [key, seedValue] of Object.entries(normalizedSection)) {
+      const currentValue = existingShopifySection[key];
+      const isEmpty =
+        currentValue == null ||
+        currentValue === '' ||
+        (Array.isArray(currentValue) && currentValue.length === 0);
+      const seedHasValue =
+        seedValue != null && seedValue !== '' &&
+        (!Array.isArray(seedValue) || seedValue.length > 0);
+
+      if (isEmpty && seedHasValue) {
+        backfilledSection[key] = seedValue;
+        backfilledFields.push(key);
+      }
+    }
+
+    if (backfilledFields.length === 0) return;
+
+    const sections = [...existingSections];
+    sections[shopifySectionIndex] = backfilledSection;
+    await strapi.documents('api::page.page').update({
+      documentId: page.documentId,
+      data: { sections } as any,
+      status: 'published',
+    });
+    strapi.log.info(
+      `[SEED SYNC] Backfilled empty Shopify partner fields: ${backfilledFields.join(', ')}.`
+    );
+    return;
+  }
+
   await strapi.documents('api::page.page').update({
     documentId: page.documentId,
-    data: {
-      sections: [...existingSections, normalizedSection],
-    } as any,
+    data: { sections: [...existingSections, normalizedSection] } as any,
     status: 'published',
   });
   strapi.log.info('[SEED SYNC] Added missing sections.shopify-partner to "shopify-partner" page.');

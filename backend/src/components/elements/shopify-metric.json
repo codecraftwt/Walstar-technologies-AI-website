@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_elements_shopify_metrics",
+  "info": { "displayName": "Shopify Case Study Metric", "icon": "chartBubble" },
+  "options": {},
+  "attributes": {
+    "value": { "type": "string", "required": true },
+    "label": { "type": "string", "required": true }
+  }
+}

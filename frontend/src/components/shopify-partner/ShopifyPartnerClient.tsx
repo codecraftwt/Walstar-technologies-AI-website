@@ -329,7 +329,9 @@ export function ShopifyPartnerClient({
     sections.find((sec) => sec.__component === 'sections.shopify-partner') ??
     {}) as unknown) as Record<string, any>;
 
-  const marqueeItems: string[] = Array.isArray(s.marqueeItems) && s.marqueeItems.length > 0 ? s.marqueeItems : MARQUEE_ITEMS;
+  const marqueeItems: string[] = Array.isArray(s.marqueeItems) && s.marqueeItems.length > 0
+    ? s.marqueeItems.map((item: string | { title?: string | null }) => typeof item === 'string' ? item : item.title || '').filter(Boolean)
+    : MARQUEE_ITEMS;
   const clientLogos: Array<{ name: string; href: string; image?: { url?: string } }> =
     Array.isArray(s.clientLogos) && s.clientLogos.length > 0 ? s.clientLogos : CLIENT_LOGOS;
   const caseStudies = Array.isArray(s.caseStudies) && s.caseStudies.length > 0 ? s.caseStudies : CASE_STUDIES;
@@ -364,13 +366,13 @@ export function ShopifyPartnerClient({
     setSubmitError('');
     const errors: Record<string, string> = {};
     if (!isValidName(name)) {
-      errors.name = 'Please enter your name (letters only, min 2 characters).';
+      errors.name = s.formNameError || 'Please enter your name (letters only, min 2 characters).';
     }
     if (!isValidEmail(email)) {
-      errors.email = 'Please enter a valid email address.';
+      errors.email = s.formEmailError || 'Please enter a valid email address.';
     }
     if (!isValidPhone(phone)) {
-      errors.phone = 'Please enter a valid phone number (10–15 digits).';
+      errors.phone = s.formPhoneError || 'Please enter a valid phone number (10–15 digits).';
     }
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
@@ -394,7 +396,7 @@ export function ShopifyPartnerClient({
       });
       if (!res.ok) {
         const json = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(json.error || 'Unable to submit your request.');
+        throw new Error(json.error || s.formSubmitError || 'Unable to submit your request.');
       }
       setName('');
       setEmail('');
@@ -404,7 +406,7 @@ export function ShopifyPartnerClient({
       setShowThankYou(true);
     } catch (err) {
       setSubmitError(
-        err instanceof Error ? err.message : 'Unable to submit your request.'
+        err instanceof Error ? err.message : s.formSubmitError || 'Unable to submit your request.'
       );
     } finally {
       setSubmitting(false);
@@ -425,7 +427,7 @@ export function ShopifyPartnerClient({
                 s.headerLogoUrl ||
                 'https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png'
               }
-              alt="Walstar Technologies Pvt. Ltd."
+              alt={s.headerLogoAlt || 'Walstar Technologies Pvt. Ltd.'}
               className="h-10 w-auto object-contain sm:h-11"
             />
           </Link>
@@ -433,14 +435,14 @@ export function ShopifyPartnerClient({
           <div className="flex items-center gap-4">
             <span className="hidden items-center gap-1.5 text-xs font-medium text-[#D8E2FF] md:inline-flex">
               <span className="text-[#E87817]">★</span>
-              5/5 Client Rating | Shopify Partner
+              {s.headerRatingText || '5/5 Client Rating | Shopify Partner'}
             </span>
             <button
               type="button"
               onClick={openQuoteModal}
               className="rounded-lg bg-[#046BD2] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#045CB4]"
             >
-              Get Estimate
+              {s.headerButtonLabel || 'Get Estimate'}
             </button>
           </div>
         </div>
@@ -451,7 +453,7 @@ export function ShopifyPartnerClient({
         className="relative overflow-hidden bg-[#032352] bg-cover bg-top bg-no-repeat py-16 text-white sm:py-12 md:py-14"
         style={{
           backgroundImage: `linear-gradient(90deg, #032352 56%, rgba(3, 35, 82, 0) 100%), url("${
-            s.heroBackgroundImage?.url ||
+            s.heroBackgroundImage?.url || s.heroBackgroundImageUrl ||
             'https://dev.walstartechnologies.com/wp-content/uploads/2026/12/Senior-Shopify-engineer-building-high-converting-storefronts.jpg'
           }")`,
         }}
@@ -465,30 +467,28 @@ export function ShopifyPartnerClient({
               className="inline-flex items-center gap-2 rounded-full border border-[#465E90] bg-[#0A2D63]/80 px-3.5 py-1.5 text-xs font-semibold tracking-wider text-[#D8E2FF] transition hover:border-[#046BD2]"
             >
               <span className="inline-block h-2 w-2 rounded-full bg-[#95BF47]" />
-              SHOPIFY DEVELOPMENT PARTNER
+              {s.heroBadge || 'SHOPIFY DEVELOPMENT PARTNER'}
             </a>
 
             <h1
               className={`${spaceGrotesk.className} mt-6 tracking-tight text-white`}
               style={{ fontSize: '46px', fontWeight: 700, lineHeight: '49px', color: '#fff' }}
             >
-              Build a Shopify Store That{' '}
-              <span className="text-[#E87817]">Turns Visitors into Customers</span>
+              {s.heroHeadlinePrefix || 'Build a Shopify Store That '}
+              <span className="text-[#E87817]">{s.heroHeadlineSerif || 'Turns Visitors into Customers'}</span>
             </h1>
 
             <p className="mt-5 max-w-2xl font-[family-name:var(--font-instrument-sans)] text-[18px] font-normal leading-[28px] text-[#dfdfdf]">
-              Build a custom Shopify store that reflects your brand, drives sales, and
-              supports business growth with seamless development, redesigns, migrations,
-              and integrations.
+              {s.heroDescription || 'Build a custom Shopify store that reflects your brand, drives sales, and supports business growth with seamless development, redesigns, migrations, and integrations.'}
             </p>
 
             <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {[
+              {(Array.isArray(s.heroChecklist) && s.heroChecklist.length ? s.heroChecklist.map((item: any) => item.title).filter(Boolean) : [
                 'Dedicated Shopify Engineers',
                 'Custom Store Experiences',
                 'Mobile-First Architecture',
                 'Global Client Experience',
-              ].map((item) => (
+              ]).map((item: string) => (
                 <div
                   key={item}
                   className="flex items-center gap-2.5 font-[family-name:var(--font-instrument-sans)] text-[15px] font-normal leading-[15px] text-white"
@@ -507,26 +507,22 @@ export function ShopifyPartnerClient({
                 onClick={openQuoteModal}
                 className="rounded-none bg-[#046BD2] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-[15px] font-bold leading-[20px] text-white transition hover:bg-[#005DB8]"
               >
-                Get a Project Estimate →
+                {s.heroPrimaryCtaLabel || 'Get a Project Estimate →'}
               </button>
               <a
                 href="#Stories"
                 className="rounded-none border border-[#465E90] bg-[#0A2D63CC] px-6 py-3.5 font-[family-name:var(--font-space-grotesk)] text-[15px] font-bold leading-[20px] text-white transition hover:border-white/60 hover:bg-[#005DB8]"
               >
-                View Our Work →
+                {s.heroSecondaryCtaLabel || 'View Our Work →'}
               </a>
             </div>
 
             <div className="mt-10 flex flex-wrap items-center gap-6 border-t border-white/15 pt-6 text-xs font-medium text-[#D8E2FF] sm:text-sm">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-[#E87817]">★</span> Shopify Partner
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-[#E87817]">★</span> 5/5 ★ on Clutch
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-[#E87817]">★</span> 5/5 ★ Google Reviews
-              </span>
+              {(Array.isArray(s.heroTrustBadges) && s.heroTrustBadges.length ? s.heroTrustBadges.map((item: any) => item.title).filter(Boolean) : ["Shopify Partner", "5/5 on Clutch", "5/5 Google Reviews"]).map((item: string) => (
+                <span key={item} className="inline-flex items-center gap-1.5">
+                  <span className="text-[#E87817]">★</span> {item}
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -556,7 +552,7 @@ export function ShopifyPartnerClient({
               className="flex shrink-0 items-center gap-8 pr-8"
               aria-hidden={copyIdx === 1 ? true : undefined}
             >
-              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
+              {[...marqueeItems, ...marqueeItems].map((item, idx) => (
                 <React.Fragment key={`${copyIdx}-${item}-${idx}`}>
                   <span>{item}</span>
                   <span className="text-[#6EC1E4]" aria-hidden="true">
@@ -600,21 +596,20 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
-              RESULTS
+              {s.caseStudiesPill || 'RESULTS'}
             </span>
             <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
-              Real Engagements.
+              {s.caseStudiesHeadingPrefix || 'Real Engagements.'}
               <br />
-              <span className="text-[#046BD2]">Verifiable outcomes.</span>
+              <span className="text-[#046BD2]">{s.caseStudiesHeadingSerif || 'Verifiable outcomes.'}</span>
             </h2>
             <p className="mt-3 text-[15px] leading-[24px] text-[#414753]">
-              Every store build, replatform, and conversion sprint is measured against revenue
-              velocity, speed, and reliability.
+              {s.caseStudiesDescription || 'Every store build, replatform, and conversion sprint is measured against revenue velocity, speed, and reliability.'}
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {CASE_STUDIES.map((cs) => (
+            {caseStudies.map((cs) => (
               <Link
                 key={cs.title}
                 href={cs.href}
@@ -667,21 +662,19 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#502400]">
-              Why Builds Stall
+              {s.stallPill || 'Why Builds Stall'}
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#161C26] sm:text-4xl">
-              Many Shopify Developers Look Great on Paper but{' '}
-              <span className="text-[#046BD2]">Struggle with Real-World Projects.</span>
+              {s.stallHeadingPrefix || 'Many Shopify Developers Look Great on Paper but'}{' '}
+              <span className="text-[#046BD2]">{s.stallHeadingAccent || 'Struggle with Real-World Projects.'}</span>
             </h2>
             <p className="mt-3 text-base text-[#414753]">
-              Walstar Technologies assigns an experienced, vetted Shopify squad—developers,
-              designers, and project managers—into your workflow with clear scope and
-              accountability.
+              {s.stallDescription || 'Walstar Technologies assigns an experienced, vetted Shopify squad—developers, designers, and project managers—into your workflow with clear scope and accountability.'}
             </p>
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {STALL_REASONS.map((item) => (
+            {stallReasons.map((item) => (
               <div
                 key={item.num}
                 className="rounded-2xl border border-[#DDE2F1] bg-[#F4F8FD] p-6"
@@ -696,7 +689,7 @@ export function ShopifyPartnerClient({
           </div>
 
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {STATS_BAR.map((stat) => (
+            {statsBar.map((stat) => (
               <div
                 key={stat.label}
                 className="rounded-xl border border-[#DDE2F1] bg-[#ECF0FF] p-6 text-left"
@@ -719,21 +712,20 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold tracking-[0.5px] text-[#502400]">
-              Shopify Development Services
+              {s.servicesPill || 'Shopify Development Services'}
             </span>
             <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
-              Shopify Development across
+              {s.servicesHeadingPrefix || 'Shopify Development across'}
               <br />
-              <span className="text-[#046BD2]">Every Business Need</span>
+              <span className="text-[#046BD2]">{s.servicesHeadingSerif || 'Every Business Need'}</span>
             </h2>
             <p className="mt-3 text-[15px] leading-[24px] text-[#414753]">
-              End-to-end Shopify engineering: custom design, Liquid development, integrations,
-              QA, and ongoing support under one accountable team.
+              {s.servicesDescription || 'End-to-end Shopify engineering: custom design, Liquid development, integrations, QA, and ongoing support under one accountable team.'}
             </p>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((svc) => (
+            {services.map((svc) => (
               <div
                 key={svc.title}
                 className="rounded-2xl border border-[#DDE2F1] bg-white p-6 shadow-sm"
@@ -765,17 +757,17 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
-              WHY WALSTAR TECHNOLOGIES
+              {s.processPill || 'WHY WALSTAR TECHNOLOGIES'}
             </span>
             <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
-              What makes partnering with us
+              {s.processHeadingPrefix || 'What makes partnering with us'}
               <br />
-              <span className="text-[#046BD2]">structurally different</span>
+              <span className="text-[#046BD2]">{s.processHeadingSerif || 'structurally different'}</span>
             </h2>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
-            {PROCESS_STEPS.map((step) => (
+            {processSteps.map((step) => (
               <div
                 key={step.step}
                 className="rounded-2xl border border-[#DDE2F1] bg-[#F4F8FD] p-5"
@@ -801,16 +793,16 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
-              WHAT YOU GET
+              {s.deliverablesPill || 'WHAT YOU GET'}
             </span>
             <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
-              What Shopify partnering looks like when{' '}
-              <span className="text-[#046BD2]">outcomes are the deliverable</span>
+              {s.deliverablesHeadingPrefix || 'What Shopify partnering looks like when'}{' '}
+              <span className="text-[#046BD2]">{s.deliverablesHeadingSerif || 'outcomes are the deliverable'}</span>
             </h2>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {DELIVERABLES.map((item) => (
+            {deliverables.map((item) => (
               <div
                 key={item.title}
                 className="rounded-2xl border border-[#DDE2F1] bg-white p-6"
@@ -830,17 +822,17 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
-              WHY WALSTAR TECHNOLOGIES
+              {s.differentiatorsPill || 'WHY WALSTAR TECHNOLOGIES'}
             </span>
             <h2 className="mt-4 text-[38px] font-bold leading-[49px] tracking-tight text-[#161C26]">
-              What makes partnering with us
+              {s.differentiatorsHeadingPrefix || 'What makes partnering with us'}
               <br />
-              <span className="text-[#046BD2]">structurally different</span>
+              <span className="text-[#046BD2]">{s.differentiatorsHeadingSerif || 'structurally different'}</span>
             </h2>
           </div>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {DIFFERENTIATORS.map((diff) => (
+            {differentiators.map((diff) => (
               <div
                 key={diff.eyebrow}
                 className="rounded-2xl border border-[#DDE2F1] bg-[#F4F8FD] p-6"
@@ -863,10 +855,10 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
-              CLIENT PERSPECTIVES
+              {s.testimonialsPill || 'CLIENT PERSPECTIVES'}
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-[38px] sm:leading-[49px]">
-              What brands say about working with Walstar
+              {s.testimonialsHeading || 'What brands say about working with Walstar'}
             </h2>
           </div>
 
@@ -874,52 +866,37 @@ export function ShopifyPartnerClient({
             <div>
               <div className="text-3xl font-bold leading-none text-[#E87817]">”</div>
               <p className="mt-3 text-base leading-relaxed text-[#D8E2FF] sm:text-lg">
-                “Walstar Technologies rebuilt our Shopify storefront from the ground up. Their
-                developers integrated seamlessly with our internal team, cut mobile load times in
-                half, and lifted our conversion rate within weeks of launch.”
+                {s.featuredClientQuote || 'Walstar Technologies rebuilt our Shopify storefront from the ground up. Their developers integrated seamlessly with our internal team, cut mobile load times in half, and lifted our conversion rate within weeks of launch.'}
               </p>
             </div>
             <div className="rounded-xl border border-[#2D4676] bg-[#032352] p-6">
-              <div className="text-sm font-semibold text-white">Jockey Australia</div>
+              <div className="text-sm font-semibold text-white">{s.featuredClientName || 'Jockey Australia'}</div>
               <div className="my-4 h-px bg-[#2D4676]" />
               <div className="flex items-baseline gap-2.5">
                 <strong className="font-[family-name:var(--font-space-grotesk)] text-3xl font-bold text-[#E87817]">
-                  100%
+                  {s.featuredClientMetric || '100%'}
                 </strong>
-                <span className="text-xs text-[#D8E2FF]">Mobile Optimisation</span>
+                <span className="text-xs text-[#D8E2FF]">{s.featuredClientMetricLabel || 'Mobile Optimisation'}</span>
               </div>
             </div>
           </div>
 
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-2xl bg-white p-6 text-[#161C26]">
-              <p className="text-sm leading-relaxed text-[#414753]">
-                “Working with Walstar Technologies was a great experience. The team created an
-                engaging storefront with clean design, smooth navigation, and a strong focus on
-                the overall customer experience.”
-              </p>
-              <div className="mt-5 border-t border-[#E5E7EB] pt-4">
-                <div className="font-bold text-[#161C26]">Elena R.</div>
-                <div className="text-xs text-[#414753]">COO</div>
+            {testimonials.map((testimonial, idx) => (
+              <div key={testimonial.title || idx} className="flex flex-col justify-between rounded-2xl bg-white p-6 text-[#161C26]">
+                <p className="text-sm leading-relaxed text-[#414753]">{testimonial.description}</p>
+                <div className="mt-5 border-t border-[#E5E7EB] pt-4">
+                  <div className="font-bold text-[#161C26]">{testimonial.title}</div>
+                  <div className="text-xs text-[#414753]">{testimonial.subtitle}</div>
+                </div>
               </div>
-            </div>
-            <div className="flex flex-col justify-between rounded-2xl bg-white p-6 text-[#161C26]">
-              <p className="text-sm leading-relaxed text-[#414753]">
-                “Walstar Technologies demonstrated strong technical knowledge and a clear
-                understanding of our e-commerce needs. Their development approach and attention
-                to website performance were impressive.”
-              </p>
-              <div className="mt-5 border-t border-[#E5E7EB] pt-4">
-                <div className="font-bold text-[#161C26]">David T.</div>
-                <div className="text-xs text-[#414753]">Founder</div>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="mt-8 flex justify-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-[#2D4676] bg-[#0A2D63]/60 px-4 py-2 text-xs font-medium text-[#D8E2FF]">
               <span className="text-[#E87817]">★</span>
-              5/5 Verified across Clutch, Google &amp; GoodFirms
+              {s.testimonialVerificationText || '5/5 Verified across Clutch, Google & GoodFirms'}
             </span>
           </div>
         </Reveal>
@@ -930,20 +907,19 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
             <span className="inline-block rounded-full bg-[#FFEDE4] px-3.5 py-1 font-[family-name:var(--font-space-mono)] text-xs font-semibold uppercase tracking-[0.5px] text-[#502400]">
-              COMMON QUESTIONS
+              {s.faqsPill || 'COMMON QUESTIONS'}
             </span>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#161C26] sm:text-[38px] sm:leading-[49px]">
-              Questions buyers ask{' '}
+              {s.faqsHeadingPrefix || 'Questions buyers ask'}{' '}
               <span className="text-[#046BD2]">
-                before
                 <br />
-                starting a Shopify project
+                {s.faqsHeadingSerif || 'starting a Shopify project'}
               </span>
             </h2>
           </div>
 
           <div className="mt-10 overflow-hidden rounded-2xl border border-[#DDE2F1] divide-y divide-[#DDE2F1] bg-white">
-            {FAQS.map((faq, idx) => {
+            {faqs.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
                 <div key={faq.q}>
@@ -990,20 +966,31 @@ export function ShopifyPartnerClient({
         <Reveal className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8">
           <div>
             <div className="text-xs font-bold uppercase tracking-wider text-[#E87817]">
-              READY TO GROW
+              {(s as { ctaPill?: string | null }).ctaPill || 'READY TO GROW'}
             </div>
             <h2 className="mt-3 text-3xl font-bold leading-tight text-white sm:text-4xl">
-              Build Your Shopify Store.{' '}
-              <span className="text-[#E87817]">Outcomes agreed before we start.</span>
+              {(s as { ctaHeadingPrefix?: string | null }).ctaHeadingPrefix || 'Build Your Shopify Store.'}{' '}
+              <span className="text-[#E87817]">
+                {(s as { ctaHeadingAccent?: string | null }).ctaHeadingAccent || 'Outcomes agreed before we start.'}
+              </span>
             </h2>
 
             <ul className="mt-8 space-y-3.5 text-sm text-[#D8E2FF] sm:text-base">
-              {[
-                'Dedicated developers, designers & project managers',
-                'Typical response within 4 business hours',
-                '100% IP ownership & strict NDA from day one',
-                'No obligation: speak with a technical lead, not a script',
-              ].map((bullet) => (
+              {(
+                ((s as { ctaBullets?: Array<{ title?: string | null }> | null }).ctaBullets ?? [])
+                  .map((b) => b?.title?.trim() || '')
+                  .filter(Boolean)
+                  .length > 0
+                  ? ((s as { ctaBullets?: Array<{ title?: string | null }> | null }).ctaBullets ?? [])
+                      .map((b) => b?.title?.trim() || '')
+                      .filter(Boolean)
+                  : [
+                      'Dedicated developers, designers & project managers',
+                      'Typical response within 4 business hours',
+                      '100% IP ownership & strict NDA from day one',
+                      'No obligation: speak with a technical lead, not a script',
+                    ]
+              ).map((bullet) => (
                 <li key={bullet} className="flex items-start gap-3">
                   <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E87817]/20 text-xs font-bold text-[#E87817]">
                     ✓
@@ -1016,16 +1003,16 @@ export function ShopifyPartnerClient({
 
           <div className="rounded-2xl bg-white p-6 text-[#161C26] shadow-xl sm:p-8">
             <h2 className="text-2xl font-bold text-[#161C26]">
-              Tell us about your requirements
+              {s.formHeading || 'Tell us about your requirements'}
             </h2>
             <p className="mt-1 text-sm text-[#414753]">
-              Get a tailored Shopify project estimate and timeline.
+              {s.formDescription || 'Get a tailored Shopify project estimate and timeline.'}
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-[#161C26]">
-                  Your Name <span className="text-red-500">*</span>
+                  {s.formNameLabel || 'Your Name'} <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="text"
@@ -1034,7 +1021,7 @@ export function ShopifyPartnerClient({
                     setName(sanitizeName(e.target.value));
                     if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
                   }}
-                  placeholder="John Smith"
+                  placeholder={s.formNamePlaceholder || 'John Smith'}
                   className={`mt-1 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
                     fieldErrors.name ? 'border-red-400' : 'border-[#DDE2F1]'
                   }`}
@@ -1046,7 +1033,7 @@ export function ShopifyPartnerClient({
 
               <div>
                 <label className="block text-xs font-semibold text-[#161C26]">
-                  Email <span className="text-red-500">*</span>
+                  {s.formEmailLabel || 'Email'} <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="email"
@@ -1055,7 +1042,7 @@ export function ShopifyPartnerClient({
                     setEmail(e.target.value.replace(/\s+/g, ''));
                     if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
                   }}
-                  placeholder="john@example.com"
+                  placeholder={s.formEmailPlaceholder || 'john@example.com'}
                   className={`mt-1 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
                     fieldErrors.email ? 'border-red-400' : 'border-[#DDE2F1]'
                   }`}
@@ -1067,7 +1054,7 @@ export function ShopifyPartnerClient({
 
               <div>
                 <label className="block text-xs font-semibold text-[#161C26]">
-                  Phone Number <span className="text-red-500">*</span>
+                  {s.formPhoneLabel || 'Phone Number'} <span className="text-red-500">*</span>
                 </label>
                 <input
                   type="tel"
@@ -1076,7 +1063,7 @@ export function ShopifyPartnerClient({
                     setPhone(sanitizePhone(e.target.value));
                     if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
                   }}
-                  placeholder="+1 234 567 8900"
+                  placeholder={s.formPhonePlaceholder || '+1 234 567 8900'}
                   className={`mt-1 w-full rounded-lg border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
                     fieldErrors.phone ? 'border-red-400' : 'border-[#DDE2F1]'
                   }`}
@@ -1088,13 +1075,13 @@ export function ShopifyPartnerClient({
 
               <div>
                 <label className="block text-xs font-semibold text-[#161C26]">
-                  Describe Your Shopify Project
+                  {s.formProjectLabel || 'Describe Your Shopify Project'}
                 </label>
                 <textarea
                   rows={3}
                   value={project}
                   onChange={(e) => setProject(e.target.value)}
-                  placeholder="New Shopify store, website redesign, store migration, custom theme development, or ongoing developer support.."
+                  placeholder={s.formProjectPlaceholder || 'New Shopify store, website redesign, store migration, custom theme development, or ongoing developer support.'}
                   className="mt-1 w-full rounded-lg border border-[#DDE2F1] px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2]"
                 />
               </div>
@@ -1110,7 +1097,7 @@ export function ShopifyPartnerClient({
                 disabled={submitting}
                 className="w-full rounded-lg bg-[#046BD2] py-3 text-sm font-semibold text-white transition hover:bg-[#045CB4] disabled:opacity-60"
               >
-                {submitting ? 'Submitting...' : 'Get a Project Estimate →'}
+                {submitting ? (s.formSubmittingLabel || 'Submitting...') : (s.formButtonLabel || 'Get a Project Estimate →')}
               </button>
             </form>
           </div>
@@ -1127,13 +1114,14 @@ export function ShopifyPartnerClient({
                 s.footerLogoUrl ||
                 'https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png'
               }
-              alt="Walstar Technologies Pvt. Ltd."
+                alt={s.footerLogoAlt || 'Walstar Technologies Pvt. Ltd.'}
               className="h-8 w-auto object-contain"
             />
-            <span>— Global Shopify Development Partner</span>
+            <span>{s.footerPartnerText || '— Global Shopify Development Partner'}</span>
           </div>
           <div>
-            Copyright © {new Date().getFullYear()} Walstar Technologies. All rights reserved.
+            {(s as { footerText?: string | null }).footerText ||
+              `Copyright © ${new Date().getFullYear()} Walstar Technologies. All rights reserved.`}
           </div>
         </div>
       </footer>
@@ -1143,7 +1131,7 @@ export function ShopifyPartnerClient({
           <div className="relative w-full max-w-[640px] overflow-hidden rounded-2xl bg-white text-[#161C26] shadow-2xl">
             <div className="relative flex items-center justify-center bg-[#52AFE6]/10 px-6 py-5">
               <h3 className="font-[family-name:var(--font-space-grotesk)] text-[22px] font-bold text-[#1E1E1E]">
-                Request a Quote
+                {s.quoteModalTitle || 'Request a Quote'}
               </h3>
               <button
                 type="button"
@@ -1156,7 +1144,7 @@ export function ShopifyPartnerClient({
                   setFieldErrors({});
                   setSubmitError('');
                 }}
-                aria-label="Close modal"
+                aria-label={s.quoteModalCloseLabel || 'Close modal'}
                 className="absolute right-4 top-4 rounded-md p-1.5 text-[#414753] transition hover:bg-black/5"
               >
                 ✕
@@ -1165,19 +1153,19 @@ export function ShopifyPartnerClient({
 
             <div className="p-6 sm:p-8">
               <div className="font-[family-name:var(--font-space-mono)] text-xs font-bold uppercase tracking-[0.8px] text-[#046BD2]">
-                START HERE
+                {s.quoteModalEyebrow || 'START HERE'}
               </div>
               <h4 className="mt-1.5 font-[family-name:var(--font-space-grotesk)] text-2xl font-bold text-[#161C26]">
-                Tell us about your requirements
+                {s.formHeading || 'Tell us about your requirements'}
               </h4>
               <p className="mt-1 text-sm text-[#414753]">
-                Get a tailored Shopify project estimate and timeline.
+                {s.formDescription || 'Get a tailored Shopify project estimate and timeline.'}
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
                 <div>
                   <label className="block text-xs font-semibold text-[#161C26]">
-                    Your Name <span className="text-red-500">*</span>
+                    {s.formNameLabel || 'Your Name'} <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="text"
@@ -1186,7 +1174,7 @@ export function ShopifyPartnerClient({
                       setName(sanitizeName(e.target.value));
                       if (fieldErrors.name) setFieldErrors((p) => ({ ...p, name: '' }));
                     }}
-                    placeholder="John Smith"
+                    placeholder={s.formNamePlaceholder || 'John Smith'}
                     className={`mt-1 w-full rounded-none border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
                       fieldErrors.name ? 'border-red-400' : 'border-[#C1C6D5]'
                     }`}
@@ -1198,7 +1186,7 @@ export function ShopifyPartnerClient({
 
                 <div>
                   <label className="block text-xs font-semibold text-[#161C26]">
-                    Email <span className="text-red-500">*</span>
+                    {s.formEmailLabel || 'Email'} <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="email"
@@ -1207,7 +1195,7 @@ export function ShopifyPartnerClient({
                       setEmail(e.target.value.replace(/\s+/g, ''));
                       if (fieldErrors.email) setFieldErrors((p) => ({ ...p, email: '' }));
                     }}
-                    placeholder="john@example.com"
+                    placeholder={s.formEmailPlaceholder || 'john@example.com'}
                     className={`mt-1 w-full rounded-none border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
                       fieldErrors.email ? 'border-red-400' : 'border-[#C1C6D5]'
                     }`}
@@ -1219,7 +1207,7 @@ export function ShopifyPartnerClient({
 
                 <div>
                   <label className="block text-xs font-semibold text-[#161C26]">
-                    Phone Number <span className="text-red-500">*</span>
+                    {s.formPhoneLabel || 'Phone Number'} <span className="text-red-500">*</span>
                   </label>
                   <input
                     type="tel"
@@ -1228,7 +1216,7 @@ export function ShopifyPartnerClient({
                       setPhone(sanitizePhone(e.target.value));
                       if (fieldErrors.phone) setFieldErrors((p) => ({ ...p, phone: '' }));
                     }}
-                    placeholder="+1 234 567 8900"
+                    placeholder={s.formPhonePlaceholder || '+1 234 567 8900'}
                     className={`mt-1 w-full rounded-none border px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2] ${
                       fieldErrors.phone ? 'border-red-400' : 'border-[#C1C6D5]'
                     }`}
@@ -1240,13 +1228,13 @@ export function ShopifyPartnerClient({
 
                 <div>
                   <label className="block text-xs font-semibold text-[#161C26]">
-                    Describe Your Shopify Project
+                    {s.formProjectLabel || 'Describe Your Shopify Project'}
                   </label>
                   <textarea
                     rows={3}
                     value={project}
                     onChange={(e) => setProject(e.target.value)}
-                    placeholder="New Shopify store, website redesign, store migration, custom theme development, or ongoing developer support.."
+                    placeholder={s.formProjectPlaceholder || 'New Shopify store, website redesign, store migration, custom theme development, or ongoing developer support.'}
                     className="mt-1 w-full rounded-none border border-[#C1C6D5] px-3.5 py-2.5 text-sm outline-none focus:border-[#046BD2]"
                   />
                 </div>
@@ -1262,7 +1250,7 @@ export function ShopifyPartnerClient({
                   disabled={submitting}
                   className="w-full rounded-none bg-[#046BD2] py-3.5 font-[family-name:var(--font-space-grotesk)] text-[15px] font-medium text-white transition hover:bg-[#045CB4] disabled:opacity-60"
                 >
-                  {submitting ? 'Submitting...' : 'Get a Project Estimate →'}
+                  {submitting ? (s.formSubmittingLabel || 'Submitting...') : (s.formButtonLabel || 'Get a Project Estimate →')}
                 </button>
               </form>
             </div>
@@ -1273,8 +1261,8 @@ export function ShopifyPartnerClient({
       <ThankYouPopupModal
         open={showThankYou}
         onClose={() => setShowThankYou(false)}
-        title="Thank You!"
-        message="Your Shopify project estimate request has been received. Our team will get back to you within 4 business hours."
+        title={s.thankYouTitle || 'Thank You!'}
+        message={s.thankYouMessage || 'Your Shopify project estimate request has been received. Our team will get back to you within 4 business hours.'}
       />
     </div>
   );
