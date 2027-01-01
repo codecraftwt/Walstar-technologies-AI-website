@@ -120,20 +120,35 @@ jobs:
             echo "--> Flushing old Strapi logs and restarting walstar-strapi with FORCE_SEED_SYNC=true..."
             pm2 flush walstar-strapi || true
             FORCE_SEED_SYNC=true pm2 restart walstar-strapi --update-env
-            sleep 30
 
-            echo "--> Strapi logs after seed sync:"
-            STRAPI_LOGS="$(pm2 logs walstar-strapi --nostream --lines 100 2>&1 || true)"
-            echo "$STRAPI_LOGS"
+            SEED_RESULT=""
+            for attempt in $(seq 1 18); do
+              STRAPI_LOGS="$(pm2 logs walstar-strapi --nostream --lines 300 2>&1 || true)"
 
-            if echo "$STRAPI_LOGS" | grep -q "\[SEED SYNC\] Bootstrap seed failed"; then
+              if printf '%s\n' "$STRAPI_LOGS" | grep -F -q "[SEED SYNC] Bootstrap seed failed"; then
+                SEED_RESULT="failed"
+                break
+              fi
+
+              if printf '%s\n' "$STRAPI_LOGS" | grep -F -q "[SEED SYNC] Bootstrap seed completed"; then
+                SEED_RESULT="completed"
+                break
+              fi
+
+              sleep 5
+            done
+
+            echo "--> Recent Strapi logs:"
+            pm2 logs walstar-strapi --nostream --lines 100 2>&1 || true
+
+            if [ "$SEED_RESULT" = "failed" ]; then
               echo "--> ERROR: Strapi seed sync FAILED!"
               FORCE_SEED_SYNC=false pm2 restart walstar-strapi --update-env
               exit 1
-            elif echo "$STRAPI_LOGS" | grep -q "\[SEED SYNC\] Bootstrap seed completed"; then
+            elif [ "$SEED_RESULT" = "completed" ]; then
               echo "--> Strapi seed sync COMPLETED!"
             else
-              echo "--> WARNING: Seed sync completion message not seen yet in recent logs."
+              echo "--> WARNING: Seed sync completion message was not seen within 90 seconds."
             fi
 
             echo "--> Resetting FORCE_SEED_SYNC=false on walstar-strapi..."
