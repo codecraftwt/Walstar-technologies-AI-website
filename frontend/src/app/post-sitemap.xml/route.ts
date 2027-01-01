@@ -5,8 +5,6 @@ import {
   xmlResponse,
 } from '@/lib/sitemap';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET() {
   const siteUrl = getSiteUrl();
   const posts = await fetchStrapiSitemapEntries('/api/blog-posts');

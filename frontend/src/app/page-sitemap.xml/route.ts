@@ -6,8 +6,6 @@ import {
   xmlResponse,
 } from '@/lib/sitemap';
 
-export const dynamic = 'force-dynamic';
-
 export async function GET() {
   const siteUrl = getSiteUrl();
   const [staticPaths, pages] = await Promise.all([

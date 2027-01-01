@@ -1,7 +1,5 @@
 import { buildSitemapIndexXml, getSiteUrl, xmlResponse } from '@/lib/sitemap';
 
-export const dynamic = 'force-dynamic';
-
 const CHILD_SITEMAPS = [
   '/page-sitemap.xml',
   '/post-sitemap.xml',
