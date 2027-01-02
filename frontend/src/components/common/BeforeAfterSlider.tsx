@@ -74,7 +74,7 @@ export function BeforeAfterSlider({ section }: { section: BeforeAfterSection }) 
 
   const afterEyebrow = section.afterEyebrow || 'AFTER';
   const afterTitle = section.afterTitle || 'With Walstar AI';
-  const afterCaption = section.afterCaption || '85% less manual effort. 05 hrs / week';
+  const afterCaption = section.afterCaption || '85% less manual effort. 06 hrs / week';
 
   const beforeUrl =
     getStrapiMediaUrl(section.beforeImage?.url) || STRAPI_IMAGE_PLACEHOLDER;

@@ -923,7 +923,7 @@ export const DEFAULT_PAGES: PageItem[] = [
         },
         afterEyebrow: 'AFTER',
         afterTitle: 'With Walstar AI',
-        afterCaption: '85% less manual effort. 05 hrs / week',
+        afterCaption: '85% less manual effort. 06 hrs / week',
         afterImage: {
           url: '/images/before-after/after.webp',
           alternativeText: 'With Walstar AI',

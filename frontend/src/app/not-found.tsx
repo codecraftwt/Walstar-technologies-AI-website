@@ -440,11 +440,13 @@ export default function NotFound() {
     >
       <header className="fixed inset-x-0 top-0 z-0 border-b border-[#2D4676] bg-[#032352]">
         <div className="mx-auto flex h-[71px] max-w-7xl items-center justify-center px-4">
-          <img
-            src="https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png"
-            alt="Walstar Technologies Pvt. Ltd."
-            className="h-10 w-auto object-contain sm:h-11"
-          />
+          <Link href="/" aria-label="Walstar Technologies Home" className="flex items-center">
+            <img
+              src="https://strapicrm.walstartechnologies.com/uploads/Logo_38ef472bf8.png"
+              alt="Walstar Technologies Pvt. Ltd."
+              className="h-10 w-auto object-contain sm:h-11"
+            />
+          </Link>
         </div>
       </header>
       <main

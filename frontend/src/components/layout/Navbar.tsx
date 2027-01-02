@@ -1548,7 +1548,9 @@ export function Navbar({
   return (
     <>
       {scrolled ? <div className="h-[68px] w-full" aria-hidden="true" /> : null}
-      {navBarContent}
+      {scrolled && mounted && typeof document !== 'undefined'
+        ? createPortal(navBarContent, document.body)
+        : navBarContent}
     </>
   );
 }
