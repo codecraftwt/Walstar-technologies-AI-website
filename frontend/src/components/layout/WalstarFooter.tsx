@@ -426,22 +426,48 @@ export function WalstarFooter({
                 </svg>
               </span>
               <div className="flex flex-col gap-1 text-[13px]">
-                <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="inline-block w-11 text-right font-semibold text-white">Sales :</span>
-                  <a href="tel:+919665784568" className="hover:text-white">
-                    +91 96657 84568
-                  </a>
-                  <span className="text-white/40">|</span>
-                  <a href="tel:+16176101904" className="hover:text-white">
-                    +1 617 610 1904
-                  </a>
-                </div>
-                <div className="flex items-center gap-1.5 whitespace-nowrap">
-                  <span className="inline-block w-11 text-right font-semibold text-white">HR :</span>
-                  <a href="tel:+917775032331" className="hover:text-white">
-                    +91 77750 32331
-                  </a>
-                </div>
+                {(() => {
+                  const f = footer as {
+                    phoneLabel1?: string | null;
+                    phone1Primary?: string | null;
+                    phone1Secondary?: string | null;
+                    phoneLabel2?: string | null;
+                    phone2Primary?: string | null;
+                    phone2Secondary?: string | null;
+                  } | null;
+                  const rows = [
+                    {
+                      label: f?.phoneLabel1?.trim() || 'Sales :',
+                      nums: [
+                        f?.phone1Primary !== undefined ? f.phone1Primary?.trim() : '+91 96657 84568',
+                        f?.phone1Secondary !== undefined ? f.phone1Secondary?.trim() : '+1 617 610 9184',
+                      ].filter((n): n is string => Boolean(n)),
+                    },
+                    {
+                      label: f?.phoneLabel2?.trim() || 'HR :',
+                      nums: [
+                        f?.phone2Primary !== undefined ? f.phone2Primary?.trim() : '+91 77750 32331',
+                        f?.phone2Secondary?.trim() || '',
+                      ].filter((n): n is string => Boolean(n)),
+                    },
+                  ].filter((row) => row.nums.length > 0);
+
+                  return rows.map((row, rIdx) => (
+                    <div key={`${row.label}-${rIdx}`} className="flex items-center gap-1.5 whitespace-nowrap">
+                      <span className="inline-block w-11 text-right font-semibold text-white">
+                        {row.label}
+                      </span>
+                      {row.nums.map((num, nIdx) => (
+                        <span key={`${num}-${nIdx}`} className="flex items-center gap-1.5">
+                          {nIdx > 0 ? <span className="text-white/40">|</span> : null}
+                          <a href={`tel:${num.replace(/[^\d+]/g, '')}`} className="hover:text-white">
+                            {num}
+                          </a>
+                        </span>
+                      ))}
+                    </div>
+                  ));
+                })()}
               </div>
             </div>
 

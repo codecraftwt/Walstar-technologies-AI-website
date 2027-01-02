@@ -149,7 +149,14 @@ export const INITIAL_SERVICES: any[] = [
 export const INITIAL_PRODUCTS: any[] = [];
 export const INITIAL_CASE_STUDIES: any[] = [];
 export const INITIAL_TESTIMONIALS: any[] = [];
-export const INITIAL_FOOTER: Record<string, any> = {};
+export const INITIAL_FOOTER: Record<string, any> = {
+  phoneLabel1: 'Sales :',
+  phone1Primary: '+91 96657 84568',
+  phone1Secondary: '+1 617 610 9184',
+  phoneLabel2: 'HR :',
+  phone2Primary: '+91 77750 32331',
+  phone2Secondary: '',
+};
 
 export const INITIAL_PAGES: Array<Record<string, any>> = [
     {

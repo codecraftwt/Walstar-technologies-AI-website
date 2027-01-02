@@ -119,6 +119,29 @@
     "officePhones": {
       "type": "text"
     },
+    "phoneLabel1": {
+      "type": "string",
+      "default": "Sales:"
+    },
+    "phone1Primary": {
+      "type": "string",
+      "default": "+91 96657 84568"
+    },
+    "phone1Secondary": {
+      "type": "string",
+      "default": "+1 617 610 9184"
+    },
+    "phoneLabel2": {
+      "type": "string",
+      "default": "HR:"
+    },
+    "phone2Primary": {
+      "type": "string",
+      "default": "+91 77750 32331"
+    },
+    "phone2Secondary": {
+      "type": "string"
+    },
     "contactEmail": {
       "type": "email",
       "default": "info@walstartechnologies.com"
